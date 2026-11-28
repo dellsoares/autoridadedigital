@@ -1,0 +1,59 @@
+WS HUB · DO PROMPT AO SITE
+Versão 1.1 · 28/11/2026
+
+INSTALAÇÃO — PUBLICAÇÃO DO CURSO
+1. Extraia o ZIP deste pacote.
+2. Abra o repositório do seu site, na pasta wshub/aluno/.
+3. Envie a pasta COMPLETA "do-prompt-ao-site", mantendo a estrutura interna.
+4. Depois do commit/deploy, acesse:
+   https://wendellsoares.jor.br/wshub/aluno/do-prompt-ao-site/
+5. Teste a página no computador e no celular antes de divulgar.
+6. Não altere nem substitua o index.html que já existe na pasta wshub/aluno/.
+
+CONTEÚDO INCLUÍDO
+- As 14 aulas originais aprovadas, em 3 etapas: criar, publicar e evoluir.
+- Roteiro textual das aulas sem alteração; prompts principais e complementares.
+- Exibição em 5 telas progressivas por aula, práticas e checkpoints.
+- Comparativo gratuito/Turbo explicado na tela inicial, em cada aula, pelo Major H
+  na apresentação e no acervo da biblioteca.
+- Major H contextual: círculo, pop-up, fechamento e dicas revisitáveis na biblioteca.
+- Feedback final exportável, anotações e progresso guardados neste navegador.
+- Foto original do instrutor com a arte circular aprovada; logo original WS Hub intacta.
+- Arquivos de arte em WebP otimizados e layout responsivo.
+
+CORREÇÕES DA V1.1
+1. Correção da proporção do círculo no início: permanece 1:1 em desktop e mobile.
+2. Classificação da aula 1.1: erros identificados por cartão, pistas claras e
+   possibilidade de corrigir e conferir novamente sem perder progresso.
+3. Modos gratuito e Turbo: explicação antes de começar, dica do Major H e
+   referência permanente na biblioteca. O modo gratuito é suficiente para
+   completar todas as etapas; Turbo é opcional e não exige seleção.
+4. Quando o curso é aberto localmente, a imagem oficial do Major H depende do
+   domínio; agora aparece uma inicial de reserva, evitando o ícone quebrado.
+
+ATENÇÃO À INTEGRAÇÃO DO PORTAL
+- Este pacote publica a PÁGINA DO CURSO no endereço acima; NÃO cadastra
+  automaticamente o novo curso no catálogo ou no sistema de inscrições.
+- Progresso e feedback continuam locais no navegador, sem sincronização com
+  o Worker/API do WS Hub. Limpar dados do navegador pode apagar o progresso.
+- O feedback pode ser BAIXADO pelo aluno, mas ainda não é enviado ao servidor.
+- A emissão do certificado oficial ainda depende da integração do novo curso
+  ao fluxo de autenticação/certificados do WS Hub.
+- A logo do WS Hub no cabeçalho não foi modificada.
+- O avatar real do Major H utiliza a URL oficial:
+  /assets/major-h/major-h-avatar.webp
+  Quando a página for hospedada no domínio, essa rota deverá estar acessível.
+- No tutorial de imagens, o recurso indicado é https://wstools.site/;
+  o link direto para a ferramenta ainda não foi fornecido.
+- A página utiliza noindex durante a configuração inicial do acesso ao curso.
+
+TESTES E REVISÃO
+- JavaScript verificado por análise sintática.
+- Todas as referências de arquivos locais verificadas no pacote.
+- Estrutura e integridade dos 14 módulos e prompts conferidas com a v1.0.
+- Círculo da abertura com dimensões proporcionais; CSS responsivo revisado.
+- A v1.0 tinha passado por testes de navegador e 14/14 aulas. Na v1.1 as
+  verificações técnicas foram estáticas, porque o navegador automatizado do
+  ambiente de finalização bloqueou navegação. Teste também no endereço publicado.
+
+Não sobrescreva arquivos existentes fora de "do-prompt-ao-site".
