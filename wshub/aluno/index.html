@@ -76,7 +76,7 @@ body{min-width:320px}
       <h1 id="catalog-heading">Qual será sua <em>próxima formação?</em></h1>
       <p class="catalog-lead">Escolha seu curso para fazer uma inscrição ou continuar estudando. As formações institucionais têm acesso reservado aos participantes.</p>
     </div>
-    <span class="catalog-meta" aria-label="Cinco formações disponíveis"><strong>05</strong> formações</span>
+    <span class="catalog-meta" aria-label="Seis formações disponíveis"><strong>06</strong> formações</span>
   </section>
   <section class="course-grid" aria-label="Cursos do WS Hub">
     <button class="course-card " type="button" data-course="jovens" aria-haspopup="dialog" aria-controls="choice-dialog" aria-label="Escolher inscrição ou acesso: Currículo e mídias digitais para jovens">
@@ -110,6 +110,13 @@ body{min-width:320px}
   <span class="course-description">Ambiente de capacitação personalizado para a equipe do Portal NABOA.</span>
   <span class="course-bottom"><span class="course-duration">16 horas de formação</span><span class="course-action">Acessar formação <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
 </a>
+<button class="course-card" type="button" data-course="prompt" aria-haspopup="dialog" aria-controls="choice-dialog" aria-label="Escolher inscrição ou acesso: Do prompt ao site">
+<span class="card-top"><span class="course-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="m8 9 3 3-3 3m5 0h4M7 22h10"/></svg></span><span class="card-index">06 / 06</span></span>
+<span class="course-type">Formação individual · 100% online</span>
+<span class="course-title">Do prompt ao site</span>
+<span class="course-description">Crie, publique e evolua uma página real com IA, sem precisar saber programar.</span>
+<span class="course-bottom"><span class="course-duration">4 horas de formação</span><span class="course-action">Inscrição ou acesso <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></span>
+</button>
   </section>
   <aside class="catalog-footer" aria-label="Acesso com código">
     <p><strong style="color:#fff">Já recebeu seu código?</strong> Você também pode entrar diretamente pelo portal do aluno.</p>
@@ -156,7 +163,8 @@ form.addEventListener('submit',async e=>{
    }
   }catch(_){}
   if(data.tipo==='individual' && data.materialDisponivel===false){location.assign('certificado/?ref='+encodeURIComponent(slug));return}
-  if(slug==='autoridade-digital'){location.assign('autoridade-digital/?ref='+encodeURIComponent(slug))}
+  if(slug==='do-prompt-ao-site'){location.assign('do-prompt-ao-site/?ref='+encodeURIComponent(slug))}
+   else if(slug==='autoridade-digital'){location.assign('autoridade-digital/?ref='+encodeURIComponent(slug))}
   else if(slug==='ia-na-pratica' && data.experiencia==='jovens'){location.assign('ia-na-pratica/?ref='+encodeURIComponent(slug))}
    else if(data.experiencia==='jovens'){location.assign('jovens/?ref='+encodeURIComponent(slug))}
   else if(slug==='naboa'){try{localStorage.setItem('wshub_naboa_access','1')}catch(_){}location.assign('naboa/')}
@@ -189,7 +197,8 @@ const close=document.getElementById('choice-close');
 const courses={
  jovens:{title:'Currículo e mídias digitais para jovens',subtitle:'Missão Futuro',slug:'curriculo-e-midias-digitais-para-jovens'},
  ia:{title:'IA na Prática: do Estudo ao Primeiro Emprego',subtitle:'Formação digital de 2 horas',slug:'ia-na-pratica'},
- politica:{title:'Autoridade Digital na Comunicação Política',subtitle:'Formação digital de 15 horas',slug:'autoridade-digital'}
+ politica:{title:'Autoridade Digital na Comunicação Política',subtitle:'Formação digital de 15 horas',slug:'autoridade-digital'},
+ prompt:{title:'Do prompt ao site',subtitle:'Formação prática online de 4 horas',slug:'do-prompt-ao-site'}
 };
 let previousTrigger=null;
 for(const button of document.querySelectorAll('[data-course]')){

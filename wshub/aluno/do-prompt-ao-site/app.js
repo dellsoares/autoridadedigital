@@ -1,10 +1,10 @@
 /* WS Hub · Do prompt ao site · Curso autoinstrucional.
    Textos canônicos: dados.js, gerado diretamente do roteiro v1.0 aprovado.
-   Esta versão local não grava conclusões no servidor nem emite certificado. */
+   Conclusões, feedback e certificados confirmados na API oficial do WS Hub. */
 (()=>{'use strict';
 const D=window.DP_DADOS;if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
 const LESSONS=D.lessons, TOTAL=LESSONS.length, GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
-const KEY='wshub:do-prompt-ao-site:progresso:v1';
+let KEY='wshub:do-prompt-ao-site:progresso:v1';
 const defaultState=()=>({completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},notes:{},checkpoints:{},majorViewed:{},failed:{},answers:{},published:false,current:0,step:0,welcomeSeen:false,finalQuiz:{},finalPassed:false,feedback:null,activeLibrary:0});
 let S=defaultState();
 try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')S={...S,...old}}catch(_){/* storage disabled */}
@@ -90,8 +90,22 @@ if(l.id==='2.4'){const valid=/^https:\/\/\S+\.[^\s]+/i.test(cp.url||'');const er
 if(l.id==='3.4'&&!/^https:\/\/\S+\.[^\s]+/i.test(cp.updated||'')){S.answers['checkpoint-error-'+l.id]='Registre o endereço público atualizado começando com https://.';return false}
 if(l.id==='3.2'){const original=Number(String(cp.before||'').replace(',','.'));const final=Number(String(cp.after||'').replace(',','.'));if(!original||!final||original<=final){S.answers['checkpoint-error-'+l.id]='Informe pesos positivos em KB e uma versão final mais leve.';return false}}
 delete S.answers['checkpoint-error-'+l.id];return true}
-function completeCheckpoint(){const l=currentLesson();if(!S.completed[l.id]){if(!validateCheckpoint(l)){save();renderLesson();return}S.completed[l.id]=true;save();notify('Aula concluída! Próxima aula liberada.');}
-const next=S.current+1;if(next<TOTAL)openLesson(next);else navigate('final')}
+let checkpointBusy=false;
+async function completeCheckpoint(){
+ const l=currentLesson();if(checkpointBusy)return;
+ if(!S.completed[l.id]){
+  if(!validateCheckpoint(l)){save();renderLesson();return}
+  checkpointBusy=true;
+  const button=$('[data-action="complete-checkpoint"]');if(button){button.disabled=true;button.textContent='Registrando conclusão…'}
+  try{
+   const idx=LESSONS.findIndex(x=>x.id===l.id);
+   await window.WSDP.saveModule(idx);
+   S.completed[l.id]=true;save();notify('Aula concluída e registrada no WS Hub.');
+  }catch(err){S.answers['checkpoint-error-'+l.id]=err.message||'Não foi possível registrar a conclusão.';save();renderLesson();return}
+  finally{checkpointBusy=false}
+ }
+ const next=S.current+1;if(next<TOTAL)openLesson(next);else navigate('final')
+}
 function downloadText(filename,text){const blob=new Blob([text],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
 async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(_){const t=document.createElement('textarea');t.value=s;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();let ok=document.execCommand('copy');t.remove();return ok}}
 const EXTRA_PROMPTS=[
@@ -117,10 +131,45 @@ const FINAL_Q=[
 {q:'Qual é a atitude correta ao adicionar movimento a um site?',choices:['Usar efeitos leves, acessíveis e testar com redução de movimento.','Criar animações longas que impeçam o visitante de clicar.'],correct:0,why:'O movimento precisa servir à experiência e respeitar acessibilidade.'},
 {q:'Seu widget parou de funcionar após uma mudança. Qual é o próximo passo?',choices:['Descartar o projeto e recomeçar do zero.','Comparar com o backup, identificar o erro e corrigir sem apagar o resto.'],correct:1,why:'O backup permite recuperar a versão anterior e limitar as mudanças.'}
 ];
-function renderFinal(){if(completed()!==TOTAL){main.innerHTML=`<header class="resource-head"><h1>Seu último ato ainda não começou</h1><p>Conclua as 14 aulas para liberar a avaliação.</p></header><button class="btn btn-gold" data-open-lesson="${LESSONS.findIndex(l=>!S.completed[l.id])}">Continuar minha jornada</button>`;return}const answer=S.finalQuiz||{},passed=!!S.finalPassed;let content=`<header class="resource-head"><span class="kicker">CONCLUSÃO · WS HUB</span><h1>${passed?'Sua jornada está completa':'O que você aprendeu na prática?'}</h1><p>Responda a cinco situações reais. Errar libera explicação e nova tentativa; sem pressa e sem punição.</p></header><div class="completion-bars">${GROUPS.map(g=>`<article><strong>${countGroup(g.id)}/${LESSONS.filter(l=>l.group===g.id).length}</strong><span>${g.name}</span></article>`).join('')}</div><section class="finish-card" style="margin-top:20px"><h2>Avaliação final</h2>`;
-for(let i=0;i<FINAL_Q.length;i++){const q=FINAL_Q[i],selected=answer[i];content+=`<div class="quiz-group" style="margin:20px 0"><h3>${i+1}. ${esc(q.q)}</h3>${q.choices.map((c,j)=>`<button type="button" class="choice ${selected===j?(j===q.correct?'good':'bad'):''}" data-final-answer="${i}-${j}">${esc(c)}</button>`).join('')}${selected!==undefined?`<div class="feedback ${selected===q.correct?'success':'warning'}">${esc(q.why)}</div>`:''}</div>`}content+=`<button class="btn btn-gold" data-action="grade-final" ${FINAL_Q.every((q,i)=>answer[i]===q.correct)?'':'disabled'}>Validar minha avaliação</button></section>`;
-if(passed){content+=`<div class="final-flag"><span class="star">★</span><div><strong>As três conquistas fazem parte do seu percurso.</strong><br>${S.published?'Meu primeiro site · Meu site no ar · Meu site evoluiu':'Meu primeiro site · publicação a retomar · Meu site evoluiu'}</div></div><section class="finish-card"><h2>Sua opinião ajuda a melhorar</h2><p>Esse curso está em fase experimental. Registre o que foi útil e o que pode melhorar. Nesta prévia, o feedback fica no navegador e pode ser exportado; ele não é enviado automaticamente ao WS Hub.</p><div class="input-row"><label for="fb-utility">O que foi mais útil?</label><textarea id="fb-utility" class="form-control" rows="2">${esc(S.feedback?.utility||'')}</textarea></div><div class="input-row"><label for="fb-clarity">O que ficou difícil ou pouco claro?</label><textarea id="fb-clarity" class="form-control" rows="2">${esc(S.feedback?.clarity||'')}</textarea></div><div class="input-row"><label for="fb-ideas">O que você sugere para melhorar o curso?</label><textarea id="fb-ideas" class="form-control" rows="2">${esc(S.feedback?.ideas||'')}</textarea></div><div class="input-row"><label>De 1 a 10, como você avalia a formação?</label><div class="rating">${Array.from({length:10},(_,i)=>`<label><input type="radio" name="rating" value="${i+1}" ${S.feedback?.rating===i+1?'checked':''}> ${i+1}</label>`).join('')}</div></div><div class="hero-actions"><button class="btn btn-gold" data-action="save-feedback">Preparar meu feedback</button><button class="btn btn-ghost" data-action="download-feedback" ${S.feedback?'':'disabled'}>Baixar meu feedback</button></div><p class="mini-info">A integração de envio oficial e emissão de certificado requer validação no WS Hub.</p></section>`}
-main.innerHTML=content;showMajorFor(null)}
+const COURSE_FEEDBACK=[
+ ['A formação ajudou você a compreender o tema?',['Muito','Em parte','Pouco']],
+ ['Os exemplos servem para a sua rotina?',['Sim','Em parte','Não']],
+ ['Como foi a clareza do material?',['Excelente','Adequada','Pode melhorar']],
+ ['Quando pretende colocar algo em prática?',['Imediatamente','Em breve','Ainda não sei']]
+];
+let feedbackBusy=false, certificateBusy=false;
+function renderFinal(){
+ if(completed()!==TOTAL){main.innerHTML=`<header class="resource-head"><h1>Seu último ato ainda não começou</h1><p>Conclua as 14 aulas para liberar a avaliação.</p></header><button class="btn btn-gold" data-open-lesson="${LESSONS.findIndex(l=>!S.completed[l.id])}">Continuar minha jornada</button>`;return}
+ const answer=S.finalQuiz||{},passed=!!S.finalPassed,st=window.WSDP.status,student=st.student||{};
+ let content=`<header class="resource-head"><span class="kicker">CONCLUSÃO · WS HUB</span><h1>${passed?'Sua jornada está completa':'O que você aprendeu na prática?'}</h1><p>Responda a cinco situações reais. Errar libera explicação e nova tentativa; sem pressa e sem punição.</p></header><div class="completion-bars">${GROUPS.map(g=>`<article><strong>${countGroup(g.id)}/${LESSONS.filter(l=>l.group===g.id).length}</strong><span>${g.name}</span></article>`).join('')}</div><section class="finish-card" style="margin-top:20px"><h2>Avaliação final</h2>`;
+ for(let i=0;i<FINAL_Q.length;i++){const q=FINAL_Q[i],selected=answer[i];content+=`<div class="quiz-group" style="margin:20px 0"><h3>${i+1}. ${esc(q.q)}</h3>${q.choices.map((c,j)=>`<button type="button" class="choice ${selected===j?(j===q.correct?'good':'bad'):''}" data-final-answer="${i}-${j}">${esc(c)}</button>`).join('')}${selected!==undefined?`<div class="feedback ${selected===q.correct?'success':'warning'}">${esc(q.why)}</div>`:''}</div>`}
+ content+=`<button class="btn btn-gold" data-action="grade-final" ${FINAL_Q.every((q,i)=>answer[i]===q.correct)?'':'disabled'}>Validar minha avaliação</button></section>`;
+ if(passed){
+  content+=`<div class="final-flag"><span class="star">★</span><div><strong>As três conquistas fazem parte do seu percurso.</strong><br>${S.published?'Meu primeiro site · Meu site no ar · Meu site evoluiu':'Meu primeiro site · publicação a retomar · Meu site evoluiu'}</div></div>`;
+  if(!st.feedbackConcluido){
+   content+=`<section class="finish-card"><h2>Sua opinião ajuda a melhorar</h2><p>Responda cinco perguntas rápidas. A avaliação é enviada diretamente ao WS Hub e fica disponível para o administrador.</p><form id="dp-feedback-form" class="dp-feedback-form">${COURSE_FEEDBACK.map(([q,options],i)=>`<fieldset><legend>${i+1}. ${esc(q)}</legend>${options.map(opt=>`<label><input type="radio" name="f${i}" value="${esc(opt)}" required> ${esc(opt)}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>5. De 1 a 10, que nota você dá a esta formação?</legend><div class="dp-scores">${Array.from({length:10},(_,i)=>`<label><input type="radio" name="nota" value="${i+1}" required> ${i+1}</label>`).join('')}</div></fieldset><button class="btn btn-gold" type="submit">Enviar avaliação ao WS Hub</button></form><p role="alert" id="dp-feedback-error" class="feedback warning" hidden></p></section>`;
+  }else{
+   content+=`<section class="finish-card"><h2>Certificado oficial</h2><p>Feedback recebido no painel. O certificado de <strong>${esc(student.nome||'participante')}</strong> será emitido e validado pelo WS Hub.</p><button class="btn btn-gold" data-action="print-cert">${st.certificadoEmitido?'Reimprimir certificado oficial (PDF)':'Gerar certificado oficial (PDF)'}</button><p role="alert" id="dp-cert-error" class="feedback warning" hidden></p></section>`;
+  }
+ }
+ main.innerHTML=content;showMajorFor(null)
+}
+async function sendFeedback(e){
+ e.preventDefault();if(feedbackBusy)return;
+ const form=e.target,answers=COURSE_FEEDBACK.map((_,i)=>form.querySelector('input[name="f'+i+'"]:checked')?.value),score=Number(form.querySelector('input[name="nota"]:checked')?.value||0);
+ if(answers.some(x=>!x)||!Number.isInteger(score)||score<1||score>10){notify('Responda às cinco perguntas.');return}
+ feedbackBusy=true;const button=form.querySelector('[type="submit"]');button.disabled=true;button.textContent='Enviando avaliação…';
+ try{await window.WSDP.feedback(answers,score);notify('Feedback recebido no painel WS Hub.');renderFinal()}
+ catch(err){const out=$('#dp-feedback-error');if(out){out.hidden=false;out.textContent=err.message||'Não foi possível enviar sua avaliação.'};button.disabled=false;button.textContent='Tentar enviar novamente'}
+ finally{feedbackBusy=false}
+}
+async function printCert(){
+ if(certificateBusy)return;certificateBusy=true;
+ const b=$('[data-action="print-cert"]');if(b){b.disabled=true;b.textContent='Preparando certificado…'}
+ try{await window.WSDP.emitirCertificado();notify('Certificado emitido pelo WS Hub.');renderFinal()}
+ catch(err){const out=$('#dp-cert-error');if(out){out.hidden=false;out.textContent=err.message||'Falha ao emitir certificado.'};if(b){b.disabled=false;b.textContent='Tentar novamente'}}
+ finally{certificateBusy=false}
+}
 function checkHash(){const hash=location.hash.slice(1);if(/^aula-[1-3]-[1-5]$/.test(hash)){const index=LESSONS.findIndex(l=>'aula-'+l.id.replace('.','-')===hash);if(index>=0&&allowed(index)){S.current=index;route='lesson';return}}route=['home','library','final'].includes(hash)?hash:'home'}
 function welcome(){const modal=$('#ws-ia-boas-vindas');if(S.welcomeSeen||!modal)return;try{modal.showModal()}catch(_){modal.setAttribute('open','')}modal.addEventListener('cancel',e=>e.preventDefault())}
 function onClick(ev){const el=ev.target.closest('button');if(!el)return;
@@ -139,11 +188,23 @@ if(el.dataset.finalAnswer){const [i,j]=el.dataset.finalAnswer.split('-').map(Num
 if(el.dataset.choice!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.choice);S.answers['d-'+l.id]=a;S.discovery[l.id]=a===spec.correct;save();renderLesson();return}
 if(el.dataset.hotspot!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.hotspot),key='vis-'+l.id;const visited=S.answers[key]||[];if(!visited.includes(a))visited.push(a);S.answers[key]=visited;if(visited.length===spec.items.length)S.discovery[l.id]=true;save();renderLesson();return}
 if(el.dataset.seq!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.seq),key='seq-'+l.id;const seq=S.answers[key]||[];if(a===seq.length){seq.push(a);S.answers[key]=seq;if(seq.length===spec.items.length){S.discovery[l.id]=true;S.answers['seq-feedback-'+l.id]='Sequência correta. Você passou pelas etapas de publicação.'}}else S.answers['seq-feedback-'+l.id]='Essa ação está fora da ordem. Confira o passo anterior.';save();renderLesson();return}
-const act=el.dataset.action;if(!act)return;const l=currentLesson();switch(act){case 'previous':previousStep();break;case 'next-step':nextStep();break;case 'grade-class':gradeDiscovery(l);break;case 'reset-seq':delete S.answers['seq-'+l.id];delete S.answers['seq-feedback-'+l.id];S.discovery[l.id]=false;save();renderLesson();break;case 'copy-prompt':copyText(l.prompt).then(ok=>{if(ok){S.promptDone[l.id]=true;save();renderLesson();notify('Prompt copiado para a área de transferência.')}else notify('Não foi possível copiar automaticamente. Use a seleção do texto.')});break;case 'mark-prompt':S.promptDone[l.id]=true;save();renderLesson();break;case 'complete-checkpoint':completeCheckpoint();break;case 'download-prompts':downloadText('Do_prompt_ao_site_22_prompts.txt',LESSONS.map(l=>`${l.prompt_title}\n${l.prompt}\n`).concat(EXTRA_PROMPTS.map((x,i)=>`Extra ${i+1} · ${x.title}\n${x.text}\n`)).join('\n---\n\n'));break;case 'grade-final':if(FINAL_Q.every((q,i)=>S.finalQuiz[i]===q.correct)){S.finalPassed=true;save();notify('Avaliação concluída!');renderFinal()}break;case 'save-feedback':{const utility=$('#fb-utility').value.trim(),clarity=$('#fb-clarity').value.trim(),ideas=$('#fb-ideas').value.trim(),rating=Number($('input[name="rating"]:checked')?.value||0);if(!utility||!clarity||!ideas||!rating){notify('Preencha as respostas e a nota.');return}S.feedback={utility,clarity,ideas,rating};save();renderFinal();notify('Feedback preparado neste navegador. Para entregar, exporte o arquivo.');break}case 'download-feedback':if(S.feedback)downloadText('do-prompt-ao-site-feedback.txt',`Feedback · Do prompt ao site\nO mais útil: ${S.feedback.utility}\nDificuldades: ${S.feedback.clarity}\nSugestões: ${S.feedback.ideas}\nNota: ${S.feedback.rating}/10\n`);break;}}
+const act=el.dataset.action;if(!act)return;const l=currentLesson();switch(act){case 'previous':previousStep();break;case 'next-step':nextStep();break;case 'grade-class':gradeDiscovery(l);break;case 'reset-seq':delete S.answers['seq-'+l.id];delete S.answers['seq-feedback-'+l.id];S.discovery[l.id]=false;save();renderLesson();break;case 'copy-prompt':copyText(l.prompt).then(ok=>{if(ok){S.promptDone[l.id]=true;save();renderLesson();notify('Prompt copiado para a área de transferência.')}else notify('Não foi possível copiar automaticamente. Use a seleção do texto.')});break;case 'mark-prompt':S.promptDone[l.id]=true;save();renderLesson();break;case 'complete-checkpoint':completeCheckpoint();break;case 'download-prompts':downloadText('Do_prompt_ao_site_22_prompts.txt',LESSONS.map(l=>`${l.prompt_title}\n${l.prompt}\n`).concat(EXTRA_PROMPTS.map((x,i)=>`Extra ${i+1} · ${x.title}\n${x.text}\n`)).join('\n---\n\n'));break;case 'grade-final':if(FINAL_Q.every((q,i)=>S.finalQuiz[i]===q.correct)){S.finalPassed=true;save();notify('Avaliação concluída!');renderFinal()}break;case 'print-cert':printCert();break;}}
 function onInput(ev){const l=currentLesson();if(!l)return;if(ev.target.id==='practical-note'){S.practical[l.id]=ev.target.value;save();const b=$('[data-action="next-step"]');if(b)b.disabled=ev.target.value.trim().length<12}
 if(ev.target.dataset.cp){S.checkpoints[l.id]??={};S.checkpoints[l.id][ev.target.dataset.cp]=ev.target.type==='checkbox'?ev.target.checked:ev.target.value;save()}}
 function onChange(ev){const l=currentLesson();if(!l)return;if(ev.target.dataset.classify!==undefined){const key='class-'+l.id;S.answers[key]??={};S.answers[key][ev.target.dataset.classify]=ev.target.value;S.answers['class-attempted-'+l.id]=false;delete S.answers['class-feedback-'+l.id];S.discovery[l.id]=false;save();const alert=$('.classify-list')?.parentElement?.querySelector('.feedback');if(alert)alert.remove();$$('.classify-row').forEach(row=>{row.classList.remove('needs-review','is-correct');const hint=row.querySelector('.classify-hint,.classify-ok');if(hint)hint.remove()});const next=$('[data-action="next-step"]');if(next)next.disabled=true}if(ev.target.dataset.cp)onInput(ev)}
-document.addEventListener('click',onClick);document.addEventListener('input',onInput);document.addEventListener('change',onChange);$('#mobile-shade').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&majorOpen)closeMajor(true)});document.addEventListener('click',e=>{if(majorOpen&&!$('#ws-major-aluno').contains(e.target))closeMajor(true)},true);
+document.addEventListener('submit',e=>{if(e.target.id==='dp-feedback-form')sendFeedback(e)});document.addEventListener('click',onClick);document.addEventListener('input',onInput);document.addEventListener('change',onChange);$('#mobile-shade').addEventListener('click',closeMenu);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&majorOpen)closeMajor(true)});document.addEventListener('click',e=>{if(majorOpen&&!$('#ws-major-aluno').contains(e.target))closeMajor(true)},true);
 window.addEventListener('hashchange',()=>{checkHash();render()});
-checkHash();render();welcome();
+function keyHash(v){let h=2166136261;for(const c of String(v||'')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+main.innerHTML='<section class="resource-head"><h1>Verificando sua inscrição…</h1><p>Recuperando o progresso no WS Hub.</p></section>';
+window.WSDP.ready.then(({student})=>{
+ KEY='wshub:do-prompt-ao-site:aluno:v2:'+keyHash(String(student.id||student.email||student.nome||'aluno').trim().toLowerCase());
+ const restored=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}})();
+ S={...defaultState(),...restored};S.completed={};
+ for(const index of student.aulasConcluidas||[]){const i=Number(index);if(Number.isInteger(i)&&i>=0&&i<TOTAL){S.completed[LESSONS[i].id]=true;S.maxStep[LESSONS[i].id]=4}}
+ const first=LESSONS.findIndex(l=>!S.completed[l.id]);if(first>=0&&S.current>first)S.current=first;
+ save();checkHash();render();welcome();
+}).catch(err=>{
+ main.innerHTML='<section class="resource-head"><h1>Não foi possível abrir a formação</h1><p id="dp-boot-error"></p><a class="btn btn-gold" href="/wshub/aluno/?ref=do-prompt-ao-site">Voltar ao login</a></section>';
+ $('#dp-boot-error').textContent=err.message||'Confirme a inscrição e a configuração online no WS Hub.';
+});
 })();

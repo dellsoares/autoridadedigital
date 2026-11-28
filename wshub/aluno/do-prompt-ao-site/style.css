@@ -38,3 +38,6 @@
 .classify-ok{color:#9debcf;}
 @media(max-width:1100px){.hero > img{width:min(100%,220px);max-height:220px;}}
 @media(max-width:650px){.hero > img{display:block;width:min(60%,210px);max-height:210px;margin:12px auto 0;}.mode-intro-foot .btn{width:100%;}}
+
+/* Avaliação oficial · mesma paleta WS Hub */
+.dp-feedback-form fieldset{border:1px solid #486783;border-radius:12px;padding:15px 17px;margin:15px 0;background:#0b2340}.dp-feedback-form legend{color:#f8fbff;font-weight:750;padding:0 8px}.dp-feedback-form fieldset>label{display:inline-flex;align-items:center;gap:7px;margin:9px 12px 6px 0;padding:8px 12px;border:1px solid #5b728a;border-radius:8px;color:#e2edfc;cursor:pointer}.dp-feedback-form input{accent-color:#f4c365}.dp-scores{display:flex;flex-wrap:wrap;gap:5px}.dp-scores label{min-width:42px;justify-content:center!important;margin:4px!important}.dp-feedback-form button{margin-top:15px}@media(max-width:480px){.dp-feedback-form fieldset{padding:12px}.dp-feedback-form fieldset>label{margin:5px 5px 5px 0}}
