@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06162b"><meta name="robots" content="noindex,nofollow">
 <title>Portal do aluno · WS Hub</title>
-<meta name="description" content="Entre com Google ou e-mail e senha para continuar seus cursos no WS Hub.">
+<meta name="description" content="Acesse seu espaço de aprendizagem com Google ou cadastro alternativo no Portal do aluno.">
 <style>
 :root{color-scheme:dark;--bg:#06162b;--panel:#0e2b49;--panel2:#102f50;--edge:#385e80;--gold:#f4c365;--ink:#f6f9ff;--muted:#b4d0e5;--cyan:#77e1f0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#16466f99,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Arial,sans-serif;min-height:100dvh}button,input{font:inherit}a{color:var(--cyan)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}.wrap{max-width:1100px;margin:auto;padding-inline:22px}header{border-bottom:1px solid #405a7490;background:#071728e0}.head{min-height:90px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;gap:13px;align-items:center;text-decoration:none;color:#fff}.brand img{width:53px;height:53px;object-fit:contain}.brand strong{font-size:23px;line-height:1.1}.brand strong span{color:var(--gold)}.brand small{display:block;font-size:11px;color:var(--muted)}.nav{font-size:13px;color:var(--gold);text-decoration:none;font-weight:700}main{padding-top:clamp(32px,7vw,72px);padding-bottom:72px}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:800;text-transform:uppercase}h1{line-height:1.1;letter-spacing:-.035em;font-size:clamp(31px,5vw,58px);margin:14px 0 16px}h2{line-height:1.15;margin:0 0 9px;font-size:clamp(20px,3vw,27px)}p{margin:8px 0 15px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,430px);gap:32px;align-items:start}.panel,.course{background:#0c2744;border:1px solid var(--edge);border-radius:16px;padding:23px}.panel{box-shadow:0 20px 50px #01091344}.gbtn{min-height:46px;margin:18px 0 10px;display:flex;justify-content:center}.msg{color:#fdd1b8;font-size:13px;min-height:1.3em}.fine{color:var(--muted);font-size:13px}.tag{display:inline-block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.08em}.course-list{display:grid;gap:12px;margin-top:18px}.course{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:18px}.course h3{margin:3px 0;font-size:18px;line-height:1.28}.course p{margin:2px 0;font-size:13px}.button{background:var(--gold);border:1px solid var(--gold);color:#071c31;border-radius:9px;font-weight:800;padding:11px 18px;min-height:44px;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;white-space:nowrap}.button.alt{background:#173b5a;color:var(--ink);border-color:#487591}.button.outline{background:transparent;color:var(--gold);border-color:#957b53}.button.small{font-size:13px}.btns{display:flex;gap:10px;flex-wrap:wrap}.hidden,[hidden]{display:none!important}.status{font-size:13px;color:var(--muted)}.prompt{margin-top:25px;padding:17px;border-left:3px solid var(--gold);background:#ffffff09;border-radius:8px}.separator{height:1px;background:#40608080;margin:25px 0}label{display:block;font-size:13px;font-weight:750;margin:11px 0 6px}input[type=tel],input[type=email],input[type=password],input[type=text]{width:100%;border:1px solid var(--edge);border-radius:9px;background:#071d35;color:var(--ink);padding:12px}input[type=checkbox]{accent-color:var(--gold);width:18px;height:18px}dialog{border:1px solid #c5a46d;border-radius:16px;background:var(--panel);color:var(--ink);max-width:min(94vw,460px);width:100%;padding:25px;box-shadow:0 35px 100px #000a}dialog::backdrop{background:#000c}.checkboxline{display:flex;gap:12px;align-items:start;margin:14px 0 18px}.checkboxline label{font-weight:450;margin:0}.footer{border-top:1px solid #35516b80;padding:20px 0;font-size:12px;color:var(--muted)}@media(max-width:760px){.grid{grid-template-columns:1fr}.panel{max-width:none}.course{align-items:start;flex-direction:column}.course .button{width:100%}.head{min-height:78px}.brand strong{font-size:20px}.brand img{width:45px;height:45px}}
 
@@ -20,6 +20,29 @@
 .catalog-dashboard{margin-top:18px;margin-bottom:18px}
 @media(max-width:760px){.catalog-entry .catalog-link,.catalog-dashboard .catalog-link{width:100%}}
 @media(prefers-reduced-motion:reduce){.catalog-link{transition:none}.catalog-link:hover{transform:none}}
+
+/* Portal do aluno · Ajuste 01: mesma hierarquia tipográfica do catálogo de cursos. */
+#auth-view h1{font-size:clamp(31px,3.2vw,48px);line-height:1.13;letter-spacing:-.055em;font-weight:900;margin:14px 0 20px}
+#auth-view h1 .title-gold,#auth-view h1 .title-light{display:block}
+#auth-view h1 .title-gold{color:var(--gold)}
+#auth-view h1 .title-light{color:var(--ink)}
+#auth-view .intro-body{max-width:590px;font-size:clamp(15px,1.43vw,18px);line-height:1.65}
+#auth-view .intro-prompt{margin-top:24px;border-left:3px solid var(--gold);padding-left:16px}
+#auth-view .intro-prompt strong{color:var(--gold);font-size:17px}
+#auth-view .intro-prompt p{margin:7px 0 0;line-height:1.55}
+#auth-view .login-area{max-width:430px;padding:6px 0 0;background:none;border:0;box-shadow:none}
+#auth-view .login-area h2{font-size:clamp(23px,2.6vw,27px);font-weight:850}
+#auth-view .login-area .signin-subtitle{font-weight:550;margin:8px 0 4px}
+#auth-view .gbtn{display:flex;justify-content:flex-start;align-items:center;margin:16px 0 14px;min-height:45px;padding:0;border:0;background:none;box-shadow:none}
+#auth-view .google-create{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+#auth-view .google-create a{color:var(--gold);font-weight:750;text-underline-offset:3px}
+#auth-view .login-area .separator{margin:20px 0}
+#auth-view .email-actions{display:flex;gap:10px;flex-wrap:wrap}
+#auth-view .email-actions .button{font-size:13.5px;white-space:normal;text-align:center;min-height:44px;padding:10px 13px}
+#auth-view .alternative-note{margin:17px 0 4px;line-height:1.55}
+#auth-view .login-area #auth-status:empty{display:none}
+@media(max-width:760px){#auth-view .login-area{max-width:none;padding-top:5px}#auth-view .intro-prompt{margin-top:18px}}
+@media(max-width:420px){#auth-view h1{font-size:clamp(31px,8.3vw,36px)}#auth-view .email-actions{flex-direction:column}#auth-view .email-actions .button{width:100%}}
 </style>
 <script>
 // Encaminha somente acessos legados explícitos para o formulário preservado.
@@ -51,13 +74,32 @@ if(p.get('modo')==='acesso'||(ref&&!googleCourses.has(ref))){
 <header><div class="wrap head"><a class="brand" href="/wshub/"><img src="/wshub/assets/logo-wendell-soares.png" alt="Símbolo oficial WS Hub"><span><strong>WS <span>Hub</span></strong><small>Conhecimento, tecnologia e propósito.</small></span></a><a class="nav" href="/wshub/">Voltar ao WS Hub</a></div></header>
 <main class="wrap">
 <section id="auth-view" class="grid">
- <div><span class="eyebrow">Portal do aluno · Acesso único</span><h1>Seu próximo aprendizado começa aqui.</h1><p class="muted">Entre com Google ou cadastre nome, e-mail e celular. Se não tiver conta Google, você poderá se cadastrar com nome completo, e-mail e telefone.</p><div class="prompt"><strong>Primeira vez?</strong><p class="muted">Escolha Google ou crie uma conta por e-mail. Você poderá se matricular nos cursos disponíveis após entrar.</p></div><div class="catalog-entry"><a class="catalog-link" href="/wshub/cursos/" aria-label="Acesse aqui todos os cursos do WS Hub">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><p>Conheça as formações disponíveis antes de se inscrever.</p></div></div>
- <div class="panel"><h2>Entrar no meu espaço</h2><p class="google-recommended"><strong>Recomendamos o cadastro com Google.</strong> É mais seguro para você.</p><div id="google-button" class="gbtn" aria-label="Entrar com Google"></div><div class="separator"></div><p class="muted" style="font-size:13px">Não tem conta Google? Utilize o cadastro alternativo.</p>
- <div id="email-panel"><div class="btns" role="group" aria-label="Acesso por e-mail"><button class="button alt" id="show-email-login" type="button">Já tenho senha</button><button class="button outline" id="show-email-register" type="button">Criar conta por e-mail</button></div>
+  <div class="intro">
+    <span class="eyebrow">Portal do aluno</span>
+    <h1><span class="title-gold">Dê start.</span><span class="title-light">É hora de aprender.</span></h1>
+    <p class="muted intro-body">Cursos online com certificado. Para dar um up no currículo, compartilhar conhecimento e aprofundar-se no universo digital de modo intuitivo e prático.</p>
+    <div class="intro-prompt">
+      <strong>Primeira vez?</strong>
+      <p class="muted">Escolha logar com o Google. Rápido e seguro.</p>
+      <p class="muted">Sem spam, sem anúncios e sem envio de e-mails comerciais.</p>
+    </div>
+    <div class="catalog-entry"><a class="catalog-link" href="/wshub/cursos/" aria-label="Acesse aqui todos os cursos do WS Hub">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><p>Conheça as formações disponíveis antes de se inscrever.</p></div>
+  </div>
+  <div class="login-area">
+    <h2>Entrar no meu espaço</h2>
+    <p class="signin-subtitle">Faça login na sua conta Google</p>
+    <div id="google-button" class="gbtn" aria-label="Entrar com Google"></div>
+    <p class="google-create">Não tem conta Google?<br><a href="https://www.google.com/intl/pt-BR/account/about/" target="_blank" rel="noopener noreferrer">Crie uma em 2 minutos</a></p>
+    <div class="separator"></div>
+    <div id="email-panel">
+      <div class="btns email-actions" role="group" aria-label="Acesso alternativo"><button class="button alt" id="show-email-login" type="button">Já tenho senha</button><button class="button outline" id="show-email-register" type="button">Cadastre-se com seus dados</button></div>
+      <p class="fine alternative-note">Não precisa ter Gmail. Sem envio de e-mails. Sua senha alternativa será o primeiro nome (sem acentos) + os 4 últimos números do telefone. É uma senha simples e menos segura que o acesso pelo Google.</p>
  <form id="email-login-form" class="email-form" hidden><label for="email-login">E-mail</label><input id="email-login" type="email" autocomplete="username" required placeholder="seu@email.com"><label for="email-password">Senha</label><input id="email-password" type="password" autocomplete="current-password" required placeholder="Primeiro nome + 4 últimos dígitos"><button type="submit" class="button full">Entrar com e-mail</button></form>
  <form id="email-register-form" class="email-form" hidden><label for="reg-name">Nome completo</label><input id="reg-name" type="text" autocomplete="name" required placeholder="Nome e sobrenome"><label for="reg-email">E-mail</label><input id="reg-email" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="reg-phone">Celular com DDD</label><input id="reg-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999" minlength="10"><div class="checkboxline"><input type="checkbox" id="reg-consent" required><label for="reg-consent">Autorizo o uso dos meus dados para acesso ao WS Hub, matrículas, progresso e certificados.</label></div><button class="button full" type="submit">Cadastrar e mostrar acesso</button></form>
  <div class="generated" id="generated-panel" hidden><strong>Seus dados de acesso</strong><p class="fine">Sua senha inicial é o primeiro nome (sem acentos) seguido dos quatro últimos dígitos do celular. Guarde-a com cuidado.</p><div class="copyline"><output id="generated-password"></output><button id="copy-generated" class="button alt small" type="button">Copiar</button></div><label class="checkboxline"><input id="saved-pass" type="checkbox">Confirmo que guardei a senha.</label><button class="button full" id="go-dashboard" type="button" disabled>Entrar no meu espaço</button></div>
- </div><p id="auth-status" role="status" class="msg"></p><p class="fine">Não precisa ter Gmail. Sem envio de e-mails. Sua senha alternativa será o primeiro nome (sem acentos) + os 4 últimos números do telefone. É uma senha simples e menos segura que o acesso pelo Google.</p><p class="fine"><a href="/wshub/aluno/acesso-por-codigo/?modo=acesso">Tenho um código de acesso antigo</a></p></div>
+    </div>
+    <p id="auth-status" role="status" class="msg" aria-live="polite"></p>
+  </div>
 </section>
 <section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div><p id="app-status" class="msg" role="status"></p></section>
 </main>
@@ -199,7 +241,7 @@ async function handleGoogle(credential){info('auth-status','Confirmando sua cont
  }catch(err){info('auth-status',err.message)}}
 function mountGoogle(){if(!(window.google&&google.accounts&&google.accounts.id)){info('auth-status','Não foi possível carregar o login Google. Atualize a página ou verifique seu bloqueador.');return}
  google.accounts.id.initialize({client_id:CLIENT_ID,callback:r=>handleGoogle(r.credential),auto_select:false,ux_mode:'popup'});
- google.accounts.id.renderButton($('google-button'),{theme:'filled_blue',size:'large',shape:'pill',text:'continue_with',width:280,locale:'pt-BR'});
+ google.accounts.id.renderButton($('google-button'),{theme:'outline',size:'large',shape:'rectangular',text:'continue_with',width:280,locale:'pt-BR'});
 }
 window.addEventListener('load',mountGoogle);
 if(token){refresh().catch(err=>{token='';try{sessionStorage.removeItem(STORE)}catch{}setAuthenticated(false);info('auth-status','Entre novamente. '+err.message)})}
