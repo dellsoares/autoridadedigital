@@ -979,3 +979,24 @@ body.about-page main section[id] { scroll-margin-top: 24px; }
 .ws-voice-group .ws-voice figcaption{font-size:11px}
 @media(max-width:850px){.ws-voice-group{grid-template-columns:1fr;gap:0}.ws-voice-group .ws-voice{border-right:0;border-bottom:1px solid rgba(204,225,246,.2);padding:20px 0}.ws-voice-group .ws-voice:last-child{border-bottom:0}.ws-voice-group .ws-voice blockquote{font-size:16px}}
 @media(max-width:640px){.ws-voice{grid-template-columns:1fr;gap:12px;padding-top:23px}.ws-voice__aside{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}.ws-voice blockquote{font-size:17px}.ws-voice--about blockquote{font-size:21px}.ws-voice-group .ws-voice{gap:12px}.ws-voice figcaption a{margin-left:0}}
+
+
+/* Ajustes pontuais — 04 / Cases: tipografia alinhada ao restante da home. */
+#cases .cases-head h2 { font-size:clamp(36px,3.8vw,52px); line-height:1.08; }
+#cases .cases-head p { font-size:14.5px; }
+#cases .case-file-content h3,
+#cases .authority-panel-heading h3 { font-size:clamp(25px,2.4vw,34px); line-height:1.14; }
+#cases .case-description { font-size:14px; line-height:1.65; }
+#cases .case-file-deck { font-size:13px!important; }
+#cases .case-file-content li,
+#cases .authority-bullets li { font-size:12.5px; }
+@media (max-width:700px) {
+  #cases .cases-head h2 { font-size:36px; }
+  #cases .case-file-content h3,
+  #cases .authority-panel-heading h3 { font-size:28px; }
+  #cases .case-description { font-size:13.5px; }
+}
+
+/* Ajustes pontuais — 05 / Perfil e 06 / Blog: imagem real e capas originais. */
+.brand-intro .emblem-motion img { object-fit:cover; object-position:center; border:2px solid #f2c965; }
+.journal-art img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
