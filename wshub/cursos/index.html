@@ -42,6 +42,11 @@
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.topinner{padding:11px 0;min-height:70px}.brand img{width:43px;height:43px}.brand-title{font-size:23px}.brand small{font-size:9px}.nav .portal{font-size:11px;padding:10px 12px}.hero-inner{display:flex;flex-direction:column;align-items:stretch;min-height:0}.hero-copy{padding:25px 2px 0}.hero-line{margin-bottom:13px}.hero h1{font-size:clamp(31px,8.9vw,39px);max-width:400px;line-height:1.12;margin-bottom:12px}.hero p{font-size:14px;max-width:440px}.hero-shortline{margin-top:14px}.hero-visual{width:100%;height:auto;min-height:0;aspect-ratio:4/3}.hero-art{max-height:100%}.catalog{padding-top:14px}.filters{gap:8px;margin-bottom:14px}.filter{font-size:11px;flex:1 1 calc(50% - 10px);min-height:44px;padding:8px}.filter:first-child{flex-basis:100%}.filter svg{width:18px;height:18px}.course-grid{grid-template-columns:minmax(0,1fr);gap:15px}.course-card{border-radius:14px}.course-info{padding:15px 16px 18px}.course-info h2{font-size:21px}.course-info p{font-size:14px}.already{margin-top:25px;display:block;padding:20px 18px;text-align:center}.already strong{font-size:20px}.already a{display:block;margin-top:15px}.footinner{flex-wrap:wrap;justify-content:center;text-align:center}.footerbrand{width:100%;justify-content:center}}
 @media(max-width:390px){.hero-visual{aspect-ratio:4/3}.topinner{gap:5px}.brand{gap:6px}.brand img{width:36px;height:36px}.brand-title{font-size:20px}.brand small{font-size:8px}.nav .portal{font-size:10px;padding:9px 9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+[hidden]{display:none!important}
+.catalog-sync{margin:0 0 14px;color:#d9e8f8;font-size:13px;line-height:1.5}
+.course-card.is-closed .course-btn{background:#ccd6e1;color:#23374c;box-shadow:none;cursor:default}
+.course-card.is-closed .course-image{cursor:default}
+.course-image img{object-fit:cover}
 </style>
 </head>
 <body>
@@ -61,7 +66,8 @@
 <button class="filter" type="button" data-filter="carreira" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 17 7-7 4 4 7-8M15 6h6v6"/></svg>Desenvolvimento</button>
 <button class="filter" type="button" data-filter="institucional" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Institucionais</button>
 </div>
-<section class="course-grid" aria-label="Formações do WS Hub">
+<p class="catalog-sync" id="catalog-sync" role="status" aria-live="polite" hidden></p>
+<section class="course-grid" aria-label="Formações do WS Hub" id="course-grid">
 <article class="course-card" data-categories="carreira" data-slug="jovens"><a class="course-image" href="/wshub/aluno/?curso=jovens" aria-label="Faça sua inscrição em Currículo e mídias digitais para jovens"><img src="assets/curriculo.webp" alt="Jovem com tecnologias digitais e símbolos de desenvolvimento profissional" width="780" height="442" loading="lazy"></a><div class="course-info"><h2><a href="/wshub/aluno/?curso=jovens">Currículo e mídias digitais para jovens</a></h2><p>Prepare-se para o mercado com um currículo atrativo e presença digital profissional.</p><a class="course-btn" href="/wshub/aluno/?curso=jovens">Faça sua inscrição</a></div></article>
 <article class="course-card" data-categories="tecnologia carreira" data-slug="ia-na-pratica"><a class="course-image" href="/wshub/aluno/?curso=ia-na-pratica" aria-label="Faça sua inscrição em IA na prática"><img src="assets/ia-na-pratica.webp" alt="Jovem e robô da arte oficial IA na prática exibidos no computador" width="960" height="540" loading="lazy"></a><div class="course-info"><h2><a href="/wshub/aluno/?curso=ia-na-pratica">IA na prática: do estudo ao primeiro emprego</a></h2><p>Aprenda a utilizar a inteligência artificial em estudos, projetos e atividades do dia a dia.</p><a class="course-btn" href="/wshub/aluno/?curso=ia-na-pratica">Faça sua inscrição</a></div></article>
 <article class="course-card restricted" data-categories="comunicacao institucional" data-slug="voz-ativa"><a class="course-image" href="/wshub/aluno/acesso-por-codigo/?ref=voz-ativa" aria-label="Acessar Jornal Voz Ativa com código de autorização"><img src="assets/jornal-voz-ativa.webp" alt="Pessoa acessando o portal Jornal Voz Ativa em um computador" width="780" height="442" loading="lazy"></a><div class="course-info"><h2><a href="/wshub/aluno/acesso-por-codigo/?ref=voz-ativa">Jornal Voz Ativa</a></h2><p>Jornalismo, conteúdo e comunicação cidadã na prática. Formação destinada a participantes autorizados.</p><a class="course-btn" href="/wshub/aluno/acesso-por-codigo/?ref=voz-ativa">Acessar com código</a><p class="course-note">Formação com acesso restrito</p></div></article>
@@ -73,8 +79,6 @@
 <section class="already" aria-labelledby="already-title"><div><strong id="already-title">Já é aluno WS Hub?</strong><p>Entre no seu espaço e continue seus cursos, acompanhe seu progresso e acesse seus certificados.</p></div><a href="/wshub/aluno/">Acessar o Portal do aluno</a></section>
 </div></main>
 <footer class="footer"><div class="wrap footinner"><div class="footerbrand"><img src="assets/logo-wendell-soares.png" alt="" width="38" height="38"><span><strong>WS <b>Hub</b></strong><small>Conhecimento, tecnologia e propósito.</small></span></div><div>WS Hub · <a href="https://wendellsoares.jor.br/">Wendell Soares</a> · Cursos e formações</div></div></footer>
-<script>
-(()=>{'use strict';const filters=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.course-card')],empty=document.getElementById('catalog-empty');function apply(filter){let shown=0;cards.forEach(card=>{const on=filter==='todos'||card.dataset.categories.split(' ').includes(filter);card.hidden=!on;if(on)shown++});filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===filter)));empty.hidden=shown>0;}filters.forEach(btn=>btn.addEventListener('click',()=>apply(btn.dataset.filter)));apply('todos');})();
-</script>
+<script src="catalogo.js" defer></script>
 </body>
 </html>
