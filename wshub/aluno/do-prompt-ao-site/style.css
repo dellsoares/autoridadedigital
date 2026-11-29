@@ -146,3 +146,16 @@
 .review-actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
 .review-actions .btn-ghost{color:#173950;background:#fff;border:1px solid #b18a45}
 .review-actions .btn-ghost:hover,.review-actions .btn-ghost:focus-visible{background:#fffdf7;border-color:#88622c}
+
+/* v2.0.3 — visibilidade das analogias, das imagens e do acervo */
+.illustrations-intro{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:16px;align-items:center;padding:22px 24px;margin-top:18px;border:1px solid #5a879d;border-radius:16px;background:linear-gradient(120deg,#123c53,#102846);overflow:hidden}
+.illustrations-intro h2{font-size:clamp(20px,2.4vw,29px);margin:6px 0}.illustrations-intro p{font-size:14px;line-height:1.65;color:#d8ecf5;margin:0 0 14px}.illustrations-intro img{height:180px;width:145px;object-fit:contain;object-position:bottom}
+.lesson-mentor{display:flex;align-items:center;gap:12px;padding:6px 14px 6px 8px;margin:0 0 14px;max-width:570px;border:1px solid #577f92;border-radius:12px;background:linear-gradient(120deg,#153b53,#102945)}
+.lesson-mentor img{display:block;flex:none;width:65px;height:74px;object-fit:contain;object-position:bottom}
+.lesson-mentor>div{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;min-width:0}.lesson-mentor span{width:100%;display:block;color:#ffdc92;font-size:12px;font-weight:850}
+.lesson-mentor button{background:none;padding:0;border:0;color:#d8eef8;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:12px;font-weight:750}.lesson-mentor button:hover{color:#ffe4a2}
+.analogia-graphic-preview{display:flex;align-items:center;gap:11px;width:min(100%,320px);text-align:left;margin:10px 0 12px;padding:6px 10px 6px 6px;border:1px solid #dbaa4b;border-radius:10px;background:#f4c365;color:#102744;cursor:pointer}
+.analogia-graphic-preview img{display:block;width:108px;height:61px;object-fit:cover;border-radius:6px;border:1px solid #b0862d}.analogia-graphic-preview span{display:grid;gap:5px;min-width:0}.analogia-graphic-preview b{font-size:12px}.analogia-graphic-preview small{font-size:11px;font-weight:750}.analogia-graphic-preview:hover{background:#ffe2a1}
+.asset-alert{display:block;padding:9px;font-size:12px;font-weight:750;color:#8f2300;background:#fff2d6;border-radius:7px}
+@media(max-width:650px){.illustrations-intro{grid-template-columns:minmax(0,1fr) 90px;padding:15px;gap:7px}.illustrations-intro img{width:90px;height:130px}.illustrations-intro p{font-size:12px}.lesson-mentor{margin-bottom:10px}.lesson-mentor img{width:50px;height:64px}.lesson-mentor button{font-size:11px}.analogia-graphic-preview{width:100%;max-width:305px}}
+@media(max-width:360px){.illustrations-intro{grid-template-columns:minmax(0,1fr);}.illustrations-intro img{display:none}}
