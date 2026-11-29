@@ -13,11 +13,11 @@
   <link rel="icon" href="/wshub/icon-192.png">
   <link rel="preload" as="image" href="assets/do-prompt-ao-site-identidade.webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="major-h.css">
+  <link rel="stylesheet" href="major-h.css?v=1.3-major-h">
   <link rel="stylesheet" href="boas-vindas.css">
   <script src="dados.js" defer></script>
   <script src="ws-hub-bridge.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=1.3-major-h" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -45,11 +45,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <aside id="ws-major-aluno" aria-label="Major H, assessor de aprendizagem" hidden>
   <section class="wma-panel" id="wma-panel" role="dialog" aria-modal="false" aria-label="Orientação do Major H" hidden>
-    <header class="wma-head"><img class="major-head-img" src="/assets/major-h/major-h-avatar.webp" alt="" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="major-avatar-fallback" hidden>H</span><div><strong>Major H</strong><small>Assessor de aprendizagem</small></div><button class="wma-close" type="button" aria-label="Fechar a orientação">×</button></header>
-    <div class="wma-content"><div class="wma-label">Major H · Dica aplicada desta etapa</div><div class="wma-bubble" id="major-message"></div><p class="wma-prompt" id="major-title"></p></div>
+    <header class="wma-head"><img class="major-head-img" src="/assets/major-h/major-h-avatar.webp" alt="" onerror="if(!this.dataset.recurso){this.dataset.recurso='1';this.src='/assets/major-h/major-h-avatar-160.webp'}else{this.hidden=true;this.nextElementSibling.hidden=false}"><span class="major-avatar-fallback" hidden>Major H</span><div><strong>Major H</strong><small>Assessor de aprendizagem</small></div><button class="wma-close" type="button" aria-label="Fechar a orientação">×</button></header>
+    <div class="wma-content"><div class="wma-label">Major H · Dica aplicada desta etapa</div><div class="wma-bubble" id="major-message"></div><p class="wma-prompt" id="major-title"></p><div class="wma-actions" id="major-mode-actions" aria-label="Orientações do Major H"><button type="button" data-major-mode="dica" aria-pressed="true">Dica</button><button type="button" data-major-mode="desafio" aria-pressed="false">Desafio</button><button type="button" data-major-mode="conclusao" aria-pressed="false">Checklist</button></div></div>
     <footer class="wma-footer">WS Hub · As dicas também ficam na biblioteca.</footer>
   </section>
-  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Ouvir dica do Major H"><img src="/assets/major-h/major-h-avatar.webp" alt="Major H" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="major-avatar-fallback" hidden>H</span></button>
+  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Ouvir dica do Major H"><img src="/assets/major-h/major-h-avatar.webp" alt="Major H" onerror="if(!this.dataset.recurso){this.dataset.recurso='1';this.src='/assets/major-h/major-h-avatar-160.webp'}else{this.hidden=true;this.nextElementSibling.hidden=false}"><span class="major-avatar-fallback" hidden>Major H</span></button>
 </aside>
 <dialog id="ws-ia-boas-vindas" class="ws-ia-dialog" aria-label="Boas-vindas a Do prompt ao site">
   <div class="ws-ia-modal">

@@ -5,7 +5,7 @@
 const D=window.DP_DADOS;if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
 const LESSONS=D.lessons, TOTAL=LESSONS.length, GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
 let KEY='wshub:do-prompt-ao-site:progresso:v1';
-const defaultState=()=>({completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},notes:{},checkpoints:{},majorViewed:{},failed:{},answers:{},published:false,current:0,step:0,welcomeSeen:false,finalQuiz:{},finalPassed:false,feedback:null,activeLibrary:0});
+const defaultState=()=>({completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},notes:{},checkpoints:{},majorViewed:{},majorPresented:{},failed:{},answers:{},published:false,current:0,step:0,welcomeSeen:false,finalQuiz:{},finalPassed:false,feedback:null,activeLibrary:0});
 let S=defaultState();
 try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')S={...S,...old}}catch(_){/* storage disabled */}
 const $=(q,root=document)=>root.querySelector(q),$$=(q,root=document)=>[...root.querySelectorAll(q)],main=$('#conteudo');
@@ -16,14 +16,14 @@ const allowed=i=>i===0||LESSONS.slice(0,i).every(l=>!!S.completed[l.id]);
 const currentLesson=()=>LESSONS[Math.max(0,Math.min(S.current,TOTAL-1))];
 const maxStep=l=>Number(S.maxStep[l.id]||0);
 const countGroup=g=>LESSONS.filter(l=>l.group===g&&S.completed[l.id]).length;
-let route='home',majorOpen=false,majorContext='lesson',toastTimer=0;
+let route='home',majorOpen=false,majorContext='lesson',majorActiveKey=null,majorMode='dica',toastTimer=0;
 const MODES_TIP='Existem dois caminhos, mas só um objetivo: criar seu site. No modo gratuito você usa ferramentas sem assinatura, divide tarefas grandes em pedidos menores e aproveita melhor seus limites. No modo Turbo, quem já possui uma ferramenta paga pode utilizar recursos e limites adicionais, quando disponíveis. É como ensaiar com o equipamento que você tem ou com uma mesa de som mais completa: a qualidade da música continua dependendo de você. Você não precisa comprar nada, não precisa escolher um modo fixo e pode alternar entre as orientações em qualquer aula.';
 function notify(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000)}
 function header(){const n=completed(),percent=Math.round(n/TOTAL*100);$('#side-percent').textContent=percent+'%';$('#side-count').textContent=`${n} de ${TOTAL} aulas`;$('#side-bar').style.width=percent+'%';$('#top-state').textContent=n===TOTAL?'Trilha concluída':`${n}/${TOTAL} aulas`;$('.live').classList.toggle('finished',n===TOTAL);renderNav();}
 function closeMenu(){const rail=$('#rail');rail.classList.remove('open');$('#mobile-shade').hidden=true;$('#menu-button').setAttribute('aria-expanded','false')}
 function renderNav(){let html='';for(const g of GROUPS){const list=LESSONS.map((l,i)=>({l,i})).filter(o=>o.l.group===g.id);html+=`<div class="nav-group"><div class="nav-group-name"><span>${g.id.toString().padStart(2,'0')} · ${g.name}</span><small>${countGroup(g.id)}/${list.length}</small></div>`;for(const {l,i} of list){const locked=!allowed(i);html+=`<button type="button" class="navbtn ${route==='lesson'&&S.current===i?'active':''} ${S.completed[l.id]?'done':''}" data-open-lesson="${i}" ${locked?'disabled title="Conclua as aulas anteriores"':''} ${route==='lesson'&&S.current===i?'aria-current="step"':''}><span class="num">${S.completed[l.id]?'✓':locked?'🔒':l.id}</span><span class="navbtn-text">${esc(l.title)}<small>${S.completed[l.id]?'Concluída':locked?'Aguardando desbloqueio':`Etapa ${g.id}`}</small></span></button>`}html+='</div>'}
 html+=`<div class="nav-extra"><button class="navbtn ${route==='library'?'active':''}" data-route="library"><span class="num">♧</span><span class="navbtn-text">Biblioteca do aluno<small>Prompts, guias, Major H</small></span></button><button class="navbtn ${route==='final'?'active':''}" data-route="final" ${completed()!==TOTAL?'disabled':''}><span class="num">★</span><span class="navbtn-text">Avaliação e feedback<small>${completed()===TOTAL?'Disponível':'Após as 14 aulas'}</small></span></button><button class="navbtn ${route==='home'?'active':''}" data-route="home"><span class="num">⌂</span><span class="navbtn-text">Apresentação do curso<small>Mapa da jornada</small></span></button></div>`;$('#course-nav').innerHTML=html;}
-function navigate(where){route=where;closeMenu();closeMajor(false);history.replaceState(null,'',where==='lesson'?`#aula-${currentLesson().id.replace('.','-')}`:`#${where}`);render();scrollToTop()}
+function navigate(where){retireMajor(false);route=where;closeMenu();history.replaceState(null,'',where==='lesson'?`#aula-${currentLesson().id.replace('.','-')}`:`#${where}`);render();scrollToTop()}
 function scrollToTop(){const target=main.getBoundingClientRect().top+scrollY-75;window.scrollTo({top:Math.max(0,target),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 function intro(){const next=LESSONS.findIndex((l,i)=>allowed(i)&&!S.completed[l.id]);return `<section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · 100% online</span><h1>Do prompt <em>ao site</em></h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button class="btn btn-gold" data-open-lesson="${next>=0?next:0}">${completed()?'Continuar minha jornada':'Começar minha jornada'} →</button><button class="btn btn-ghost" data-route="library">Conhecer a biblioteca</button></div></div><img src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade de Do prompt ao site" fetchpriority="high"></section><h2 class="section-title">Uma construção, três etapas</h2><div class="journey">${GROUPS.map(g=>`<article class="journey-card ${countGroup(g.id)===LESSONS.filter(l=>l.group===g.id).length?'done':''}"><span class="journey-num">ETAPA ${String(g.id).padStart(2,'0')}</span><h3>${g.name}</h3><p>${g.sub}. ${g.id===1?'Pesquisar informações reais, escrever um bom briefing e construir uma landing page.':g.id===2?'Entender hospedagem, domínio e repositórios para colocar a página no ar.':'Dar movimento, otimizar imagens e criar um widget útil ao mesmo site.'}</p><small>${countGroup(g.id)} de ${LESSONS.filter(l=>l.group===g.id).length} aulas concluídas</small></article>`).join('')}</div><section class="mode-intro" aria-labelledby="mode-intro-title"><div class="mode-intro-head"><span class="small-label">Antes de começar</span><h2 id="mode-intro-title">Dois caminhos. O mesmo projeto.</h2><p>O curso funciona por completo sem assinaturas. Quando uma ferramenta oferecer mais recursos numa versão paga, você verá a alternativa Turbo — sem perder o caminho gratuito.</p></div><div class="modes"><article class="mode"><h3>✧ Modo gratuito</h3><p>O melhor resultado possível usando recursos grátis. Divida pedidos longos em etapas, confira as respostas e use hospedagem gratuita. <strong>É a rota principal de todas as aulas.</strong></p></article><article class="mode"><h3>⚡ Modo Turbo · Opcional</h3><p>Para quem já utiliza uma ferramenta paga: aproveite limites maiores, recursos extras e fluxos mais integrados, quando disponíveis. <strong>Pagar não substitui pesquisa nem revisão.</strong></p></article></div><div class="mode-intro-foot"><span>Não é preciso escolher ou ativar um modo: você pode consultar os dois em cada aula.</span><button type="button" class="btn btn-ghost" data-action="open-modes-library">Entender grátis e Turbo na biblioteca</button></div></section><aside class="notice"><strong>Como funciona a jornada?</strong><p>O conteúdo surge em pequenas telas. Você experimenta, registra sua decisão, responde ao desafio e só então libera o próximo passo. Pode voltar para rever e seu progresso fica guardado neste navegador.</p></aside>`}
 function lessonHeader(l){const n=Math.max(0,Math.min(4,S.step)),names=['Entenda','Descubra','Pratique','Use o prompt','Confira'];return `<section class="lesson-intro"><div><span class="kicker">ETAPA ${String(l.group).padStart(2,'0')} · ${GROUPS[l.group-1].name} · ${esc(l.id)}</span><h1>${esc(l.title)}</h1><p>Uma ideia de cada vez, sem pular a prática.</p></div><span class="lesson-step-count">${n+1} de 5</span></section><div class="step-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n+1}" aria-label="Progresso na aula">${names.map((_,i)=>`<span class="step-tick ${i<n?'done':i===n?'active':''}" title="${names[i]}"></span>`).join('')}</div>`}
@@ -78,11 +78,67 @@ function checkpointStep(l){const spec=checkpointSpecs[l.id],msg=S.answers['check
 function renderLesson(){const l=currentLesson();S.step=Math.min(S.step,maxStep(l));const builders=[openingStep,discoveryStep,practiceStep,promptStep,checkpointStep];main.innerHTML=lessonHeader(l)+`<article class="chapter-card">${builders[S.step](l)}</article>`;showMajorFor(l);save()}
 function render(){header();if(route==='home'){main.innerHTML=intro();showMajorFor(null)}else if(route==='lesson')renderLesson();else if(route==='library')renderLibrary();else if(route==='final')renderFinal();else{main.innerHTML=intro();showMajorFor(null)}}
 function openLesson(i){if(!Number.isInteger(i)||i<0||i>=TOTAL||!allowed(i)){notify('Conclua a aula anterior para desbloquear.');return}S.current=i;S.step=Math.min(S.step,maxStep(LESSONS[i]));S.step=S.completed[LESSONS[i].id]?0:S.step;save();navigate('lesson')}
-function nextStep(){const l=currentLesson();if(S.step>=4)return;S.maxStep[l.id]=Math.max(maxStep(l),S.step+1);S.step++;save();render();scrollToTop()}
-function previousStep(){if(S.step===0){navigate('home');return}S.step=Math.max(0,S.step-1);save();render();scrollToTop()}
-function startMajor(){const p=$('#wma-panel');majorOpen=true;p.hidden=false;$('#major-launch').setAttribute('aria-expanded','true');$('.wma-close').focus();}
-function closeMajor(markViewed=true){if(!majorOpen)return;majorOpen=false;$('#wma-panel').hidden=true;$('#major-launch').setAttribute('aria-expanded','false');if(markViewed){if(majorContext==='modes')S.majorViewed.__modes=true;else if(route==='lesson')S.majorViewed[currentLesson().id]=true;save()}showMajorFor(route==='lesson'?currentLesson():null);if(markViewed)main.focus({preventScroll:true});}
-function showMajorFor(l){const aside=$('#ws-major-aluno');if(route==='home'&&!S.majorViewed.__modes){majorContext='modes';aside.hidden=false;$('.wma-label').textContent='Major H · Antes de começar';$('#major-message').textContent=MODES_TIP;$('#major-title').textContent='Como funcionam o modo gratuito e o modo Turbo';$('#wma-panel').hidden=!majorOpen;return}if(!l||route!=='lesson'||S.majorViewed[l.id]||!(S.step===1||S.step===3)){aside.hidden=true;$('#wma-panel').hidden=true;majorOpen=false;return}majorContext='lesson';aside.hidden=false;$('.wma-label').textContent='Major H · Dica aplicada desta etapa';$('#major-message').textContent=l.major||'Confira a decisão antes de avançar.';$('#major-title').textContent=l.full_title;$('#wma-panel').hidden=!majorOpen}
+function nextStep(){const l=currentLesson();if(S.step>=4)return;retireMajor(false);S.maxStep[l.id]=Math.max(maxStep(l),S.step+1);S.step++;save();render();scrollToTop()}
+function previousStep(){if(S.step===0){navigate('home');return}retireMajor(false);S.step=Math.max(0,S.step-1);save();render();scrollToTop()}
+/* Major H · WS Hub · eventos pedagógicos únicos, sem API de IA.
+   A primeira exibição é registrada ao apresentar o avatar; a revisita não o reativa.
+   A biblioteca preserva o conteúdo integral, inclusive após o fechamento. */
+function retireMajor(markViewed=false){
+ const panel=$('#wma-panel'),launch=$('#major-launch');
+ if(markViewed&&majorActiveKey){S.majorViewed[majorActiveKey]=true;save()}
+ majorOpen=false;majorActiveKey=null;
+ if(panel)panel.hidden=true;
+ if(launch)launch.setAttribute('aria-expanded','false');
+ const aside=$('#ws-major-aluno');if(aside)aside.hidden=true;
+}
+function majorContent(key,mode){
+ if(key==='__modes')return {label:'Major H · Antes de começar',title:'Como funcionam o modo gratuito e o modo Turbo',text:MODES_TIP};
+ const l=LESSONS.find(x=>x.id===key);if(!l)return {label:'Major H',title:'Sua formação',text:''};
+ if(mode==='desafio'){
+  const spec=discoverySpec[l.id];
+  return {label:'Major H · Experimente',title:l.full_title,text:(spec?.question||'Resolva a atividade desta aula.')+'\n\nExperimente responder na própria atividade. Você pode tentar novamente sem penalidade.'};
+ }
+ if(mode==='conclusao'){
+  const spec=checkpointSpecs[l.id];
+  const tasks=(spec?.checks||[]).slice(0,3).map(x=>'• '+x[1]);
+  const text=tasks.length?tasks.join('\n'):'Confira sua prática e registre uma evidência específica do que fez.';
+  return {label:'Major H · Antes de avançar',title:spec?.title||l.full_title,text:text+'\n\nDepois, preencha o checkpoint na tela da aula.'};
+ }
+ return {label:'Major H · Dica desta aula',title:l.full_title,text:l.major||'Confira as informações e registre sua decisão antes de avançar.'};
+}
+function updateMajorContent(){
+ if(!majorActiveKey)return;
+ const content=majorContent(majorActiveKey,majorMode);
+ $('.wma-label').textContent=content.label;
+ $('#major-title').textContent=content.title;
+ $('#major-message').textContent=content.text;
+ $$('#ws-major-aluno [data-major-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.majorMode===majorMode)));
+ $('#major-mode-actions').hidden=majorActiveKey==='__modes';
+}
+function startMajor(){
+ if(!majorActiveKey)return;
+ majorOpen=true;majorMode='dica';updateMajorContent();
+ $('#wma-panel').hidden=false;
+ $('#major-launch').setAttribute('aria-expanded','true');
+ $('.wma-close').focus();
+}
+function closeMajor(markViewed=true){
+ if(!majorOpen)return;
+ retireMajor(markViewed);
+ if(markViewed)main.focus({preventScroll:true});
+}
+function showMajorFor(l){
+ const key=route==='home'?'__modes':route==='lesson'&&l&&S.step===1&&!S.completed[l.id]?l.id:null;
+ const aside=$('#ws-major-aluno');
+ if(!key||S.majorViewed[key]||S.majorPresented[key]&&majorActiveKey!==key){retireMajor(false);return}
+ if(!S.majorPresented[key]){
+  S.majorPresented[key]=true;majorActiveKey=key;save();
+ }else if(majorActiveKey!==key){retireMajor(false);return}
+ majorContext=key==='__modes'?'modes':'lesson';
+ aside.hidden=false;
+ $('#wma-panel').hidden=!majorOpen;
+ updateMajorContent();
+}
 function gradeDiscovery(l){const spec=discoverySpec[l.id];if(spec.type==='classify'){const vals=S.answers['class-'+l.id]||{};let ok=spec.items.every(([_,correct],i)=>vals[i]===correct);S.discovery[l.id]=ok;S.answers['class-attempted-'+l.id]=true;const missing=spec.items.filter((_,i)=>!vals[i]).length;S.answers['class-feedback-'+l.id]=ok?'Classificações corretas. Você reconheceu o que pode ser usado.':missing?'Escolha uma categoria para cada cartão. Depois, confira novamente. Você pode mudar suas respostas livremente.':'Confira as orientações abaixo dos cartões destacados e tente de novo. Você pode corrigir sem perder sua aula.';save();renderLesson()}}
 function doneDiscovery(l){S.discovery[l.id]=true;save();renderLesson()}
 function validateCheckpoint(l){const spec=checkpointSpecs[l.id],cp=S.checkpoints[l.id]||{};const missing=(spec.fields||[]).filter(([id])=>!(l.id==='2.4'&&id==='url'&&String(cp.unavailable||'').trim().length>=15)&&String(cp[id]||'').trim().length<3);if(missing.length){S.answers['checkpoint-error-'+l.id]='Preencha os campos com informações específicas antes de avançar.';return false}if((spec.checks||[]).some(([id])=>!cp[id])){S.answers['checkpoint-error-'+l.id]='Confira as atividades e assinale todos os itens realizados.';return false}for(const [id,_,__,correct] of spec.select||[]){if(cp[id]!==correct){S.answers['checkpoint-error-'+l.id]='Uma das respostas ainda não está correta. Revise a explicação e tente novamente.';return false}}
@@ -118,7 +174,7 @@ const EXTRA_PROMPTS=[
 {title:'Faça uma revisão básica de acessibilidade',text:'Analise o HTML/CSS/JavaScript da minha landing page para conferir títulos, contraste, rótulos, textos alternativos, foco visível, uso do teclado, links compreensíveis e preferência por movimento reduzido. Separe problemas graves de melhorias opcionais. Não altere a identidade nem a estrutura sem minha aprovação. Entregue os arquivos completos corrigidos e testes manuais.'},
 {title:'Investigue um erro de publicação',text:'Publiquei uma landing page estática e ocorreu este erro: [MENSAGEM EXATA]. Os arquivos são: [LISTA E ESTRUTURA]. Oriente uma verificação de cada vez: index.html na raiz, pastas, nomes, maiúsculas/minúsculas, caminhos relativos e links. Não invente a causa nem mande reconstruir tudo. Informe o que testar e como guardar a versão anterior.'}
 ];
-function renderLibrary(){const tabs=['Biblioteca de prompts','Como tirar a cara de IA','Glossário','Grátis ou pago?','Primeiros socorros','Dicas do Major H'];const a=Math.min(5,Math.max(0,S.activeLibrary));const lib=D.library[a];let content=a!==5?`<section class="library-entry"><h2>${esc(lib.title)}</h2>${lib.html}</section>`:`<section class="library-entry"><h2>Biblioteca do Major H</h2><p>Todas as dicas ficam disponíveis aqui, mesmo depois de o avatar desaparecer da aula.</p><div class="major-library-list">${LESSONS.map(l=>`<article class="major-library-item"><img src="/assets/major-h/major-h-avatar.webp" alt="" onerror="this.style.display='none'"><strong>${esc(l.full_title)}</strong><small> · ${S.majorViewed[l.id]?'Vista durante o curso':'Disponível para consulta'}</small><p>${esc(l.major||'')}</p></article>`).join('')}</div></section>`;
+function renderLibrary(){const tabs=['Biblioteca de prompts','Como tirar a cara de IA','Glossário','Grátis ou pago?','Primeiros socorros','Dicas do Major H'];const a=Math.min(5,Math.max(0,S.activeLibrary));const lib=D.library[a];let content=a!==5?`<section class="library-entry"><h2>${esc(lib.title)}</h2>${lib.html}</section>`:`<section class="library-entry"><h2>Biblioteca do Major H</h2><p>Todas as dicas ficam disponíveis aqui, mesmo depois de o avatar desaparecer da aula.</p><div class="major-library-list">${LESSONS.map(l=>`<article class="major-library-item"><img src="/assets/major-h/major-h-avatar.webp" alt="" onerror="this.style.display='none'"><strong>${esc(l.full_title)}</strong><small> · ${S.majorViewed[l.id]?'Consultada':S.majorPresented[l.id]?'Apresentada na aula':'Disponível para consulta'}</small><p>${esc(l.major||'')}</p></article>`).join('')}</div></section>`;
 if(a===0){content+=`<div class="download-panel"><div><strong>14 prompts completos do roteiro</strong><p>Os prompts principais ficam nas aulas, com botões de copiar. Também podem ser levados num arquivo de texto.</p></div><button class="btn btn-gold" data-action="download-prompts">Baixar 14 prompts</button></div><section class="finish-card" style="margin-top:16px"><h2>Prompts das aulas</h2>${LESSONS.map(l=>`<details class="prompt-details" style="margin:8px 0"><summary>${esc(l.prompt_title)} · ${esc(l.title)}</summary><pre>${esc(l.prompt)}</pre><div style="padding:12px"><button class="btn btn-ghost" data-copy-library="${esc(l.id)}">Copiar este prompt</button></div></details>`).join('')}</section><section class="finish-card" style="margin-top:16px"><h2>Oito prompts complementares</h2><p>Fichas extras para problemas que aparecem durante a prática, sem substituir as decisões do aluno.</p>${EXTRA_PROMPTS.map((p,i)=>`<details class="prompt-details" style="margin:8px 0"><summary>Extra ${i+1} · ${esc(p.title)}</summary><pre>${esc(p.text)}</pre><div style="padding:12px"><button class="btn btn-ghost" data-copy-extra="${i}">Copiar este prompt</button></div></details>`).join('')}</section>`}
 if(a===3){content=`<div class="library-mode-guide"><strong>Como usar os dois modos</strong><p>O modo gratuito é o padrão e permite concluir toda a formação. O modo Turbo reúne alternativas opcionais para quem já paga alguma ferramenta e pode aproveitar recursos adicionais. Não são turmas diferentes, não é obrigatório escolher um e pagar não garante resultado melhor.</p><p><strong>Major H:</strong> ${esc(MODES_TIP)}</p></div>`+content;}
 if(a===2){content+=`<div class="notice"><strong>Aprenda os nomes no momento em que precisar.</strong><p>O glossário não é uma prova de memorização. Use-o para compreender o que aparece na prática.</p></div>`}
@@ -178,6 +234,7 @@ if(el.id==='menu-button'){const open=$('#rail').classList.toggle('open');$('#mob
 if(el.id==='library-top'){S.activeLibrary=0;save();navigate('library');return}
 if(el.id==='major-launch'){startMajor();return}
 if(el.classList.contains('wma-close')){closeMajor(true);return}
+if(el.dataset.majorMode){majorMode=el.dataset.majorMode;updateMajorContent();return}
 if(el.dataset.action==='open-modes-library'){S.activeLibrary=3;save();navigate('library');return}
 if(el.dataset.route){navigate(el.dataset.route);return}
 if(el.dataset.openLesson!==undefined){openLesson(Number(el.dataset.openLesson));return}
@@ -199,7 +256,7 @@ main.innerHTML='<section class="resource-head"><h1>Verificando sua inscrição�
 window.WSDP.ready.then(({student})=>{
  KEY='wshub:do-prompt-ao-site:aluno:v2:'+keyHash(String(student.id||student.email||student.nome||'aluno').trim().toLowerCase());
  const restored=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}})();
- S={...defaultState(),...restored};S.completed={};
+ S={...defaultState(),...restored};S.majorViewed=(S.majorViewed&&typeof S.majorViewed==='object'&&!Array.isArray(S.majorViewed))?S.majorViewed:{};S.majorPresented=(S.majorPresented&&typeof S.majorPresented==='object'&&!Array.isArray(S.majorPresented))?S.majorPresented:{};S.completed={};
  for(const index of student.aulasConcluidas||[]){const i=Number(index);if(Number.isInteger(i)&&i>=0&&i<TOTAL){S.completed[LESSONS[i].id]=true;S.maxStep[LESSONS[i].id]=4}}
  const first=LESSONS.findIndex(l=>!S.completed[l.id]);if(first>=0&&S.current>first)S.current=first;
  save();checkHash();render();welcome();
