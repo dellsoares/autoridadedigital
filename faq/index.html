@@ -54,7 +54,14 @@
         <a href="/radar-de-novidades/">Radar de novidades</a>
       </div>
     </div>
-    <a href="/#widgets">Widgets</a>
+    <div class="nav-dropdown">
+      <a href="/#widgets">Widgets <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Widgets">
+        <span class="nav-submenu-heading">Explorar widgets</span>
+        <a href="/widgets/publicadorwp/">Publicador WP</a>
+        <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+      </div>
+    </div>
     <div class="nav-dropdown">
 <a href="/cursos/">Cursos <span aria-hidden="true" class="nav-chevron">⌄</span></a>
 <div class="nav-submenu" aria-label="Cursos">
@@ -95,7 +102,14 @@
       <a href="/radar-de-novidades/">Radar de novidades</a>
     </div>
   </div>
-  <a href="/#widgets">Widgets <span>06</span></a>
+  <div class="mobile-nav-group">
+    <a href="/#widgets">Widgets <span>06</span></a>
+    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-widgets-submenu">
+      <a href="/widgets/publicadorwp/">Publicador WP</a>
+      <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+    </div>
+  </div>
   <div class="mobile-nav-group">
 <a href="/cursos/">Cursos <span>07</span></a>
 <button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cursos <span aria-hidden="true">⌄</span></button>
