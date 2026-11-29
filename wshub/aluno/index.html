@@ -150,9 +150,9 @@ async function refresh(){
  else me.disponiveis.forEach(x=>available.append(card(x,false)));
  // Acesso direto pelo catálogo: usa o login existente e identifica a formação correta.
  if(!deepLinkHandled){
-   const query=new URLSearchParams(location.search);const requested=query.get('curso')||'';
+   const query=new URLSearchParams(location.search);const requested=query.get('curso')||(query.get('ref')==='do-prompt-ao-site'?'do-prompt-ao-site':'');
    if(requested){
-     deepLinkHandled=true;query.delete('curso');
+     deepLinkHandled=true;query.delete('curso');if(query.get('ref')==='do-prompt-ao-site')query.delete('ref');
      history.replaceState(null,'',location.pathname+(query.toString()?'?'+query.toString():'')+location.hash);
      const aliases={'jovens':['jovens','curriculo-e-midias-digitais-para-jovens'],
        'ia-na-pratica':['ia-na-pratica','ia-na-pratica-do-estudo-ao-primeiro-emprego'],
