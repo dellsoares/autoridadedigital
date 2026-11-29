@@ -164,7 +164,7 @@ def extract_inline_faq(body, filename):
 
 def load_posts():
     posts=[]; slugs=set()
-    for path in sorted((ROOT/'content/posts').glob('*.md')):
+    for path in sorted(p for ext in ('*.md','*.html') for p in (ROOT/'content/posts').glob(ext) if not p.name.startswith('_')):
         text=path.read_text(encoding='utf-8-sig')
         parts=re.split(r'^---\s*$',text,maxsplit=2,flags=re.M)
         if len(parts)!=3 or parts[0].strip():
