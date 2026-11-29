@@ -212,6 +212,17 @@
   if (!intro || !video || !skip) return;
 
   const sessionKey = 'ws-home-intro-seen-v2';
+  // A abertura pertence à primeira entrada na home, não à navegação interna.
+  // Evita replay em retorno de Widgets, outros links do site e histórico.
+  let cameFromThisSite = false;
+  try {
+    cameFromThisSite = Boolean(document.referrer && new URL(document.referrer).origin === window.location.origin);
+  } catch (_) {}
+  const navigationEntry = window.performance?.getEntriesByType?.('navigation')?.[0];
+  if (cameFromThisSite || navigationEntry?.type === 'back_forward') {
+    try { sessionStorage.setItem(sessionKey, '1'); } catch (_) {}
+    return;
+  }
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (reducedMotion || connection?.saveData || /^(slow-2g|2g)$/.test(connection?.effectiveType || '')) return;
