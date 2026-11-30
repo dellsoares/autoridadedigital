@@ -1,17 +1,44 @@
-/* WS Hub · Paginação por sentido, com rolagem pontual e regras de aprovação preservadas.
+/* WS Hub · Definitivo v2.7, paginação semântica, retorno contextual, avatares e acervo.
+   Paginação por sentido, com rolagem pontual e regras de aprovação preservadas.
    Os elementos originais são movimentados entre telas, sem eliminar texto, atividades ou atributos.
    Atividades, formulários, critérios e perguntas permanecem sempre íntegros. */
 (()=>{'use strict';
 const main=document.getElementById('conteudo');if(!main)return;
 const indexByKey=new Map();
 let formPage=0;
+let previousContext=null;
 let observer, rebuilding=false, rawMarkup='', currentKey='', stage=null, pages=[], currentIndex=0, lessonMode=false, originalBar=null, workingContainer=null;
 /* v2.6: divisão por unidade de sentido, nunca pelo número de caracteres.
    Uma questão + opções + resposta, um título + explicação e todos os campos de
    uma mesma atividade são indivisíveis. Se faltar altura, rola A TELA, não
    desmonta a atividade nem força uma quebra de texto no meio da frase. */
 const safeGroups=new Set(['section-stack','journey']);
+const helperBack=document.createElement('button');helperBack.id='dp-context-back';helperBack.type='button';helperBack.className='dp-context-back';helperBack.hidden=true;helperBack.textContent='← Visão geral';document.querySelector('.top-right')?.prepend(helperBack);
 function key(){const lesson=main.querySelector('.lesson-intro');if(lesson)return 'lesson|'+(lesson.querySelector('h1')?.textContent||location.hash||'')+'|'+(main.querySelector('.chapter-head .small-label')?.textContent||'');const lib=main.querySelector('.library-layout');if(lib)return 'library|'+(lib.querySelector('.library-tab.active')?.getAttribute('data-library')||'0');const final=main.querySelector('#dp-feedback-form');if(final)return 'final|feedback';return (location.hash||'home')+'|'+(main.querySelector('h1')?.textContent||'')}
+function enhanceVisuals(){
+ // O cabeçalho, a imagem e o convite são UMA única unidade clicável.
+ const panel=main.querySelector('.illustrations-intro');
+ if(panel){
+  const title=panel.querySelector('h2'),button=panel.querySelector('button[data-action="open-infographics"]');
+  if(title&&button){button.classList.add('dp-visual-cta');button.textContent='Explorar infográficos e avatares →';title.after(button)}
+  const graphic=panel.querySelector('img');
+  if(graphic&&!graphic.closest('button'))graphic.setAttribute('title','Conheça os infográficos desta formação');
+ }
+}
+function renderBackControls(){
+ const library=!!main.querySelector('.library-layout'),lesson=!!main.querySelector('.lesson-intro');
+ helperBack.hidden=!(library||lesson);
+ helperBack.textContent=library?(previousContext?.hash?.startsWith('#aula-')?'← Voltar à aula':'← Voltar ao curso'):'← Visão geral';
+ const header=main.querySelector('.resource-head');
+ if(library&&header&&!header.querySelector('#dp-library-return')){
+  const b=document.createElement('button');b.id='dp-library-return';b.type='button';b.className='dp-library-return';b.textContent=helperBack.textContent;header.prepend(b);
+ }
+}
+function enhanceLessonAvatar(){
+ const header=main.querySelector('.lesson-intro');if(!header||header.querySelector('.dp-avatar-lead'))return;
+ const m=/^#aula-([1-3])-([1-5])$/.exec(location.hash);if(!m)return;
+ const img=document.createElement('img');img.className='dp-avatar-lead';img.src='assets/wendell-analogia-'+m[1]+'-'+m[2]+'.webp';img.alt='Avatar ilustrado do instrutor nesta aula';img.width=110;img.height=110;img.loading='eager';header.append(img);
+}
 function fit(page){return page.scrollHeight<=page.clientHeight+3}
 function makePage(){const p=document.createElement('div');p.className='dp-screen';p.setAttribute('role','group');p.setAttribute('aria-label','Tela de conteúdo');workingContainer.appendChild(p);pages.push(p);return p}
 function safeSections(node){
@@ -81,7 +108,9 @@ function mountBlocks(host,blocks,originalAction,asLesson){
   // Materiais de apoio e os campos de um checkpoint formam um único sentido.
   const guidedCheckpoint=lessonMode&&block.nodeType===1&&next.nodeType===1&&
     block.matches('.white-card')&&next.matches('.checkpoint');
-  if(heading||guidedCheckpoint){
+  const visualIntro=!lessonMode&&block?.nodeType===1&&next?.nodeType===1&&
+    block.matches('.notice')&&next.matches('.illustrations-intro');
+  if(heading||guidedCheckpoint||visualIntro){
    const pieces=safeSections(next);
    if(pieces){addTogether([block,pieces[0]]);pieces.slice(1).forEach(addAtomic)}
    else addTogether([block,next]);
@@ -110,6 +139,7 @@ function setupFeedbackPages(){
 }
 function build(){
  if(!main.firstElementChild||main.querySelector('.dp-stage'))return;
+ enhanceVisuals();enhanceLessonAvatar();renderBackControls();
  currentKey=key();lessonMode=!!main.querySelector('.lesson-intro');
  main.classList.toggle('dp-app-lesson',lessonMode);main.classList.toggle('dp-app-library',!!main.querySelector('.library-layout'));main.classList.toggle('dp-app-generic',!lessonMode&&!main.querySelector('.library-layout'));
  if(lessonMode){
@@ -133,6 +163,20 @@ observer.observe(main,{childList:true});
 let lastWidth=innerWidth,lastHeight=innerHeight;
 window.addEventListener('resize',()=>{if(Math.abs(innerWidth-lastWidth)<3&&Math.abs(innerHeight-lastHeight)<3)return;lastWidth=innerWidth;lastHeight=innerHeight;if(!stage||!rawMarkup)return;observer.disconnect();main.innerHTML=rawMarkup;apply()},{passive:true});
 document.addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(button && (button.id==='dp-context-back'||button.id==='dp-library-return')){
+  e.preventDefault();e.stopImmediatePropagation();
+  if(button.id==='dp-context-back'&&!main.querySelector('.library-layout')){location.hash='#home';return}
+  location.hash=previousContext?.hash||'#home';return;
+ }
+ // Registra de qual aula/tela a pessoa entrou no acervo (sem alterar o progresso).
+ if(button && (button.id==='library-top'||button.dataset.route==='library'||
+   button.dataset.action==='open-infographics'||button.dataset.action==='open-modes-library'||
+   button.dataset.infografico!==undefined)){
+  if(!main.querySelector('.library-layout'))previousContext={hash:location.hash||'#home',key:currentKey,page:currentIndex};
+ }
+ const graphic=e.target.closest('.illustrations-intro img, .illustrations-intro .small-label');
+ if(graphic){const open=graphic.closest('.illustrations-intro')?.querySelector('button[data-action="open-infographics"]');if(open){e.preventDefault();open.click();return}}
  const f=e.target.closest('button[data-dp-form-next],button[data-dp-form-back]');
  if(f){e.preventDefault();e.stopImmediatePropagation();const form=main.querySelector('#dp-feedback-form');const sets=[...form.querySelectorAll('fieldset')];
    if(f.hasAttribute('data-dp-form-next')){

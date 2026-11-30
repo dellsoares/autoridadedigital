@@ -253,3 +253,65 @@ html,body{height:100%;overflow:hidden}
 .dp-screen:focus-within{scroll-behavior:auto}
 .dp-screen > *{min-width:0}
 @media(max-width:650px){.dp-screen{padding-bottom:6px}}
+
+/* WS Hub v2.7 definitivo · Desktop editorial / Mobile em telas */
+.dp-context-back{font:750 12px/1.2 inherit;border:1px solid #63839a;background:#153851;color:#f7e1ae;border-radius:10px;padding:10px 12px;min-height:38px;cursor:pointer;white-space:nowrap}
+.dp-context-back:hover,.dp-context-back:focus-visible{background:#204f70;outline:2px solid #f4c365;outline-offset:2px}
+.dp-context-back[hidden]{display:none!important}
+.dp-library-return{display:inline-flex;align-items:center;gap:8px;border:1px solid #8ac3d1;background:#113653;color:#f7e2ae;padding:11px 15px;border-radius:10px;font-size:13px;font-weight:850;cursor:pointer;margin:0 0 14px;min-height:42px}
+.dp-library-return:hover,.dp-library-return:focus-visible{background:#245a77;outline:2px solid #f4c365;outline-offset:2px}
+.dp-visual-cta{display:inline-flex;align-items:center;justify-content:center;margin:3px 0 14px!important;min-height:44px!important;font-weight:800!important;border-color:#e5ba58!important;color:#fff4ca!important}
+.illustrations-intro .small-label,.illustrations-intro > img{cursor:pointer}
+.illustrations-intro h2{margin-bottom:9px}
+.dp-avatar-lead{width:clamp(70px,7vw,110px);height:clamp(75px,8vw,120px);object-fit:contain;object-position:bottom;align-self:center;flex:none;filter:drop-shadow(0 5px 13px #0004)}
+/* Mais espaço vertical e cards de leitura confortáveis no desktop. */
+@media(min-width:961px){
+ .main.dp-app-lesson .chapter-card,.main.dp-app-generic .dp-stage,.main.dp-app-library .library-layout{width:100%;min-width:0}
+ .dp-viewport{width:100%;max-width:980px;margin-inline:auto}
+ .dp-screen{gap:17px;max-width:100%;}
+ .dp-screen > .modes{grid-template-columns:minmax(0,1fr)}
+ .dp-screen > .journey{grid-template-columns:minmax(0,1fr)}
+ .dp-screen > .journey > article{width:100%}
+ .main.dp-app-lesson .chapter-body{padding-inline:clamp(22px,3.5vw,45px)}
+ .main.dp-app-lesson .chapter-head{padding-inline:clamp(22px,3.5vw,45px)}
+ .main.dp-app-lesson .lesson-intro{padding-inline:8px}
+ .main.dp-app-lesson .lesson-mentor{max-height:none;min-height:72px;padding:7px 16px;max-width:700px}
+ .main.dp-app-lesson .lesson-mentor img{width:78px;height:87px}
+ .music-illustration.analogia-wendell{grid-template-columns:minmax(0,1fr) minmax(160px,230px);padding-left:27px;gap:24px}
+ .analogia-wendell .analogia-figure,.analogia-wendell .analogia-figure img{min-height:185px;height:185px;max-height:240px;width:100%;object-fit:contain}
+ .illustrations-intro{grid-template-columns:minmax(0,1fr) minmax(140px,210px);gap:24px}
+ .illustrations-intro>img{height:210px;width:180px;justify-self:center}
+ .dp-turnbar{max-width:980px;width:100%;margin-inline:auto}
+}
+/* No celular a ilustração volta a ser parte central da explicação, não miniatura invisível. */
+@media(max-width:650px){
+ .top-right{gap:6px}.top-library{min-height:36px}
+ .dp-context-back{font-size:10px;padding:8px 8px;min-height:36px;white-space:normal;max-width:108px;text-align:center}
+ .dp-avatar-lead{width:76px;height:86px;align-self:flex-start;object-fit:contain}
+ .lesson-intro:has(.dp-avatar-lead){gap:8px;align-items:center}
+ .lesson-intro:has(.dp-avatar-lead)>div:first-child{min-width:0;flex:1}
+ .illustrations-intro{display:flex;flex-direction:column;gap:10px;align-items:stretch;padding:17px 18px}
+ .illustrations-intro p{font-size:14px;line-height:1.6}
+ .illustrations-intro>img{display:block!important;width:160px;height:155px;max-width:55%;align-self:flex-end;object-fit:contain;margin-top:-6px}
+ .illustrations-intro .dp-visual-cta{width:100%;white-space:normal;text-align:center}
+ .lesson-mentor{max-width:100%;padding:8px 12px;gap:12px}
+ .lesson-mentor img{width:76px!important;height:88px!important}
+ .lesson-mentor>div{gap:8px}.lesson-mentor button{font-size:12px}
+ .music-illustration.analogia-wendell{display:flex;flex-direction:column;align-items:stretch;padding:20px 17px 0;gap:1px}
+ .analogia-wendell .analogia-copy{padding-bottom:0;align-self:stretch}
+ .analogia-wendell .analogia-figure{display:flex!important;align-items:end;justify-content:flex-end;height:175px!important;min-height:175px;margin:0!important}
+ .analogia-wendell .analogia-figure img{display:block!important;width:175px!important;height:175px!important;max-width:58%;object-fit:contain;object-position:bottom}
+ .dp-screen{gap:13px}
+ .dp-screen.dp-exception-scroll{scroll-padding-bottom:24px}
+ .dp-screen .infographic-card img{max-width:100%;height:auto}
+}
+@media(max-width:360px){.top-left small{display:none}.dp-context-back{max-width:96px}.dp-avatar-lead{width:65px;height:72px}.top-left span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.dp-screen{scroll-behavior:auto!important}}
+/* Os três elementos do cabeçalho nunca disputam três colunas estreitas no celular. */
+@media(max-width:650px){
+ .main.dp-app-lesson .lesson-intro:has(.dp-avatar-lead){display:grid;grid-template-columns:minmax(0,1fr) 74px;grid-template-areas:'copy avatar' 'step avatar';align-items:center;gap:3px 10px}
+ .lesson-intro:has(.dp-avatar-lead)>div:first-child{grid-area:copy;min-width:0;width:100%}
+ .lesson-intro:has(.dp-avatar-lead)>.lesson-step-count{grid-area:step;justify-self:start;max-width:100%}
+ .lesson-intro:has(.dp-avatar-lead)>.dp-avatar-lead{grid-area:avatar;align-self:end;width:74px;height:92px}
+}
+@media(max-width:360px){.main.dp-app-lesson .lesson-intro:has(.dp-avatar-lead){grid-template-columns:minmax(0,1fr) 65px;gap:3px 7px}.lesson-intro:has(.dp-avatar-lead)>.dp-avatar-lead{width:65px;height:83px}}
