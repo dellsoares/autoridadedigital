@@ -159,3 +159,90 @@
 .asset-alert{display:block;padding:9px;font-size:12px;font-weight:750;color:#8f2300;background:#fff2d6;border-radius:7px}
 @media(max-width:650px){.illustrations-intro{grid-template-columns:minmax(0,1fr) 90px;padding:15px;gap:7px}.illustrations-intro img{width:90px;height:130px}.illustrations-intro p{font-size:12px}.lesson-mentor{margin-bottom:10px}.lesson-mentor img{width:50px;height:64px}.lesson-mentor button{font-size:11px}.analogia-graphic-preview{width:100%;max-width:305px}}
 @media(max-width:360px){.illustrations-intro{grid-template-columns:minmax(0,1fr);}.illustrations-intro img{display:none}}
+
+/* v2.0.4 · Navegação em telas, mantendo a identidade, cores e conteúdos originais */
+html,body{height:100%;overflow:hidden}
+.layout{height:100dvh;min-height:0;overflow:hidden}
+.page{height:100dvh;min-height:0;overflow:hidden}
+.top{flex-shrink:0}
+.footer{flex-shrink:0}
+.main{min-height:0;overflow:hidden;display:flex;flex-direction:column;padding-bottom:14px}
+.main.dp-app-lesson .chapter-card{flex:1;min-height:0;display:flex;flex-direction:column}
+.main.dp-app-lesson .chapter-head{flex-shrink:0}
+.main.dp-app-lesson .chapter-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.main.dp-app-lesson .lesson-intro,.main.dp-app-lesson .step-track,.main.dp-app-lesson .lesson-mentor{flex-shrink:0}
+.dp-stage{min-width:0;min-height:0;display:flex;flex:1;flex-direction:column;gap:11px}
+.dp-viewport{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.dp-screen{min-width:0;height:100%;overflow:hidden;display:grid;align-content:start;gap:19px;overflow-wrap:anywhere}
+.dp-screen[hidden],.dp-nextbar[hidden],.dp-original-actions[hidden]{display:none!important}
+.dp-screen.dp-exception-scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.dp-screen-count{font-weight:850;font-size:11px;line-height:1.2;letter-spacing:.05em;color:var(--gold);text-align:right}
+.dp-screen-count:empty{display:none}
+.dp-turnbar{flex-shrink:0;min-width:0}
+.dp-turnbar .action-bar{margin:0}
+.dp-app-generic .dp-screen,.dp-app-library .dp-screen{padding:2px 4px 2px 0}
+.main.dp-app-library .resource-head{flex-shrink:0}
+.main.dp-app-library .library-layout{min-height:0;flex:1}
+.main.dp-app-library .library-tabs{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.main.dp-app-library .library-layout > div{display:flex;min-height:0;min-width:0;flex-direction:column}
+.dp-screen > .mode-intro,.dp-screen > .notice{margin-top:0;margin-bottom:0}
+.dp-screen > .section-title{margin-top:0}
+.dp-screen > .journey{margin-top:0}
+.dp-screen > .library-entry{margin-top:0}
+.dp-screen .prompt-details pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}
+.dp-screen > .modes:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+.dp-screen > .journey:has(> :only-child){grid-template-columns:minmax(0,1fr)}
+@media(max-width:960px){.layout{display:block}.page{width:100%;height:100dvh}.main.dp-app-library .library-layout{grid-template-columns:minmax(0,1fr)}.main.dp-app-library .library-tabs{max-height:95px;overflow-y:auto}}
+@media(max-width:650px){.main{padding-bottom:9px}.main.dp-app-lesson .chapter-body{padding:14px}.main.dp-app-lesson .chapter-head{padding-top:12px;padding-bottom:12px}.dp-stage{gap:7px}.dp-screen{gap:12px}.dp-turnbar .action-bar{padding-top:10px}.main.dp-app-lesson .lesson-intro{margin-bottom:9px}.main.dp-app-lesson .step-track{margin-bottom:10px}}
+@media(max-height:540px){.footer{display:none}.main{padding-top:10px}.dp-screen{overflow-y:auto;overscroll-behavior:contain}}
+@media print{html,body,.layout,.page,.main{height:auto;overflow:visible}.dp-screen[hidden]{display:grid!important}.dp-stage,.dp-viewport{height:auto;overflow:visible}.dp-turnbar{display:none}}
+.dp-feedback-form fieldset[hidden],.dp-form-nav [hidden],.dp-feedback-form [type="submit"][hidden]{display:none!important}
+.dp-form-nav{margin:12px 0}.dp-form-progress{font-size:12px;color:var(--gold);font-weight:800;margin:0 0 8px}
+/* Cada tela mantém 100% da área útil mesmo durante o cálculo das próximas telas. */
+.dp-viewport{display:block}
+.dp-screen{height:100%;min-height:0;flex:none}
+/* Aproveitamento do espaço vertical, sem alterar blocos, cores ou tipografia do curso */
+.page .footer{padding-top:12px;padding-bottom:12px}
+@media(max-width:650px){.main{padding-top:12px}.main.dp-app-lesson .lesson-intro{margin-bottom:6px}.main.dp-app-lesson .step-track{margin-bottom:6px}}
+/* Telas compactas: aproveita melhor a altura para não separar um título de seu parágrafo. */
+@media (max-width:650px) and (max-height:720px){
+ .top{min-height:56px}
+ .footer{padding:7px 14px}
+ .main{padding:8px 12px 8px}
+ .main.dp-app-lesson .lesson-intro{margin-bottom:4px}
+ .main.dp-app-lesson .lesson-intro h1{font-size:24px;line-height:1.14}
+ .main.dp-app-lesson .step-track{margin-bottom:5px}
+ .main.dp-app-lesson .chapter-head{padding:9px 13px}
+ .main.dp-app-lesson .chapter-body{padding:10px;gap:8px}
+ .dp-stage{gap:5px}
+ .dp-screen{gap:7px}
+ .dp-turnbar .action-bar{padding-top:3px}
+ .dp-turnbar .btn{min-height:40px;padding:8px 10px}
+}
+/* Janelas de notebook e prévias embutidas: reorganiza espaços verticais, sem alterar a paleta ou o conteúdo. */
+@media (min-width:651px) and (max-height:820px){
+ .top{min-height:52px}
+ .footer{padding:7px 16px}
+ .main{padding-top:12px;padding-bottom:9px}
+ .main.dp-app-lesson .lesson-intro{margin-bottom:7px}
+ .main.dp-app-lesson .lesson-intro h1{font-size:clamp(24px,2.2vw,33px);line-height:1.12}
+ .main.dp-app-lesson .step-track{margin-bottom:8px}
+ .main.dp-app-lesson .lesson-mentor{margin-bottom:7px;min-height:0;padding:3px 11px;max-height:58px}
+ .main.dp-app-lesson .lesson-mentor img{width:46px;height:53px}
+ .main.dp-app-lesson .chapter-head{padding:12px 17px}
+ .main.dp-app-lesson .chapter-body{padding:13px 18px;gap:11px}
+ .dp-stage{gap:7px}
+ .dp-screen{gap:11px}
+ .dp-turnbar .action-bar{padding-top:6px}
+}
+@media (min-width:651px) and (max-height:730px){
+ .main.dp-app-lesson .lesson-intro h1{font-size:26px}
+ .main.dp-app-lesson .lesson-mentor{max-height:49px}
+ .main.dp-app-lesson .lesson-mentor img{height:44px}
+ .main.dp-app-lesson .chapter-head{padding:9px 15px}
+ .main.dp-app-lesson .chapter-body{padding:10px 15px}
+ .main.dp-app-lesson .lesson-intro{margin-bottom:5px}
+ .main.dp-app-lesson .step-track{margin-bottom:5px}
+ .footer{padding:6px 14px}
+ .dp-turnbar .btn{padding:9px 11px;min-height:41px}
+}
