@@ -1,110 +1,56 @@
-/* WS Hub · Paginação de aplicativo, sem alterações nos conteúdos ou nas regras de aprovação.
+/* WS Hub · Paginação por sentido, com rolagem pontual e regras de aprovação preservadas.
    Os elementos originais são movimentados entre telas, sem eliminar texto, atividades ou atributos.
-   Apenas páginas de leitura são divididas; formulários permanecem íntegros. */
+   Atividades, formulários, critérios e perguntas permanecem sempre íntegros. */
 (()=>{'use strict';
 const main=document.getElementById('conteudo');if(!main)return;
 const indexByKey=new Map();
 let formPage=0;
 let observer, rebuilding=false, rawMarkup='', currentKey='', stage=null, pages=[], currentIndex=0, lessonMode=false, originalBar=null, workingContainer=null;
-const reflowable=new Set(['DIV','SECTION','ARTICLE','ASIDE','UL','OL','BLOCKQUOTE','DETAILS','TABLE','TBODY','THEAD']);
-const protectedTags=new Set(['BUTTON','INPUT','SELECT','TEXTAREA','LABEL','FORM','FIELDSET','FIGURE','IMG','A','PRE','SVG','IFRAME']);
-const avoidSplit=['.visual-browser','.music-illustration','.analogia-wendell','.guided-intro','.prompt-controls','.download-panel','.infographic-card','.raio-item','.score-choice','.raio-heading','.raio-result','.final-flag','.top','.hero','.journey-card','.dp-no-split','.classify-row','.sequence-item','.library-tabs','.dp-feedback-form'];
+/* v2.6: divisão por unidade de sentido, nunca pelo número de caracteres.
+   Uma questão + opções + resposta, um título + explicação e todos os campos de
+   uma mesma atividade são indivisíveis. Se faltar altura, rola A TELA, não
+   desmonta a atividade nem força uma quebra de texto no meio da frase. */
+const safeGroups=new Set(['section-stack','journey']);
 function key(){const lesson=main.querySelector('.lesson-intro');if(lesson)return 'lesson|'+(lesson.querySelector('h1')?.textContent||location.hash||'')+'|'+(main.querySelector('.chapter-head .small-label')?.textContent||'');const lib=main.querySelector('.library-layout');if(lib)return 'library|'+(lib.querySelector('.library-tab.active')?.getAttribute('data-library')||'0');const final=main.querySelector('#dp-feedback-form');if(final)return 'final|feedback';return (location.hash||'home')+'|'+(main.querySelector('h1')?.textContent||'')}
 function fit(page){return page.scrollHeight<=page.clientHeight+3}
 function makePage(){const p=document.createElement('div');p.className='dp-screen';p.setAttribute('role','group');p.setAttribute('aria-label','Tela de conteúdo');workingContainer.appendChild(p);pages.push(p);return p}
-function split(node){
- if(node.nodeType!==1||!reflowable.has(node.tagName)||avoidSplit.some(s=>node.matches(s)))return null;
- if(node.querySelector('form'))return null;
- if(node.tagName==='DETAILS')return node.querySelector('pre')?splitDetails(node):null;
- if(node.tagName==='TABLE')return null;
- // Separação somente em limites naturais: parágrafos, listas, cartões e critérios.
- const children=[...node.childNodes].filter(n=>n.nodeType===1||(n.nodeType===3&&n.textContent.trim()));
- if(children.length===1&&children[0].nodeType===1){
-   const nested=split(children[0]);
-   if(nested&&nested.length>1)return nested.map(piece=>{const shell=node.cloneNode(false);shell.appendChild(piece);return shell});
- }
- if(children.length<2)return null;
- // Nunca desmontar um contêiner se não houver pelo menos dois segmentos reais.
- if(children.length===2&&children[0]?.nodeType===1&&/^H[1-5]$/.test(children[0].tagName)){
-   const candidate=children[1]?.nodeType===1&&children[1].tagName==='P'?splitInline(children[1],145):null;
-   if(!candidate||candidate.length<2)return null;
- }
- if(node.matches('.modes,.journey,.score-grid,.light-inputs,.infographic-grid')){
-   return children.map((child,i)=>{const shell=node.cloneNode(false);if(node.tagName==='OL')shell.start=(node.start||1)+i;shell.appendChild(child);return shell})
- }
- const result=[];let cursor=0;
- // Não deixa um título de cartão isolado numa tela vazia.
- if(children[0]?.nodeType===1&&/^H[1-5]$/.test(children[0].tagName)){
-   const first=node.cloneNode(false),head=children[0],next=children[1];
-   const fragments=next.nodeType===1&&next.tagName==='P'?splitInline(next,145):null;
-   if(fragments&&fragments.length>1){first.append(head,fragments[0]);result.push(first);
-     for(const frag of fragments.slice(1)){const shell=node.cloneNode(false);shell.append(frag);result.push(shell)}
-   }else{first.append(head,next);result.push(first)}
-   cursor=2;
- }
- for(let i=cursor;i<children.length;i++){
-   const child=children[i];const fragments=child.nodeType===1&&child.tagName==='P'?splitInline(child,145):null;
-   for(const bit of fragments||[child]){const shell=node.cloneNode(false);if(node.tagName==='OL')shell.start=(node.start||1)+i;shell.appendChild(bit);result.push(shell)}
- }
- return result.length>1?result:null;
+function safeSections(node){
+ // Apenas conjuntos de itens INDEPENDENTES: nunca form, checkpoint, white-card,
+ // questionário, parágrafo, citação, figura, título, lista ou bloco Q&A.
+ if(node.nodeType!==1||![...node.classList].some(c=>safeGroups.has(c)))return null;
+ if(node.querySelector('input,select,textarea,form,[data-choice],[data-classify]'))return null;
+ const items=[...node.children];if(items.length<2)return null;
+ if(node.classList.contains('section-stack')&&!items.every(x=>x.matches('.white-card')))return null;
+ if(node.classList.contains('journey')&&!items.every(x=>x.matches('.journey-card')))return null;
+ return items.map((item,i)=>{const wrap=node.cloneNode(false);if(i)wrap.removeAttribute('id');wrap.append(item);return wrap});
 }
-function splitInline(node, maxChars=145){
- if(node.tagName!=='P'||node.querySelector('img,svg,button,input,select,textarea'))return null;
- const all=node.textContent||'';if(all.length<maxChars*1.3)return null;
- const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),nodes=[];let n;
- while((n=walker.nextNode()))nodes.push(n);
- if(!nodes.length)return null;
- const locate=offset=>{let remaining=offset;for(const textNode of nodes){const size=textNode.textContent.length;
-   if(remaining<=size)return [textNode,remaining];remaining-=size}
-   const last=nodes[nodes.length-1];return [last,last.textContent.length];};
- let start=0;const output=[];
- while(start<all.length){let end=Math.min(all.length,start+maxChars);
-  if(end<all.length){const forward=all.indexOf(' ',end),back=all.lastIndexOf(' ',end);
-   end=back>start+maxChars*.66?back+1:forward>0&&forward<end+25?forward+1:end}
-  const range=document.createRange(),a=locate(start),b=locate(end);range.setStart(a[0],a[1]);range.setEnd(b[0],b[1]);
-  const fragment=node.cloneNode(false);fragment.appendChild(range.cloneContents());
-  output.push(fragment);start=end;
- }
- return output.length>1?output:null;
-}
-function splitDetails(details){
- const source=details.querySelector('pre'),summary=details.querySelector('summary');
- if(!source||!summary)return null;
- const chunks=splitLongPre(source);
- if(!chunks||chunks.length<2)return null;
- return chunks.map((chunk,i)=>{
-  const wrapper=details.cloneNode(false);wrapper.open=true;
-  wrapper.appendChild(i===0?summary:summary.cloneNode(true));wrapper.appendChild(chunk);
-  return wrapper;
- });
-}
-function splitLongPre(node){
- if(node.tagName!=='PRE')return null;
- const lines=node.textContent.split('\n');
- if(lines.length<3)return null;
- const out=[];for(let i=0;i<lines.length;i+=5){const part=node.cloneNode(false);if(i)part.removeAttribute('id');part.textContent=lines.slice(i,i+5).join('\n')+(i+5<lines.length?'\n':'');out.push(part)}return out;
-}
-function splitTextBlock(node){
- if(!['P','LI'].includes(node.tagName)||node.children.length)return null;
- const words=(node.textContent||'').split(/(\s+)/);if(words.length<45)return null;
- const out=[];const size=52;for(let i=0;i<words.length;i+=size){const part=node.cloneNode(false);if(i)part.removeAttribute('id');part.textContent=words.slice(i,i+size).join('');out.push(part)}return out;
-}
-function appendNode(node,depth=0){
+function addAtomic(node){
  if(node.nodeType===3&&!node.textContent.trim())return;
- let p=pages[pages.length-1];p.appendChild(node);
- if(fit(p))return;
- p.removeChild(node);
- if(p.childNodes.length&&depth<6){
-   // Aproveita a área restante da tela antes de abrir outra: evita títulos isolados.
-   const parts=split(node)||splitLongPre(node)||splitTextBlock(node);
-   if(parts&&parts.length>1){for(const part of parts)appendNode(part,depth+1);return}
- }
- if(p.childNodes.length){p=makePage();p.appendChild(node);if(fit(p))return;p.removeChild(node)}
- if(depth<6){const parts=split(node)||splitLongPre(node)||splitTextBlock(node);
-   if(parts&&parts.length>1){for(const part of parts)appendNode(part,depth+1);return}
- }
- // Em telas excepcionalmente pequenas ou cartões indivisíveis há rolagem interna, nunca na página inteira.
- p.appendChild(node);p.classList.add('dp-exception-scroll');makePage();
+ let page=pages[pages.length-1];page.append(node);
+ if(fit(page))return;
+ // Um bloco completo nunca é cortado: teste na próxima tela e mantenha-o
+ // inteiro, mesmo que seja preciso rolar um pouco para lê-lo ou preenchê-lo.
+ page.removeChild(node);
+ if(page.childNodes.length)page=makePage();
+ page.append(node);
+ if(!fit(page))page.classList.add('dp-exception-scroll');
+}
+function appendNode(node){
+ if(node.nodeType===3&&!node.textContent.trim())return;
+ const segments=safeSections(node);
+ // Grupos de cartões independentes podem passar para telas diferentes, mas
+ // CADA cartão, com seu título e sua explicação, sempre permanece junto.
+ if(segments){segments.forEach(addAtomic);return}
+ addAtomic(node);
+}
+function addTogether(nodes){
+ // O título viaja junto com o primeiro conteúdo, sem página com apenas título.
+ let page=pages[pages.length-1];nodes.forEach(n=>page.append(n));
+ if(fit(page))return;
+ nodes.forEach(n=>page.removeChild(n));
+ if(page.childNodes.length)page=makePage();
+ nodes.forEach(n=>page.append(n));
+ if(!fit(page))page.classList.add('dp-exception-scroll');
 }
 function tidyPages(){while(pages.length>1&&pages[pages.length-1].childNodes.length===0){pages.pop().remove()}}
 function pagerButtons(){const bar=document.createElement('div');bar.className='dp-turnbar';bar.innerHTML='<div class="dp-screen-count" aria-live="polite"></div><div class="action-bar dp-nextbar"><button class="btn btn-ghost" type="button" data-dp-back>← Voltar</button><button class="btn btn-gold" type="button" data-dp-next>Próxima tela →</button></div>';
@@ -130,13 +76,19 @@ function mountBlocks(host,blocks,originalAction,asLesson){
  makePage();
  for(let i=0;i<blocks.length;i++){
   const block=blocks[i],next=blocks[i+1];
-  if(next&&block.nodeType===1&&/^H[1-4]$/.test(block.tagName)&&pages[pages.length-1].childNodes.length){
-    const testPage=pages[pages.length-1];testPage.append(block,next);
-    const together=fit(testPage);testPage.removeChild(block);testPage.removeChild(next);
-    if(!together)makePage();
+  if(!next){appendNode(block);continue}
+  const heading=block.nodeType===1&&/^H[1-4]$/.test(block.tagName);
+  // Materiais de apoio e os campos de um checkpoint formam um único sentido.
+  const guidedCheckpoint=lessonMode&&block.nodeType===1&&next.nodeType===1&&
+    block.matches('.white-card')&&next.matches('.checkpoint');
+  if(heading||guidedCheckpoint){
+   const pieces=safeSections(next);
+   if(pieces){addTogether([block,pieces[0]]);pieces.slice(1).forEach(addAtomic)}
+   else addTogether([block,next]);
+   i++;continue;
   }
   appendNode(block);
-}
+ }
  tidyPages();show(indexByKey.get(currentKey)||0);
 }
 function setupFeedbackPages(){

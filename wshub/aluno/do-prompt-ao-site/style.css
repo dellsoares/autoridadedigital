@@ -246,3 +246,10 @@ html,body{height:100%;overflow:hidden}
  .footer{padding:6px 14px}
  .dp-turnbar .btn{padding:9px 11px;min-height:41px}
 }
+
+/* v2.0.6 · Telas com rolagem discreta quando a unidade pedagógica não couber inteira.
+   Nenhum parágrafo, critério ou trio de campos é separado à força. */
+.dp-screen{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-bottom:18px;min-height:0}
+.dp-screen:focus-within{scroll-behavior:auto}
+.dp-screen > *{min-width:0}
+@media(max-width:650px){.dp-screen{padding-bottom:6px}}
