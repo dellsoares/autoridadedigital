@@ -1,7 +1,5 @@
-/* WS Hub · Do prompt ao site · v2.1.1
-   Inclui: remoção de "Rever analogia", itens de 1.2 (2 de 6) um por vez,
-   lembrete de análise passo a passo + rascunho contínuo no painel circular,
-   e correção da digitação no passo 3 de 5 ("Pratique"). */
+/* WS Hub · Do prompt ao site · v2.1.2
+   Correção de sintaxe em validateCheckpoint (sem parâmetro duplicado em strict mode). */
 (()=>{'use strict';
 const D=window.DP_DADOS;if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
 const LESSONS=D.lessons,TOTAL=LESSONS.length,GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
@@ -229,15 +227,15 @@ function checkpointStep(l){
  let sels='';
  if(spec.singleBySingle&&Array.isArray(spec.select)){
   const list=spec.select;
-  let activeIdx=list.findIndex(([id,_,_,correct])=>(S.checkpoints[l.id]?.[id]||'')!==correct);
+  let activeIdx=list.findIndex(item=>(S.checkpoints[l.id]?.[item[0]]||'')!==item[3]);
   if(activeIdx<0)activeIdx=list.length-1;
-  const [id,label,options]=list[activeIdx];
-  const confirmed=list.slice(0,activeIdx).map(([k,lbl])=>`<span class="sequence-pill">✓ ${esc(lbl)}: ${esc(S.checkpoints[l.id]?.[k]||'')}</span>`).join('');
-  sels=`<p class="mini-info">Item obrigatório ${activeIdx+1} de ${list.length} — confirme um por vez para seguir.</p>${confirmed?`<div class="sequence-result">${confirmed}</div>`:''}${selectField(id,label,options)}<div class="prompt-controls"><button class="btn btn-ghost" type="button" data-action="confirm-single-item">Confirmar item ${activeIdx+1} de ${list.length}</button></div>`;
+  const item=list[activeIdx];
+  const confirmed=list.slice(0,activeIdx).map(doneItem=>`<span class="sequence-pill">✓ ${esc(doneItem[1])}: ${esc(S.checkpoints[l.id]?.[doneItem[0]]||'')}</span>`).join('');
+  sels=`<p class="mini-info">Item obrigatório ${activeIdx+1} de ${list.length} — confirme um por vez para seguir.</p>${confirmed?`<div class="sequence-result">${confirmed}</div>`:''}${selectField(item[0],item[1],item[2])}<div class="prompt-controls"><button class="btn btn-ghost" type="button" data-action="confirm-single-item">Confirmar item ${activeIdx+1} de ${list.length}</button></div>`;
  }else{
-  sels=(spec.select||[]).map(([id,label,options])=>selectField(id,label,options)).join('');
+  sels=(spec.select||[]).map(item=>selectField(item[0],item[1],item[2])).join('');
  }
- const cks=(spec.checks||[]).map(([id,label])=>checkItem(id,label)).join('');
+ const cks=(spec.checks||[]).map(item=>checkItem(item[0],item[1])).join('');
  const fallback=spec.allowFallback?`<div class="input-row"><label for="cp-unavailable">Se a plataforma estiver indisponível, registre o erro real (sem conquistar “Meu site no ar” ainda)</label><textarea id="cp-unavailable" data-cp="unavailable" class="form-control" rows="2" placeholder="Descreva a mensagem de erro e o que tentou.">${esc(S.checkpoints[l.id]?.unavailable||'')}</textarea></div>`:'';
  return `<div class="chapter-head"><span class="small-label">5 · Confira</span><strong>Conclua a ação (+100 XP)</strong></div><div class="chapter-body"><h2>Seu checkpoint</h2>${l.id==='1.4'?raioXPanel():l.id==='3.4'?lighthousePanel():''}<div class="white-card"><h3>${esc(l.checkpoint_title)}</h3>${l.checkpoint_html}</div><section class="checkpoint"><h3>Registre a evidência</h3>${f}${sels}${cks?`<div class="check-list">${cks}</div>`:''}${fallback}${msg?`<div role="alert" class="feedback warning">${esc(msg)}</div>`:''}${S.completed[l.id]?'<div class="feedback success">✓ Checkpoint concluído (+100 XP).</div>':''}</section><div class="action-bar"><button class="btn btn-ghost" data-action="previous">← Voltar</button><button class="btn btn-gold" data-action="complete-checkpoint">${S.completed[l.id]?'Continuar para a próxima aula':'Concluir aula e desbloquear'} →</button></div></div>`;
 }
@@ -350,9 +348,9 @@ function gradeDiscovery(l){
  const spec=discoverySpec[l.id];
  if(spec.type==='classify'){
   const vals=S.answers['class-'+l.id]||{};
-  let ok=spec.items.every(([_,correct],i)=>vals[i]===correct);
+  let ok=spec.items.every(item=>vals[item[2]]===item[1]);
   S.discovery[l.id]=ok;S.answers['class-attempted-'+l.id]=true;
-  const missing=spec.items.filter((_,i)=>!vals[i]).length;
+  const missing=spec.items.filter(item=>!vals[item[2]]).length;
   S.answers['class-feedback-'+l.id]=ok?'Classificações corretas (+25 XP). Você reconheceu o que pode ser usado.':missing?'Escolha uma categoria para cada cartão. Depois, confira novamente. Você pode mudar suas respostas livremente.':'Confira as orientações abaixo dos cartões destacados e tente de novo. Você pode corrigir sem perder sua aula.';
   save();renderLesson();
  }
@@ -362,10 +360,10 @@ function confirmSingleCheckpointItem(l){
  const spec=checkpointSpecs[l.id];
  if(!spec?.singleBySingle||!Array.isArray(spec.select))return;
  const cp=S.checkpoints[l.id]||(S.checkpoints[l.id]={});
- const idx=spec.select.findIndex(([id,_,_,correct])=>cp[id]!==correct);
+ const idx=spec.select.findIndex(item=>cp[item[0]]!==item[3]);
  if(idx<0){notify('Todos os itens obrigatórios já foram confirmados.');return}
- const [id,,_,correct]=spec.select[idx];
- if(cp[id]!==correct){
+ const item=spec.select[idx];
+ if(cp[item[0]]!==item[3]){
   S.answers['checkpoint-error-'+l.id]='Escolha a opção correta para este item antes de confirmar.';
   save();renderLesson();return;
  }
@@ -377,10 +375,10 @@ function confirmSingleCheckpointItem(l){
 function validateCheckpoint(l){
  const spec=checkpointSpecs[l.id],cp=S.checkpoints[l.id]||{};
  const lightFallback=l.id==='3.4'&&String(S.lighthouse?.error||'').trim().length>=15;
- const missing=(spec.fields||[]).filter(([id])=>!((l.id==='2.4'&&id==='url'&&String(cp.unavailable||'').trim().length>=15)||(l.id==='3.4'&&id==='updated'&&lightFallback))&&String(cp[id]||'').trim().length<3);
+ const missing=(spec.fields||[]).filter(field=>!((l.id==='2.4'&&field[0]==='url'&&String(cp.unavailable||'').trim().length>=15)||(l.id==='3.4'&&field[0]==='updated'&&lightFallback))&&String(cp[field[0]]||'').trim().length<3);
  if(missing.length){S.answers['checkpoint-error-'+l.id]='Preencha os campos com informações específicas antes de avançar.';return false}
- if(!lightFallback&&(spec.checks||[]).some(([id])=>!cp[id])){S.answers['checkpoint-error-'+l.id]='Confira as atividades e assinale todos os itens realizados.';return false}
- for(const [id,_,__,correct] of spec.select||[]){if(cp[id]!==correct){S.answers['checkpoint-error-'+l.id]='Uma das respostas ainda não está correta. Revise a explicação e tente novamente.';return false}}
+ if(!lightFallback&&(spec.checks||[]).some(chk=>!cp[chk[0]])){S.answers['checkpoint-error-'+l.id]='Confira as atividades e assinale todos os itens realizados.';return false}
+ for(const selItem of spec.select||[]){if(cp[selItem[0]]!==selItem[3]){S.answers['checkpoint-error-'+l.id]='Uma das respostas ainda não está correta. Revise a explicação e tente novamente.';return false}}
  if(l.id==='2.4'){const valid=/^https:\/\/\S+\.[^\s]+/i.test(cp.url||'');const err=String(cp.unavailable||'').trim().length>=15;if(!valid&&!err){S.answers['checkpoint-error-'+l.id]='Informe uma URL pública válida ou descreva o erro real para retomar depois.';return false}S.published=valid;}
  if(l.id==='3.4'&&!lightFallback&&!/^https:\/\/\S+\.[^\s]+/i.test(cp.updated||'')){S.answers['checkpoint-error-'+l.id]='Registre o endereço público atualizado começando com https://.';return false}
  if(l.id==='1.4'&&!S.raioX?.saved){S.answers['checkpoint-error-'+l.id]='Preencha os sete critérios do Raio-X e guarde sua primeira avaliação antes de concluir esta aula.';return false}
