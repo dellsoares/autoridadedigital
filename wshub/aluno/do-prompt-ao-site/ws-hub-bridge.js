@@ -40,7 +40,7 @@
    return d;
   },
   async feedback(answers,score){
-   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Preencha as cinco respostas.');
+   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Responda às quatro perguntas e escolha uma nota de 1 a 10.');
    await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});
    await refresh();if(!student.feedbackConcluido)throw Error('O WS Hub ainda não confirmou o envio do feedback.');
   },
