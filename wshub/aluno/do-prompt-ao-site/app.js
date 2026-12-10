@@ -1,12 +1,13 @@
-/* WS Hub · Do prompt ao site · v2.1.0 mobile gamificado e avatar circular sem texto.
-   Textos canônicos: dados.js.
-   Conclusões, feedback e certificados confirmados na API oficial do WS Hub. */
+/* WS Hub · Do prompt ao site · v2.1.1
+   Inclui: remoção de "Rever analogia", itens de 1.2 (2 de 6) um por vez,
+   lembrete de análise passo a passo + rascunho contínuo no painel circular,
+   e correção da digitação no passo 3 de 5 ("Pratique"). */
 (()=>{'use strict';
 const D=window.DP_DADOS;if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
 const LESSONS=D.lessons,TOTAL=LESSONS.length,GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
 const AVATAR_CIRCLE_SRC='/assets/major-h/major-h-avatar-160.webp';
 let KEY='wshub:do-prompt-ao-site:progresso:v1';
-const defaultState=()=>({completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},notes:{},checkpoints:{},majorViewed:{},majorPresented:{},failed:{},answers:{},published:false,current:0,step:0,welcomeSeen:false,finalQuiz:{},finalPassed:false,feedback:null,activeLibrary:0,raioX:{before:{},after:{},saved:false,phase:'before'},lighthouse:{before:{},after:{},draft:{},error:'',phase:'before',saved:false},reviewDismissed:false});
+const defaultState=()=>({completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},notes:{},draftText:'',checkpoints:{},majorViewed:{},majorPresented:{},failed:{},answers:{},published:false,current:0,step:0,welcomeSeen:false,finalQuiz:{},finalPassed:false,feedback:null,activeLibrary:0,raioX:{before:{},after:{},saved:false,phase:'before'},lighthouse:{before:{},after:{},draft:{},error:'',phase:'before',saved:false},reviewDismissed:false});
 let S=defaultState();
 try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&typeof old==='object')S={...S,...old}}catch(_){}
 const $=(q,root=document)=>root.querySelector(q),$$=(q,root=document)=>[...root.querySelectorAll(q)],main=$('#conteudo');
@@ -55,18 +56,19 @@ function scrollToTop(){const target=main.getBoundingClientRect().top+scrollY-75;
 
 function intro(){
  const next=LESSONS.findIndex((l,i)=>allowed(i)&&!S.completed[l.id]);
- return `<section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · ${xpPoints()} XP</span><h1>Do prompt <em>ao site</em></h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button class="btn btn-gold" data-open-lesson="${next>=0?next:0}">${completed()?'Continuar minha jornada':'Começar minha jornada'} →</button><button class="btn btn-ghost" data-route="library">Conhecer a biblioteca</button></div></div><img src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade de Do prompt ao site" fetchpriority="high"></section><h2 class="section-title">Uma construção, três etapas</h2><div class="journey">${GROUPS.map(g=>`<article class="journey-card ${countGroup(g.id)===LESSONS.filter(l=>l.group===g.id).length?'done':''}"><span class="journey-num">${g.icon} ETAPA ${String(g.id).padStart(2,'0')}</span><h3>${g.name}</h3><p>${g.sub}. ${g.id===1?'Pesquisar informações reais, escrever um bom briefing e construir uma landing page.':g.id===2?'Entender hospedagem, domínio e repositórios para colocar a página no ar.':'Dar movimento, otimizar imagens e criar um widget útil ao mesmo site.'}</p><small>${countGroup(g.id)} de ${LESSONS.filter(l=>l.group===g.id).length} aulas concluídas</small></article>`).join('')}</div><section class="mode-intro" aria-labelledby="mode-intro-title"><div class="mode-intro-head"><span class="small-label">Antes de começar</span><h2 id="mode-intro-title">Dois caminhos. O mesmo projeto.</h2><p>O curso funciona por completo sem assinaturas. Quando uma ferramenta oferecer mais recursos numa versão paga, você verá a alternativa Turbo — sem perder o caminho gratuito.</p></div><div class="modes"><article class="mode"><span class="mode-chip">Comece por aqui</span><h3>Modo gratuito</h3><p>O melhor resultado possível usando recursos grátis. Divida pedidos longos em etapas, confira as respostas e use hospedagem gratuita. <strong>É a rota principal de todas as aulas.</strong></p></article><article class="mode"><span class="mode-chip">Se já tiver acesso</span><h3>Modo Turbo · Opcional</h3><p>Para quem já utiliza uma ferramenta paga: aproveite limites maiores, recursos extras e fluxos mais integrados, quando disponíveis. <strong>Pagar não substitui pesquisa nem revisão.</strong></p></article></div><div class="mode-intro-foot"><span>Não é preciso escolher ou ativar um modo: você pode consultar os dois em cada aula.</span><button type="button" class="btn btn-ghost" data-action="open-modes-library">Entender grátis e Turbo na biblioteca</button></div></section><aside class="notice"><strong>Como funciona a jornada?</strong><p>O conteúdo surge em pequenas telas. Você experimenta, registra sua decisão, responde ao desafio e só então libera o próximo passo. Pode voltar para rever e seu progresso fica guardado neste navegador.</p></aside><section class="illustrations-intro"><div><span class="small-label">RECURSOS VISUAIS DO CURSO</span><h2>Uma analogia e um avatar em cada aula</h2><p>São 14 analogias explicadas por Wendell, com 14 poses diferentes do avatar pixel art. Os infográficos surgem conforme você aprende: o primeiro é liberado na aula 1.2.</p><button type="button" class="btn btn-ghost" data-action="open-infographics">Abrir biblioteca de infográficos</button></div><img src="assets/wendell-analogia-1-1.webp" width="150" height="172" alt="Avatar pixel art do instrutor, com a mão levantada" loading="lazy"></section>`;
+ return `<section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · ${xpPoints()} XP</span><h1>Do prompt <em>ao site</em></h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button class="btn btn-gold" data-open-lesson="${next>=0?next:0}">${completed()?'Continuar minha jornada':'Começar minha jornada'} →</button><button class="btn btn-ghost" data-route="library">Conhecer a biblioteca</button></div></div><img src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade de Do prompt ao site" fetchpriority="high"></section><aside class="notice"><strong>Quer enviar seu projeto passo a passo depois?</strong><p>Salve suas etapas e anotações no bloco circular e envie seu projeto passo a passo depois para eu analisar.</p></aside><h2 class="section-title">Uma construção, três etapas</h2><div class="journey">${GROUPS.map(g=>`<article class="journey-card ${countGroup(g.id)===LESSONS.filter(l=>l.group===g.id).length?'done':''}"><span class="journey-num">${g.icon} ETAPA ${String(g.id).padStart(2,'0')}</span><h3>${g.name}</h3><p>${g.sub}. ${g.id===1?'Pesquisar informações reais, escrever um bom briefing e construir uma landing page.':g.id===2?'Entender hospedagem, domínio e repositórios para colocar a página no ar.':'Dar movimento, otimizar imagens e criar um widget útil ao mesmo site.'}</p><small>${countGroup(g.id)} de ${LESSONS.filter(l=>l.group===g.id).length} aulas concluídas</small></article>`).join('')}</div><section class="mode-intro" aria-labelledby="mode-intro-title"><div class="mode-intro-head"><span class="small-label">Antes de começar</span><h2 id="mode-intro-title">Dois caminhos. O mesmo projeto.</h2><p>O curso funciona por completo sem assinaturas. Quando uma ferramenta oferecer mais recursos numa versão paga, você verá a alternativa Turbo — sem perder o caminho gratuito.</p></div><div class="modes"><article class="mode"><span class="mode-chip">Comece por aqui</span><h3>Modo gratuito</h3><p>O melhor resultado possível usando recursos grátis. Divida pedidos longos em etapas, confira as respostas e use hospedagem gratuita. <strong>É a rota principal de todas as aulas.</strong></p></article><article class="mode"><span class="mode-chip">Se já tiver acesso</span><h3>Modo Turbo · Opcional</h3><p>Para quem já utiliza uma ferramenta paga: aproveite limites maiores, recursos extras e fluxos mais integrados, quando disponíveis. <strong>Pagar não substitui pesquisa nem revisão.</strong></p></article></div><div class="mode-intro-foot"><span>Não é preciso escolher ou ativar um modo: você pode consultar os dois em cada aula.</span><button type="button" class="btn btn-ghost" data-action="open-modes-library">Entender grátis e Turbo na biblioteca</button></div></section><aside class="notice"><strong>Como funciona a jornada?</strong><p>O conteúdo surge em pequenas telas. Você experimenta, registra sua decisão, responde ao desafio e só então libera o próximo passo. Pode voltar para rever e seu progresso fica guardado neste navegador.</p></aside><section class="illustrations-intro"><div><span class="small-label">RECURSOS VISUAIS DO CURSO</span><h2>Uma analogia e um avatar em cada aula</h2><p>São 14 analogias explicadas por Wendell, com 14 poses diferentes do avatar pixel art. Os infográficos surgem conforme você aprende: o primeiro é liberado na aula 1.2.</p><button type="button" class="btn btn-ghost" data-action="open-infographics">Abrir biblioteca de infográficos</button></div><img src="assets/wendell-analogia-1-1.webp" width="150" height="172" alt="Avatar pixel art do instrutor, com a mão levantada" loading="lazy"></section>`;
 }
 
 function lessonHeader(l){
  const n=Math.max(0,Math.min(4,S.step)),names=['Entenda','Descubra','Pratique','Use o prompt','Confira'];
  const art=INFOGRAFICOS.find(g=>g.lesson===l.id);
- const mentor=n>0?`<div class="lesson-mentor" aria-label="Material ilustrado desta aula"><img src="assets/wendell-analogia-${l.id.replace('.','-')}.webp" width="70" height="78" alt="Avatar pixel art do instrutor desta aula" decoding="async"><div><span>Wendell explica · Aula ${esc(l.id)}</span><button type="button" data-action="see-analogy">Rever analogia da aula</button>${art?`<button type="button" data-infografico="${esc(l.id)}">Ver infográfico na biblioteca</button>`:''}</div></div>`:'';
+ const mentor=n>0?`<div class="lesson-mentor" aria-label="Material ilustrado desta aula"><img src="assets/wendell-analogia-${l.id.replace('.','-')}.webp" width="70" height="78" alt="Avatar pixel art do instrutor desta aula" decoding="async"><div><span>Wendell explica · Aula ${esc(l.id)}</span>${art?`<button type="button" data-infografico="${esc(l.id)}">Ver infográfico na biblioteca</button>`:''}</div></div>`:'';
  return `<section class="lesson-intro"><div><span class="kicker">${GROUPS[l.group-1].icon} ETAPA ${String(l.group).padStart(2,'0')} · ${GROUPS[l.group-1].name} · ${esc(l.id)}</span><h1>${esc(l.title)}</h1><p>Uma ideia de cada vez, sem pular a prática.</p></div><span class="lesson-step-count">${n+1} de 5 · ${names[n]}</span></section><div class="step-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n+1}" aria-label="Progresso na aula">${names.map((_,i)=>`<span class="step-tick ${i<n?'done':i===n?'active':''}" title="${names[i]}"></span>`).join('')}</div>${mentor}`;
 }
 
-function actionBar(l,{allow=false,text='Continuar',action='next-step'}={}){
- return `<div class="action-bar"><button class="btn btn-ghost" data-action="previous">← ${S.step===0?'Mapa do curso':'Voltar'}</button><button class="btn btn-gold" data-action="${action}" ${allow?'':'disabled'}>${text} →</button><p>${S.step<4?'Conclua a ação desta tela para avançar.':'Uma ação concreta libera a próxima aula.'}</p></div>`;
+function actionBar(l,{allow=false,text='Continuar',action='next-step',hint=''}={}){
+ const defaultHint=S.step<4?'Conclua a ação desta tela para avançar.':'Uma ação concreta libera a próxima aula.';
+ return `<div class="action-bar"><button class="btn btn-ghost" data-action="previous">← ${S.step===0?'Mapa do curso':'Voltar'}</button><button class="btn btn-gold" data-action="${action}" ${allow?'':'disabled'}>${text} →</button><p data-action-hint>${esc(hint||defaultHint)}</p></div>`;
 }
 
 function sectionMarkup(l,onlyExplain=false){
@@ -85,7 +87,10 @@ function stageVisual(l){
  return `<aside class="music-illustration analogia-wendell" aria-label="Uma analogia para guardar, por Wendell Soares"><div class="analogia-copy"><span class="small-label">Uma analogia para guardar</span><p class="analogia-intro">${esc(a.intro)}</p><ul class="analogia-pontos">${a.points.map(([t,p])=>`<li><strong>${esc(t)}:</strong> ${esc(p)}</li>`).join('')}</ul>${graphic?`<button type="button" class="analogia-graphic-preview" data-infografico="${esc(l.id)}" aria-label="Abrir ${esc(graphic.title)} na biblioteca"><img src="assets/${esc(graphic.file)}" width="120" height="68" loading="lazy" alt="Prévia do infográfico ${esc(graphic.title)}"><span><b>Infográfico desta aula</b><small>Ver na biblioteca →</small></span></button>`:''}<span class="analogia-signature">Wendell Soares explica</span></div><figure class="analogia-figure"><img src="${asset}" alt="Avatar pixel art do instrutor Wendell Soares" width="300" height="300" loading="lazy" decoding="async"></figure></aside>`;
 }
 
-function openingStep(l){return `<div class="chapter-head"><span class="small-label">1 · Entenda</span><strong>O que você vai aprender</strong></div><div class="chapter-body"><h2>${esc(l.title)}</h2><div class="study-quote">${l.opening_html||''}</div>${stageVisual(l)}<div class="section-stack">${sectionMarkup(l,true)||`<section class="white-card"><h3>O ponto principal</h3>${l.opening_html}</section>`}</div>${actionBar(l,{allow:true,text:'Entendi, quero experimentar'})}</div>`}
+function openingStep(l){
+ const reminder=l.id==='1.1'?'<aside class="notice"><strong>Quer enviar seu projeto passo a passo depois?</strong><p>Salve suas etapas e anotações no bloco circular e envie seu projeto passo a passo depois para eu analisar.</p></aside>':'';
+ return `<div class="chapter-head"><span class="small-label">1 · Entenda</span><strong>O que você vai aprender</strong></div><div class="chapter-body"><h2>${esc(l.title)}</h2>${reminder}<div class="study-quote">${l.opening_html||''}</div>${stageVisual(l)}<div class="section-stack">${sectionMarkup(l,true)||`<section class="white-card"><h3>O ponto principal</h3>${l.opening_html}</section>`}</div>${actionBar(l,{allow:true,text:'Entendi, quero experimentar'})}</div>`;
+}
 
 const discoverySpec={
 '1.1':{type:'classify',question:'Separe informação confirmada, ideia a pesquisar e afirmação sem prova.',items:[['Atendimento de segunda a sábado, confirmado pelo proprietário','Fato confirmado'],['Somos o melhor salão do bairro','Não utilizar'],['Talvez ofereça agendamento','Ideia a pesquisar']],options:['Fato confirmado','Ideia a pesquisar','Não utilizar']},
@@ -126,10 +131,13 @@ function discoveryStep(l){
 
 function practiceStep(l){
  const toolLink=l.id==='3.2'?'<aside class="notice"><strong>Ferramenta recomendada: WS Tools</strong><p>Para converter e comprimir imagens gratuitamente, acesse <a href="https://wstools.site/" target="_blank" rel="noopener noreferrer">wstools.site</a>.</p></aside>':'';
- const practical=S.practical[l.id]||'';
+ const practical=String(S.practical[l.id]||'');
+ const chars=practical.trim().length;
+ const ok=chars>=12;
  let parts=sectionMarkup(l,false);
  if(!parts)parts=`<section class="white-card"><h3>Aplique ao seu projeto</h3>${l.opening_html}</section>`;
- return `<div class="chapter-head"><span class="small-label">3 · Pratique</span><strong>Sua decisão faz diferença</strong></div><div class="chapter-body"><h2>Agora é com você</h2>${l.id==='1.4'?'<div class="guided-intro"><strong>Antes de salvar, escolha sua IA e prepare o pedido.</strong><p>O resultado esperado é uma página que funciona no seu computador. Publicar é uma etapa posterior.</p></div>':''}${parts}${toolLink}<section class="checkpoint"><h3>Registre sua prática</h3><p>Escreva uma observação específica sobre o que você pesquisou, testou ou decidiu. Esse registro ajuda a construir um projeto que não seja genérico.</p><div class="input-row"><label for="practical-note">Minha anotação nesta aula</label><textarea id="practical-note" class="form-control" rows="4" placeholder="O que fiz, comparei ou decidi?">${esc(practical)}</textarea></div><p class="mini-info">Mínimo de 12 caracteres. O registro fica neste navegador.</p></section>${actionBar(l,{allow:practical.trim().length>=12,text:'Ir para o prompt'})}</div>`;
+ const hint=ok?'Pronto para avançar ao prompt.':`Digite ao menos 12 caracteres (${chars}/12) para liberar o botão.`;
+ return `<div class="chapter-head"><span class="small-label">3 · Pratique</span><strong>Sua decisão faz diferença</strong></div><div class="chapter-body"><h2>Agora é com você</h2>${l.id==='1.4'?'<div class="guided-intro"><strong>Antes de salvar, escolha sua IA e prepare o pedido.</strong><p>O resultado esperado é uma página que funciona no seu computador. Publicar é uma etapa posterior.</p></div>':''}${parts}${toolLink}<section class="checkpoint"><h3>Registre sua prática</h3><p>Escreva uma observação específica sobre o que você pesquisou, testou ou decidiu. Esse registro ajuda a construir um projeto que não seja genérico.</p><div class="input-row"><label for="practical-note">Minha anotação nesta aula</label><textarea id="practical-note" class="form-control" rows="4" placeholder="O que fiz, comparei ou decidi?">${esc(practical)}</textarea></div><p class="mini-info" id="practical-counter">${chars}/12 caracteres mínimos · Salvo automaticamente neste navegador.</p></section>${actionBar(l,{allow:ok,text:'Ir para o prompt',hint})}</div>`;
 }
 
 function promptStep(l){
@@ -143,7 +151,7 @@ function selectField(id,label,options){const val=S.checkpoints[currentLesson().i
 
 const checkpointSpecs={
 '1.1':{fields:[['project','Projeto'],['audience','Público'],['action','Ação principal']],checks:[['permission','Tenho informações próprias ou autorização para usar materiais de terceiros.']]},
-'1.2':{select:[['html','O que organiza a estrutura?',[['HTML','HTML'],['CSS','CSS'],['JavaScript','JavaScript']],'HTML'],['css','O que define aparência?',[['CSS','CSS'],['HTML','HTML'],['JavaScript','JavaScript']],'CSS'],['js','O que responde às interações?',[['JavaScript','JavaScript'],['HTML','HTML'],['CSS','CSS']],'JavaScript']]},
+'1.2':{singleBySingle:true,select:[['html','O que organiza a estrutura?',[['HTML','HTML'],['CSS','CSS'],['JavaScript','JavaScript']],'HTML'],['css','O que define aparência?',[['CSS','CSS'],['HTML','HTML'],['JavaScript','JavaScript']],'CSS'],['js','O que responde às interações?',[['JavaScript','JavaScript'],['HTML','HTML'],['CSS','CSS']],'JavaScript']]},
 '1.3':{fields:[['direction','Direção visual escolhida'],['different','O que será diferente de um site genérico?'],['avoid','O que você vai evitar?']]},
 '1.4':{checks:[['open','Abri o index.html no navegador'],['button','Testei o botão principal'],['faq','Abri e fechei o FAQ'],['facts','Conferi as informações publicadas'],['mobile','Li o conteúdo no celular']]},
 '1.5':{fields:[['dec1','Primeira decisão própria'],['dec2','Segunda decisão própria'],['dec3','Terceira decisão própria']],checks:[['functional','Tenho um index.html funcional']]},
@@ -218,7 +226,17 @@ function lighthousePanel(){
 function checkpointStep(l){
  const spec=checkpointSpecs[l.id],msg=S.answers['checkpoint-error-'+l.id]||'';
  const f=(spec.fields||[]).map(([id,t])=>inputField(id,t)).join('');
- const sels=(spec.select||[]).map(([id,label,options])=>selectField(id,label,options)).join('');
+ let sels='';
+ if(spec.singleBySingle&&Array.isArray(spec.select)){
+  const list=spec.select;
+  let activeIdx=list.findIndex(([id,_,_,correct])=>(S.checkpoints[l.id]?.[id]||'')!==correct);
+  if(activeIdx<0)activeIdx=list.length-1;
+  const [id,label,options]=list[activeIdx];
+  const confirmed=list.slice(0,activeIdx).map(([k,lbl])=>`<span class="sequence-pill">✓ ${esc(lbl)}: ${esc(S.checkpoints[l.id]?.[k]||'')}</span>`).join('');
+  sels=`<p class="mini-info">Item obrigatório ${activeIdx+1} de ${list.length} — confirme um por vez para seguir.</p>${confirmed?`<div class="sequence-result">${confirmed}</div>`:''}${selectField(id,label,options)}<div class="prompt-controls"><button class="btn btn-ghost" type="button" data-action="confirm-single-item">Confirmar item ${activeIdx+1} de ${list.length}</button></div>`;
+ }else{
+  sels=(spec.select||[]).map(([id,label,options])=>selectField(id,label,options)).join('');
+ }
  const cks=(spec.checks||[]).map(([id,label])=>checkItem(id,label)).join('');
  const fallback=spec.allowFallback?`<div class="input-row"><label for="cp-unavailable">Se a plataforma estiver indisponível, registre o erro real (sem conquistar “Meu site no ar” ainda)</label><textarea id="cp-unavailable" data-cp="unavailable" class="form-control" rows="2" placeholder="Descreva a mensagem de erro e o que tentou.">${esc(S.checkpoints[l.id]?.unavailable||'')}</textarea></div>`:'';
  return `<div class="chapter-head"><span class="small-label">5 · Confira</span><strong>Conclua a ação (+100 XP)</strong></div><div class="chapter-body"><h2>Seu checkpoint</h2>${l.id==='1.4'?raioXPanel():l.id==='3.4'?lighthousePanel():''}<div class="white-card"><h3>${esc(l.checkpoint_title)}</h3>${l.checkpoint_html}</div><section class="checkpoint"><h3>Registre a evidência</h3>${f}${sels}${cks?`<div class="check-list">${cks}</div>`:''}${fallback}${msg?`<div role="alert" class="feedback warning">${esc(msg)}</div>`:''}${S.completed[l.id]?'<div class="feedback success">✓ Checkpoint concluído (+100 XP).</div>':''}</section><div class="action-bar"><button class="btn btn-ghost" data-action="previous">← Voltar</button><button class="btn btn-gold" data-action="complete-checkpoint">${S.completed[l.id]?'Continuar para a próxima aula':'Concluir aula e desbloquear'} →</button></div></div>`;
@@ -239,6 +257,18 @@ function retireMajor(markViewed=false){
  const aside=$('#ws-major-aluno');if(aside)aside.hidden=true;
 }
 
+function ensureDraftBox(){
+ const content=$('#ws-major-aluno .wma-content');
+ if(!content||content.querySelector('.major-draft-box'))return;
+ const box=document.createElement('section');
+ box.className='major-draft-box';
+ box.setAttribute('aria-label','Bloco contínuo de rascunho');
+ box.innerHTML=`<div class="major-draft-head"><label for="major-draft-area">Rascunho contínuo (salvo automaticamente)</label><button type="button" data-draft-append>+ Etapa</button></div><textarea id="major-draft-area" class="major-draft-area" rows="5" placeholder="Escreva ou cole aqui suas respostas, prompts e etapas para enviar depois para análise..."></textarea><div class="major-draft-foot"><button type="button" data-draft-copy>Copiar rascunho</button><button type="button" data-draft-clear>Limpar</button></div>`;
+ content.appendChild(box);
+ const ta=box.querySelector('#major-draft-area');
+ if(ta)ta.value=String(S.draftText||'');
+}
+
 function majorContent(key,mode){
  if(key==='__modes')return {label:'Antes de começar',title:'Modo gratuito e modo Turbo',text:MODES_TIP};
  const l=LESSONS.find(x=>x.id===key);if(!l)return {label:'Dica desta etapa',title:'Sua formação',text:''};
@@ -257,10 +287,13 @@ function majorContent(key,mode){
 
 function updateMajorContent(){
  if(!majorActiveKey)return;
+ ensureDraftBox();
  const content=majorContent(majorSelectedKey||majorActiveKey,majorMode);
  $('#major-label').textContent=content.label;
  $('#major-title').textContent=content.title;
  $('#major-message').textContent=content.text;
+ const ta=$('#major-draft-area');
+ if(ta&&document.activeElement!==ta)ta.value=String(S.draftText||'');
  $$('#ws-major-aluno [data-major-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.majorMode===majorMode)));
  $('#major-mode-actions').hidden=majorActiveKey==='__modes';
  const actions=$('#major-history-actions'),history=$('#major-history-list');
@@ -323,6 +356,22 @@ function gradeDiscovery(l){
   S.answers['class-feedback-'+l.id]=ok?'Classificações corretas (+25 XP). Você reconheceu o que pode ser usado.':missing?'Escolha uma categoria para cada cartão. Depois, confira novamente. Você pode mudar suas respostas livremente.':'Confira as orientações abaixo dos cartões destacados e tente de novo. Você pode corrigir sem perder sua aula.';
   save();renderLesson();
  }
+}
+
+function confirmSingleCheckpointItem(l){
+ const spec=checkpointSpecs[l.id];
+ if(!spec?.singleBySingle||!Array.isArray(spec.select))return;
+ const cp=S.checkpoints[l.id]||(S.checkpoints[l.id]={});
+ const idx=spec.select.findIndex(([id,_,_,correct])=>cp[id]!==correct);
+ if(idx<0){notify('Todos os itens obrigatórios já foram confirmados.');return}
+ const [id,,_,correct]=spec.select[idx];
+ if(cp[id]!==correct){
+  S.answers['checkpoint-error-'+l.id]='Escolha a opção correta para este item antes de confirmar.';
+  save();renderLesson();return;
+ }
+ delete S.answers['checkpoint-error-'+l.id];
+ save();renderLesson();
+ notify(`Item ${idx+1} de ${spec.select.length} confirmado.`);
 }
 
 function validateCheckpoint(l){
@@ -437,6 +486,20 @@ function welcome(){const modal=$('#ws-ia-boas-vindas');if(S.welcomeSeen||!modal)
 
 function onClick(ev){
  const el=ev.target.closest('button');if(!el)return;
+ if(el.hasAttribute('data-draft-append')){
+  const l=route==='lesson'?currentLesson():null;
+  const snippet=l?`\n[${l.full_title} · ${String(S.practical[l.id]||'').trim()||String(S.draftText||'').trim()}]`:'\n[Anotação da jornada]';
+  S.draftText=String(S.draftText||'').trim()?String(S.draftText||'')+snippet:snippet.trim();
+  const ta=$('#major-draft-area');if(ta)ta.value=S.draftText;
+  save();notify('Registro adicionado ao rascunho.');return;
+ }
+ if(el.hasAttribute('data-draft-copy')){
+  copyText(String(S.draftText||'')).then(ok=>notify(ok?'Rascunho copiado.':'Não foi possível copiar o rascunho.'));return;
+ }
+ if(el.hasAttribute('data-draft-clear')){
+  S.draftText='';const ta=$('#major-draft-area');if(ta)ta.value='';
+  save();notify('Rascunho limpo.');return;
+ }
  if(el.id==='welcome-start'){S.welcomeSeen=true;save();$('#ws-ia-boas-vindas').close();return}
  if(el.id==='menu-button'){const open=$('#rail').classList.toggle('open');$('#mobile-shade').hidden=!open;el.setAttribute('aria-expanded',String(open));return}
  if(el.id==='library-top'){save();navigate('library');return}
@@ -470,9 +533,9 @@ function onClick(ev){
  if(el.dataset.seq!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.seq),key='seq-'+l.id;const seq=S.answers[key]||[];if(a===seq.length){seq.push(a);S.answers[key]=seq;if(seq.length===spec.items.length){S.discovery[l.id]=true;S.answers['seq-feedback-'+l.id]='Sequência correta (+25 XP). Você passou pelas etapas de publicação.'}}else S.answers['seq-feedback-'+l.id]='Essa ação está fora da ordem. Confira o passo anterior.';save();renderLesson();return}
  const act=el.dataset.action;if(!act)return;
  if(act==='open-infographics'){S.activeLibrary=6;save();navigate('library');return}
- if(act==='see-analogy'){S.step=0;save();renderLesson();scrollToTop();return}
  const l=currentLesson();
  switch(act){
+  case 'confirm-single-item':confirmSingleCheckpointItem(l);break;
   case 'previous':previousStep();break;
   case 'skip-review':document.getElementById('certificado-oficial')?.scrollIntoView({behavior:'smooth',block:'start'});break;
   case 'save-raio':if(avgRating(S.raioX.before,7)!==null){S.raioX.saved=true;save();renderLesson();notify('Sua primeira avaliação foi registrada.')}else notify('Avalie todos os critérios primeiro.');break;
@@ -493,10 +556,24 @@ function onClick(ev){
 }
 
 function onInput(ev){
+ if(ev.target.id==='major-draft-area'){S.draftText=ev.target.value;save();return}
  const l=currentLesson();if(!l)return;
  if(ev.target.dataset.lightScore!==undefined&&l.id==='3.4'){S.lighthouse??={before:{},after:{},error:'',phase:'before',saved:false};const phase=S.lighthouse.phase==='after'?'after':'before';S.lighthouse[phase]??={};S.lighthouse[phase][ev.target.dataset.lightScore]=ev.target.value;save();return}
  if(ev.target.dataset.lightError!==undefined&&l.id==='3.4'){S.lighthouse.error=ev.target.value;save();return}
- if(ev.target.id==='practical-note'){S.practical[l.id]=ev.target.value;save();const b=$('[data-action="next-step"]');if(b)b.disabled=ev.target.value.trim().length<12}
+ if(ev.target.id==='practical-note'){
+  const val=ev.target.value;
+  S.practical[l.id]=val;
+  if(!String(S.draftText||'').trim()||String(S.draftText||'').includes(`[${l.full_title}`)){
+   S.draftText=val;
+  }
+  save();
+  const chars=val.trim().length;
+  const ok=chars>=12;
+  const b=$('[data-action="next-step"]');if(b)b.disabled=!ok;
+  const counter=$('#practical-counter');if(counter)counter.textContent=`${chars}/12 caracteres mínimos · Salvo automaticamente neste navegador.`;
+  const hint=$('[data-action-hint]');if(hint)hint.textContent=ok?'Pronto para avançar ao prompt.':`Digite ao menos 12 caracteres (${chars}/12) para liberar o botão.`;
+  return;
+ }
  if(ev.target.dataset.cp){S.checkpoints[l.id]??={};S.checkpoints[l.id][ev.target.dataset.cp]=ev.target.type==='checkbox'?ev.target.checked:ev.target.value;save()}
 }
 
@@ -538,7 +615,7 @@ window.WSDP.ready.then(({student})=>{
  const remoteCount=Array.isArray(student.aulasConcluidas)?student.aulasConcluidas.length:0;
  const localCount=Object.values(restored.completed||{}).filter(Boolean).length;
  const restartDetected=localCount>remoteCount;
- S=restartDetected?{...defaultState(),notes:restored.notes||{}}:{...defaultState(),...restored};
+ S=restartDetected?{...defaultState(),notes:restored.notes||{},draftText:restored.draftText||''}:{...defaultState(),...restored};
  S.majorViewed=(S.majorViewed&&typeof S.majorViewed==='object'&&!Array.isArray(S.majorViewed))?S.majorViewed:{};
  S.majorPresented=(S.majorPresented&&typeof S.majorPresented==='object'&&!Array.isArray(S.majorPresented))?S.majorPresented:{};
  S.completed={};

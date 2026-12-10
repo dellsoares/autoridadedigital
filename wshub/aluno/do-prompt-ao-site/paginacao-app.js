@@ -1,6 +1,6 @@
-/* WS Hub · Paginação em telas curtas · v2.8.0
-   Divide o conteúdo em telas enxutas por unidade de sentido, sem cortar atividades,
-   formulários ou blocos interativos, com foco em leitura rápida e passagem fluida. */
+/* WS Hub · Paginação em telas curtas · v2.8.1
+   Preserva foco em campos de entrada, evita re-renderização destrutiva durante a
+   digitação e organiza blocos curtos para leitura fluida no mobile. */
 (()=>{'use strict';
 const main=document.getElementById('conteudo');if(!main)return;
 const indexByKey=new Map();
@@ -190,7 +190,10 @@ function build(){
 }
 
 function apply(){
- if(rebuilding)return;rebuilding=true;observer?.disconnect();
+ if(rebuilding)return;
+ const active=document.activeElement;
+ if(active&&main.contains(active)&&(active.tagName==='TEXTAREA'||active.tagName==='INPUT'))return;
+ rebuilding=true;observer?.disconnect();
  try{rawMarkup=main.innerHTML;build()}
  catch(err){console.error('Paginação de telas:',err);main.innerHTML=rawMarkup}
  finally{observer?.observe(main,{childList:true});rebuilding=false}
@@ -204,6 +207,8 @@ window.addEventListener('resize',()=>{
  if(Math.abs(innerWidth-lastWidth)<3&&Math.abs(innerHeight-lastHeight)<3)return;
  lastWidth=innerWidth;lastHeight=innerHeight;
  if(!stage||!rawMarkup)return;
+ const active=document.activeElement;
+ if(active&&main.contains(active)&&(active.tagName==='TEXTAREA'||active.tagName==='INPUT'))return;
  observer.disconnect();main.innerHTML=rawMarkup;apply();
 },{passive:true});
 
