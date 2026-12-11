@@ -1,7 +1,4 @@
-/* WS Hub · Do prompt ao site · v2.1.2
-   Mantém a estrutura original do curso, sem blocos inventados nem XP,
-   remove "Rever analogia", mostra os 3 itens de 1.2 um por vez,
-   corrige a digitação no passo 3 de 5 ("Pratique") e adiciona rascunho contínuo no círculo. */
+/* WS Hub · Do prompt ao site · revisão direta das suas solicitações */
 (()=>{'use strict';
 const D=window.DP_DADOS;if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
 const LESSONS=D.lessons,TOTAL=LESSONS.length,GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
@@ -55,14 +52,12 @@ function scrollToTop(){const target=main.getBoundingClientRect().top+scrollY-75;
 
 function intro(){
  const next=LESSONS.findIndex((l,i)=>allowed(i)&&!S.completed[l.id]);
- return `<section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · 100% online</span><h1>Do prompt <em>ao site</em></h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button class="btn btn-gold" data-open-lesson="${next>=0?next:0}">${completed()?'Continuar minha jornada':'Começar minha jornada'} →</button><button class="btn btn-ghost" data-route="library">Conhecer a biblioteca</button></div></div><img src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade de Do prompt ao site" fetchpriority="high"></section><aside class="notice"><strong>Quer enviar seu projeto passo a passo depois?</strong><p>Salve suas etapas e anotações no bloco circular e envie seu projeto passo a passo depois para eu analisar.</p></aside><h2 class="section-title">Uma construção, três etapas</h2><div class="journey">${GROUPS.map(g=>`<article class="journey-card ${countGroup(g.id)===LESSONS.filter(l=>l.group===g.id).length?'done':''}"><span class="journey-num">ETAPA ${String(g.id).padStart(2,'0')}</span><h3>${g.name}</h3><p>${g.sub}. ${g.id===1?'Pesquisar informações reais, escrever um bom briefing e construir uma landing page.':g.id===2?'Entender hospedagem, domínio e repositórios para colocar a página no ar.':'Dar movimento, otimizar imagens e criar um widget útil ao mesmo site.'}</p><small>${countGroup(g.id)} de ${LESSONS.filter(l=>l.group===g.id).length} aulas concluídas</small></article>`).join('')}</div><section class="mode-intro" aria-labelledby="mode-intro-title"><div class="mode-intro-head"><span class="small-label">Antes de começar</span><h2 id="mode-intro-title">Dois caminhos. O mesmo projeto.</h2><p>O curso funciona por completo sem assinaturas. Quando uma ferramenta oferecer mais recursos numa versão paga, você verá a alternativa Turbo — sem perder o caminho gratuito.</p></div><div class="modes"><article class="mode"><span class="mode-chip">Comece por aqui</span><h3>Modo gratuito</h3><p>O melhor resultado possível usando recursos grátis. Divida pedidos longos em etapas, confira as respostas e use hospedagem gratuita. <strong>É a rota principal de todas as aulas.</strong></p></article><article class="mode"><span class="mode-chip">Se já tiver acesso</span><h3>Modo Turbo · Opcional</h3><p>Para quem já utiliza uma ferramenta paga: aproveite limites maiores, recursos extras e fluxos mais integrados, quando disponíveis. <strong>Pagar não substitui pesquisa nem revisão.</strong></p></article></div><div class="mode-intro-foot"><span>Não é preciso escolher ou ativar um modo: você pode consultar os dois em cada aula.</span><button type="button" class="btn btn-ghost" data-action="open-modes-library">Entender grátis e Turbo na biblioteca</button></div></section><aside class="notice"><strong>Como funciona a jornada?</strong><p>O conteúdo surge em pequenas telas. Você experimenta, registra sua decisão, responde ao desafio e só então libera o próximo passo. Pode voltar para rever e seu progresso fica guardado neste navegador.</p></aside><section class="illustrations-intro"><div><span class="small-label">RECURSOS VISUAIS DO CURSO</span><h2>Uma analogia e um avatar em cada aula</h2><p>São 14 analogias explicadas por Wendell, com 14 poses diferentes do avatar pixel art. Os infográficos surgem conforme você aprende: o primeiro é liberado na aula 1.2.</p><button type="button" class="btn btn-ghost" data-action="open-infographics">Abrir biblioteca de infográficos</button></div><img src="assets/wendell-analogia-1-1.webp" width="150" height="172" alt="Avatar pixel art do instrutor, com a mão levantada" loading="lazy"></section>`;
+ return `<section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · 100% online</span><h1>Do prompt <em>ao site</em></h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button class="btn btn-gold" data-open-lesson="${next>=0?next:0}">${completed()?'Continuar minha jornada':'Começar minha jornada'} →</button><button class="btn btn-ghost" data-route="library">Conhecer a biblioteca</button></div></div><img src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade de Do prompt ao site" fetchpriority="high"></section><aside class="notice"><strong>Quer enviar seu projeto passo a passo depois?</strong><p>Salve suas etapas e anotações no bloco circular e envie seu projeto passo a passo depois para eu analisar.</p></aside><h2 class="section-title">Uma construção, três etapas</h2><div class="journey">${GROUPS.map(g=>`<article class="journey-card ${countGroup(g.id)===LESSONS.filter(l=>l.group===g.id).length?'done':''}"><span class="journey-num">ETAPA ${String(g.id).padStart(2,'0')}</span><h3>${g.name}</h3><p>${g.sub}. ${g.id===1?'Pesquisar informações reais, escrever um bom briefing e construir uma landing page.':g.id===2?'Entender hospedagem, domínio e repositórios para colocar a página no ar.':'Dar movimento, otimizar imagens e criar um widget útil ao mesmo site.'}</p><small>${countGroup(g.id)} de ${LESSONS.filter(l=>l.group===g.id).length} aulas concluídas</small></article>`).join('')}</div><section class="mode-intro" aria-labelledby="mode-intro-title"><div class="mode-intro-head"><span class="small-label">Antes de começar</span><h2 id="mode-intro-title">Dois caminhos. O mesmo projeto.</h2><p>O curso funciona por completo sem assinaturas. Quando uma ferramenta oferecer mais recursos numa versão paga, você verá a alternativa Turbo — sem perder o caminho gratuito.</p></div><div class="modes"><article class="mode"><span class="mode-chip">Comece por aqui</span><h3>Modo gratuito</h3><p>O melhor resultado possível usando recursos grátis. Divida pedidos longos em etapas, confira as respostas e use hospedagem gratuita. <strong>É a rota principal de todas as aulas.</strong></p></article><article class="mode"><span class="mode-chip">Se já tiver acesso</span><h3>Modo Turbo · Opcional</h3><p>Para quem já utiliza uma ferramenta paga: aproveite limites maiores, recursos extras e fluxos mais integrados, quando disponíveis. <strong>Pagar não substitui pesquisa nem revisão.</strong></p></article></div><div class="mode-intro-foot"><span>Não é preciso escolher ou ativar um modo: você pode consultar os dois em cada aula.</span><button type="button" class="btn btn-ghost" data-action="open-modes-library">Entender grátis e Turbo na biblioteca</button></div></section><aside class="notice"><strong>Como funciona a jornada?</strong><p>O conteúdo surge em pequenas telas. Você experimenta, registra sua decisão, responde ao desafio e só então libera o próximo passo. Pode voltar para rever e seu progresso fica guardado neste navegador.</p></aside><section class="illustrations-intro"><div><span class="small-label">RECURSOS VISUAIS DO CURSO</span><h2>Uma analogia e um avatar em cada aula</h2><p>São 14 analogias com 14 poses diferentes do avatar pixel art. Os infográficos surgem conforme você aprende: o primeiro é liberado na aula 1.2.</p><button type="button" class="btn btn-ghost" data-action="open-infographics">Abrir biblioteca de infográficos</button></div><img src="assets/wendell-analogia-1-1.webp" width="150" height="172" alt="Avatar pixel art em círculo, com a mão levantada" loading="lazy"></section>`;
 }
 
 function lessonHeader(l){
  const n=Math.max(0,Math.min(4,S.step)),names=['Entenda','Descubra','Pratique','Use o prompt','Confira'];
- const art=INFOGRAFICOS.find(g=>g.lesson===l.id);
- const mentor=n>0&&art?`<div class="lesson-mentor" aria-label="Material ilustrado desta aula"><img src="assets/wendell-analogia-${l.id.replace('.','-')}.webp" width="70" height="78" alt="Avatar pixel art do instrutor desta aula" decoding="async"><div><button type="button" data-infografico="${esc(l.id)}">Ver infográfico na biblioteca</button></div></div>`:'';
- return `<section class="lesson-intro"><div><span class="kicker">ETAPA ${String(l.group).padStart(2,'0')} · ${GROUPS[l.group-1].name} · ${esc(l.id)}</span><h1>${esc(l.title)}</h1><p>Uma ideia de cada vez, sem pular a prática.</p></div><span class="lesson-step-count">${n+1} de 5</span></section><div class="step-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n+1}" aria-label="Progresso na aula">${names.map((_,i)=>`<span class="step-tick ${i<n?'done':i===n?'active':''}" title="${names[i]}"></span>`).join('')}</div>${mentor}`;
+ return `<section class="lesson-intro"><div><span class="kicker">ETAPA ${String(l.group).padStart(2,'0')} · ${GROUPS[l.group-1].name} · ${esc(l.id)}</span><h1>${esc(l.title)}</h1><p>Uma ideia de cada vez, sem pular a prática.</p></div><span class="lesson-step-count">${n+1} de 5</span></section><div class="step-track" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${n+1}" aria-label="Progresso na aula">${names.map((_,i)=>`<span class="step-tick ${i<n?'done':i===n?'active':''}" title="${names[i]}"></span>`).join('')}</div>`;
 }
 
 function actionBar(l,{allow=false,text='Continuar',action='next-step',hint=''}={}){
@@ -83,7 +78,7 @@ function stageVisual(l){
  const a=ANALOGIAS[l.id];if(!a)return '';
  const asset=`assets/wendell-analogia-${l.id.replace('.','-')}.webp`;
  const graphic=INFOGRAFICOS.find(g=>g.lesson===l.id);
- return `<aside class="music-illustration analogia-wendell" aria-label="Uma analogia para guardar, por Wendell Soares"><div class="analogia-copy"><span class="small-label">Uma analogia para guardar</span><p class="analogia-intro">${esc(a.intro)}</p><ul class="analogia-pontos">${a.points.map(([t,p])=>`<li><strong>${esc(t)}:</strong> ${esc(p)}</li>`).join('')}</ul>${graphic?`<button type="button" class="analogia-graphic-preview" data-infografico="${esc(l.id)}" aria-label="Abrir ${esc(graphic.title)} na biblioteca"><img src="assets/${esc(graphic.file)}" width="120" height="68" loading="lazy" alt="Prévia do infográfico ${esc(graphic.title)}"><span><b>Infográfico desta aula</b><small>Ver na biblioteca →</small></span></button>`:''}<span class="analogia-signature">Wendell Soares explica</span></div><figure class="analogia-figure"><img src="${asset}" alt="Avatar pixel art do instrutor Wendell Soares" width="300" height="300" loading="lazy" decoding="async"></figure></aside>`;
+ return `<aside class="music-illustration analogia-wendell" aria-label="Ilustração da aula"><div class="analogia-copy"><p class="analogia-intro">${esc(a.intro)}</p><ul class="analogia-pontos">${a.points.map(([t,p])=>`<li><strong>${esc(t)}:</strong> ${esc(p)}</li>`).join('')}</ul>${graphic?`<button type="button" class="analogia-graphic-preview" data-infografico="${esc(l.id)}" aria-label="Abrir ${esc(graphic.title)} na biblioteca"><img src="assets/${esc(graphic.file)}" width="120" height="68" loading="lazy" alt="Prévia do infográfico ${esc(graphic.title)}"><span><b>Infográfico desta aula</b><small>Ver na biblioteca →</small></span></button>`:''}</div><figure class="analogia-figure"><img src="${asset}" alt="Ilustração da aula" width="300" height="300" loading="lazy" decoding="async"></figure></aside>`;
 }
 
 function openingStep(l){
@@ -526,4 +521,104 @@ function onClick(ev){
  if(el.dataset.infografico!==undefined){S.focusGraphic=el.dataset.infografico;S.activeLibrary=6;save();navigate('library');scrollToTop();return}
  if(el.dataset.library!==undefined){S.activeLibrary=Number(el.dataset.library);save();renderLibrary();scrollToTop();return}
  if(el.dataset.copyLibrary){const l=LESSONS.find(x=>x.id===el.dataset.copyLibrary);if(l)copyText(l.prompt).then(ok=>notify(ok?'Prompt copiado.':'Selecione o texto para copiar.'));return}
- if(el
+ if(el.dataset.copyExtra!==undefined){const x=EXTRA_PROMPTS[Number(el.dataset.copyExtra)];if(x)copyText(x.text).then(ok=>notify(ok?'Prompt complementar copiado.':'Selecione o texto para copiar.'));return}
+ if(el.dataset.choice!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.choice);S.answers['d-'+l.id]=a;S.discovery[l.id]=a===spec.correct;save();renderLesson();return}
+ if(el.dataset.hotspot!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.hotspot),key='vis-'+l.id;const visited=S.answers[key]||[];if(!visited.includes(a))visited.push(a);if(visited.length===spec.items.length)S.discovery[l.id]=true;save();renderLesson();return}
+ if(el.dataset.seq!==undefined){const l=currentLesson(),spec=discoverySpec[l.id],a=Number(el.dataset.seq),key='seq-'+l.id;const seq=S.answers[key]||[];if(a===seq.length){seq.push(a);S.answers[key]=seq;if(seq.length===spec.items.length){S.discovery[l.id]=true;S.answers['seq-feedback-'+l.id]='Sequência correta. Você passou pelas etapas de publicação.'}}else S.answers['seq-feedback-'+l.id]='Essa ação está fora da ordem. Confira o passo anterior.';save();renderLesson();return}
+ const act=el.dataset.action;if(!act)return;
+ if(act==='open-infographics'){S.activeLibrary=6;save();navigate('library');return}
+ const l=currentLesson();
+ switch(act){
+  case 'confirm-single-item':confirmSingleCheckpointItem(l);break;
+  case 'previous':previousStep();break;
+  case 'skip-review':document.getElementById('certificado-oficial')?.scrollIntoView({behavior:'smooth',block:'start'});break;
+  case 'save-raio':if(avgRating(S.raioX.before,7)!==null){S.raioX.saved=true;save();renderLesson();notify('Sua primeira avaliação foi registrada.')}else notify('Avalie todos os critérios primeiro.');break;
+  case 'start-raio-again':S.raioX.phase='after';save();renderLesson();break;
+  case 'copy-raio-prompt':copyText(createImprovePrompt(S.raioX?.phase==='after'&&avgRating(S.raioX.after,7)!==null?S.raioX.after:S.raioX.before)).then(ok=>notify(ok?'Prompt copiado.':'Não foi possível copiar automaticamente.'));break;
+  case 'save-light':{const scores=S.lighthouse?.[S.lighthouse.phase==='after'?'after':'before'];if(!lightValid(scores)){notify('Registre as quatro notas entre 0 e 100.');break}S.lighthouse.saved=true;save();renderLesson();notify('Seu diagnóstico foi registrado.');break}
+  case 'light-after':S.lighthouse.phase='after';save();renderLesson();break;
+  case 'copy-light-prompt':copyText(lighthousePrompt(S.lighthouse?.phase==='after'&&lightValid(S.lighthouse.after)?S.lighthouse.after:S.lighthouse.before)).then(ok=>notify(ok?'Prompt copiado.':'Não foi possível copiar.'));break;
+  case 'next-step':nextStep();break;
+  case 'grade-class':gradeDiscovery(l);break;
+  case 'reset-seq':delete S.answers['seq-'+l.id];delete S.answers['seq-feedback-'+l.id];S.discovery[l.id]=false;save();renderLesson();break;
+  case 'copy-prompt':copyText(l.prompt).then(ok=>{if(ok){S.promptDone[l.id]=true;save();renderLesson();notify('Prompt copiado para a área de transferência.')}else notify('Não foi possível copiar automaticamente. Use a seleção do texto.')});break;
+  case 'mark-prompt':S.promptDone[l.id]=true;save();renderLesson();break;
+  case 'complete-checkpoint':completeCheckpoint();break;
+  case 'download-prompts':downloadText('Do_prompt_ao_site_22_prompts.txt',LESSONS.map(l=>`${l.prompt_title}\n${l.prompt}\n`).concat(EXTRA_PROMPTS.map((x,i)=>`Extra ${i+1} · ${x.title}\n${x.text}\n`)).join('\n---\n\n'));break;
+  case 'print-cert':printCert();break;
+ }
+}
+
+function onInput(ev){
+ if(ev.target.id==='major-draft-area'){S.draftText=ev.target.value;save();return}
+ const l=currentLesson();if(!l)return;
+ if(ev.target.dataset.lightScore!==undefined&&l.id==='3.4'){S.lighthouse??={before:{},after:{},error:'',phase:'before',saved:false};const phase=S.lighthouse.phase==='after'?'after':'before';S.lighthouse[phase]??={};S.lighthouse[phase][ev.target.dataset.lightScore]=ev.target.value;save();return}
+ if(ev.target.dataset.lightError!==undefined&&l.id==='3.4'){S.lighthouse.error=ev.target.value;save();return}
+ if(ev.target.id==='practical-note'){
+  const val=ev.target.value;
+  S.practical[l.id]=val;
+  if(!String(S.draftText||'').trim()||String(S.draftText||'').includes(`[${l.full_title}`)){
+   S.draftText=val;
+  }
+  save();
+  const chars=val.trim().length;
+  const ok=chars>=12;
+  const b=$('[data-action="next-step"]');if(b)b.disabled=!ok;
+  const counter=$('#practical-counter');if(counter)counter.textContent=`${chars}/12 caracteres mínimos · Salvo automaticamente neste navegador.`;
+  const hint=$('[data-action-hint]');if(hint)hint.textContent=ok?'Pronto para avançar ao prompt.':`Digite ao menos 12 caracteres (${chars}/12) para liberar o botão.`;
+  return;
+ }
+ if(ev.target.dataset.cp){S.checkpoints[l.id]??={};S.checkpoints[l.id][ev.target.dataset.cp]=ev.target.type==='checkbox'?ev.target.checked:ev.target.value;save()}
+}
+
+function onChange(ev){
+ const l=currentLesson();if(!l)return;
+ if(ev.target.dataset.classify!==undefined){
+  const key='class-'+l.id;S.answers[key]??={};S.answers[key][ev.target.dataset.classify]=ev.target.value;
+  S.answers['class-attempted-'+l.id]=false;delete S.answers['class-feedback-'+l.id];S.discovery[l.id]=false;save();
+  const alert=$('.classify-list')?.parentElement?.querySelector('.feedback');if(alert)alert.remove();
+  $$('.classify-row').forEach(row=>{row.classList.remove('needs-review','is-correct');const hint=row.querySelector('.classify-hint,.classify-ok');if(hint)hint.remove()});
+  const next=$('[data-action="next-step"]');if(next)next.disabled=true;
+ }
+ if(ev.target.dataset.cp)onInput(ev);
+}
+
+document.addEventListener('error',e=>{
+ const img=e.target;if(!(img instanceof HTMLImageElement))return;
+ const src=img.getAttribute('src')||'';
+ if(!/assets\/(wendell-analogia-|infografico-)/.test(src))return;
+ if(img.parentElement?.querySelector('.asset-alert'))return;
+ const note=document.createElement('small');note.className='asset-alert';note.textContent='Esta ilustração não carregou. Confirme se a pasta assets foi publicada junto com o curso.';
+ img.insertAdjacentElement('afterend',note);
+},true);
+
+document.addEventListener('submit',e=>{if(e.target.id==='dp-feedback-form')sendFeedback(e)});
+document.addEventListener('click',onClick);
+document.addEventListener('input',onInput);
+document.addEventListener('change',onChange);
+$('#mobile-shade').addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&majorOpen)closeMajor(true)});
+document.addEventListener('click',e=>{if(majorOpen&&!$('#ws-major-aluno').contains(e.target))closeMajor(true)},true);
+window.addEventListener('hashchange',()=>{checkHash();render()});
+
+function keyHash(v){let h=2166136261;for(const c of String(v||'')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+main.innerHTML='<section class="resource-head"><h1>Verificando sua inscrição…</h1><p>Recuperando o progresso no WS Hub.</p></section>';
+window.WSDP.ready.then(({student})=>{
+ KEY='wshub:do-prompt-ao-site:aluno:v2:'+keyHash(String(student.id||student.email||student.nome||'aluno').trim().toLowerCase());
+ const restored=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}})();
+ const remoteCount=Array.isArray(student.aulasConcluidas)?student.aulasConcluidas.length:0;
+ const localCount=Object.values(restored.completed||{}).filter(Boolean).length;
+ const restartDetected=localCount>remoteCount;
+ S=restartDetected?{...defaultState(),notes:restored.notes||{},draftText:restored.draftText||''}:{...defaultState(),...restored};
+ S.majorViewed=(S.majorViewed&&typeof S.majorViewed==='object'&&!Array.isArray(S.majorViewed))?S.majorViewed:{};
+ S.majorPresented=(S.majorPresented&&typeof S.majorPresented==='object'&&!Array.isArray(S.majorPresented))?S.majorPresented:{};
+ S.completed={};
+ for(const index of student.aulasConcluidas||[]){const i=Number(index);if(Number.isInteger(i)&&i>=0&&i<TOTAL){S.completed[LESSONS[i].id]=true;S.maxStep[LESSONS[i].id]=4}}
+ const first=LESSONS.findIndex(l=>!S.completed[l.id]);if(first>=0&&S.current>first)S.current=first;
+ if(restartDetected){S.current=0;S.step=0;history.replaceState(null,'','#aula-1-1')}
+ save();checkHash();render();welcome();
+}).catch(err=>{
+ main.innerHTML='<section class="resource-head"><h1>Não foi possível abrir a formação</h1><p id="dp-boot-error"></p><a class="btn btn-gold" href="/wshub/aluno/?ref=do-prompt-ao-site">Voltar ao login</a></section>';
+ $('#dp-boot-error').textContent=err.message||'Confirme a inscrição e a configuração online no WS Hub.';
+});
+})();
