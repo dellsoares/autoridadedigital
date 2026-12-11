@@ -1,6 +1,6 @@
-/* WS Hub · Paginação em telas curtas · v2.8.1
-   Preserva foco em campos de entrada, evita re-renderização destrutiva durante a
-   digitação e organiza blocos curtos para leitura fluida no mobile. */
+/* WS Hub · Paginação em telas · v2.8.2
+   Organiza os blocos em telas sem cortar formulários ou campos de entrada
+   e respeita o foco de quem está digitando no PC ou no celular. */
 (()=>{'use strict';
 const main=document.getElementById('conteudo');if(!main)return;
 const indexByKey=new Map();
@@ -53,8 +53,7 @@ function enhanceLessonAvatar(){
 }
 
 function fit(page){
- const maxHeight=innerWidth<=650?Math.min(page.clientHeight,440):page.clientHeight;
- return page.scrollHeight<=maxHeight+3;
+ return page.scrollHeight<=page.clientHeight+4;
 }
 
 function makePage(){
