@@ -1,0 +1,9 @@
+PUBLICAÇÃO DA PRÉVIA — MAIKON DOUGLAS
+
+Extraia o ZIP. Envie a pasta maikon-douglas (ou seu conteúdo, se a pasta já existir) para wshub/propostas/ no repositório do site. Mantenha os CSS e scripts compartilhados existentes.
+Proposta: /wshub/propostas/maikon-douglas/
+Prévia: /wshub/propostas/maikon-douglas/previa/
+Conteúdo: /wshub/propostas/maikon-douglas/previa/psicologo-lgbt/
+
+Não copie seo-publicacao/ para a raiz de nenhum site. São modelos para a futura publicação oficial. Pode mantê-la fora do repositório. A prévia usa noindex, mas não é privada por senha. Nenhuma publicação externa foi executada.
+A foto do ambiente é conceitual; não é apresentada como fotografia verificada do consultório. A página completa e os dados clínicos precisam de validação profissional. As outras quatro páginas e áreas previstas não estão publicadas.
