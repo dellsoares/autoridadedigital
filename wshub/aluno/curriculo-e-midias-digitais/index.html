@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06162b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Currículo e mídias digitais para jovens. Sete missões interativas com explicações, demonstrações, laboratórios de carreira, desafios e rascunho contínuo no WS Hub.">
+  <meta property="og:title" content="Currículo e mídias digitais para jovens · WS Hub">
+  <meta property="og:description" content="Aprenda a reconhecer, demonstrar e comunicar suas competências.">
+  <meta property="og:image" content="assets/hero-original.webp">
+  <title>Currículo e mídias digitais para jovens · WS Hub</title>
+  <link rel="icon" href="/wshub/icon-192.png">
+  <link rel="preload" as="image" href="assets/hero-original.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=3.1.0-20261211">
+  <link rel="stylesheet" href="major-h.css?v=3.1.0-20261211">
+  <script src="dados.js?v=3.1.0-20261211" defer></script>
+  <script src="roteiro.js?v=3.1.0-20261211" defer></script>
+  <script src="curriculo-bridge.js?v=3.1.0" defer></script>
+  <script src="app.js?v=3.1.0-20261211" defer></script>
+</head>
+<body data-wshub-curso="curriculo-e-midias-digitais">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="mobile-shade" id="mobile-shade" hidden></div>
+<div class="layout">
+  <aside class="rail" id="rail" aria-label="Navegação do curso">
+    <a class="brand" href="/wshub/" data-confirm-exit aria-label="Voltar ao WS Hub">
+      <img src="/wshub/assets/logo-wendell-soares.png" width="48" height="48" alt="Símbolo oficial WS Hub">
+      <span><b>WS <em>Hub</em></b><small>Conhecimento, tecnologia e propósito.</small></span>
+    </a>
+    <div class="side-summary">
+      <span class="eyebrow">Sua jornada</span>
+      <div class="side-meter"><strong id="side-percent">0%</strong><small id="side-count">0 de 7 missões</small></div>
+      <div class="progress-track"><span id="side-bar"></span></div>
+      <small id="side-xp">0 XP · Progresso sincronizado com o WS Hub.</small>
+    </div>
+    <p class="railheading">Trilha de aprendizagem</p>
+    <nav id="course-nav" class="lesson-nav" aria-label="Missões e biblioteca"></nav>
+    <div class="railfoot">
+      <span>WS Hub · Formação digital</span>
+      <small>Faça cada missão no seu ritmo.</small>
+      <a href="/wshub/" data-confirm-exit>Voltar ao portal</a>
+    </div>
+  </aside>
+  <div class="page">
+    <header class="top">
+      <div class="top-left">
+        <button class="mobilemenu" id="menu-button" aria-label="Abrir menu de missões" aria-expanded="false" type="button">☰</button>
+        <div><small>WS HUB / FORMAÇÃO DIGITAL</small><span>Currículo e mídias digitais</span></div>
+      </div>
+      <div class="top-right">
+        <button id="context-back" class="context-back" type="button" hidden>← Voltar à missão</button>
+        <span class="live"><span class="live-dot"></span><span id="top-state">0/7 missões</span></span>
+        <button id="library-top" class="top-library" type="button">♧ Biblioteca</button>
+      </div>
+    </header>
+    <main id="conteudo" class="main" tabindex="-1" aria-live="polite"></main>
+    <footer class="footer">
+      <span>WS Hub · Conteúdo educacional · Formação online</span>
+      <span>© <span id="year">2026</span> · <a href="https://wendellsoares.jor.br/" target="_blank" rel="noopener noreferrer">Wendell Soares</a></span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Avatar circular de orientação e rascunho contínuo -->
+<aside id="ws-major-aluno" aria-label="Orientação visual e rascunho" hidden>
+  <section class="wma-panel" id="wma-panel" role="dialog" aria-modal="false" aria-label="Dicas e rascunho" hidden>
+    <header class="wma-head">
+      <img class="major-head-img" src="/assets/major-h/major-h-avatar-160.webp" alt="Avatar circular de orientação" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
+      <div><small id="major-head-sub">Orientação e rascunho da missão</small></div>
+      <button class="wma-close" type="button" aria-label="Fechar painel">×</button>
+    </header>
+    <div class="wma-tabs" id="major-mode-actions" role="tablist" aria-label="Abas do painel">
+      <button type="button" role="tab" data-major-mode="dica" aria-pressed="true">Dica</button>
+      <button type="button" role="tab" data-major-mode="desafio" aria-pressed="false">Desafio</button>
+      <button type="button" role="tab" data-major-mode="conclusao" aria-pressed="false">Checklist</button>
+      <button type="button" role="tab" data-major-mode="rascunho" aria-pressed="false">Rascunho</button>
+    </div>
+    <div class="wma-content">
+      <div id="major-guide-view">
+        <div class="wma-label" id="major-label">Dica desta missão</div>
+        <div class="wma-bubble" id="major-message"></div>
+        <p class="wma-prompt" id="major-title"></p>
+        <div class="wma-history-actions" id="major-history-actions" hidden>
+          <button type="button" data-major-current hidden>Missão atual</button>
+          <button type="button" data-major-history aria-expanded="false">Dicas anteriores</button>
+        </div>
+        <div id="major-history-list" class="wma-history-list" hidden></div>
+      </div>
+      <div id="major-draft-view" class="major-draft-box" hidden>
+        <p class="major-draft-tip">Guarde aqui suas anotações, respostas de laboratório e ideias. Copie ou baixe quando quiser.</p>
+        <div class="major-draft-head">
+          <label for="major-draft-area">Rascunho contínuo (salvo automaticamente)</label>
+          <button type="button" data-draft-append>+ Puxar missão atual</button>
+        </div>
+        <textarea id="major-draft-area" class="major-draft-area" rows="7" placeholder="Escreva ou cole aqui suas anotações, rascunhos e observações..."></textarea>
+        <div class="major-draft-foot">
+          <button type="button" data-draft-copy>Copiar tudo</button>
+          <button type="button" data-draft-download>Baixar .txt</button>
+          <button type="button" data-draft-clear>Limpar</button>
+        </div>
+      </div>
+    </div>
+    <footer class="wma-footer">WS Hub · Salvo automaticamente neste navegador.</footer>
+  </section>
+  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Abrir dicas e rascunho">
+    <img src="/assets/major-h/major-h-avatar-160.webp" alt="Avatar circular de orientação" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+    <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
+  </button>
+</aside>
+
+<!-- Confirmação de saída -->
+<dialog id="ws-exit-dialog" class="ws-exit-dialog" aria-labelledby="ws-exit-title">
+  <div class="ws-exit-box">
+    <span class="small-label">Confirmação</span>
+    <h2 id="ws-exit-title">Deseja sair da formação?</h2>
+    <p>Seu progresso registrado no WS Hub e suas anotações ficam salvos.</p>
+    <div class="ws-exit-actions">
+      <button type="button" class="btn btn-gold" id="ws-exit-cancel">Não, continuar aqui</button>
+      <button type="button" class="btn btn-ghost" id="ws-exit-confirm">Sim, sair</button>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
