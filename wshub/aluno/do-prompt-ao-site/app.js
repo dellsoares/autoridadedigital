@@ -1,4 +1,4 @@
-/* WS Hub · Do prompt ao site · versão corrigida e limpa */
+/* WS Hub · Do prompt ao site · correção do select, círculo do Major H e rascunho */
 (()=>{'use strict';
 const D=window.DP_DADOS;
 if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
@@ -226,11 +226,15 @@ function checkpointStep(l){
  let sels='';
  if(spec.singleBySingle&&Array.isArray(spec.select)){
   const list=spec.select;
-  let activeIdx=list.findIndex(item=>(S.checkpoints[l.id]?.[item[0]]||'')!==item[3]);
-  if(activeIdx<0)activeIdx=list.length-1;
+  const confirmedList=S.answers['single-confirmed-'+l.id]||[];
+  let activeIdx=confirmedList.length;
+  if(activeIdx>=list.length)activeIdx=list.length-1;
   const item=list[activeIdx];
-  const confirmed=list.slice(0,activeIdx).map(doneItem=>`<span class="sequence-pill">✓ ${esc(doneItem[1])}: ${esc(S.checkpoints[l.id]?.[doneItem[0]]||'')}</span>`).join('');
-  sels=`<p class="mini-info">Item obrigatório ${activeIdx+1} de ${list.length} — confirme um por vez para seguir.</p>${confirmed?`<div class="sequence-result">${confirmed}</div>`:''}${selectField(item[0],item[1],item[2])}<div class="prompt-controls"><button class="btn btn-ghost" type="button" data-action="confirm-single-item">Confirmar item ${activeIdx+1} de ${list.length}</button></div>`;
+  const confirmed=confirmedList.map(idxDone=>{
+   const doneItem=list[idxDone];
+   return doneItem?`<span class="sequence-pill">✓ ${esc(doneItem[1])}: ${esc(S.checkpoints[l.id]?.[doneItem[0]]||'')}</span>`:'';
+  }).join('');
+  sels=`<p class="mini-info">Item ${activeIdx+1} de ${list.length} — escolha e confirme um por vez para seguir.</p>${confirmed?`<div class="sequence-result">${confirmed}</div>`:''}${selectField(item[0],item[1],item[2])}<div class="prompt-controls"><button class="btn btn-ghost" type="button" data-action="confirm-single-item">Confirmar item ${activeIdx+1} de ${list.length}</button></div>`;
  }else{
   sels=(spec.select||[]).map(item=>selectField(item[0],item[1],item[2])).join('');
  }
@@ -240,7 +244,7 @@ function checkpointStep(l){
 }
 
 function renderLesson(){const l=currentLesson();S.step=Math.min(S.step,maxStep(l));const builders=[openingStep,discoveryStep,practiceStep,promptStep,checkpointStep];main.innerHTML=lessonHeader(l)+`<article class="chapter-card">${builders[S.step](l)}</article>`;showMajorFor(l);save()}
-function render(){if(!main)return;header();if(route==='home'){main.innerHTML=intro();showMajorFor(null)}else if(route==='lesson')renderLesson();else if(route==='library')renderLibrary();else if(route==='final')renderFinal();else{main.innerHTML=intro();showMajorFor(null)}}
+function render(){if(!main)return;header();if(route==='home'){main.innerHTML=intro();showMajorFor('__modes')}else if(route==='lesson')renderLesson();else if(route==='library')renderLibrary();else if(route==='final')renderFinal();else{main.innerHTML=intro();showMajorFor('__modes')}}
 function openLesson(i){if(!Number.isInteger(i)||i<0||i>=TOTAL||!allowed(i)){notify('Conclua a aula anterior para desbloquear.');return}S.current=i;S.step=Math.min(S.step,maxStep(LESSONS[i]));S.step=S.completed[LESSONS[i].id]?0:S.step;save();navigate('lesson')}
 function nextStep(){const l=currentLesson();if(S.step>=4)return;const ready=[true,!!S.discovery[l.id],String(S.practical[l.id]||'').trim().length>=12,!!S.promptDone[l.id]][S.step];if(!ready){notify('Conclua a atividade desta página antes de avançar.');return}retireMajor(false);S.maxStep[l.id]=Math.max(maxStep(l),S.step+1);S.step++;save();render();scrollToTop()}
 function previousStep(){if(S.step===0){navigate('home');return}retireMajor(false);S.step=Math.max(0,S.step-1);save();render();scrollToTop()}
@@ -251,7 +255,6 @@ function retireMajor(markViewed=false){
  majorOpen=false;majorActiveKey=null;majorSelectedKey=null;majorHistoryOpen=false;
  if(panel)panel.hidden=true;
  if(launch)launch.setAttribute('aria-expanded','false');
- const aside=$('#ws-major-aluno');if(aside)aside.hidden=true;
 }
 
 function ensureDraftBox(){
@@ -267,17 +270,17 @@ function ensureDraftBox(){
 }
 
 function majorContent(key,mode){
- if(key==='__modes')return {label:'Antes de começar',title:'Modo gratuito e modo Turbo',text:MODES_TIP};
+ if(key==='__modes')return {label:'Dica desta etapa',title:'Modo gratuito e modo Turbo',text:MODES_TIP};
  const l=LESSONS.find(x=>x.id===key);if(!l)return {label:'Dica desta etapa',title:'Sua formação',text:''};
  if(mode==='desafio'){
   const spec=discoverySpec[l.id];
-  return {label:'Experimente',title:l.full_title,text:(spec?.question||'Resolva a atividade desta aula.')+'\n\nExperimente responder na própria atividade. Você pode tentar novamente sem penalidade.'};
+  return {label:'Desafio desta etapa',title:l.full_title,text:(spec?.question||'Resolva a atividade desta aula.')+'\n\nExperimente responder na própria atividade. Você pode tentar novamente sem penalidade.'};
  }
  if(mode==='conclusao'){
   const spec=checkpointSpecs[l.id];
   const tasks=(spec?.checks||[]).slice(0,3).map(x=>'• '+x[1]);
   const text=tasks.length?tasks.join('\n'):'Confira sua prática e registre uma evidência específica do que fez.';
-  return {label:'Antes de avançar',title:spec?.title||l.full_title,text:text+'\n\nDepois, preencha o checkpoint na tela da aula.'};
+  return {label:'Checklist desta etapa',title:spec?.title||l.full_title,text:text+'\n\nDepois, preencha o checkpoint na tela da aula.'};
  }
  return {label:'Dica desta aula',title:l.full_title,text:l.major||'Confira as informações e registre sua decisão antes de avançar.'};
 }
@@ -310,7 +313,7 @@ function updateMajorContent(){
 }
 
 function startMajor(){
- if(!majorActiveKey)return;
+ if(!majorActiveKey)majorActiveKey=route==='lesson'?currentLesson().id:'__modes';
  majorOpen=true;majorMode='dica';majorSelectedKey=majorActiveKey;majorHistoryOpen=false;updateMajorContent();
  if($('#wma-panel'))$('#wma-panel').hidden=false;
  if($('#major-launch'))$('#major-launch').setAttribute('aria-expanded','true');
@@ -323,17 +326,13 @@ function closeMajor(markViewed=true){
  majorOpen=false;
  if($('#wma-panel'))$('#wma-panel').hidden=true;
  if($('#major-launch'))$('#major-launch').setAttribute('aria-expanded','false');
- if(majorActiveKey==='__modes'){retireMajor(false)}
- else $('#major-launch')?.focus({preventScroll:true});
+ $('#major-launch')?.focus({preventScroll:true});
 }
 
 function showMajorFor(l){
- const key=route==='home'?'__modes':route==='lesson'&&l?l.id:null;
+ const key=route==='lesson'&&l?l.id:'__modes';
  const aside=$('#ws-major-aluno');
- if(!key){retireMajor(false);return}
- if(key==='__modes'&&S.majorPresented[key]&&majorActiveKey!==key){retireMajor(false);return}
  if(majorActiveKey!==key){
-  retireMajor(false);
   majorActiveKey=key;majorSelectedKey=key;majorMode='dica';majorHistoryOpen=false;
  }
  if(!S.majorPresented[key]){S.majorPresented[key]=true;save()}
@@ -347,9 +346,9 @@ function gradeDiscovery(l){
  const spec=discoverySpec[l.id];
  if(spec.type==='classify'){
   const vals=S.answers['class-'+l.id]||{};
-  let ok=spec.items.every(item=>vals[item[2]]===item[1]);
+  let ok=spec.items.every((item,idx)=>vals[idx]===item[1]);
   S.discovery[l.id]=ok;S.answers['class-attempted-'+l.id]=true;
-  const missing=spec.items.filter(item=>!vals[item[2]]).length;
+  const missing=spec.items.filter((_,idx)=>!vals[idx]).length;
   S.answers['class-feedback-'+l.id]=ok?'Classificações corretas. Você reconheceu o que pode ser usado.':missing?'Escolha uma categoria para cada cartão. Depois, confira novamente. Você pode mudar suas respostas livremente.':'Confira as orientações abaixo dos cartões destacados e tente de novo. Você pode corrigir sem perder sua aula.';
   save();renderLesson();
  }
@@ -359,13 +358,17 @@ function confirmSingleCheckpointItem(l){
  const spec=checkpointSpecs[l.id];
  if(!spec?.singleBySingle||!Array.isArray(spec.select))return;
  const cp=S.checkpoints[l.id]||(S.checkpoints[l.id]={});
- const idx=spec.select.findIndex(item=>cp[item[0]]!==item[3]);
- if(idx<0){notify('Todos os itens obrigatórios já foram confirmados.');return}
+ const confirmedKey='single-confirmed-'+l.id;
+ const confirmedList=Array.isArray(S.answers[confirmedKey])?S.answers[confirmedKey].slice():[];
+ const idx=Math.min(confirmedList.length,spec.select.length-1);
  const item=spec.select[idx];
- if(cp[item[0]]!==item[3]){
-  S.answers['checkpoint-error-'+l.id]='Escolha a opção correta para este item antes de confirmar.';
+ const chosen=String(cp[item[0]]||'').trim();
+ if(!chosen){
+  S.answers['checkpoint-error-'+l.id]='Escolha uma opção no menu suspenso antes de confirmar.';
   save();renderLesson();return;
  }
+ if(!confirmedList.includes(idx))confirmedList.push(idx);
+ S.answers[confirmedKey]=confirmedList;
  delete S.answers['checkpoint-error-'+l.id];
  save();renderLesson();
  notify(`Item ${idx+1} de ${spec.select.length} confirmado.`);
