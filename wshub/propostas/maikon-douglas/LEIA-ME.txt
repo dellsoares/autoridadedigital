@@ -7,3 +7,9 @@ Conteúdo: /wshub/propostas/maikon-douglas/previa/psicologo-lgbt/
 
 Não copie seo-publicacao/ para a raiz de nenhum site. São modelos para a futura publicação oficial. Pode mantê-la fora do repositório. A prévia usa noindex, mas não é privada por senha. Nenhuma publicação externa foi executada.
 A foto do ambiente é conceitual; não é apresentada como fotografia verificada do consultório. A página completa e os dados clínicos precisam de validação profissional. As outras quatro páginas e áreas previstas não estão publicadas.
+
+REVISÃO 2 — 11/12/2026
+Inclui as 12 alterações solicitadas. A tipografia das páginas demonstrativas foi substituída por uma pilha sans-serif condensada de sistema; o nome exato da família original não pôde ser confirmado no CSS do site público. Nenhum arquivo de fonte foi distribuído.
+O pop-up de boas-vindas aparece uma vez por navegador (localStorage); o retorno da prévia usa a âncora degustacao e a posição salva na sessão, quando disponível. As escolhas de temas da psicoterapia continuam exclusivamente em memória da página, sem envio ou armazenamento. O neon contínuo pode ser pausado e respeita prefers-reduced-motion.
+A carta de relacionamentos cita a Forbes/The Economist como estimativa contrafactual, não como crescimento observado ou causa clínica. A carta de carreira cita Banco Mundial (amostra não plenamente representativa). Os demais dados têm fonte, ano e contexto no verso. Revisão clínica final pendente.
+Validação: links relativos da prévia, IDs, H1, JSON-LD e sintaxe do JS verificados. Interações verificadas em Chromium desktop (ambas as páginas) e mobile na home; o teste completo mobile da segunda página foi interrompido por timeout. Lighthouse 100/100 ainda não aferido. Os arquivos compartilhados da proposta permanecem os mesmos do repositório existente.
