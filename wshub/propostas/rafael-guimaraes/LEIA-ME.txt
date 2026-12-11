@@ -18,3 +18,6 @@ A demonstração da landing page abre em:
 A prévia utiliza a tipografia, paleta, estrutura editorial e recursos interativos do modelo Maikon: cartas que viram, quiz, cartas de situações, pop-ups informativos, navegação por seções, FAQ e referências.
 
 O conteúdo é educativo e demonstrativo. Deve ser revisado e aprovado por Rafael Guimarães antes da publicação definitiva.
+
+AJUSTE DE LAYOUT
+A prévia foi corrigida para desktop, tablet e celular: hero em duas colunas no desktop, imagens limitadas e proporcionais, retrato menor, espaçamentos ajustados e cartas em três colunas no desktop e uma coluna no celular.
