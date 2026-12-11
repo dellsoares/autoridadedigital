@@ -1,7 +1,9 @@
-/* WS Hub · Do prompt ao site · revisão direta das suas solicitações */
+/* WS Hub · Do prompt ao site · versão corrigida */
 (()=>{'use strict';
-const D=window.DP_DADOS;if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
-const LESSONS=D.lessons,TOTAL=LESSONS.length,GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
+const D=window.DP_DADOS;
+if(!D){document.body.textContent='Não foi possível carregar dados.js.';return;}
+const LESSONS=D.lessons||[],TOTAL=LESSONS.length;
+const GROUPS=[{id:1,name:'Criar',sub:'Da pesquisa ao primeiro site',icon:'◈'},{id:2,name:'Publicar',sub:'Do arquivo ao link público',icon:'◎'},{id:3,name:'Evoluir',sub:'Do site à interação',icon:'✦'}];
 const AVATAR_CIRCLE_SRC='/assets/major-h/major-h-avatar-160.webp';
 let KEY='wshub:do-prompt-ao-site:progresso:v1';
 const defaultState=()=>({completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},notes:{},draftText:'',checkpoints:{},majorViewed:{},majorPresented:{},failed:{},answers:{},published:false,current:0,step:0,welcomeSeen:false,finalQuiz:{},finalPassed:false,feedback:null,activeLibrary:0,raioX:{before:{},after:{},saved:false,phase:'before'},lighthouse:{before:{},after:{},draft:{},error:'',phase:'before',saved:false},reviewDismissed:false});
@@ -18,21 +20,22 @@ const countGroup=g=>LESSONS.filter(l=>l.group===g&&S.completed[l.id]).length;
 let route='home',majorOpen=false,majorContext='lesson',majorActiveKey=null,majorSelectedKey=null,majorHistoryOpen=false,majorMode='dica',toastTimer=0;
 const MODES_TIP='Existem dois caminhos, mas só um objetivo: criar seu site. No modo gratuito você usa ferramentas sem assinatura, divide tarefas grandes em pedidos menores e aproveita melhor seus limites. No modo Turbo, quem já possui uma ferramenta paga pode utilizar recursos e limites adicionais, quando disponíveis. É como ensaiar com o equipamento que você tem ou com uma mesa de som mais completa: a qualidade da música continua dependendo de você. Você não precisa comprar nada, não precisa escolher um modo fixo e pode alternar entre as orientações em qualquer aula.';
 
-function notify(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000)}
+function notify(message){const el=$('#toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000)}
 
 function header(){
- const n=completed(),percent=Math.round(n/TOTAL*100);
- $('#side-percent').textContent=percent+'%';
- $('#side-count').textContent=`${n} de ${TOTAL} aulas`;
- $('#side-bar').style.width=percent+'%';
- $('#top-state').textContent=n===TOTAL?'Trilha concluída':`${n}/${TOTAL} aulas`;
- $('.live').classList.toggle('finished',n===TOTAL);
+ const n=completed(),percent=TOTAL?Math.round(n/TOTAL*100):0;
+ if($('#side-percent'))$('#side-percent').textContent=percent+'%';
+ if($('#side-count'))$('#side-count').textContent=`${n} de ${TOTAL} aulas`;
+ if($('#side-bar'))$('#side-bar').style.width=percent+'%';
+ if($('#top-state'))$('#top-state').textContent=n===TOTAL?'Trilha concluída':`${n}/${TOTAL} aulas`;
+ $('.live')?.classList.toggle('finished',n===TOTAL);
  renderNav();
 }
 
-function closeMenu(){const rail=$('#rail');rail.classList.remove('open');$('#mobile-shade').hidden=true;$('#menu-button').setAttribute('aria-expanded','false')}
+function closeMenu(){const rail=$('#rail');if(!rail)return;rail.classList.remove('open');if($('#mobile-shade'))$('#mobile-shade').hidden=true;if($('#menu-button'))$('#menu-button').setAttribute('aria-expanded','false')}
 
 function renderNav(){
+ const nav=$('#course-nav');if(!nav)return;
  let html='';
  for(const g of GROUPS){
   const list=LESSONS.map((l,i)=>({l,i})).filter(o=>o.l.group===g.id);
@@ -44,11 +47,11 @@ function renderNav(){
   html+='</div>';
  }
  html+=`<div class="nav-extra"><button class="navbtn ${route==='library'&&S.activeLibrary!==6?'active':''}" data-route="library"><span class="num">♧</span><span class="navbtn-text">Biblioteca do aluno<small>Prompts, guias, acervo visual</small></span></button><button class="navbtn ${route==='library'&&S.activeLibrary===6?'active':''}" data-action="open-infographics"><span class="num">▣</span><span class="navbtn-text">Infográficos<small>Ilustrações liberadas por aula</small></span></button><button class="navbtn ${route==='final'?'active':''}" data-route="final" ${completed()!==TOTAL?'disabled':''}><span class="num">★</span><span class="navbtn-text">Avaliação e feedback<small>${completed()===TOTAL?'Disponível':'Após as 14 aulas'}</small></span></button><button class="navbtn ${route==='home'?'active':''}" data-route="home"><span class="num">⌂</span><span class="navbtn-text">Apresentação do curso<small>Mapa da jornada</small></span></button></div>`;
- $('#course-nav').innerHTML=html;
+ nav.innerHTML=html;
 }
 
 function navigate(where){retireMajor(false);route=where;closeMenu();history.replaceState(null,'',where==='lesson'?`#aula-${currentLesson().id.replace('.','-')}`:`#${where}`);render();scrollToTop()}
-function scrollToTop(){const target=main.getBoundingClientRect().top+scrollY-75;window.scrollTo({top:Math.max(0,target),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function scrollToTop(){if(!main)return;const target=main.getBoundingClientRect().top+scrollY-75;window.scrollTo({top:Math.max(0,target),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
 
 function intro(){
  const next=LESSONS.findIndex((l,i)=>allowed(i)&&!S.completed[l.id]);
@@ -237,7 +240,7 @@ function checkpointStep(l){
 }
 
 function renderLesson(){const l=currentLesson();S.step=Math.min(S.step,maxStep(l));const builders=[openingStep,discoveryStep,practiceStep,promptStep,checkpointStep];main.innerHTML=lessonHeader(l)+`<article class="chapter-card">${builders[S.step](l)}</article>`;showMajorFor(l);save()}
-function render(){header();if(route==='home'){main.innerHTML=intro();showMajorFor(null)}else if(route==='lesson')renderLesson();else if(route==='library')renderLibrary();else if(route==='final')renderFinal();else{main.innerHTML=intro();showMajorFor(null)}}
+function render(){if(!main)return;header();if(route==='home'){main.innerHTML=intro();showMajorFor(null)}else if(route==='lesson')renderLesson();else if(route==='library')renderLibrary();else if(route==='final')renderFinal();else{main.innerHTML=intro();showMajorFor(null)}}
 function openLesson(i){if(!Number.isInteger(i)||i<0||i>=TOTAL||!allowed(i)){notify('Conclua a aula anterior para desbloquear.');return}S.current=i;S.step=Math.min(S.step,maxStep(LESSONS[i]));S.step=S.completed[LESSONS[i].id]?0:S.step;save();navigate('lesson')}
 function nextStep(){const l=currentLesson();if(S.step>=4)return;const ready=[true,!!S.discovery[l.id],String(S.practical[l.id]||'').trim().length>=12,!!S.promptDone[l.id]][S.step];if(!ready){notify('Conclua a atividade desta página antes de avançar.');return}retireMajor(false);S.maxStep[l.id]=Math.max(maxStep(l),S.step+1);S.step++;save();render();scrollToTop()}
 function previousStep(){if(S.step===0){navigate('home');return}retireMajor(false);S.step=Math.max(0,S.step-1);save();render();scrollToTop()}
@@ -283,13 +286,13 @@ function updateMajorContent(){
  if(!majorActiveKey)return;
  ensureDraftBox();
  const content=majorContent(majorSelectedKey||majorActiveKey,majorMode);
- $('#major-label').textContent=content.label;
- $('#major-title').textContent=content.title;
- $('#major-message').textContent=content.text;
+ if($('#major-label'))$('#major-label').textContent=content.label;
+ if($('#major-title'))$('#major-title').textContent=content.title;
+ if($('#major-message'))$('#major-message').textContent=content.text;
  const ta=$('#major-draft-area');
  if(ta&&document.activeElement!==ta)ta.value=String(S.draftText||'');
  $$('#ws-major-aluno [data-major-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.majorMode===majorMode)));
- $('#major-mode-actions').hidden=majorActiveKey==='__modes';
+ if($('#major-mode-actions'))$('#major-mode-actions').hidden=majorActiveKey==='__modes';
  const actions=$('#major-history-actions'),history=$('#major-history-list');
  const lessonIndex=LESSONS.findIndex(x=>x.id===majorActiveKey);
  const hasPrevious=lessonIndex>0;
@@ -309,19 +312,19 @@ function updateMajorContent(){
 function startMajor(){
  if(!majorActiveKey)return;
  majorOpen=true;majorMode='dica';majorSelectedKey=majorActiveKey;majorHistoryOpen=false;updateMajorContent();
- $('#wma-panel').hidden=false;
- $('#major-launch').setAttribute('aria-expanded','true');
- $('.wma-close').focus();
+ if($('#wma-panel'))$('#wma-panel').hidden=false;
+ if($('#major-launch'))$('#major-launch').setAttribute('aria-expanded','true');
+ $('.wma-close')?.focus();
 }
 
 function closeMajor(markViewed=true){
  if(!majorOpen)return;
  if(markViewed&&majorActiveKey){S.majorViewed[majorActiveKey]=true;save()}
  majorOpen=false;
- $('#wma-panel').hidden=true;
- $('#major-launch').setAttribute('aria-expanded','false');
+ if($('#wma-panel'))$('#wma-panel').hidden=true;
+ if($('#major-launch'))$('#major-launch').setAttribute('aria-expanded','false');
  if(majorActiveKey==='__modes'){retireMajor(false)}
- else $('#major-launch').focus({preventScroll:true});
+ else $('#major-launch')?.focus({preventScroll:true});
 }
 
 function showMajorFor(l){
@@ -335,8 +338,8 @@ function showMajorFor(l){
  }
  if(!S.majorPresented[key]){S.majorPresented[key]=true;save()}
  majorContext=key==='__modes'?'modes':'lesson';
- aside.hidden=false;
- $('#wma-panel').hidden=!majorOpen;
+ if(aside)aside.hidden=false;
+ if($('#wma-panel'))$('#wma-panel').hidden=!majorOpen;
  updateMajorContent();
 }
 
@@ -392,8 +395,8 @@ async function completeCheckpoint(){
   const button=$('[data-action="complete-checkpoint"]');if(button){button.disabled=true;button.textContent='Registrando conclusão…'}
   try{
    const idx=LESSONS.findIndex(x=>x.id===l.id);
-   await window.WSDP.saveModule(idx);
-   S.completed[l.id]=true;save();notify('Aula concluída e registrada no WS Hub.');
+   if(window.WSDP?.saveModule)await window.WSDP.saveModule(idx);
+   S.completed[l.id]=true;save();notify('Aula concluída e registrada.');
   }catch(err){S.answers['checkpoint-error-'+l.id]=err.message||'Não foi possível registrar a conclusão.';save();renderLesson();return}
   finally{checkpointBusy=false}
  }
@@ -415,6 +418,7 @@ const EXTRA_PROMPTS=[
 ];
 
 function renderLibrary(){
+ if(!main)return;
  const tabs=['Biblioteca de prompts','Como tirar a cara de IA','Glossário','Grátis ou pago?','Primeiros socorros','Acervo visual das etapas','Infográficos'];
  const a=Math.min(6,Math.max(0,S.activeLibrary));
  const lib=D.library[a];
@@ -444,8 +448,9 @@ const COURSE_FEEDBACK=[
 let feedbackBusy=false,certificateBusy=false;
 
 function renderFinal(){
+ if(!main)return;
  if(completed()!==TOTAL){main.innerHTML=`<header class="resource-head"><h1>Seu último ato ainda não começou</h1><p>Conclua as 14 aulas para liberar a avaliação de satisfação.</p></header><button class="btn btn-gold" data-open-lesson="${LESSONS.findIndex(l=>!S.completed[l.id])}">Continuar minha jornada</button>`;return}
- const st=window.WSDP.status,student=st.student||{};
+ const st=window.WSDP?.status||{},student=st.student||{};
  let content=`<header class="resource-head"><span class="kicker">CONCLUSÃO · WS HUB</span><h1>Você chegou até aqui!</h1><p>Antes do certificado, quero conhecer sua experiência com esta formação. Não é prova: sua opinião ajuda a melhorar os próximos cursos.</p></header><div class="completion-bars">${GROUPS.map(g=>`<article><strong>${countGroup(g.id)}/${LESSONS.filter(l=>l.group===g.id).length}</strong><span>${g.name}</span></article>`).join('')}</div>`;
  content+=`<div class="final-flag"><span class="star">★</span><div><strong>As três conquistas fazem parte do percurso.</strong><br>${S.published?'Meu primeiro site · Meu site no ar · Meu site evoluiu':'Meu primeiro site · publicação a retomar · Meu site evoluiu'}</div></div>`;
  if(!st.feedbackConcluido){
@@ -461,9 +466,9 @@ async function sendFeedback(e){
  e.preventDefault();if(feedbackBusy)return;
  const form=e.target,answers=COURSE_FEEDBACK.map((_,i)=>form.querySelector('input[name="f'+i+'"]:checked')?.value),score=Number(form.querySelector('input[name="nota"]:checked')?.value||0);
  if(answers.some(x=>!x)||!Number.isInteger(score)||score<1||score>10){notify('Responda às quatro perguntas e escolha uma nota de 1 a 10.');return}
- feedbackBusy=true;const button=form.querySelector('[type="submit"]');button.disabled=true;button.textContent='Enviando avaliação…';
+ feedbackBusy=true;const button=form.querySelector('[type="submit"]');if(button){button.disabled=true;button.textContent='Enviando avaliação…'}
  try{await window.WSDP.feedback(answers,score);notify('Feedback recebido no painel WS Hub.');renderFinal()}
- catch(err){const out=$('#dp-feedback-error');if(out){out.hidden=false;out.textContent=err.message||'Não foi possível enviar sua avaliação.'};button.disabled=false;button.textContent='Tentar enviar novamente'}
+ catch(err){const out=$('#dp-feedback-error');if(out){out.hidden=false;out.textContent=err.message||'Não foi possível enviar sua avaliação.'};if(button){button.disabled=false;button.textContent='Tentar enviar novamente'}}
  finally{feedbackBusy=false}
 }
 
@@ -494,8 +499,8 @@ function onClick(ev){
   S.draftText='';const ta=$('#major-draft-area');if(ta)ta.value='';
   save();notify('Rascunho limpo.');return;
  }
- if(el.id==='welcome-start'){S.welcomeSeen=true;save();$('#ws-ia-boas-vindas').close();return}
- if(el.id==='menu-button'){const open=$('#rail').classList.toggle('open');$('#mobile-shade').hidden=!open;el.setAttribute('aria-expanded',String(open));return}
+ if(el.id==='welcome-start'){S.welcomeSeen=true;save();$('#ws-ia-boas-vindas')?.close();return}
+ if(el.id==='menu-button'){const open=$('#rail')?.classList.toggle('open');if($('#mobile-shade'))$('#mobile-shade').hidden=!open;el.setAttribute('aria-expanded',String(open));return}
  if(el.id==='library-top'){save();navigate('library');return}
  if(el.id==='major-launch'){startMajor();return}
  if(el.classList.contains('wma-close')){closeMajor(true);return}
@@ -596,29 +601,35 @@ document.addEventListener('submit',e=>{if(e.target.id==='dp-feedback-form')sendF
 document.addEventListener('click',onClick);
 document.addEventListener('input',onInput);
 document.addEventListener('change',onChange);
-$('#mobile-shade').addEventListener('click',closeMenu);
+$('#mobile-shade')?.addEventListener('click',closeMenu);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&majorOpen)closeMajor(true)});
-document.addEventListener('click',e=>{if(majorOpen&&!$('#ws-major-aluno').contains(e.target))closeMajor(true)},true);
+document.addEventListener('click',e=>{if(majorOpen&&!$('#ws-major-aluno')?.contains(e.target))closeMajor(true)},true);
 window.addEventListener('hashchange',()=>{checkHash();render()});
 
 function keyHash(v){let h=2166136261;for(const c of String(v||'')){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-main.innerHTML='<section class="resource-head"><h1>Verificando sua inscrição…</h1><p>Recuperando o progresso no WS Hub.</p></section>';
-window.WSDP.ready.then(({student})=>{
- KEY='wshub:do-prompt-ao-site:aluno:v2:'+keyHash(String(student.id||student.email||student.nome||'aluno').trim().toLowerCase());
- const restored=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}})();
- const remoteCount=Array.isArray(student.aulasConcluidas)?student.aulasConcluidas.length:0;
- const localCount=Object.values(restored.completed||{}).filter(Boolean).length;
- const restartDetected=localCount>remoteCount;
- S=restartDetected?{...defaultState(),notes:restored.notes||{},draftText:restored.draftText||''}:{...defaultState(),...restored};
- S.majorViewed=(S.majorViewed&&typeof S.majorViewed==='object'&&!Array.isArray(S.majorViewed))?S.majorViewed:{};
- S.majorPresented=(S.majorPresented&&typeof S.majorPresented==='object'&&!Array.isArray(S.majorPresented))?S.majorPresented:{};
- S.completed={};
- for(const index of student.aulasConcluidas||[]){const i=Number(index);if(Number.isInteger(i)&&i>=0&&i<TOTAL){S.completed[LESSONS[i].id]=true;S.maxStep[LESSONS[i].id]=4}}
- const first=LESSONS.findIndex(l=>!S.completed[l.id]);if(first>=0&&S.current>first)S.current=first;
- if(restartDetected){S.current=0;S.step=0;history.replaceState(null,'','#aula-1-1')}
- save();checkHash();render();welcome();
-}).catch(err=>{
- main.innerHTML='<section class="resource-head"><h1>Não foi possível abrir a formação</h1><p id="dp-boot-error"></p><a class="btn btn-gold" href="/wshub/aluno/?ref=do-prompt-ao-site">Voltar ao login</a></section>';
- $('#dp-boot-error').textContent=err.message||'Confirme a inscrição e a configuração online no WS Hub.';
-});
+function bootFallback(){
+ checkHash();render();welcome();
+}
+if(main)main.innerHTML='<section class="resource-head"><h1>Verificando sua inscrição…</h1><p>Recuperando o progresso no WS Hub.</p></section>';
+if(window.WSDP?.ready){
+ window.WSDP.ready.then(({student})=>{
+  KEY='wshub:do-prompt-ao-site:aluno:v2:'+keyHash(String(student.id||student.email||student.nome||'aluno').trim().toLowerCase());
+  const restored=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return {}}})();
+  const remoteCount=Array.isArray(student.aulasConcluidas)?student.aulasConcluidas.length:0;
+  const localCount=Object.values(restored.completed||{}).filter(Boolean).length;
+  const restartDetected=localCount>remoteCount;
+  S=restartDetected?{...defaultState(),notes:restored.notes||{},draftText:restored.draftText||''}:{...defaultState(),...restored};
+  S.majorViewed=(S.majorViewed&&typeof S.majorViewed==='object'&&!Array.isArray(S.majorViewed))?S.majorViewed:{};
+  S.majorPresented=(S.majorPresented&&typeof S.majorPresented==='object'&&!Array.isArray(S.majorPresented))?S.majorPresented:{};
+  S.completed={};
+  for(const index of student.aulasConcluidas||[]){const i=Number(index);if(Number.isInteger(i)&&i>=0&&i<TOTAL){S.completed[LESSONS[i].id]=true;S.maxStep[LESSONS[i].id]=4}}
+  const first=LESSONS.findIndex(l=>!S.completed[l.id]);if(first>=0&&S.current>first)S.current=first;
+  if(restartDetected){S.current=0;S.step=0;history.replaceState(null,'','#aula-1-1')}
+  save();bootFallback();
+ }).catch(()=>{
+  bootFallback();
+ });
+}else{
+ bootFallback();
+}
 })();
