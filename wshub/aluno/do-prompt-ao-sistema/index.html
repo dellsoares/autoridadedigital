@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06162b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Do prompt ao sistema: crie assistentes especialistas e automações com IA na prática, mesmo sem saber programar. Formação prática WS Hub.">
+  <meta property="og:title" content="Do prompt ao sistema · WS Hub">
+  <meta property="og:description" content="Crie assistentes especialistas e automações com IA na prática, mesmo sem saber programar.">
+  <meta property="og:image" content="assets/do-prompt-ao-sistema-identidade.webp">
+  <title>Do prompt ao sistema · WS Hub</title>
+  <!-- WS Hub Curso v1.0.0 · 12 aulas, mobile first expansivo, rascunho contínuo e saída segura -->
+  <link rel="icon" href="/wshub/icon-192.png">
+  <link rel="preload" as="image" href="assets/do-prompt-ao-sistema-identidade.webp" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=1.0.0-20261211">
+  <link rel="stylesheet" href="major-h.css?v=1.0.0-20261211">
+  <link rel="stylesheet" href="boas-vindas.css?v=1.0.0-20261211">
+  <script src="dados.js?v=1.0.0-20261211" defer></script>
+  <script src="ws-hub-bridge.js?v=1.0.0-20261211" defer></script>
+  <script src="app.js?v=1.0.0-20261211" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<div class="mobile-shade" id="mobile-shade" hidden></div>
+<div class="layout">
+  <aside class="rail" id="rail" aria-label="Navegação do curso">
+    <a class="brand" href="/wshub/" data-confirm-exit aria-label="Voltar ao WS Hub">
+      <img src="assets/logo-wendell-soares.png" width="48" height="48" alt="Símbolo oficial WS Hub">
+      <span><b>WS <em>Hub</em></b><small>Conhecimento, tecnologia e propósito.</small></span>
+    </a>
+    <div class="side-summary">
+      <span class="eyebrow">Sua jornada</span>
+      <div class="side-meter"><strong id="side-percent">0%</strong><small id="side-count">0 de 12 aulas</small></div>
+      <div class="progress-track"><span id="side-bar"></span></div>
+      <small>Progresso sincronizado com o WS Hub.</small>
+    </div>
+    <p class="railheading">Etapas do curso</p>
+    <nav id="course-nav" class="lesson-nav" aria-label="Aulas, etapas e biblioteca"></nav>
+    <div class="railfoot">
+      <span>WS Hub · Formação online</span>
+      <small>Faça cada etapa no seu ritmo.</small>
+      <a href="/wshub/" data-confirm-exit>Voltar ao portal</a>
+    </div>
+  </aside>
+  <div class="page">
+    <header class="top">
+      <div class="top-left">
+        <button class="mobilemenu" id="menu-button" aria-label="Abrir menu de aulas" aria-expanded="false" type="button">☰</button>
+        <div><small>WS HUB / FORMAÇÃO PRÁTICA</small><span>Do prompt ao sistema</span></div>
+      </div>
+      <div class="top-right">
+        <button id="context-back" class="context-back" type="button" hidden>← Voltar à aula</button>
+        <span class="live"><span class="live-dot"></span><span id="top-state">0/12 aulas</span></span>
+        <button id="library-top" class="top-library" type="button">♧ Biblioteca</button>
+      </div>
+    </header>
+    <main id="conteudo" class="main" tabindex="-1" aria-live="polite"></main>
+    <footer class="footer">
+      <span>WS Hub · Conhecimento, tecnologia e propósito.</span>
+      <span>Conteúdo aprovado · <a href="https://wendellsoares.jor.br/" target="_blank" rel="noopener noreferrer">Wendell Soares</a></span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<aside id="ws-major-aluno" aria-label="Orientação visual e rascunho" hidden>
+  <section class="wma-panel" id="wma-panel" role="dialog" aria-modal="false" aria-label="Dicas e rascunho" hidden>
+    <header class="wma-head">
+      <img class="major-head-img" src="/assets/major-h/major-h-avatar-160.webp" alt="Avatar circular de orientação" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
+      <div><small id="major-head-sub">Orientação e rascunho da aula</small></div>
+      <button class="wma-close" type="button" aria-label="Fechar painel">×</button>
+    </header>
+    <div class="wma-tabs" id="major-mode-actions" role="tablist" aria-label="Abas do painel">
+      <button type="button" role="tab" data-major-mode="dica" aria-pressed="true">Dica</button>
+      <button type="button" role="tab" data-major-mode="desafio" aria-pressed="false">Desafio</button>
+      <button type="button" role="tab" data-major-mode="conclusao" aria-pressed="false">Checklist</button>
+      <button type="button" role="tab" data-major-mode="rascunho" aria-pressed="false">Rascunho</button>
+    </div>
+    <div class="wma-content">
+      <div id="major-guide-view">
+        <div class="wma-label" id="major-label">Dica desta aula</div>
+        <div class="wma-bubble" id="major-message"></div>
+        <p class="wma-prompt" id="major-title"></p>
+        <div class="wma-history-actions" id="major-history-actions" hidden>
+          <button type="button" data-major-current hidden>Etapa atual</button>
+          <button type="button" data-major-history aria-expanded="false">Dicas anteriores</button>
+        </div>
+        <div id="major-history-list" class="wma-history-list" hidden></div>
+      </div>
+      <div id="major-draft-view" class="major-draft-box" hidden>
+        <p class="major-draft-tip">Salve aqui suas regras, bases de contexto e prompts. Ao final, copie ou baixe para reaproveitar nos seus assistentes.</p>
+        <div class="major-draft-head">
+          <label for="major-draft-area">Rascunho contínuo (salvo automaticamente)</label>
+          <button type="button" data-draft-append>+ Puxar aula atual</button>
+        </div>
+        <textarea id="major-draft-area" class="major-draft-area" rows="7" placeholder="Escreva ou cole aqui suas respostas, regras e prompts..."></textarea>
+        <div class="major-draft-foot">
+          <button type="button" data-draft-copy>Copiar tudo</button>
+          <button type="button" data-draft-download>Baixar .txt</button>
+          <button type="button" data-draft-clear>Limpar</button>
+        </div>
+      </div>
+    </div>
+    <footer class="wma-footer">WS Hub · Salvo automaticamente neste navegador.</footer>
+  </section>
+  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Abrir dicas e rascunho">
+    <img src="/assets/major-h/major-h-avatar-160.webp" alt="Avatar circular de orientação" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+    <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
+  </button>
+</aside>
+
+<dialog id="ws-exit-dialog" class="ws-exit-dialog" aria-labelledby="ws-exit-title">
+  <div class="ws-exit-box">
+    <span class="small-label">Confirmação</span>
+    <h2 id="ws-exit-title">Deseja sair do curso?</h2>
+    <p>Seu progresso e suas anotações ficam salvos neste navegador.</p>
+    <div class="ws-exit-actions">
+      <button type="button" class="btn btn-gold" id="ws-exit-cancel">Não, continuar aqui</button>
+      <button type="button" class="btn btn-ghost" id="ws-exit-confirm">Sim, sair</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="ws-ia-boas-vindas" class="ws-ia-dialog" aria-label="Boas-vindas a Do prompt ao sistema">
+  <div class="ws-ia-modal">
+    <section class="ws-intro-content">
+      <div class="ws-intro-kicker">WS Hub · Formação prática</div>
+      <div class="ws-intro-brand">
+        <img src="assets/logo-wendell-soares.png" alt="Marca oficial WS Hub" width="53" height="53">
+        <span><strong>WS <em>Hub</em></strong><small>Conhecimento, tecnologia e propósito.</small></span>
+      </div>
+      <h2>Do prompt ao sistema</h2>
+      <p>Ter concluído <strong>Do prompt ao site</strong> é indicado para aproveitar ainda mais esta etapa, mas <strong>não é obrigatório</strong> — você pode começar direto por aqui.</p>
+      <p>Faça suas anotações no rascunho contínuo e envie seu feedback ao final para aprimorarmos o conteúdo.</p>
+      <p><strong>Bom aprendizado!</strong></p>
+      <button type="button" class="ws-ia-btn" id="welcome-start">Começar minha jornada</button>
+    </section>
+    <figure class="ws-intro-photo" aria-label="O instrutor apresenta a identidade visual do curso">
+      <img class="ws-intro-presenter" src="assets/wendell-recorte.webp" width="765" height="1024" alt="Instrutor com a mão estendida" fetchpriority="high">
+      <img class="ws-intro-client-logo" src="assets/do-prompt-ao-sistema-identidade.webp" width="640" height="640" alt="Identidade visual de Do prompt ao sistema" fetchpriority="high">
+    </figure>
+  </div>
+</dialog>
+</body>
+</html>
