@@ -1,8 +1,9 @@
-/* Do prompt ao site · autenticação e progresso oficial WS Hub.
-  Fonte de verdade: servidor. Não existe conclusão/certificado apenas local. */
+/* Do prompt ao site · autenticação e progresso oficial WS Hub (17 aulas).
+   Fonte de verdade: servidor. Não existe conclusão/certificado apenas local. */
 (()=>{'use strict';
  const API='https://ws-hub-api.dell-soares.workers.dev';
  const slug='do-prompt-ao-site';
+ const TOTAL_AULAS=17;
  const login='/wshub/aluno/?ref='+slug;
  const p=new URLSearchParams(location.search).get('ref');
  let token='',student=null,course=null;
@@ -25,14 +26,14 @@
   course=c.formacao;student=s.aluno;
   if(!course||!student)throw Error('Inscrição ou formação não localizada.');
   if(course.inscricaoIndividual?.tipo!=='online')throw Error('No painel de inscrições individuais, configure esta formação como online assíncrona.');
-  if(!Array.isArray(course.aulas)||course.aulas.length!==14)throw Error('No painel de ativação, registre as 14 aulas da formação antes de liberar os alunos.');
+  if(!Array.isArray(course.aulas)||course.aulas.length!==TOTAL_AULAS)throw Error('No painel de ativação, registre as '+TOTAL_AULAS+' aulas da formação antes de liberar os alunos.');
   return {student,course};
  })();
- window.WSDP={slug,ready,
+ window.WSDP={slug,totalAulas:TOTAL_AULAS,ready,
   get status(){return {student,course,feedbackConcluido:!!student?.feedbackConcluido,certificadoEmitido:!!student?.certificadoEmitido,podeEmitir:!!student?.podeEmitir}},
   refresh,
   async saveModule(index){
-   if(!Number.isInteger(index)||index<0||index>13)throw Error('Aula inválida.');
+   if(!Number.isInteger(index)||index<0||index>=TOTAL_AULAS)throw Error('Aula inválida.');
    const d=await request(endpoint('progresso'),'POST',{indice:index});
    if(!d.ok)throw Error('A conclusão não foi confirmada pelo servidor.');
    await refresh();
@@ -40,13 +41,13 @@
    return d;
   },
   async feedback(answers,score){
-   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Preencha as cinco respostas.');
+   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Responda às quatro perguntas e escolha uma nota de 1 a 10.');
    await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});
    await refresh();if(!student.feedbackConcluido)throw Error('O WS Hub ainda não confirmou o envio do feedback.');
   },
   async emitirCertificado(){
    await refresh();
-   if((student.aulasConcluidas||[]).length<14)throw Error('Conclua todas as 14 aulas para gerar o certificado.');
+   if((student.aulasConcluidas||[]).length<TOTAL_AULAS)throw Error('Conclua todas as '+TOTAL_AULAS+' aulas para gerar o certificado.');
    if(!student.feedbackConcluido)throw Error('Responda à avaliação da formação.');
    const d=await request(endpoint('certificado'),'POST',{});
    if(!d.certificado)throw Error('O servidor não devolveu os dados do certificado.');
