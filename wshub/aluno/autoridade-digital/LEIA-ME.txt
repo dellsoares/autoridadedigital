@@ -1,0 +1,42 @@
+WS HUB — AUTORIDADE DIGITAL NA COMUNICAÇÃO POLÍTICA
+PACOTE DE PUBLICAÇÃO · VERSÃO 4.2.0
+
+O QUE FOI FEITO
+• Padronização visual da navegação, cabeçalho, progresso, cartões, botões, abertura, blocos, biblioteca, cronograma e laboratório com base no modelo fornecido.
+• Conteúdo pedagógico preservado: 4 blocos, 19 aulas/etapas, exercícios, prompts, materiais, referências, publicações e estudo de caso.
+• 18 imagens de casos e 5 ilustrações mantidas como arquivos externos em assets/.
+• PDF, planilha XLSX e quiz HTML organizados em assets/downloads/.
+• CSS, JavaScript e dados externalizados em arquivos separados.
+• Cronograma geral adotado como fonte oficial dos horários; etapas internas do laboratório alinhadas a ele.
+• Item do Dia 2 atualizado para identificar as 8 publicações reais já disponíveis.
+• Nenhum material adicional pendente identificado para a análise de posts ou o laboratório final.
+
+ESTRUTURA
+- index.html: entrada e estrutura da área do curso.
+- app.js: aplicação, navegação, exercícios e interações.
+- access.js: validação de acesso existente do WS Hub (slug autoridade-digital).
+- dados.js: conteúdo pedagógico estruturado.
+- assets.js: mapa de imagens e materiais complementares.
+- legacy-course.css: estilos específicos originais das aulas e atividades.
+- style.css: camada visual padronizada a partir do modelo.
+- major-h.css: apresentação local do Major H.
+- assets/casos/: 18 imagens WebP.
+- assets/visuais/: 5 ilustrações WebP.
+- assets/downloads/: PDF, XLSX e quiz HTML.
+
+PUBLICAÇÃO
+Siga o arquivo COMO-SUBSTITUIR.txt. Envie o conteúdo da pasta “autoridade-digital” para a pasta que atualmente contém o index.html do curso. Não publique somente o HTML e não crie uma pasta duplicada.
+
+ACESSO E LIBERAÇÃO
+• O fluxo de autenticação atual foi preservado; não foi introduzido formulário público de inscrição ou pagamento.
+• O controle de liberação local continua identificado como simulação. Não altera o painel real do WS Hub nem sincroniza a liberação entre dispositivos.
+• A integração central do instrutor precisa de implementação própria na API/painel. O bridge do modelo não foi copiado porque exige curso online assíncrono com 12 aulas, incompatível com esta formação presencial de 4 blocos/19 etapas.
+• O curso permanece com noindex/nofollow/noarchive/nosnippet.
+
+MAJOR H
+O guia contextual local foi preservado sem integração com IA externa. O avatar usa um monograma SVG local porque o avatar remoto original não estava incorporado no arquivo fornecido.
+
+ARQUIVOS DE APOIO
+• INVENTARIO-CONTEUDO.txt: inventário completo de seções e materiais.
+• STATUS-MATERIAIS.txt: confirmação de que não há materiais didáticos adicionais pendentes para as atividades discutidas.
+• COMO-SUBSTITUIR.txt: procedimento didático de backup, substituição, teste e restauração.
