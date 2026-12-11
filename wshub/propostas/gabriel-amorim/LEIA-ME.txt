@@ -1,3 +1,8 @@
-Abra index.html para a proposta comercial.
-Abra previa/index.html para a Home demonstrativa.
-A landing page temática fica em previa/saude-mental-trabalho-offshore/index.html.
+PACOTE FINAL - GABRIEL AMORIM
+
+1. Abra index.html para visualizar a proposta comercial aprovada.
+2. Abra previa/index.html para visualizar a Home demonstrativa revisada.
+3. Na Home, clique em "Abrir a prévia da página temática" para acessar a landing page demonstrativa.
+4. A landing page também pode ser aberta diretamente em previa/saude-mental-trabalho-offshore/index.html.
+
+As fotografias e o símbolo originais foram preservados. A proposta comercial não foi alterada.
