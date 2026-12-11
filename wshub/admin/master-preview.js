@@ -23,4 +23,14 @@ async function build(slug){if(!valid(slug))throw Error('Identificador inválido.
  if(mode==='voice'&&filename==='portal.js')code=replace(code,"let preview=['localhost','127.0.0.1'].includes(location.hostname);",'let preview=true;');
  const n=script(doc,code);if(s.defer||s.async){s.remove();deferred.push(n);}else s.replaceWith(n);
  }doc.body.append(...deferred);return '<!doctype html>'+doc.documentElement.outerHTML;}
+// Handshake do curso Autoridade Digital na prévia MASTER já existente.
+// O iframe usa sandbox sem allow-same-origin: sua origem chega como 'null'.
+// A resposta só é enviada à janela exata do iframe MASTER aberto nesta página.
+window.addEventListener('message',event=>{
+ const frame=document.getElementById('master-frame');
+ if(!frame||event.source!==frame.contentWindow||event.origin!=='null')return;
+ const data=event.data||{};
+ if(data.type!=='WSHUB_COURSE_READY'||data.slug!=='autoridade-digital')return;
+ event.source.postMessage({type:'WSHUB_MASTER_PREVIEW',enabled:true,slug:'autoridade-digital'},'*');
+});
 window.WSHubMaster=Object.freeze({catalog,build});})();
