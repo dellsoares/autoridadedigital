@@ -1,4 +1,4 @@
-/* WS Hub · Autoridade Digital na Comunicação Política · versão 4.2.0. Conteúdo e fluxo pedagógico preservados; horários do laboratório alinhados ao cronograma oficial. */
+/* WS Hub · Autoridade Digital na Comunicação Política · versão 5.1.0. Conteúdo e fluxo pedagógico preservados; horários do laboratório alinhados ao cronograma oficial. */
 
 (()=>{'use strict';const d=window.WSHUB_POLITICA_DADOS;const $=s=>document.querySelector(s),icon=n=>`<svg class="icon" aria-hidden="true"><use href="#icon-${n}"></use></svg>`;
 const wsV39=window.WSHUB_POLITICA_V39;const B=d.blocks,keys=['inicio','rede','posicionamento','conteudo','gestao','cronograma','biblioteca','fontes','final'];const titleMap={inicio:'Visão geral',rede:'A política mudou de endereço',posicionamento:'Identidade e percepção',conteudo:'Conteúdo com propósito',gestao:'Gestão e confiança',cronograma:'Roteiro dos dois dias',biblioteca:'Kit de ferramentas',fontes:'Fontes e referências',final:'Laboratório de contingências'};
@@ -6,7 +6,16 @@ const STORAGE='wshub:politica:aluno:v39';const MASTER_STORAGE='wshub:politica:ma
 st.reviews=st.reviews||{};st.viral=st.viral||{idx:0,answers:{},shown:{}};
 st.subpages=st.subpages||{};st.maxSubpages=st.maxSubpages||{};st.maxScreens=st.maxScreens||{};
 st.majorSeen=st.majorSeen||{};st.majorAnnounced=!!st.majorAnnounced;
-let current='inicio',previewMinutes=0,coachVisible=false,coachKey='',toastTimeout;
+let current='inicio',previewMinutes=0,majorOpen=false,majorActiveKey='',majorSelectedKey='',majorHistoryOpen=false,majorMode='dica',majorDraftText='',toastTimeout;
+const tokenForDraft=(()=>{try{return sessionStorage.getItem('wshub:curso:autoridade-digital:token')||localStorage.getItem('wshub:aluno:autoridade-digital:token')||''}catch(_){return ''}})();
+const draftHash=(v)=>{let h=2166136261;for(const c of String(v)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+const draftOwner=tokenForDraft?draftHash(tokenForDraft):((window.parent!==window||window.opener)?'master-preview':'local-preview');
+const MAJOR_DRAFT_KEY='wshub:politica:rascunho:v1:'+draftOwner;
+try{majorDraftText=localStorage.getItem(MAJOR_DRAFT_KEY)||''}catch(_){}
+const ANALOGIAS=window.WSHUB_POLITICA_ANALOGIAS||{};
+let clockState={durationMs:1200000,remainingMs:1200000,running:false,deadline:null};
+try{clockState={...clockState,...JSON.parse(localStorage.getItem('wshub:politica:master-clock:v1')||'{}')}}catch(_){}
+let clockTickHandle=null;
 // A revisão livre MASTER nunca desbloqueia atividades da simulação do aluno.
 const PROFILE_FIELDS=['started','unlocked','visited','answered','screens','subpages','maxSubpages','maxScreens','micro','viral','notes','checklist','editorial','reviews','tab','caseReveal','majorSeen','majorAnnounced'];
 function emptyProfile(){return {started:false,unlocked:0,visited:{},answered:{},screens:{},subpages:{},maxSubpages:{},maxScreens:{},micro:{},viral:{idx:0,answers:{},shown:{}},notes:{},checklist:{},editorial:{},reviews:{},tab:'modelos',caseReveal:false,majorSeen:{},majorAnnounced:false}}
@@ -16,7 +25,7 @@ st.masterProgress=st.masterProgress||profileSnapshot();
 st.studentProgress=st.studentProgress||emptyProfile();
 restoreProfile(st.studentProgress);
 const save=()=>{st[masterView?'masterProgress':'studentProgress']=profileSnapshot();try{localStorage.setItem(STORAGE,JSON.stringify(st))}catch(_){}};
-function switchMode(){save();masterView=!masterView;restoreProfile(st[masterView?'masterProgress':'studentProgress']);current='inicio';coachVisible=false;reviewOpen=false;save();window.location.hash='#inicio';render();window.scrollTo(0,0);}
+function switchMode(){save();masterView=!masterView;restoreProfile(st[masterView?'masterProgress':'studentProgress']);current='inicio';majorOpen=false;reviewOpen=false;save();window.location.hash='#inicio';render();window.scrollTo(0,0);}
 
 function saveMasterNotes(){try{localStorage.setItem(MASTER_STORAGE,JSON.stringify(masterNotes))}catch(_){}}
 function masterReviewKey(){const b=B.find(x=>x.id===current);return b?`${b.id}:etapa-${Number(st.screens[b.id]||0)+1}:tela-${Number(st.subpages[microKey(b,Number(st.screens[b.id]||0))]||0)+1}`:current==='biblioteca'?`biblioteca:${st.tab||'modelos'}`:current;}
@@ -39,17 +48,14 @@ function exportMasterReview(){const lines=['REVISÃO DA PRÉVIA DO CURSO — MAS
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.hidden=true,3500)}
 function progress(){return B.reduce((n,b)=>n+(st.visited[b.id]?.length||0),0)}
 function navigate(k){
- if(!masterView){
-  if(B.some(b=>b.id===k)&&(!st.started||B.findIndex(b=>b.id===k)>st.unlocked)){toast('Esta etapa ainda depende da liberação do instrutor.');return}
-  if(k==='final'&&!B.every(b=>st.answered[b.id])){toast('Conclua os checkpoints anteriores para acessar o laboratório.');return}
- }
- coachVisible=false;closeMobileMenu();
+ closeMajor(false);closeMobileMenu();
  current=keys.includes(k)?k:'inicio';window.location.hash='#'+current;
  render();window.scrollTo(0,0);
 }
-function nav(){const map=[['inicio','Mapa geral'],...B.map((b,i)=>[b.id,'Bloco '+(i+1)]),['final','Encerramento']];$('#navigation').innerHTML=map.map(([id,label])=>{let b=B.find(x=>x.id===id),index=B.indexOf(b),locked=!masterView&&((b&&(!st.started||index>st.unlocked))||(id==='final'&&!B.every(x=>st.answered[x.id])));return `<button type="button" class="navbtn ${current===id?'active':''} ${locked?'locked':''}" data-nav="${id}"><span class="num">${locked?'·':b?index+1:id==='final'?'5':'⌂'}</span><span>${label}<small>${titleMap[id]} ${locked?' · aguardando':''}</small></span></button>`}).join('');$('#othernav').innerHTML=[['cronograma','Cronograma'],['biblioteca','Ferramentas e modelos'],['fontes','Referências verificadas']].map(([id,label])=>`<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">↗</span><span>${label}</span></button>`).join('');$('#live').classList.toggle('started',st.started);$('#liveLabel').textContent=masterView?'Acesso livre · teste':st.started?'Sessão simulada ativa':'Aguardando instrutor';const done=B.filter(b=>!!st.answered[b.id]).length,pct=Math.round(done/B.length*100);if($('#side-percent'))$('#side-percent').textContent=pct+'%';if($('#side-count'))$('#side-count').textContent=done+' de '+B.length+' checkpoints';if($('#side-bar'))$('#side-bar').style.width=pct+'%';}
+function nav(){const map=[['inicio','Mapa geral'],...B.map((b,i)=>[b.id,'Bloco '+(i+1)]),['final','Encerramento']];$('#navigation').innerHTML=map.map(([id,label])=>{let b=B.find(x=>x.id===id),index=B.indexOf(b);return `<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">${b?index+1:id==='final'?'5':'⌂'}</span><span>${label}<small>${titleMap[id]}</small></span></button>`}).join('');$('#othernav').innerHTML=[['cronograma','Cronograma'],['biblioteca','Ferramentas e modelos'],['fontes','Referências verificadas']].map(([id,label])=>`<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">↗</span><span>${label}</span></button>`).join('');$('#live').classList.toggle('started',true);$('#liveLabel').textContent=masterView?'Prévia MASTER · leitura livre':'Acesso conforme calendário';const done=masterView?B.length:B.filter(b=>!!st.answered[b.id]).length,pct=Math.round(done/B.length*100);if($('#side-percent'))$('#side-percent').textContent=pct+'%';if($('#side-count'))$('#side-count').textContent=done+' de '+B.length+' checkpoints';if($('#side-bar'))$('#side-bar').style.width=pct+'%';}
+
 function hero(){return `<div class="hero"><div class="heroText"><div class="eyebrow">Formação presencial · WS Hub</div><h1>Autoridade digital na <em>comunicação política</em></h1><p>Uma imersão para assessorias que querem tornar a atuação política visível, compreendida e reconhecida no ambiente digital.</p><div class="chips"><span class="chip">${icon('clock')} 15 horas</span><span class="chip">${icon('network')} 4 blocos</span><span class="chip">${icon('shield')} Contingências reais ao final</span></div></div><img class="hero-visual" src="assets/visuais/ilustracao-01.webp" width="480" height="360" alt="Ilustração de comunicação pública, documentos e conexões digitais" fetchpriority="high"></div>`}
-function home(){const done=Object.keys(st.answered).length,microDone=Object.keys(st.micro||{}).filter(k=>st.micro[k]).length,parts=B.map((b,i)=>`<article class="blockcard"><span class="watermark">0${i+1}</span><div class="meta">${b.day} · ${b.time}</div><h3>${b.title}</h3><p>${b.subtitle}</p><button type="button" data-nav="${b.id}" class="action ${!masterView&&(!st.started||i>st.unlocked)?'secondary':''} small">${!masterView&&(!st.started||i>st.unlocked)?'Aguardando liberação':st.answered[b.id]?'Revisar conteúdo':'Entrar no bloco'}</button></article>`).join('');return `${hero()}${masterView?`<div class="panel" style="margin:17px 0;border-color:#b98d44;background:#112b46"><div class="minihead" style="color:#f6cd7a">🔓 MODO MASTER · REVISÃO</div><h3>Acesso liberado para testar todas as etapas</h3><p>Abra qualquer bloco pelo menu, clique nos números das etapas e confira o conteúdo sem responder às atividades. Para registrar uma alteração, use <strong>✎ Registrar revisão</strong> no canto inferior esquerdo; marque <strong>Aprovar</strong> ou <strong>Precisa ajustar</strong>, escreva a observação e, ao final, baixe o arquivo TXT. O botão <strong>MASTER · TESTE</strong> permite ver as restrições simuladas de um aluno.</p><p style="font-size:12px;color:#b8d3e6">Esta é uma cópia interna de avaliação, sem autenticação de usuário. Não publicar como portal definitivo.</p></div>`:''}<div class="ribbon"><article><strong>01 · Ser encontrado</strong><span>Existir além do feed: fontes, busca e documentação pública.</span></article><article><strong>02 · Ser compreendido</strong><span>Explicar ações e decisões com contexto e evidências.</span></article><article><strong>03 · Ser reconhecido</strong><span>Coerência entre atuação pública e percepção externa.</span></article></div><div class="two"><div class="panel"><div class="minihead">Sala de aula em tempo real</div><h3>${st.started?'Jornada iniciada (simulação)':'O instrutor dá a partida'}</h3><p>O ambiente completo terá liberação central pelo instrutor no WS Hub. O aluno acompanha etapas liberadas e não avança sozinho para os próximos blocos.</p><div class="timerbar"><strong>Importante:</strong> neste arquivo, os botões abaixo apenas <strong>simulam</strong> o controle para demonstrar o funcionamento. Não representam autenticação nem ativação real no Cloudflare.</div><div class="chips" style="margin-bottom:12px"><span class="chip">${done} / 4 checkpoints respondidos</span><span class="chip">${microDone} / 19 decisões de campo concluídas</span></div><div class="bar"><i style="width:${Math.round(done/B.length*100)}%"></i></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="action" id="demoStart">${st.started?'Liberar próximo bloco (simulação)':'Simular início pelo instrutor'}</button><button class="action secondary" id="demoReset">Reiniciar prévia</button></div></div><div class="panel soft"><div class="minihead">Passaporte profissional</div><h3>Quatro competências, quatro conquistas</h3><div class="timeline">${B.map((b,i)=>`<article><span><strong>${st.answered[b.id]?'✓':'○'} ${b.medal}</strong><br><small>Checkpoint do bloco ${i+1}</small></span><span style="color:${st.answered[b.id]?'#93e0c3':'#cbd8e5'}">${st.answered[b.id]?'Conquistado':'Pendente'}</span></article>`).join('')}</div><p style="font-size:11px;margin-top:15px">Conquistas registram ações de aprendizagem. Não representam avaliação de políticos nem aprovação pública.</p></div></div><div class="sectionHeading"><div><div class="eyebrow">Programa completo</div><h2>Uma jornada de decisões, não de rolagem infinita</h2></div></div><div class="gridblocks">${parts}</div><div class="pending" style="margin-top:17px"><h3>Laboratório final · 2 horas · caso real documentado</h3><p>A bancada de análise combina situações fictícias e documentos reais. O material já inclui publicações reais, casos documentados e simulações fictícias para treino.</p><button class="action secondary small" data-nav="final">Ver estrutura do laboratório</button></div><div class="ws-v39-note"><strong>Novidade V3.9:</strong> oficina de indicação para Instagram, cinco casos de repercussão e planilha de acompanhamento do mandato. A revisão MASTER dispensa travas de tempo, avanço e checkpoints — neste acesso de revisão.</div><div class="wb-home"><strong>Acervo aplicável · V3.9</strong><p>Registre o aprendizado nos exercícios e organize até quatro semanas de pautas verificáveis.</p><button type="button" class="action small" data-open-workbook="1">Abrir meu caderno de exercícios</button></div>`}
+function home(){const done=masterView?B.length:Object.keys(st.answered).length,microDone=masterView?19:Object.keys(st.micro||{}).filter(k=>st.micro[k]).length,parts=B.map((b,i)=>`<article class="blockcard"><span class="watermark">0${i+1}</span><div class="meta">${b.day} · ${b.time}</div><h3>${b.title}</h3><p>${b.subtitle}</p><button type="button" data-nav="${b.id}" class="action small">${st.answered[b.id]?'Revisar conteúdo':'Entrar no bloco'}</button></article>`).join('');return `${hero()}${masterView?`<div class="panel" style="margin:17px 0;border-color:#b98d44;background:#112b46"><div class="minihead" style="color:#f6cd7a">PRÉVIA ADMINISTRATIVA · MASTER</div><h3>Visualização integral da formação</h3><p>Você está visualizando o curso pelo MASTER do WS Hub. Todas as etapas, materiais e atividades estão disponíveis para revisão. Esta prévia não altera o progresso dos participantes.</p></div>`:''}<div class="ribbon"><article><strong>01 · Ser encontrado</strong><span>Existir além do feed: fontes, busca e documentação pública.</span></article><article><strong>02 · Ser compreendido</strong><span>Explicar ações e decisões com contexto e evidências.</span></article><article><strong>03 · Ser reconhecido</strong><span>Coerência entre atuação pública e percepção externa.</span></article></div><div class="two"><div class="panel"><div class="minihead">Acesso à formação</div><h3>Liberação programada pelo WS Hub</h3><p>O acesso ao conteúdo segue a modalidade presencial, a aprovação da inscrição e as datas configuradas na área de inscrições do WS Hub. A abertura e o encerramento ocorrem automaticamente, sem comando manual do instrutor.</p><div class="timerbar"><strong>Importante:</strong> a janela de acesso é administrada no painel de inscrições. O curso não simula nem altera essa liberação localmente.</div></div><div class="panel soft"><div class="minihead">Passaporte profissional</div><h3>Quatro competências, quatro conquistas</h3><div class="timeline">${B.map((b,i)=>`<article><span><strong>${st.answered[b.id]||masterView?'✓':'○'} ${b.medal}</strong><br><small>Checkpoint do bloco ${i+1}</small></span><span style="color:${st.answered[b.id]||masterView?'#93e0c3':'#cbd8e5'}">${st.answered[b.id]||masterView?'Conquistado':'Pendente'}</span></article>`).join('')}</div><p style="font-size:11px;margin-top:15px">Conquistas registram ações de aprendizagem. Não representam avaliação de políticos nem aprovação pública.</p></div></div><div class="sectionHeading"><div><div class="eyebrow">Programa completo</div><h2>Uma jornada de decisões, não de rolagem infinita</h2></div></div><div class="gridblocks">${parts}</div><div class="pending" style="margin-top:17px"><h3>Laboratório final · 2 horas · caso real documentado</h3><p>A bancada de análise combina situações fictícias e documentos reais. O material já inclui publicações reais, casos documentados e simulações fictícias para treino.</p><button class="action secondary small" data-nav="final">Ver estrutura do laboratório</button></div><div class="ws-v39-note"><strong>Novidade V3.9:</strong> oficina de indicação para Instagram, cinco casos de repercussão e planilha de acompanhamento do mandato. A revisão MASTER dispensa travas de tempo, avanço e checkpoints — neste acesso de revisão.</div><div class="wb-home"><strong>Acervo aplicável · V3.9</strong><p>Registre o aprendizado nos exercícios e organize até quatro semanas de pautas verificáveis.</p><button type="button" class="action small" data-open-workbook="1">Abrir meu caderno de exercícios</button></div>`}
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function rich(text,lesson){
@@ -85,7 +91,7 @@ function deepStudy(b,l,n){
   ${b.id==='rede'&&n===1?viralLesson():''}
   ${b.id==='rede'&&n===2?`<div class="ws-v39-note"><strong>Levantamento no SIGLA:</strong> salve cada página pública com <b>Ctrl+S</b>, peça à IA a organização inicial e confira os dados com as fontes originais. <a href="https://cmop.mg.gov.br/" target="_blank" rel="noopener noreferrer">Abrir portal oficial da Câmara</a>. O passo a passo completo está no material de apoio.</div><div class="ws-v39-downloads"><button type="button" data-download-extra="planilha">⬇ Baixar planilha de ações do mandato (.xlsx)</button></div>`:''}
   ${Number.isInteger(l.promptRef)?`<aside class="major-prompt" aria-label="Prompt sugerido pelo Major H">
-   <div class="major-prompt-title"><span class="major-symbol"><img src="assets/major-h-avatar.svg" alt="Major H" loading="lazy" width="43" height="43" onerror="this.hidden=true;this.parentElement.classList.add('avatar-fallback')"></span><div><span class="small-label">Major H · Dica aplicada desta etapa</span><h4>${esc(d.prompts[l.promptRef].name)}</h4></div></div>
+   <div class="major-prompt-title"><span class="major-symbol"><img src="assets/major-h/major-h-avatar-160.webp" alt="Major H" loading="lazy" width="43" height="43" onerror="this.hidden=true"></span><div><span class="small-label">Major H · Dica aplicada desta etapa</span><h4>${esc(d.prompts[l.promptRef].name)}</h4></div></div>
    <p>Um <strong>modelo de prompt pronto para adaptar</strong> à sua situação. Use somente informações públicas e faça <strong>conferência humana</strong> antes de qualquer publicação.</p>
    <details ${l.promptRequired?'open':''}><summary>Ver o prompt completo e o exemplo de uso</summary><pre>${esc(d.prompts[l.promptRef].text)}</pre></details>
    <div class="major-actions"><button type="button" class="action small" data-copy-prompt="${l.promptRef}">Copiar prompt</button><button type="button" class="action secondary small" data-open-prompt="${l.promptRef}">Abrir modelo</button><button type="button" class="action ghost small" data-open-library="prompts">Ver biblioteca para download →</button></div>
@@ -99,6 +105,11 @@ function deepStudy(b,l,n){
  </div>`;
 }
 function lessonCards(l){const arr=[['Conceito','file',l.concept],['Por que importa','target',l.why],['Fundamento e evidência','search',l.proof],['Aplicação prática','edit',l.do],['Limites','shield',l.limit]];return `<div class="case"><strong>Cena de trabalho · exemplo didático</strong><p>${rich(l.scene,l)}</p></div><div class="lesson-grid">${arr.map(([t,ic,tx],i)=>`<article class="lesson-item ${i===3?'full':''}"><h4>${icon(ic)} ${t}</h4><p>${rich(tx,l)}</p></article>`).join('')}</div>`}
+function wendellAnalogyCard(b,n){
+ const x=ANALOGIAS[`${b.id}:${n}`];if(!x)return '';
+ return `<aside class="wendell-analogy" aria-label="Analogia visual de Wendell Soares"><div class="wendell-analogy-copy"><span class="small-label">ANALOGIA DO WENDELL · ${esc(x.title)}</span><p>${esc(x.intro)}</p><ul>${x.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div><figure><img src="assets/analogias/${esc(x.image)}" alt="Ilustração de Wendell Soares para a analogia: ${esc(x.title)}" width="170" height="190" loading="lazy" decoding="async"></figure></aside>`;
+}
+
 // V3.7 — Da técnica à prática no gabinete (até 2 min da síntese já prevista; sem carga horária extra).
 const transferenciaGabinete = [
  {etapa:'01 · Ser encontrado',titulo:'Mostre o problema pelos olhos de quem está fora',
@@ -138,7 +149,7 @@ function lessonStage(b,l,n,step){
  const id=stageId(b,n),done=!!st.micro[id],note=st.notes[id]||'',q=l.micro;
  if(step===0)return `<div class="stage-slim"><figure class="lesson-illustration art-block-${B.indexOf(b)}"><div><span>BLOCO ${String(B.indexOf(b)+1).padStart(2,'0')}</span><strong>${esc(l.title)}</strong></div></figure>
  <div class="case"><strong>Cena de trabalho · exemplo didático</strong><p>${rich(l.scene,l)}</p></div>
- <article class="lesson-item"><h4>${icon('file')} Conceito central</h4><p>${rich(l.concept,l)}</p></article></div>`;
+ <article class="lesson-item"><h4>${icon('file')} Conceito central</h4><p>${rich(l.concept,l)}</p></article>${wendellAnalogyCard(b,n)}</div>`;
  if(step===1)return `<div class="stage-slim"><div class="lesson-grid"><article class="lesson-item"><h4>${icon('target')} Por que importa</h4><p>${rich(l.why,l)}</p></article><article class="lesson-item"><h4>${icon('search')} Fundamento e evidência</h4><p>${rich(l.proof,l)}</p></article></div></div>`;
  if(step===2)return `<div class="stage-slim"><div class="lesson-grid"><article class="lesson-item"><h4>${icon('edit')} Aplicação prática</h4><p>${rich(l.do,l)}</p></article><article class="lesson-item"><h4>${icon('shield')} Limites e cuidados</h4><p>${rich(l.limit,l)}</p></article></div></div>`;
  if(step===3)return `<div class="stage-slim"><div class="study-heading"><h3>Entenda, compare e decida</h3><p>Aprofunde os critérios antes de aplicar ao trabalho parlamentar.</p></div><div class="study-text">${l.deep.map(p=>`<p>${rich(p,l)}</p>`).join('')}</div><div class="worked"><span class="small-label">Exemplo resolvido · situação hipotética</span><p>${rich(l.worked,l)}</p></div></div>`;
@@ -173,7 +184,7 @@ function advanceCourse(direction){
   st.screens[b.id]=n+1;
   st.maxScreens[b.id]=Math.max(st.maxScreens[b.id]||0,n+1);
  }
- coachVisible=false;save();render();window.scrollTo(0,0);
+ closeMajor(false);save();render();window.scrollTo(0,0);
 }
 function moduleView(){
  const b=B.find(x=>x.id===current),i=B.indexOf(b),n=Math.max(0,Math.min(Number(st.screens[b.id]||0),b.lessons.length)),isQuiz=n===b.lessons.length;
@@ -452,47 +463,90 @@ function showTemplate(obj,type){
  w.document.querySelector('#copy').onclick=()=>{w.navigator.clipboard?.writeText(txt).then(()=>toast('Texto copiado!')).catch(()=>{})};
  w.document.querySelector('#print').onclick=()=>w.print();
 }
-function render(){nav();document.querySelectorAll('.view').forEach(x=>x.hidden=true);const id=['rede','posicionamento','conteudo','gestao'].includes(current)?'module':({inicio:'home',biblioteca:'library',cronograma:'schedule',fontes:'sources'}[current]||current);let el=$('#view-'+id);if(!el){current='inicio';el=$('#view-home')}el.hidden=false;el.innerHTML=current==='inicio'?home():id==='module'?moduleView():id==='library'?library():id==='schedule'?sched():id==='final'?finalLab():sources();coach();updateMasterReview();}
-function majorContext(){
+function render(){nav();document.querySelectorAll('.view').forEach(x=>x.hidden=true);const id=['rede','posicionamento','conteudo','gestao'].includes(current)?'module':({inicio:'home',biblioteca:'library',cronograma:'schedule',fontes:'sources'}[current]||current);let el=$('#view-'+id);if(!el){current='inicio';el=$('#view-home')}el.hidden=false;el.innerHTML=current==='inicio'?home():id==='module'?moduleView():id==='library'?library():id==='schedule'?sched():id==='final'?finalLab():sources();renderMajor();updateMasterReview();}
+function allCourseLessons(){return B.flatMap(b=>b.lessons.map((lesson,index)=>({b,lesson,index,key:`${b.id}:${index}`})));}
+function currentMajorContext(){
  const b=B.find(x=>x.id===current);
- if(b){const n=Number(st.screens[b.id]||0);if(n>=b.lessons.length)return null;
-  const stage=stageNumber(b,n),l=b.lessons[n];
-  if(stage===4&&Number.isInteger(l.promptRef))return {key:b.id+':'+n+':prompt',hint:'Um prompt aplicável a esta oficina, com fontes e conferência humana.',ref:l.promptRef};
-  if(stage===6&&B.indexOf(b)===3)return {key:'gestao:gabinete',hint:'Você aprendeu a fazer. O parlamentar está disposto a deixar você fazer? Apresente duas alternativas e um teste verificável.',ref:29};
-  return null;
- }
- if(current==='inicio')return {key:'inicio:orientacao',hint:'Autoridade digital não é contar publicações: é tornar a atuação parlamentar verificável e compreensível.'};
- if(current==='final'&&st.caseReveal)return {key:'final:guia',hint:'Quer saber como construir esses tipos de publicação? No acervo, há um guia com oito formatos, elementos essenciais e erros a evitar.',guide:true};
+ if(b){const n=Number(st.screens[b.id]||0);if(n>=b.lessons.length)return null;const lesson=b.lessons[n];return {key:`${b.id}:${n}`,b,lesson,index:n,hint:lesson.takeaway||lesson.why||lesson.concept};}
+ if(current==='final')return {key:'final:lab',hint:'No laboratório, primeiro organize fatos, fontes, lacunas e riscos. Só depois defina a resposta e os próximos passos.'};
  return null;
 }
-function coach(){
- const ctx=majorContext();coachKey=ctx?.key||'';
- const seen=ctx&&!!st.majorSeen[ctx.key];
- const launch=$('#coachlaunch'),dim=$('#coachdim'),box=$('#coachbox');
- launch.hidden=!ctx||seen||coachVisible;
- launch.setAttribute('aria-expanded',String(!!coachVisible));
- box.hidden=!coachVisible;dim.hidden=!coachVisible;
- document.body.classList.toggle('major-dialog-open',!!coachVisible);
- if(!coachVisible||!ctx)return;
- $('#coachtext').textContent=ctx.hint;
- let inner='';
- if(Number.isInteger(ctx.ref)){
-  const p=d.prompts[ctx.ref];
-  inner=`<div class="major-coach-prompt"><strong>${esc(p.name)}</strong><pre>${esc(p.text)}</pre><button type="button" class="action small" data-copy-prompt="${ctx.ref}">Copiar prompt</button></div>`;
-  if(!st.majorAnnounced){inner+=`<p class="major-first-note">Este e os próximos prompts apresentados pelo Major H ficarão na Biblioteca de prompts, acessível pelo menu.</p>`;st.majorAnnounced=true;save();}
- }
- if(ctx.guide)inner='<button type="button" class="action secondary small" data-open-guide="1">Abrir guia no Acervo</button>';
- $('#coachprompt').innerHTML=inner;
+function majorLessonFor(key){return allCourseLessons().find(x=>x.key===key)||null;}
+function majorContentFor(key,mode){
+ const item=majorLessonFor(key);if(!item)return {label:'Orientação',title:'Laboratório de contingências',text:'Organize os fatos conhecidos, identifique o que ainda precisa ser confirmado e registre as decisões antes de formular uma resposta.'};
+ const l=item.lesson;
+ if(mode==='desafio')return {label:'Desafio da aula',title:l.title,text:(l.micro?.q||'Qual decisão editorial você tomaria nesta situação?')+'\n\nRegistre sua justificativa e confira se ela respeita as fontes, o contexto e os limites apresentados.'};
+ if(mode==='conclusao')return {label:'Checklist da aula',title:l.title,text:(l.steps||[]).map((x,i)=>`${i+1}. ${x}`).join('\n')+'\n\nConfira se você distinguiu fatos, hipóteses e próximos passos.'};
+ return {label:'Dica desta aula',title:l.title,text:l.takeaway||l.why||l.concept||'Revise os fundamentos e as fontes antes de avançar.'};
 }
-function closeCoach(markSeen){
- if(markSeen&&coachKey){st.majorSeen[coachKey]=true;save()}
- coachVisible=false;coach();
+function saveMajorDraft(){try{localStorage.setItem(MAJOR_DRAFT_KEY,majorDraftText)}catch(_){}}
+function updateMajorContent(){
+ const isDraft=majorMode==='rascunho';$('#major-guide-view').hidden=isDraft;$('#major-draft-view').hidden=!isDraft;
+ document.querySelectorAll('#ws-major-aluno [data-major-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.majorMode===majorMode)));
+ if(isDraft){const area=$('#major-draft-area');if(area&&area.value!==majorDraftText)area.value=majorDraftText;return;}
+ const item=majorLessonFor(majorSelectedKey||majorActiveKey),ctx=currentMajorContext();
+ const content=majorContentFor(majorSelectedKey||majorActiveKey,majorMode);
+ $('#major-label').textContent=content.label;$('#major-title').textContent=content.title;$('#major-message').textContent=content.text;
+ $('#major-head-title').textContent=item?`Aula ${item.index+1} · ${item.lesson.title}`:'Laboratório de contingências';
+ const promptBox=$('#major-prompt');promptBox.innerHTML='';
+ if(item&&Number.isInteger(item.lesson.promptRef)){const p=d.prompts[item.lesson.promptRef];if(p)promptBox.innerHTML=`<div class="wma-prompt"><strong>${esc(p.name)}</strong><pre>${esc(p.text)}</pre><button type="button" data-copy-prompt="${item.lesson.promptRef}">Copiar prompt</button></div>`;}
+ const actions=$('#major-history-actions'),history=$('#major-history-list');
+ const all=allCourseLessons(),activeIndex=all.findIndex(x=>x.key===majorActiveKey),hasPrevious=activeIndex>0;
+ actions.hidden=!hasPrevious;actions.querySelector('[data-major-history]')?.setAttribute('aria-expanded',String(majorHistoryOpen));
+ const currentBtn=actions.querySelector('[data-major-current]');if(currentBtn)currentBtn.hidden=!hasPrevious||majorSelectedKey===majorActiveKey;
+ history.hidden=!hasPrevious||!majorHistoryOpen;
+ if(!history.hidden)history.innerHTML=all.slice(0,activeIndex).map(x=>`<button type="button" data-major-lesson="${esc(x.key)}">${esc(x.b.title)} · ${esc(x.lesson.title)}</button>`).join('');
 }
+function renderMajor(){
+ const root=$('#ws-major-aluno'),panel=$('#wma-panel'),launch=$('#major-launch');if(!root||!panel||!launch)return;
+ const ctx=currentMajorContext();const show=!!ctx&&current!=='inicio';root.hidden=!show;
+ if(!show){closeMajor(false);return;}
+ if(majorActiveKey!==ctx.key){majorActiveKey=ctx.key;majorSelectedKey=ctx.key;if(majorMode!=='rascunho')majorMode='dica';majorHistoryOpen=false;}
+ panel.hidden=!majorOpen;launch.setAttribute('aria-expanded',String(majorOpen));
+ if(majorOpen)updateMajorContent();
+}
+function startMajor(mode='dica'){const ctx=currentMajorContext();if(!ctx)return;majorActiveKey=ctx.key;majorSelectedKey=ctx.key;majorMode=mode;majorHistoryOpen=false;majorOpen=true;renderMajor();}
+function closeMajor(){majorOpen=false;const panel=$('#wma-panel'),launch=$('#major-launch');if(panel)panel.hidden=true;if(launch)launch.setAttribute('aria-expanded','false');}
+function appendCurrentLessonToDraft(){
+ const item=majorLessonFor(majorActiveKey);if(!item){toast('Abra uma aula para puxar o conteúdo.');return;}
+ const l=item.lesson,id=stageId(item.b,item.index),note=String(st.notes[id]||'').trim();
+ const block=[`[${item.b.title} · ${l.title}]`,`Ideia central: ${l.takeaway||l.concept||''}`,note?`Meu registro de aplicação: ${note}`:''].filter(Boolean).join('\n');
+ majorDraftText=(majorDraftText?majorDraftText.trim()+'\n\n':'')+block+'\n';saveMajorDraft();const area=$('#major-draft-area');if(area)area.value=majorDraftText;toast('Conteúdo da aula adicionado ao rascunho.');
+}
+function downloadMajorDraft(){const blob=new Blob([majorDraftText||''],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='rascunho-autoridade-digital.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+function saveClock(){try{localStorage.setItem('wshub:politica:master-clock:v1',JSON.stringify(clockState))}catch(_){}}
+function clockRemaining(){return clockState.running&&clockState.deadline?Math.max(0,clockState.deadline-Date.now()):Math.max(0,clockState.remainingMs||0)}
+function fmtClock(ms){const sec=Math.ceil(ms/1000),m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function updateClock(){const display=$('#master-clock-display');if(!display)return;const left=clockRemaining();display.textContent=fmtClock(left);if(clockState.running&&left<=0){clockState.running=false;clockState.deadline=null;clockState.remainingMs=0;saveClock();toast('Tempo da atividade encerrado.');} }
+function setMasterPreview(active){
+ if(!active)return;
+ masterView=true;window.WSHUB_MASTER_PREVIEW=true;
+ document.documentElement.classList.remove('ws-course-locked');
+ const gate=$('#ws-course-access');if(gate){gate.hidden=true;gate.setAttribute('aria-hidden','true');}
+ const root=$('#master-clock-root');if(root)root.hidden=false;
+ render();
+}
+window.addEventListener('message',ev=>{
+ const baseOrigin=(()=>{try{return new URL(document.baseURI).origin}catch(_){return location.origin}})();
+ const fromMasterFrame=window.parent!==window&&ev.source===window.parent&&ev.origin===baseOrigin;
+ const fromTrustedOpener=!!window.opener&&ev.source===window.opener&&ev.origin===location.origin;
+ if((fromMasterFrame||fromTrustedOpener)&&ev.data&&ev.data.type==='WSHUB_MASTER_PREVIEW'&&ev.data.enabled===true&&(!ev.data.slug||ev.data.slug==='autoridade-digital'))setMasterPreview(true);
+});
+try{
+ const masterHost=window.parent!==window?window.parent:window.opener;
+ if(masterHost)masterHost.postMessage({type:'WSHUB_COURSE_READY',slug:'autoridade-digital'},window.parent!==window?'*':location.origin);
+}catch(_){}
+function startClock(){let mins=Number($('#master-clock-minutes')?.value||20);mins=Math.max(1,Math.min(240,mins));clockState.durationMs=mins*60000;if(!clockState.running){if(clockState.remainingMs<=0||clockState.remainingMs>clockState.durationMs)clockState.remainingMs=clockState.durationMs;clockState.deadline=Date.now()+clockState.remainingMs;clockState.running=true;saveClock();}updateClock();}
+function pauseClock(){if(clockState.running){clockState.remainingMs=clockRemaining();clockState.running=false;clockState.deadline=null;saveClock();updateClock();}}
+function resetClock(){let mins=Number($('#master-clock-minutes')?.value||20);mins=Math.max(1,Math.min(240,mins));clockState.durationMs=mins*60000;clockState.remainingMs=clockState.durationMs;clockState.running=false;clockState.deadline=null;saveClock();updateClock();}
+if(!clockTickHandle)clockTickHandle=setInterval(updateClock,250);
 function closeMobileMenu(){const rail=$('#rail'),btn=$('#mobilemenu'),dim=$('#menu-dim');if(!rail||!btn)return;rail.classList.remove('open');btn.textContent='☰';btn.setAttribute('aria-label','Abrir menu');btn.setAttribute('aria-expanded','false');if(dim)dim.hidden=true;document.body.classList.remove('menu-open')}
 function toggleMobileMenu(){const rail=$('#rail'),btn=$('#mobilemenu'),dim=$('#menu-dim');const opened=rail.classList.toggle('open');btn.textContent=opened?'✕':'☰';btn.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu');btn.setAttribute('aria-expanded',String(opened));if(dim)dim.hidden=!opened;document.body.classList.toggle('menu-open',opened)}
 
+document.addEventListener('click',e=>{if(majorOpen&&!e.target.closest('#ws-major-aluno'))closeMajor();},true);
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!==current)navigate(k)});
-document.addEventListener('click',ev=>{if(ev.target.id==='coachdim'){closeCoach(true);return}if(ev.target.id==='menu-dim'){closeMobileMenu();return}let navBtn=ev.target.closest('[data-nav]');if(navBtn){ev.preventDefault();navigate(navBtn.dataset.nav);return}let action=ev.target.closest('button');if(!action)return;
+document.addEventListener('click',ev=>{if(ev.target.id==='menu-dim'){closeMobileMenu();return}let navBtn=ev.target.closest('[data-nav]');if(navBtn){ev.preventDefault();navigate(navBtn.dataset.nav);return}let action=ev.target.closest('button');if(!action)return;
  if(action.id==='masterToggle'){switchMode();toast(masterView?'Modo MASTER de teste ativado':'Visão do aluno: atividades liberadas progressivamente');return;}
  if(action.id==='masterReviewOpen'){reviewOpen=!reviewOpen;updateMasterReview();return;}
  if(action.id==='masterReviewClose'){reviewOpen=false;updateMasterReview();return;}
@@ -500,9 +554,21 @@ document.addEventListener('click',ev=>{if(ev.target.id==='coachdim'){closeCoach(
  if(action.id==='masterReviewExport'){exportMasterReview();return;}
  if(action.id==='masterReviewNext'){masterNextScreen();return;}
  if(action.id==='mobilemenu'){toggleMobileMenu();return}
- if(action.id==='coachlaunch'){coachVisible=true;coach();return}if(action.id==='coachclose'){closeCoach(true);return}
- if(action.id==='demoStart'){if(!st.started){st.started=true;st.unlocked=0;toast('Início simulado. No portal real, será um comando do instrutor.')}else if(st.unlocked<B.length-1){st.unlocked++;toast('Bloco '+(st.unlocked+1)+' liberado na demonstração.')}else{toast('Os quatro blocos já estão liberados na prévia.')}save();render();return}
- if(action.id==='demoReset'){if(confirm('Reiniciar o progresso deste perfil?')){restoreProfile(emptyProfile());current='inicio';save();navigate('inicio')}return}
+ if(action.id==='major-launch'){majorOpen?closeMajor():startMajor(majorMode);return;}
+ if(action.classList.contains('wma-close')){closeMajor();return;}
+ if(action.dataset.majorMode){majorMode=action.dataset.majorMode;updateMajorContent();return;}
+ if(action.dataset.majorHistory!==undefined){majorHistoryOpen=!majorHistoryOpen;updateMajorContent();return;}
+ if(action.dataset.majorCurrent!==undefined){majorSelectedKey=majorActiveKey;majorHistoryOpen=false;majorMode='dica';updateMajorContent();return;}
+ if(action.dataset.majorLesson!==undefined){majorSelectedKey=action.dataset.majorLesson;majorMode='dica';majorHistoryOpen=false;updateMajorContent();return;}
+ if(action.dataset.draftAppend!==undefined){appendCurrentLessonToDraft();return;}
+ if(action.dataset.draftCopy!==undefined){navigator.clipboard?.writeText(majorDraftText||'').then(()=>toast('Rascunho copiado.')).catch(()=>toast('Não foi possível copiar automaticamente.'));return;}
+ if(action.dataset.draftDownload!==undefined){downloadMajorDraft();toast('Rascunho baixado.');return;}
+ if(action.dataset.draftClear!==undefined){if(confirm('Limpar todo o rascunho contínuo?')){majorDraftText='';saveMajorDraft();const area=$('#major-draft-area');if(area)area.value='';toast('Rascunho limpo.');}return;}
+ if(action.id==='master-clock-launch'){const panel=$('#master-clock-panel');panel.hidden=!panel.hidden;action.setAttribute('aria-expanded',String(!panel.hidden));updateClock();return;}
+ if(action.id==='master-clock-close'){const panel=$('#master-clock-panel');panel.hidden=true;$('#master-clock-launch').setAttribute('aria-expanded','false');return;}
+ if(action.id==='master-clock-start'){startClock();return;}
+ if(action.id==='master-clock-pause'){pauseClock();return;}
+ if(action.id==='master-clock-reset'){resetClock();return;}
  if(action.dataset.downloadExtra!==undefined){extraDownload(action.dataset.downloadExtra);return;}
  if(action.dataset.viralChoice!==undefined){const n=st.viral.idx||0;st.viral.answers[n]=st.viral.answers[n]||{};st.viral.answers[n].choice=Number(action.dataset.viralChoice);save();const y=window.scrollY;render();window.scrollTo(0,y);return;}
  if(action.dataset.viralShow!==undefined){const n=st.viral.idx||0;if(!masterView&&st.viral.answers[n]?.choice===undefined){toast('Marque sua decisão antes de conferir a orientação.');return;}st.viral.shown[n]=true;save();const y=window.scrollY;render();window.scrollTo(0,y);return;}
@@ -528,9 +594,10 @@ document.addEventListener('click',ev=>{if(ev.target.id==='coachdim'){closeCoach(
  if(action.dataset.openLibrary){if(!libraryAccessible('prompts')){toast('Biblioteca de prompts ainda não liberada.');return}st.tab='prompts';save();navigate('biblioteca');return}
  if(action.dataset.template!==undefined){showTemplate(d.materials[Number(action.dataset.template)],'template');return}
  if(action.dataset.prompt!==undefined){showTemplate(d.prompts[Number(action.dataset.prompt)],'prompt');return}
- if(action.dataset.screen!==undefined){const b=B.find(x=>x.id===current),x=Number(action.dataset.screen),allowed=Number(st.maxScreens[b.id]||0);if(masterView||x<=allowed){coachVisible=false;st.screens[b.id]=x;save();render();window.scrollTo(0,0)}else toast('Esta etapa será liberada após a anterior.');return}
+ if(action.dataset.screen!==undefined){const b=B.find(x=>x.id===current),x=Number(action.dataset.screen),allowed=Number(st.maxScreens[b.id]||0);if(masterView||x<=allowed){closeMajor(false);st.screens[b.id]=x;save();render();window.scrollTo(0,0)}else toast('Esta etapa será liberada após a anterior.');return}
 });
 document.addEventListener('input',ev=>{
+ if(ev.target.id==='major-draft-area'){majorDraftText=ev.target.value;saveMajorDraft();return;}
  if(ev.target.id==='viral-rationale'){const n=st.viral.idx||0;st.viral.answers[n]=st.viral.answers[n]||{};st.viral.answers[n].why=ev.target.value;save();return;}
  if(ev.target.id==='masterReviewText'){const key=masterReviewKey();const rec=masterNotes[key]||{};rec.note=ev.target.value;masterNotes[key]=rec;saveMasterNotes();return;}
   if(ev.target.matches('[data-note]')){st.notes[ev.target.dataset.note]=ev.target.value;save();}
@@ -540,9 +607,9 @@ document.addEventListener('input',ev=>{
   if(ev.target.matches('[data-checklist]')){st.checklist[ev.target.dataset.checklist]=ev.target.checked;save();const p=document.querySelector('.wb-count');if(p)p.textContent=Object.values(st.checklist).filter(Boolean).length+' de '+publishChecklist.length+' verificações marcadas.';}
   if(ev.target.matches('select[data-editorial]')){const [row,field]=ev.target.dataset.editorial.split(':');st.editorial[row]=st.editorial[row]||{};st.editorial[row][field]=ev.target.value;save();}
  });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(coachVisible)closeCoach(true);closeMobileMenu()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(majorOpen)closeMajor();closeMobileMenu()}});
 // Lembretes discretos e optativos; só enquanto a prévia estiver aberta e ativa.
 setInterval(()=>{if(st.started){previewMinutes++;if(previewMinutes%20===0)toast('Pausa rápida: que tal beber água?');if(previewMinutes%45===0)toast('Momento de mudar de posição e alongar um pouco.')}},60000);
-navigate(location.hash.slice(1)||'inicio');
+navigate(location.hash.slice(1)||'inicio');updateClock();
 })();
 

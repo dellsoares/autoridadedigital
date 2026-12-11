@@ -12,13 +12,14 @@
   <title>Autoridade Digital na Comunicação Política · WS Hub</title>
   <link rel="icon" href="/wshub/icon-192.png">
   <link rel="preload" as="image" href="assets/visuais/ilustracao-01.webp" fetchpriority="high">
-  <link rel="stylesheet" href="legacy-course.css?v=4.2.0">
-  <link rel="stylesheet" href="style.css?v=4.2.0">
-  <link rel="stylesheet" href="major-h.css?v=4.2.0">
-  <script src="dados.js?v=4.2.0" defer></script>
-  <script src="assets.js?v=4.2.0" defer></script>
-  <script src="app.js?v=4.2.0" defer></script>
-  <script src="access.js?v=4.2.0" defer></script>
+  <link rel="stylesheet" href="legacy-course.css?v=5.1.0">
+  <link rel="stylesheet" href="style.css?v=5.1.0">
+  <link rel="stylesheet" href="major-h.css?v=5.1.0">
+  <script src="dados.js?v=5.1.0" defer></script>
+  <script src="assets.js?v=5.1.0" defer></script>
+  <script src="analogias.js?v=5.1.0" defer></script>
+  <script src="app.js?v=5.1.0" defer></script>
+  <script src="access.js?v=5.1.0" defer></script>
 </head>
 <body>
 <script>document.documentElement.classList.add('ws-course-locked');</script>
@@ -63,7 +64,7 @@
         <div><small>WS HUB / FORMAÇÃO PRESENCIAL</small><span>Autoridade Digital na Comunicação Política</span></div>
       </div>
       <div class="top-right">
-        <span class="live" id="live"><i class="dot"></i><span id="liveLabel">Aguardando instrutor</span></span>
+        <span class="live" id="live"><i class="dot"></i><span id="liveLabel">Acesso conforme calendário</span></span>
         <button class="top-library" type="button" data-nav="biblioteca">Biblioteca aplicada</button>
       </div>
     </header>
@@ -81,17 +82,55 @@
     </footer>
   </div>
 </div>
-<div aria-hidden="true" hidden id="coachdim"></div>
-<div class="coach">
-  <div aria-label="Orientação do Major H" aria-modal="true" class="coachbox" hidden id="coachbox" role="dialog">
-    <strong>✦ Major H · Guia de aprendizagem</strong>
-    <p id="coachtext"></p>
-    <div id="coachprompt"></div>
-    <button class="action secondary small" id="coachclose" type="button">Entendi</button>
-  </div>
-  <button aria-expanded="false" aria-label="Abrir dica do Major H" class="launch" id="coachlaunch" title="Abrir dica do Major H" type="button">
-    <img alt="Major H" height="56" loading="eager" src="assets/major-h-avatar.svg" width="56">
+<aside id="ws-major-aluno" aria-label="Major H · orientação e rascunho" hidden>
+  <section class="wma-panel" id="wma-panel" role="dialog" aria-modal="false" aria-label="Dicas e rascunho do Major H" hidden>
+    <header class="wma-head">
+      <img class="major-head-img" src="assets/major-h/major-h-avatar-160.webp" alt="Avatar original do Major H" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+      <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
+      <div><small>MAJOR H · GUIA DE APRENDIZAGEM</small><strong id="major-head-title">Orientação da aula</strong></div>
+      <button class="wma-close" type="button" aria-label="Fechar painel">×</button>
+    </header>
+    <div class="wma-tabs" role="tablist" aria-label="Seções do Major H">
+      <button type="button" role="tab" data-major-mode="dica" aria-pressed="true">Dica</button>
+      <button type="button" role="tab" data-major-mode="desafio" aria-pressed="false">Desafio</button>
+      <button type="button" role="tab" data-major-mode="conclusao" aria-pressed="false">Checklist</button>
+      <button type="button" role="tab" data-major-mode="rascunho" aria-pressed="false">Rascunho</button>
+    </div>
+    <div class="wma-content">
+      <div id="major-guide-view">
+        <div class="wma-label" id="major-label">Dica desta aula</div>
+        <h3 id="major-title"></h3>
+        <div class="wma-bubble" id="major-message"></div>
+        <div id="major-prompt"></div>
+        <div class="wma-history-actions" id="major-history-actions" hidden>
+          <button type="button" data-major-current hidden>Etapa atual</button>
+          <button type="button" data-major-history aria-expanded="false">Dicas anteriores</button>
+        </div>
+        <div id="major-history-list" class="wma-history-list" hidden></div>
+      </div>
+      <div id="major-draft-view" class="major-draft-box" hidden>
+        <p class="major-draft-tip">Este é seu caderno contínuo. As anotações são salvas automaticamente neste navegador e podem ser copiadas ou baixadas.</p>
+        <div class="major-draft-head"><label for="major-draft-area">Rascunho contínuo</label><button type="button" data-draft-append>+ Puxar aula atual</button></div>
+        <textarea id="major-draft-area" class="major-draft-area" rows="8" placeholder="Registre ideias, decisões, dúvidas e próximos passos. Evite inserir dados pessoais ou sigilosos."></textarea>
+        <div class="major-draft-foot"><button type="button" data-draft-copy>Copiar tudo</button><button type="button" data-draft-download>Baixar .txt</button><button type="button" data-draft-clear>Limpar</button></div>
+      </div>
+    </div>
+    <footer class="wma-footer">Salvamento automático · Rascunho individual deste navegador</footer>
+  </section>
+  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Abrir dicas e rascunho do Major H">
+    <img src="assets/major-h/major-h-avatar-160.webp" alt="Major H" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+    <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
   </button>
+</aside>
+<div id="master-clock-root" hidden>
+  <button id="master-clock-launch" type="button" aria-expanded="false">⏱ Relógio da atividade</button>
+  <section id="master-clock-panel" hidden aria-label="Contador de atividade do instrutor">
+    <header><strong>Tempo da atividade</strong><button id="master-clock-close" type="button" aria-label="Fechar contador">×</button></header>
+    <div id="master-clock-display" aria-live="off">20:00</div>
+    <label for="master-clock-minutes">Duração em minutos</label><input id="master-clock-minutes" type="number" min="1" max="240" value="20">
+    <div class="master-clock-actions"><button id="master-clock-start" type="button">Iniciar</button><button id="master-clock-pause" type="button">Pausar</button><button id="master-clock-reset" type="button">Reiniciar</button></div>
+    <small>O relógio continua contando quando esta janela é fechada.</small>
+  </section>
 </div>
 <div class="toast" hidden id="toast" role="status" aria-live="polite"></div>
 </body>
