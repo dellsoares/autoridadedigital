@@ -47,7 +47,8 @@
 <script>
 // Encaminha somente acessos legados explícitos para o formulário preservado.
 (()=>{const p=new URLSearchParams(location.search);const ref=p.get('ref')||'';
-const googleCourses=new Set(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais-para-jovens']);
+const googleCourses=new Set(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais']);
+if(['jovens','curriculo-e-midias-digitais-para-jovens'].includes(ref))return;
 if(p.get('modo')==='acesso'||(ref&&!googleCourses.has(ref))){
  location.replace('/wshub/aluno/acesso-por-codigo/'+location.search+location.hash);
 }})();
@@ -126,7 +127,7 @@ function coursePage(slug,experiencia){
  if(slug==='do-prompt-ao-sistema')return '/wshub/aluno/do-prompt-ao-sistema/?ref='+encodeURIComponent(slug);
  if(slug==='autoridade-digital')return '/wshub/aluno/autoridade-digital/?ref='+encodeURIComponent(slug);
  if(slug==='ia-na-pratica'&&experiencia==='jovens')return '/wshub/aluno/ia-na-pratica/?ref='+encodeURIComponent(slug);
- if(experiencia==='jovens')return '/wshub/aluno/jovens/?ref='+encodeURIComponent(slug);
+ if(slug==='curriculo-e-midias-digitais')return '/wshub/aluno/curriculo-e-midias-digitais/?ref='+encodeURIComponent(slug);
  if(slug==='naboa')return '/wshub/aluno/naboa/?ref='+encodeURIComponent(slug);
  return '/wshub/aluno/curso/?ref='+encodeURIComponent(slug);
 }
@@ -141,7 +142,11 @@ function card(course,active){
  btn.addEventListener('click',()=>active?openCourse(course):openEnrollment(course));wrapper.append(btn);return wrapper;
 }
 async function refresh(){
- me=await call('/api/conta/eu');setAuthenticated(true);
+ me=await call('/api/conta/eu');
+ const retired=new Set(['jovens','curriculo-e-midias-digitais-para-jovens']);
+ me.formacoes=(me.formacoes||[]).filter(c=>!retired.has(c.slug));
+ me.disponiveis=(me.disponiveis||[]).filter(c=>!retired.has(c.slug));
+ setAuthenticated(true);
  const first=(me.aluno?.nome||'').split(/\s+/)[0];$('welcome').textContent=first?'Olá, '+first+'!':'Bem-vindo de volta!';
  $('profile-email').textContent=me.aluno?.email||'';
  const mine=$('my-courses'),available=$('open-courses');mine.replaceChildren();available.replaceChildren();
@@ -152,18 +157,18 @@ async function refresh(){
  // Acesso direto pelo catálogo: usa o login existente e identifica a formação correta.
  if(!deepLinkHandled){
    const query=new URLSearchParams(location.search);const refParam=query.get('ref');
-   const requested=query.get('curso')||((refParam==='do-prompt-ao-site'||refParam==='do-prompt-ao-sistema')?refParam:'');
+   const requested=query.get('curso')||(['do-prompt-ao-site','do-prompt-ao-sistema','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam)?refParam:'');
    if(requested){
-     deepLinkHandled=true;query.delete('curso');if(refParam==='do-prompt-ao-site'||refParam==='do-prompt-ao-sistema')query.delete('ref');
+     deepLinkHandled=true;query.delete('curso');if(['do-prompt-ao-site','do-prompt-ao-sistema','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam))query.delete('ref');
      history.replaceState(null,'',location.pathname+(query.toString()?'?'+query.toString():'')+location.hash);
-     const aliases={'jovens':['jovens','curriculo-e-midias-digitais-para-jovens'],
+     if(retired.has(requested)){info('app-status','Esta versão da formação foi desativada.');return;}
+     const aliases={'curriculo-e-midias-digitais':['curriculo-e-midias-digitais'],
        'ia-na-pratica':['ia-na-pratica','ia-na-pratica-do-estudo-ao-primeiro-emprego'],
        'autoridade-digital':['autoridade-digital','autoridade-digital-na-comunicacao-politica'],
        'do-prompt-ao-site':['do-prompt-ao-site'],
        'do-prompt-ao-sistema':['do-prompt-ao-sistema']};
      const terms=aliases[requested]||[requested];
      const match=(course)=>terms.some(term=>course.slug===term)||
-       (requested==='jovens'&&/curr[ií]culo.*m[ií]dias digitais/i.test(course.titulo||''))||
        (requested==='ia-na-pratica'&&/ia na pr[aá]tica/i.test(course.titulo||''))||
        (requested==='autoridade-digital'&&/autoridade digital/i.test(course.titulo||''))||
        (requested==='do-prompt-ao-site'&&/do prompt ao site/i.test(course.titulo||''))||
