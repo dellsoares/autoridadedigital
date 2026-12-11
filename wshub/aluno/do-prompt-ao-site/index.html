@@ -10,16 +10,16 @@
   <meta property="og:description" content="Crie, publique e evolua um site de verdade com IA, mesmo sem saber programar.">
   <meta property="og:image" content="assets/do-prompt-ao-site-identidade.webp">
   <title>Do prompt ao site · WS Hub</title>
-  <!-- WS Hub Curso v2.1.0 · mobile em telas curtas, gamificação e avatar circular sem texto -->
+  <!-- WS Hub Curso v2.0.7 · edição final mobile/desktop, retorno contextual e recursos visuais -->
   <link rel="icon" href="/wshub/icon-192.png">
   <link rel="preload" as="image" href="assets/do-prompt-ao-site-identidade.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=2.1.0-mobile-20261210">
-  <link rel="stylesheet" href="major-h.css?v=2.1.0-circle-20261210">
-  <link rel="stylesheet" href="boas-vindas.css?v=2.1.0-20261210">
-  <script src="dados.js?v=2.1.0-20261210" defer></script>
-  <script src="ws-hub-bridge.js?v=2.1.0-20261210" defer></script>
-  <script src="paginacao-app.js?v=2.1.0-20261210" defer></script>
-  <script src="app.js?v=2.1.0-20261210" defer></script>
+  <link rel="stylesheet" href="style.css?v=2.0.7-final-20261129">
+  <link rel="stylesheet" href="major-h.css?v=2.0.3-visuais-20261129">
+  <link rel="stylesheet" href="boas-vindas.css">
+  <script src="dados.js?v=2.0.3-visuais-20261129" defer></script>
+  <script src="ws-hub-bridge.js" defer></script>
+  <script src="paginacao-app.js?v=2.0.7-final-20261129" defer></script>
+  <script src="app.js?v=2.0.3-visuais-20261129" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -30,86 +30,40 @@
       <img src="assets/logo-wendell-soares.png" width="48" height="48" alt="Símbolo oficial WS Hub">
       <span><b>WS <em>Hub</em></b><small>Conhecimento, tecnologia e propósito.</small></span>
     </a>
-    <div class="side-summary">
-      <span class="eyebrow">SUA JORNADA</span>
-      <div class="side-meter"><strong id="side-percent">0%</strong><small id="side-count">0 de 14 aulas</small></div>
-      <div class="progress-track"><span id="side-bar"></span></div>
-      <small>Progresso sincronizado com o WS Hub.</small>
-    </div>
+    <div class="side-summary"><span class="eyebrow">SUA JORNADA</span><div class="side-meter"><strong id="side-percent">0%</strong><small id="side-count">0 de 14 aulas</small></div><div class="progress-track"><span id="side-bar"></span></div><small>Progresso sincronizado com o WS Hub.</small></div>
     <p class="railheading">ETAPAS DO CURSO</p>
     <nav id="course-nav" class="lesson-nav" aria-label="Aulas, etapas e biblioteca"></nav>
-    <div class="railfoot">
-      <span>WS Hub · Formação online</span>
-      <small>Faça cada etapa no seu ritmo.</small>
-      <a href="/wshub/">Voltar ao portal</a>
-    </div>
+    <div class="railfoot"><span>WS Hub · Formação online</span><small>Faça cada etapa no seu ritmo.</small><a href="/wshub/">Voltar ao portal</a></div>
   </aside>
   <div class="page">
     <header class="top">
-      <div class="top-left">
-        <button class="mobilemenu" id="menu-button" aria-label="Abrir menu de aulas" aria-expanded="false" type="button">☰</button>
-        <div><small>WS HUB / FORMAÇÃO PRÁTICA</small><span>Do prompt ao site</span></div>
-      </div>
-      <div class="top-right">
-        <span class="live"><span class="live-dot"></span><span id="top-state">Em andamento</span></span>
-        <button id="library-top" class="top-library" type="button">Biblioteca</button>
-      </div>
+      <div class="top-left"><button class="mobilemenu" id="menu-button" aria-label="Abrir menu de aulas" aria-expanded="false" type="button">☰</button><div><small>WS HUB / FORMAÇÃO PRÁTICA</small><span>Do prompt ao site</span></div></div>
+      <div class="top-right"><span class="live"><span class="live-dot"></span><span id="top-state">Em andamento</span></span><button id="library-top" class="top-library" type="button">Biblioteca</button></div>
     </header>
     <main id="conteudo" class="main" tabindex="-1" aria-live="polite"></main>
-    <footer class="footer">
-      <span>WS Hub · Conhecimento, tecnologia e propósito.</span>
-      <span>Conteúdo aprovado · <a href="https://wendellsoares.jor.br/" target="_blank" rel="noopener noreferrer">Wendell Soares</a></span>
-    </footer>
+    <footer class="footer"><span>WS Hub · Conhecimento, tecnologia e propósito.</span><span>Conteúdo aprovado · <a href="https://wendellsoares.jor.br/" target="_blank" rel="noopener noreferrer">Wendell Soares</a></span></footer>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<aside id="ws-major-aluno" aria-label="Orientação visual em círculo" hidden>
-  <section class="wma-panel" id="wma-panel" role="dialog" aria-modal="false" aria-label="Orientação visual" hidden>
-    <header class="wma-head">
-      <img class="major-head-img" src="/assets/major-h/major-h-avatar-160.webp" alt="Avatar circular de orientação" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-      <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
-      <div><small>Dica aplicada desta etapa</small></div>
-      <button class="wma-close" type="button" aria-label="Fechar a orientação">×</button>
-    </header>
-    <div class="wma-content">
-      <div class="wma-label" id="major-label">Dica desta etapa</div>
-      <div class="wma-bubble" id="major-message"></div>
-      <p class="wma-prompt" id="major-title"></p>
-      <div class="wma-actions" id="major-mode-actions" aria-label="Modos de orientação">
-        <button type="button" data-major-mode="dica" aria-pressed="true">Dica</button>
-        <button type="button" data-major-mode="desafio" aria-pressed="false">Desafio</button>
-        <button type="button" data-major-mode="conclusao" aria-pressed="false">Checklist</button>
-      </div>
-      <div class="wma-history-actions" id="major-history-actions" hidden>
-        <button type="button" data-major-current hidden>Etapa atual</button>
-        <button type="button" data-major-history aria-expanded="false">Anteriores</button>
-      </div>
-      <div id="major-history-list" class="wma-history-list" hidden></div>
-    </div>
-    <footer class="wma-footer">WS Hub · Acervo disponível na biblioteca.</footer>
+<aside id="ws-major-aluno" aria-label="Major H, assessor de aprendizagem" hidden>
+  <section class="wma-panel" id="wma-panel" role="dialog" aria-modal="false" aria-label="Orientação do Major H" hidden>
+    <header class="wma-head"><img class="major-head-img" src="/assets/major-h/major-h-avatar-160.webp" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="major-avatar-fallback" hidden>Major H</span><div><strong>Major H</strong><small>Assessor de aprendizagem</small></div><button class="wma-close" type="button" aria-label="Fechar a orientação">×</button></header>
+    <div class="wma-content"><div class="wma-label">Major H · Dica aplicada desta etapa</div><div class="wma-bubble" id="major-message"></div><p class="wma-prompt" id="major-title"></p><div class="wma-actions" id="major-mode-actions" aria-label="Orientações do Major H"><button type="button" data-major-mode="dica" aria-pressed="true">Dica</button><button type="button" data-major-mode="desafio" aria-pressed="false">Desafio</button><button type="button" data-major-mode="conclusao" aria-pressed="false">Checklist</button></div><div class="wma-history-actions" id="major-history-actions" hidden><button type="button" data-major-current hidden>Dica da aula atual</button><button type="button" data-major-history aria-expanded="false">Consultar dicas anteriores</button></div><div id="major-history-list" class="wma-history-list" hidden></div></div>
+    <footer class="wma-footer">WS Hub · As dicas também ficam na biblioteca.</footer>
   </section>
-  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Abrir dica visual">
-    <img src="/assets/major-h/major-h-avatar-160.webp" alt="Avatar circular de orientação" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
-    <span class="major-avatar-fallback" aria-hidden="true" hidden></span>
-  </button>
+  <button class="wma-launch" id="major-launch" type="button" aria-expanded="false" aria-controls="wma-panel" aria-label="Consultar orientações do Major H"><img src="/assets/major-h/major-h-avatar-160.webp" alt="Major H" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="major-avatar-fallback" hidden>Major H</span></button>
 </aside>
 <dialog id="ws-ia-boas-vindas" class="ws-ia-dialog" aria-label="Boas-vindas a Do prompt ao site">
   <div class="ws-ia-modal">
     <section class="ws-intro-content">
       <div class="ws-intro-kicker">WS Hub · Formação prática</div>
-      <div class="ws-intro-brand">
-        <img src="assets/logo-wendell-soares.png" alt="Marca oficial WS Hub" width="53" height="53">
-        <span><strong>WS <em>Hub</em></strong><small>Conhecimento, tecnologia e propósito.</small></span>
-      </div>
+      <div class="ws-intro-brand"><img src="assets/logo-wendell-soares.png" alt="Marca oficial WS Hub" width="53" height="53"><span><strong>WS <em>Hub</em></strong><small>Conhecimento, tecnologia e propósito.</small></span></div>
       <h2>Do prompt ao site</h2>
       <p>Esse curso ainda está em fase experimental e aceita sugestões para aprimorar o conteúdo. Por isso, não deixe de fazer suas anotações e enviar o feedback ao final.</p>
       <p><strong>Bom aprendizado!</strong></p>
       <button type="button" class="ws-ia-btn" id="welcome-start">Começar minha jornada</button>
     </section>
-    <figure class="ws-intro-photo" aria-label="O instrutor apresenta a identidade visual do curso">
-      <img class="ws-intro-presenter" src="assets/wendell-recorte.webp" width="765" height="1024" alt="Instrutor com a mão estendida" fetchpriority="high">
-      <img class="ws-intro-client-logo" src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade visual de Do prompt ao site" fetchpriority="high">
-    </figure>
+    <figure class="ws-intro-photo" aria-label="O instrutor apresenta a identidade visual do curso"><img class="ws-intro-presenter" src="assets/wendell-recorte.webp" width="765" height="1024" alt="Instrutor com a mão estendida" fetchpriority="high"><img class="ws-intro-client-logo" src="assets/do-prompt-ao-site-identidade.webp" width="640" height="640" alt="Identidade visual de Do prompt ao site" fetchpriority="high"></figure>
   </div>
 </dialog>
 </body>
