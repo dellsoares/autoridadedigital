@@ -1,0 +1,15 @@
+PUBLICAÇÃO DA PROPOSTA — RAFAEL GUIMARÃES
+
+Conteúdo desta pasta:
+- index.html: proposta comercial interativa.
+- diagnostico-tecnico.pdf: relatório Lighthouse usado no diagnóstico.
+- logo-simbolo.webp: símbolo da identidade visual de Rafael.
+
+Publicação:
+1. Envie a pasta rafael-guimaraes para /wshub/propostas/.
+2. A URL da proposta será /wshub/propostas/rafael-guimaraes/.
+3. Mantenha os arquivos compartilhados do WS Hub nos caminhos já utilizados pelo modelo Maikon (CSS, JavaScript e imagem institucional).
+
+A prévia navegável do novo site não faz parte desta entrega. Ela será desenvolvida após a aprovação da proposta.
+
+O prazo de até 10 dias começa após a aprovação, o pagamento inicial e a disponibilização dos acessos e materiais necessários.
