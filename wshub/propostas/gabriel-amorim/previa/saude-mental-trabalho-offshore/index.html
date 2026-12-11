@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="theme-color" content="#071a33" />
+  <title>Saúde mental e trabalho | Gabriel Amorim</title>
+  <meta name="description" content="Psicanálise, psicodinâmica do trabalho e saúde mental para adultos, com atenção a trabalhadores offshore e profissionais em rotinas exigentes." />
+  <link rel="icon" href="../assets/logo-simbolo.webp" type="image/webp" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+    :root{--navy:#071a33;--deep:#041120;--blue:#0f2f5c;--accent:#33a8ff;--accent2:#1e7dff;--soft:#eff6fc;--line:#d5e4f2;--text:#112746;--muted:#516a85;--head:'Montserrat',Arial,sans-serif;--body:'Inter',Arial,sans-serif;--shadow:0 18px 55px rgba(18,43,66,.10)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:90px} body{margin:0;font:400 16px/1.72 var(--body);color:var(--text);background:#fff}
+    h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.03em;color:var(--navy);margin:0 0 18px} h1{font-size:clamp(2.5rem,5vw,4.5rem)} h2{font-size:clamp(1.9rem,3.3vw,3rem)} h3{font-size:1.1rem} p{margin:0 0 16px}
+    a{color:var(--accent2);text-underline-offset:3px} img{max-width:100%;display:block} .wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+    .demo{background:#041120;color:#9dd6ff;text-align:center;font-size:.72rem;padding:8px 14px;font-weight:700;letter-spacing:.03em}
+    .header{background:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)} .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--navy)} .brand img{width:44px;height:44px;border-radius:12px} .brand b{display:block;font:700 1rem var(--head)} .brand small{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
+    .navlinks{display:flex;gap:20px;align-items:center} .navlinks a{text-decoration:none;color:var(--navy);font-size:.84rem;font-weight:600}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;padding:14px 22px;font:700 .93rem/1.35 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;min-height:49px;transition:transform .18s,background .18s}.btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(180deg,#30b0ff,#1e7dff);color:#fff}.btn-primary:hover{background:linear-gradient(180deg,#48b9ff,#2d89ff)} .btn-dark{background:var(--navy);color:#fff} .btn-outline{background:transparent;border-color:#ffffff5a;color:#fff}
+    .hero{background:radial-gradient(ellipse at 88% 20%,rgba(52,130,234,.35) 0,transparent 42%),linear-gradient(140deg,var(--deep),var(--navy));color:#fff;padding:74px 0 64px}.hero h1{color:#fff}.hero h1 span{color:#8fd0ff}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
+    .eyebrow{display:block;font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#8fd0ff;margin-bottom:12px} .hero .lead{color:#e0e9ef;max-width:620px;font-size:clamp(1.02rem,1.5vw,1.2rem)}
+    .hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 28px}.hero-tags span{font-size:.79rem;color:#eaf5ff;border:1px solid #ffffff35;border-radius:999px;padding:6px 12px}
+    .hero-card{border:1px solid rgba(143,208,255,.35);border-radius:28px;overflow:hidden;box-shadow:0 26px 54px rgba(0,0,0,.24)} .hero-note{font-size:.78rem;color:#b4c8d8;margin-top:14px}
+    .trust{border-bottom:1px solid var(--line)} .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;padding:22px 0} .trust-grid div{padding:4px 17px;border-right:1px solid var(--line)} .trust-grid div:last-child{border:0} .trust-grid b{display:block;color:var(--navy)} .trust-grid small{font-size:.76rem;color:var(--muted)}
+    .section{padding:86px 0} .soft{background:var(--soft)} .pale{background:#f4f9fe} .dark{background:var(--navy);color:#e8eff4}.dark h2,.dark h3{color:#fff}.dark .lead{color:#d1dce4}
+    .intro-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:48px;align-items:start} .lead{font-size:clamp(1.02rem,1.45vw,1.17rem);color:var(--muted)} .toc{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff;position:sticky;top:98px} .toc a{display:block;text-decoration:none;color:var(--navy);border-bottom:1px solid var(--line);padding:10px 0}.toc a:last-child{border:0}
+    .quote{padding:28px 32px;background:#eef7ff;border-left:4px solid var(--accent);border-radius:0 16px 16px 0;font:700 clamp(1.12rem,2vw,1.4rem)/1.45 var(--head);color:var(--navy);margin:28px 0}
+    .infographic{border:1px solid var(--line);border-radius:24px;padding:30px;background:#fff;box-shadow:var(--shadow);margin-top:28px} .stress-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .stress-box{padding:22px;border-radius:18px;background:#eff6ff;border:1px solid #cde3ff}.stress-box.protect{background:#eefaf6;border-color:#cde8de} .tag{display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a63d4;margin-bottom:8px} .protect .tag{color:#2c685e}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{font-size:.84rem;font-weight:600;padding:8px 11px;background:#fff;border-radius:9px;color:var(--navy)} .down{text-align:center;color:#1a63d4;font-size:1.7rem;margin:16px 0} .result{background:var(--navy);color:#fff;border-radius:15px;padding:20px;text-align:center}.result b{display:block;color:#8fd0ff;font-size:1.02rem;margin-bottom:6px}
+    .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.tile,.rule{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)} .tile p,.rule{color:var(--muted)} .mark{display:inline-grid;place-items:center;width:43px;height:43px;border-radius:13px;background:#e8f3ff;color:var(--navy);font:700 1.03rem var(--head);margin-bottom:14px}
+    .callout{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--navy);color:#e3edf3;border-radius:22px;padding:34px;margin-top:32px}.callout h3{color:#fff;margin-bottom:8px}
+    .v4-quiz-layout{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;max-width:1000px}.v4-quiz-tile{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(15px,3vw,30px);border:1px solid var(--accent);border-radius:18px;background:radial-gradient(ellipse at 80% 10%,#1b4c70,transparent 65%),#002349;color:#fff;box-shadow:0 15px 32px rgba(0,35,73,.15);position:relative;overflow:hidden}.v4-quiz-tile:before{content:'';position:absolute;inset:9px;border:1px solid rgba(143,208,255,.35);border-radius:11px;pointer-events:none}.v4-quiz-art{display:flex;gap:16px;color:#8fd0ff;margin-bottom:12px;align-items:center}.v4-icon{width:30px;height:30px;flex:none;display:block}.v4-quiz-tile h2{color:#fff;font-size:clamp(1.75rem,3vw,2.3rem)}.v4-quiz-tile p{color:#e3eaf0}.v4-quiz-meta{font-size:.75rem;color:#8fd0ff;margin-bottom:12px}
+    .v4-quiz-dialog,.info-dialog{width:min(560px,calc(100% - 30px));border:1px solid #4eb9ff;background:#082449;color:#f5eddf;border-radius:18px;padding:30px;box-shadow:0 24px 90px #0008;max-height:85vh;overflow:auto}.v4-quiz-dialog::backdrop,.info-dialog::backdrop{background:#00172dd4}.v4-quiz-dialog h3,.info-dialog h2{color:#f7ecdc}.dialog-close{position:absolute;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #5ebeff;background:transparent;color:#8fd0ff;border-radius:10px;font-size:26px;cursor:pointer}
+    .v4-progress-label{color:#8fd0ff;font-size:.85rem;margin-bottom:5px} #quiz-progress{display:block;width:100%;height:7px;accent-color:#4eb9ff;border-radius:5px;overflow:hidden;background:#325473} .v4-answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.v4-answers button{border:1px solid #5ebeff;background:#123655;color:#fff;border-radius:10px;min-height:48px;padding:10px;cursor:pointer;font-weight:700}.v4-answers button[aria-pressed=true]{background:#4eb9ff;color:#002349}.v4-feedback{margin-top:20px;padding-top:15px;border-top:1px solid rgba(143,208,255,.4)} .v4-text-button{min-height:44px;padding:10px;background:none;color:#8fd0ff;border:0;text-decoration:underline;cursor:pointer}
+    .v4-deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 15px;padding:4px}.v4-story{perspective:1200px;min-width:0}.v4-story-stage{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.25,1);height:100%}.v4-story-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:12px;padding:17px 12px;min-height:340px;border-radius:15px;border:1px solid #77b6ea;backface-visibility:hidden;min-width:0;overflow-wrap:anywhere;box-shadow:0 8px 18px rgba(0,35,73,.08)}.v4-story-cover{position:relative;cursor:pointer;background:radial-gradient(ellipse at center,#15436a,#002349 73%);color:#8fd0ff;transition:visibility 0s .325s}.v4-story-cover:before,.v4-story-cover:after{content:'';position:absolute;inset:7px;border:1px solid rgba(143,208,255,.35);border-radius:9px;pointer-events:none}.v4-story-cover:after{inset:12px;border-color:rgba(143,208,255,.2)}.v4-card-num{font-size:1.02rem;letter-spacing:.14em;position:absolute;top:23px;left:0;right:0}.v4-card-ornament{width:75px;height:75px;display:grid;place-items:center;transform:rotate(45deg);border:1px solid rgba(143,208,255,.55);box-shadow:0 0 20px rgba(143,208,255,.18);margin-bottom:20px}.v4-card-ornament .v4-icon{transform:rotate(-45deg);width:35px;height:35px}.v4-card-decoration{position:absolute;bottom:24px;left:0;right:0;font-size:1.4rem}.v4-story-question{background:#dff1ff;color:#002349;transform:rotateY(180deg);visibility:hidden;transition:visibility 0s .325s}.v4-story-comment{background:#123655;color:#f7f1e8;transform:rotateY(360deg);visibility:hidden;transition:visibility 0s .325s}.v4-story-face h3{font-size:1.25rem;margin:0;color:inherit;line-height:1.12}.v4-story-face p{font-size:.92rem;line-height:1.4;margin:0}.v4-story-face .eyebrow{margin:0;color:#8fd0ff;font-size:.67rem}.v4-story-comment .v4-icon{color:#8fd0ff}.v4-story[data-stage='1'] .v4-story-stage{transform:rotateY(180deg)}.v4-story[data-stage='2'] .v4-story-stage{transform:rotateY(360deg)}.v4-story[data-stage='1'] .v4-story-cover,.v4-story[data-stage='2'] .v4-story-cover{visibility:hidden}.v4-story[data-stage='1'] .v4-story-question,.v4-story[data-stage='2'] .v4-story-comment{visibility:visible}.v4-reflect-line{width:100%;height:4px;background:#00234933;border-radius:5px;overflow:hidden;margin-top:auto}.v4-reflect-line span{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:#002349;border-radius:5px}.v4-story[data-stage='1'] .v4-reflect-line span{animation:v4-reflect 6s linear forwards}@keyframes v4-reflect{to{transform:scaleX(1)}}.v4-count{font-size:.72rem;line-height:1.2}.v4-perspective,.v4-story-reset{width:100%;min-height:44px;padding:8px 7px;border-radius:8px;font-size:.8rem;line-height:1.3;font-weight:700;cursor:pointer;border:1px solid #002349;background:#002349;color:#fff}.v4-perspective:disabled{opacity:.7;cursor:default}.v4-story-reset{background:transparent;color:#8fd0ff;border-color:#8fd0ff;margin-top:auto}
+    .choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:14px;font:700 .94rem var(--body);color:var(--navy);cursor:pointer}.choice-mark{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eaf3ff;color:#1e7dff;font-weight:800}.check-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;color:#dbe5ef;flex-wrap:wrap}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.profile{display:grid;grid-template-columns:.75fr 1.25fr;gap:45px;align-items:center}.portrait{background:#e1e8ec;border-radius:25px;overflow:hidden} .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.step{position:relative;padding:25px;background:#fff;border:1px solid var(--line);border-radius:18px}.number{display:block;font:800 2.25rem var(--head);color:#1a63d4;margin-bottom:12px}
+    .faq-wrap{display:grid;gap:14px}.faq-group{border:1px solid var(--line);border-radius:18px;background:#fff;padding:0 22px}.faq-group summary{cursor:pointer;list-style:none;font-weight:700;color:var(--navy);padding:20px 0}.faq-group summary::-webkit-details-marker{display:none}.faq-group div{padding:0 0 18px;color:var(--muted)}
+    .v4-rights{display:grid;grid-template-columns:1fr 1.2fr;gap:35px;align-items:center;border-radius:18px;background:#082449;padding:clamp(22px,4vw,40px);color:#e2eaf1;border:1px solid #48adff}.v4-rights h2{color:#fff}.v4-rights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.v4-right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:102px;background:#123655;border:1px solid #69849c;color:#f8f1e6;border-radius:11px;padding:10px 5px;cursor:pointer;font-size:.85rem;font-weight:700}.v4-right .v4-icon{color:#8fd0ff}.v4-right:hover,.v4-right:focus-visible{background:#4eb9ff;color:#002349;border-color:#4eb9ff} .v4-right:hover .v4-icon,.v4-right:focus-visible .v4-icon{color:#002349}
+    .footer{background:#041120;color:#dbe5ef;padding:38px 0 90px;font-size:.85rem;border-top:1px solid rgba(98,173,255,.35)}.footer h2{color:#f5ead7;font-size:1.35rem;margin:10px 0 5px}.footer a{color:#8fd0ff}.end-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;align-items:start}
+    .sticky-contact{position:fixed;z-index:60;bottom:18px;right:18px;background:#082449!important;color:#8fd0ff!important;border:1px solid #4eb9ff!important;border-radius:13px!important;box-shadow:0 8px 26px rgba(0,0,0,.25);min-height:49px;padding:0 18px}
+    .micro{font-size:.78rem;color:#d7e7f4}
+    @media(max-width:950px){.hero-grid,.intro-layout,.v4-quiz-layout,.grid2,.grid3,.profile,.journey,.trust-grid,.stress-grid,.v4-rights,.end-grid{grid-template-columns:1fr}.v4-deck{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:740px){.navlinks{display:none}.trust-grid div{border-right:0;border-bottom:1px solid var(--line)}.choice-grid,.v4-answers{grid-template-columns:1fr}.v4-deck{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,260px);overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 5px 14px;margin-inline:-4px}.v4-story{scroll-snap-align:start}}
+  </style>
+</head>
+<body>
+  <div class="demo">Prévia demonstrativa · página temática</div>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="../index.html"><img src="../assets/logo-simbolo.webp" alt="" /><span><b>Gabriel Amorim</b><small>Psicólogo · Psicanálise, Saúde Mental e Trabalho</small></span></a>
+      <nav class="navlinks"><a href="#inicio">Início</a><a href="#contexto">Contexto</a><a href="#temas">Temas</a><a href="#faq">FAQ</a></nav>
+      <a class="btn btn-dark" href="../index.html">Voltar à Home</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Página demonstrativa · saúde mental e trabalho</span>
+          <h1>Quando o trabalho pesa demais, <span>a escuta precisa alcançar a experiência real.</span></h1>
+          <p class="lead">Minha escuta é orientada pela psicanálise. Há um interesse particular pela saúde mental no trabalho, pela psicodinâmica do trabalho e pelo cuidado com adultos que vivem pressão profissional, escalas exigentes e contextos como o universo offshore.</p>
+          <div class="hero-tags"><span>Psicanálise</span><span>Psicodinâmica do trabalho</span><span>Offshore e rotinas exigentes</span><span>Atendimento adulto</span></div>
+          <div class="hero-tags">
+            <a class="btn btn-primary" href="#o-que-significa">Entender a proposta</a>
+            <button class="btn btn-outline" id="quiz-open" type="button">Abrir experiência interativa</button>
+          </div>
+          <p class="hero-note">Presencial em Rio das Ostras/RJ e online para outras localidades. Demonstração administrativa, sem coleta de dados clínicos.</p>
+        </div>
+        <div class="hero-card"><img src="../assets/gabriel-avatar-original.webp" alt="Gabriel Amorim" /></div>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="wrap trust-grid">
+        <div><b>Para quem</b><small>Adultos, inclusive trabalhadores offshore e profissionais sob alta exigência.</small></div>
+        <div><b>Como</b><small>Escuta clínica orientada pela psicanálise.</small></div>
+        <div><b>Onde</b><small>Presencial em Rio das Ostras e online.</small></div>
+        <div><b>Foco</b><small>Trabalho, sofrimento psíquico e elaboração subjetiva.</small></div>
+      </div>
+    </section>
+
+    <section class="section" id="o-que-significa">
+      <div class="wrap intro-layout">
+        <div>
+          <span class="eyebrow">01 · Base da landing page</span>
+          <h2>O que significa procurar terapia quando o sofrimento aparece no trabalho?</h2>
+          <p class="lead">Nem todo sofrimento ligado ao trabalho se apresenta como “não gostar do emprego”. Às vezes ele aparece como esgotamento, irritação constante, perda de sentido, conflitos, culpa, medo de falhar, afastamentos, crises de ansiedade ou a sensação de não reconhecer mais a própria vida.</p>
+          <div class="quote">O trabalho pode organizar a vida — mas também pode atravessar o corpo, o humor, o sono, os vínculos e a forma como alguém se percebe.</div>
+          <p>Uma página como esta ajuda a comunicar que a clínica não reduz a pessoa ao cargo que ela ocupa. O trabalho entra como dimensão importante da história, do desejo, do sofrimento e dos impasses de cada um.</p>
+          <div class="infographic">
+            <h3>O que costuma pesar</h3>
+            <p class="lead">Uma leitura simples para transformar em cards e blocos visuais.</p>
+            <div class="stress-grid">
+              <div class="stress-box"><span class="tag">Fontes de pressão</span><h3>O que gera desgaste</h3><div class="chips"><span>Escalas e embarque</span><span>Metas e cobrança</span><span>Jornadas extensas</span><span>Conflitos de equipe</span><span>Afastamentos</span><span>Insegurança</span></div></div>
+              <div class="stress-box protect"><span class="tag">Possibilidades de elaboração</span><h3>O que a escuta pode favorecer</h3><div class="chips"><span>Nomear o sofrimento</span><span>Elaborar conflitos</span><span>Reconhecer limites</span><span>Reorganizar escolhas</span><span>Construir sentido</span><span>Abrir caminhos</span></div></div>
+            </div>
+            <div class="down">↓</div>
+            <div class="result"><b>Não se trata de dar receita pronta.</b><p>Trata-se de sustentar uma escuta que ajude a pessoa a compreender o que sua experiência de trabalho está produzindo em sua vida.</p></div>
+          </div>
+        </div>
+        <aside class="toc">
+          <h3>Nesta página</h3>
+          <a href="#quiz">Mito ou realidade?</a>
+          <a href="#contexto">Por que o contexto importa</a>
+          <a href="#historias">E se fosse com você?</a>
+          <a href="#temas">O que você gostaria de trabalhar</a>
+          <a href="#faq">Perguntas frequentes</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section soft" id="quiz">
+      <div class="wrap v4-quiz-layout">
+        <div class="v4-quiz-tile">
+          <div class="v4-quiz-art">
+            <svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 18h.01M9 9a3 3 0 1 1 6 0c0 2-3 2-3 5"></path><circle cx="12" cy="12" r="10"></circle></svg>
+            <svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          </div>
+          <span class="eyebrow">Experiência interativa</span>
+          <h2>Mito ou realidade?</h2>
+          <p>Uma dinâmica leve para tornar a página mais viva e educativa.</p>
+          <div class="v4-quiz-meta">6 perguntas · sem coleta de dados</div>
+          <button class="btn btn-primary" onclick="document.getElementById('quiz-open').click()" type="button">Iniciar agora</button>
+        </div>
+        <div>
+          <span class="eyebrow" style="color:#1a63d4">02 · Interação</span>
+          <h2>Nem tudo o que se diz sobre trabalho e saúde mental ajuda de verdade.</h2>
+          <p class="lead">Quiz educativo com respostas curtas, visual agradável e ritmo leve, inspirado na landing do Maikon. Serve para engajar, informar e conduzir a leitura sem transformar a página em algo pesado.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pale" id="contexto">
+      <div class="wrap">
+        <span class="eyebrow" style="color:#1a63d4">03 · Contexto</span>
+        <h2>Por que o contexto importa para o sofrimento no trabalho?</h2>
+        <div class="grid3">
+          <article class="tile"><div class="mark">1</div><h3>Não existe sofrimento fora da história</h3><p>A mesma rotina pode ser vivida de maneiras muito diferentes. A escuta precisa considerar trajetória, relações, desejos, defesas e marcas subjetivas.</p></article>
+          <article class="tile"><div class="mark">2</div><h3>Organização do trabalho também adoece</h3><p>Cobranças contraditórias, isolamento, turnos, risco e pressão contínua podem produzir efeitos psíquicos importantes, mesmo quando a pessoa “dá conta” por fora.</p></article>
+          <article class="tile"><div class="mark">3</div><h3>O trabalho não explica tudo — mas atravessa muito</h3><p>Família, relações amorosas, identidade e projetos de vida também entram em cena. A clínica não separa artificialmente essas dimensões.</p></article>
+        </div>
+        <div class="callout"><div><h3>Offshore não é a única porta de entrada.</h3><p>O tema aparece aqui como diferencial de posicionamento, mas a proposta continua acessível a adultos de diferentes áreas com rotinas exigentes.</p></div><a class="btn btn-primary" href="#historias">Ver a experiência interativa</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="historias">
+      <div class="wrap">
+        <span class="eyebrow" style="color:#1a63d4">04 · Cartas interativas</span>
+        <h2>E se fosse com você?</h2>
+        <p class="lead">Cinco situações para tornar a leitura mais concreta. Primeiro o visitante vê a situação; depois, reflete; por fim, encontra um comentário clínico breve.</p>
+        <div class="v4-deck">
+          <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">01</span><span class="v4-card-ornament"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 3"></path></svg></span><h3>Escala e distância</h3><p>Você volta do embarque e sente que ainda está no trabalho, mesmo quando já está em casa.</p><span class="v4-card-decoration">✦</span></button><div class="v4-story-face v4-story-question" aria-hidden="true"><span class="eyebrow">Reflita</span><h3>A exigência termina quando o turno acaba?</h3><p>Segure esta pergunta por alguns segundos antes de revelar a próxima camada.</p><div class="v4-reflect-line"><span></span></div><div class="v4-count">Reflita por 6 segundos</div><button class="v4-perspective" disabled type="button">Ver comentário clínico</button></div><div class="v4-story-face v4-story-comment" aria-hidden="true"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 12h14M5 17h9"></path></svg><h3>Leitura possível</h3><p>Quando a rotina ocupa todo o espaço psíquico, o descanso deixa de ser descanso e a vida afetiva pode começar a girar em torno da pressão.</p><button class="v4-story-reset" type="button">Voltar ao início</button></div></div></article>
+          <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">02</span><span class="v4-card-ornament"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 3"></path></svg></span><h3>Afastamento</h3><p>Você foi afastado e, em vez de alívio, sente culpa, vergonha e medo do retorno.</p><span class="v4-card-decoration">✦</span></button><div class="v4-story-face v4-story-question" aria-hidden="true"><span class="eyebrow">Reflita</span><h3>O afastamento é sempre vivido como descanso?</h3><p>Segure esta pergunta por alguns segundos antes de revelar a próxima camada.</p><div class="v4-reflect-line"><span></span></div><div class="v4-count">Reflita por 6 segundos</div><button class="v4-perspective" disabled type="button">Ver comentário clínico</button></div><div class="v4-story-face v4-story-comment" aria-hidden="true"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 12h14M5 17h9"></path></svg><h3>Leitura possível</h3><p>Muitas pessoas passam a se perguntar se falharam, se perderam lugar ou se deixaram de ser quem eram no trabalho.</p><button class="v4-story-reset" type="button">Voltar ao início</button></div></div></article>
+          <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">03</span><span class="v4-card-ornament"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 3"></path></svg></span><h3>Cobrança constante</h3><p>Tudo parece urgente. Você está sempre em alerta e com dificuldade para desligar.</p><span class="v4-card-decoration">✦</span></button><div class="v4-story-face v4-story-question" aria-hidden="true"><span class="eyebrow">Reflita</span><h3>Nem todo esgotamento é falta de organização.</h3><p>Segure esta pergunta por alguns segundos antes de revelar a próxima camada.</p><div class="v4-reflect-line"><span></span></div><div class="v4-count">Reflita por 6 segundos</div><button class="v4-perspective" disabled type="button">Ver comentário clínico</button></div><div class="v4-story-face v4-story-comment" aria-hidden="true"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 12h14M5 17h9"></path></svg><h3>Leitura possível</h3><p>A clínica pode ajudar a nomear o que está sendo vivido e a reconhecer quando a exigência se tornou invasiva demais.</p><button class="v4-story-reset" type="button">Voltar ao início</button></div></div></article>
+          <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">04</span><span class="v4-card-ornament"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 3"></path></svg></span><h3>Conflitos e silêncio</h3><p>Você evita falar do que está sentindo porque acredita que precisa aguentar sozinho.</p><span class="v4-card-decoration">✦</span></button><div class="v4-story-face v4-story-question" aria-hidden="true"><span class="eyebrow">Reflita</span><h3>Silêncio também é sintoma?</h3><p>Segure esta pergunta por alguns segundos antes de revelar a próxima camada.</p><div class="v4-reflect-line"><span></span></div><div class="v4-count">Reflita por 6 segundos</div><button class="v4-perspective" disabled type="button">Ver comentário clínico</button></div><div class="v4-story-face v4-story-comment" aria-hidden="true"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 12h14M5 17h9"></path></svg><h3>Leitura possível</h3><p>Guardar tudo para si pode virar isolamento, endurecimento e adoecimento. Falar pode abrir outras leituras para a experiência.</p><button class="v4-story-reset" type="button">Voltar ao início</button></div></div></article>
+          <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">05</span><span class="v4-card-ornament"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l3 3"></path></svg></span><h3>Perda de sentido</h3><p>Você segue funcionando, mas com a sensação de que nada mais faz sentido.</p><span class="v4-card-decoration">✦</span></button><div class="v4-story-face v4-story-question" aria-hidden="true"><span class="eyebrow">Reflita</span><h3>Nem sempre o sofrimento aparece como crise.</h3><p>Segure esta pergunta por alguns segundos antes de revelar a próxima camada.</p><div class="v4-reflect-line"><span></span></div><div class="v4-count">Reflita por 6 segundos</div><button class="v4-perspective" disabled type="button">Ver comentário clínico</button></div><div class="v4-story-face v4-story-comment" aria-hidden="true"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14M5 12h14M5 17h9"></path></svg><h3>Leitura possível</h3><p>Às vezes ele vem como vazio, desânimo, desconexão e perda de vínculo com aquilo que antes sustentava a rotina.</p><button class="v4-story-reset" type="button">Voltar ao início</button></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="temas">
+      <div class="wrap">
+        <span class="eyebrow">05 · Escolhas do visitante</span>
+        <h2>O que você gostaria de trabalhar na terapia?</h2>
+        <p class="lead">Outra dinâmica inspirada na página do Maikon: o visitante pode marcar os temas com que mais se identifica. Não há envio de respostas, apenas uma experiência de reflexão.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" aria-pressed="false"><span>Ansiedade e sobrecarga</span><span class="choice-mark">+</span></button>
+          <button class="choice" type="button" aria-pressed="false"><span>Conflitos no trabalho</span><span class="choice-mark">+</span></button>
+          <button class="choice" type="button" aria-pressed="false"><span>Afastamento e retorno</span><span class="choice-mark">+</span></button>
+          <button class="choice" type="button" aria-pressed="false"><span>Dificuldade para desligar</span><span class="choice-mark">+</span></button>
+          <button class="choice" type="button" aria-pressed="false"><span>Limites e exaustão</span><span class="choice-mark">+</span></button>
+          <button class="choice" type="button" aria-pressed="false"><span>Trabalho e vida pessoal</span><span class="choice-mark">+</span></button>
+        </div>
+        <div class="check-footer"><div id="selected-count">Nenhum tema selecionado. Explore as possibilidades.</div><button class="btn btn-outline" id="clear-topics" type="button">Limpar seleção</button></div>
+      </div>
+    </section>
+
+    <section class="section pale">
+      <div class="wrap grid2">
+        <div>
+          <span class="eyebrow" style="color:#1a63d4">06 · Referencial</span>
+          <h2>Psicanálise e psicodinâmica do trabalho</h2>
+          <p>A proposta da página é comunicar que o sofrimento relacionado ao trabalho pode ser escutado clinicamente sem ser reduzido a produtividade, desempenho ou aconselhamento superficial.</p>
+          <p>A psicanálise ajuda a considerar aquilo que cada experiência desperta na história singular da pessoa; a psicodinâmica do trabalho amplia a leitura do vínculo entre organização do trabalho, prazer, sofrimento e defesa.</p>
+        </div>
+        <div><img src="../assets/quote-prescrito-original.webp" alt="Frase visual de Gabriel Amorim" style="border-radius:22px;box-shadow:var(--shadow)" /></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <span class="eyebrow" style="color:#1a63d4">07 · Ética e cuidado</span>
+        <h2>Sigilo, respeito e compromisso clínico</h2>
+        <div class="grid3">
+          <article class="rule"><b>Sigilo profissional</b><br/>O atendimento deve preservar as informações compartilhadas, observando os limites éticos e legais.</article>
+          <article class="rule"><b>Sem promessas fáceis</b><br/>O processo terapêutico não funciona por fórmulas prontas nem por garantias taxativas.</article>
+          <article class="rule"><b>Acolhimento sem reducionismo</b><br/>Trabalho, história, identidade e relações podem aparecer juntos, sem transformar a pessoa em uma categoria.</article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="wrap v4-rights">
+        <div>
+          <span class="eyebrow">08 · Direitos do paciente</span>
+          <h2>Você conhece seus direitos na terapia?</h2>
+          <p>Seis cards clicáveis reforçam clareza, seriedade e confiança no atendimento. Cada bloco abre um detalhe curto em modal, mantendo o aspecto interativo da página-modelo.</p>
+        </div>
+        <div class="v4-rights-grid">
+          <button class="v4-right" data-right="0" type="button"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3"></path></svg>Sigilo</button>
+          <button class="v4-right" data-right="1" type="button"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z"></path></svg>Respeito</button>
+          <button class="v4-right" data-right="2" type="button"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"></path></svg>Autonomia</button>
+          <button class="v4-right" data-right="3" type="button"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M3 4h18v13H9l-6 5Z"></path></svg>Informação</button>
+          <button class="v4-right" data-right="4" type="button"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M7 13V5a2 2 0 0 1 4 0v6"></path></svg>Liberdade</button>
+          <button class="v4-right" data-right="5" type="button"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 3v18M5 21h14"></path></svg>Ética</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap profile">
+        <div class="portrait"><img src="../assets/gabriel-formacao-original.webp" alt="Gabriel Amorim" /></div>
+        <div>
+          <span class="eyebrow" style="color:#1a63d4">09 · Sobre Gabriel</span>
+          <h2>Gabriel Amorim</h2>
+          <p>Psicólogo formado pela UFF em Rio das Ostras, com escuta orientada pela psicanálise. Seu posicionamento profissional articula clínica, saúde mental e trabalho, com atenção especial às demandas de quem vive rotinas exigentes e aos efeitos subjetivos da organização do trabalho.</p>
+          <p>O interesse pela psicodinâmica do trabalho e pela saúde mental no contexto offshore aparece como diferencial importante, sem transformar a atuação em algo limitado a um único público.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="wrap">
+        <span class="eyebrow" style="color:#1a63d4">10 · Como iniciar</span>
+        <h2>Como iniciar o atendimento psicológico</h2>
+        <div class="journey">
+          <article class="step"><span class="number">1</span><h3>Solicite informações</h3><p>Você entra em contato, entende as modalidades de atendimento e tira as primeiras dúvidas.</p></article>
+          <article class="step"><span class="number">2</span><h3>Combine a sessão</h3><p>É definido o formato do acompanhamento, online ou presencial, conforme disponibilidade e necessidade.</p></article>
+          <article class="step"><span class="number">3</span><h3>Construa o processo</h3><p>A psicoterapia se desenvolve com escuta, elaboração e acompanhamento ético, no ritmo possível para cada pessoa.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap" style="max-width:790px">
+        <span class="eyebrow" style="color:#1a63d4">11 · FAQ</span>
+        <h2>Encontre respostas para suas dúvidas</h2>
+        <div class="faq-wrap">
+          <details class="faq-group"><summary>Preciso trabalhar embarcado para procurar esse atendimento?</summary><div>Não. A página usa o universo offshore como um diferencial de posicionamento, mas o atendimento é voltado a adultos em geral, especialmente pessoas submetidas a rotinas exigentes.</div></details>
+          <details class="faq-group"><summary>Essa terapia é só para falar do trabalho?</summary><div>Não. O trabalho pode ser uma porta de entrada, mas a escuta considera a pessoa em sua história, relações, sofrimentos e escolhas.</div></details>
+          <details class="faq-group"><summary>Atendimento online funciona?</summary><div>Sim, quando realizado dentro das diretrizes éticas e técnicas da profissão. A modalidade pode facilitar o acesso de quem tem rotina variável ou mora em outras cidades.</div></details>
+          <details class="faq-group"><summary>Gabriel atende presencialmente onde?</summary><div>O posicionamento considera atendimento presencial em Rio das Ostras/RJ e online para outras localidades.</div></details>
+          <details class="faq-group"><summary>O site promete resultados?</summary><div>Não. A comunicação é informativa e institucional. Ela organiza a proposta de valor do profissional, mas não promete cura, prazo ou número de contatos.</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="wrap callout">
+        <div><span class="eyebrow">Encerramento</span><h3>O cuidado começa com uma conversa.</h3><p>Esta landing page foi construída como demonstração: leve, interativa, visualmente chamativa e alinhada ao posicionamento de Gabriel.</p></div>
+        <a class="btn btn-primary" href="../index.html">Voltar para a Home demonstrativa</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap end-grid">
+      <div><img src="../assets/logo-simbolo.webp" width="52" height="52" alt="" /><h2>Gabriel Amorim</h2><p>Psicólogo · Psicanálise, Saúde Mental e Trabalho</p></div>
+      <div><b>Atendimento de referência</b><p>Presencial em Rio das Ostras/RJ e online para outras localidades.</p><small>Demonstração administrativa. Conteúdo sujeito à aprovação profissional.</small></div>
+      <div><a class="btn btn-outline" href="../index.html">Voltar para a Home</a><p>Projeto por <a href="https://wendellsoares.jor.br/">Wendell Soares</a></p></div>
+    </div>
+  </footer>
+
+  <button class="btn sticky-contact" data-popup-title="Contato demonstrativo" data-popup-text="Na versão oficial, este botão abrirá o canal de agendamento profissional." type="button">WhatsApp</button>
+
+  <dialog aria-labelledby="popup-title" class="info-dialog" id="info-dialog">
+    <button aria-label="Fechar explicação" class="dialog-close" type="button">×</button>
+    <span class="eyebrow">Conhecimento e Saúde Mental</span>
+    <h2 id="popup-title"></h2>
+    <p id="popup-text"></p>
+    <button class="btn btn-primary dialog-done" type="button">Entendi</button>
+  </dialog>
+
+  <dialog class="info-dialog v4-quiz-dialog" id="quiz-dialog" aria-labelledby="quiz-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Fechar quiz">×</button>
+    <span class="eyebrow">Mito ou realidade?</span>
+    <h2 id="quiz-dialog-title">Uma descoberta por vez</h2>
+    <div id="quiz-progress-label" class="v4-progress-label" aria-live="polite">Pergunta 1 de 6</div>
+    <progress id="quiz-progress" value="0" max="6" aria-label="Progresso do quiz"></progress>
+    <div class="v4-quiz-step" data-correct="nao"><h3 tabindex="-1">É preciso esperar uma crise grave para procurar ajuda?</h3><div class="v4-answers"><button type="button" data-answer="sim">Sim</button><button type="button" data-answer="nao">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Não. O cuidado psicológico também pode começar quando o sofrimento ainda está sendo nomeado.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+    <div class="v4-quiz-step" data-correct="nao" hidden><h3 tabindex="-1">Se o problema é no trabalho, terapia não ajuda?</h3><div class="v4-answers"><button type="button" data-answer="sim">Sim</button><button type="button" data-answer="nao">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Não. A terapia pode ajudar a compreender os efeitos subjetivos do trabalho e a elaborar impasses.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+    <div class="v4-quiz-step" data-correct="sim" hidden><h3 tabindex="-1">A mesma rotina pode afetar pessoas de maneiras diferentes?</h3><div class="v4-answers"><button type="button" data-answer="sim">Sim</button><button type="button" data-answer="nao">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Sim. História, vínculos, defesas e contexto fazem diferença em cada caso.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+    <div class="v4-quiz-step" data-correct="sim" hidden><h3 tabindex="-1">Posso falar sobre afastamento, culpa ou medo de voltar?</h3><div class="v4-answers"><button type="button" data-answer="sim">Sim</button><button type="button" data-answer="nao">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Sim. Esses temas fazem parte da clínica quando atravessam a vida do paciente.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+    <div class="v4-quiz-step" data-correct="nao" hidden><h3 tabindex="-1">Terapia serve para ensinar a pessoa a aguentar mais?</h3><div class="v4-answers"><button type="button" data-answer="sim">Sim</button><button type="button" data-answer="nao">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Não. O processo não é treinamento de performance. Ele pode abrir espaço para compreender, elaborar e reposicionar-se diante do sofrimento.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+    <div class="v4-quiz-step" data-correct="sim" hidden><h3 tabindex="-1">O trabalho pode ser uma porta de entrada para falar de outras áreas da vida?</h3><div class="v4-answers"><button type="button" data-answer="sim">Sim</button><button type="button" data-answer="nao">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Sim. Relações, identidade, corpo, sono e projetos de vida podem aparecer junto com as questões profissionais.</p><button class="btn btn-primary v4-next" type="button">Concluir experiência</button></div></div>
+    <div id="quiz-complete" hidden><h3 tabindex="-1">Informação clara também acolhe.</h3><p>Essa dinâmica mostra como a página pode informar sem pesar, aproximando o visitante do cuidado proposto.</p><button class="btn btn-primary" type="button" id="quiz-finish">Continuar a leitura</button><button class="v4-text-button" type="button" id="quiz-restart">Refazer o quiz</button></div>
+    <p class="micro">Experiência educativa. Não é teste psicológico.</p>
+  </dialog>
+
+  <dialog class="info-dialog v4-right-dialog" id="right-dialog" aria-labelledby="right-dialog-heading">
+    <button class="dialog-close" type="button" aria-label="Fechar direito">×</button>
+    <span class="eyebrow" id="right-dialog-heading">Seus direitos na terapia</span>
+    <div class="v4-right-detail" data-right-detail="0" hidden><h2>Sigilo</h2><p>Suas informações são protegidas pelo sigilo profissional, observados os limites éticos e legais.</p></div>
+    <div class="v4-right-detail" data-right-detail="1" hidden><h2>Respeito</h2><p>O atendimento deve respeitar sua dignidade, sua história e suas diferenças.</p></div>
+    <div class="v4-right-detail" data-right-detail="2" hidden><h2>Autonomia</h2><p>Você pode decidir o que deseja compartilhar e construir o processo em diálogo com o profissional.</p></div>
+    <div class="v4-right-detail" data-right-detail="3" hidden><h2>Informação</h2><p>Você pode receber orientações claras sobre o atendimento, suas condições e seus limites.</p></div>
+    <div class="v4-right-detail" data-right-detail="4" hidden><h2>Liberdade</h2><p>O acompanhamento é uma escolha; o paciente pode interromper o processo quando desejar.</p></div>
+    <div class="v4-right-detail" data-right-detail="5" hidden><h2>Ética</h2><p>A atuação psicológica deve ser responsável, competente e comprometida com a ética profissional.</p></div>
+    <button type="button" class="btn btn-primary v4-right-done">Entendi</button>
+  </dialog>
+
+  <script defer src="../assets/interacao.js?v=4"></script>
+</body>
+</html>

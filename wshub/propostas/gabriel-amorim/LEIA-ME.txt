@@ -1,17 +1,3 @@
-PROPOSTA COMERCIAL — GABRIEL AMORIM
-
-Arquivo principal: index.html
-Pasta de imagens: assets/
-
-PUBLICAÇÃO
-1. Crie a pasta /wshub/propostas/gabriel-amorim/ no servidor.
-2. Envie o index.html e a pasta assets completa para esse diretório.
-3. A URL esperada será: https://wendellsoares.jor.br/wshub/propostas/gabriel-amorim/
-
-A página reutiliza os arquivos compartilhados do WS Hub já referenciados no modelo Maikon: /shared/global.css, /shared/major-h-context.css, /wshub/propostas/styles.css, /wshub/propostas/refinamentos.css e /wshub/assets/identidade.css, além do logotipo em /wshub/assets/logo-wendell-soares.png.
-
-NOTAS
-- As fotografias e cards de referência de Gabriel foram copiados sem edição.
-- A proposta é independente do site demonstrativo. O site ainda será desenvolvido após a aprovação desta proposta.
-- O número de WhatsApp de contato foi mantido conforme o modelo original do Maikon (Wendell Soares): 55 31 98307-3854.
-- Confirmar os dados profissionais e informações de atendimento com Gabriel antes de iniciar a publicação do site definitivo.
+Abra index.html para a proposta comercial.
+Abra previa/index.html para a Home demonstrativa.
+A landing page temática fica em previa/saude-mental-trabalho-offshore/index.html.
