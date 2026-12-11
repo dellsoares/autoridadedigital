@@ -47,7 +47,7 @@
 <script>
 // Encaminha somente acessos legados explícitos para o formulário preservado.
 (()=>{const p=new URLSearchParams(location.search);const ref=p.get('ref')||'';
-const googleCourses=new Set(['do-prompt-ao-site','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais-para-jovens']);
+const googleCourses=new Set(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais-para-jovens']);
 if(p.get('modo')==='acesso'||(ref&&!googleCourses.has(ref))){
  location.replace('/wshub/aluno/acesso-por-codigo/'+location.search+location.hash);
 }})();
@@ -103,7 +103,7 @@ if(p.get('modo')==='acesso'||(ref&&!googleCourses.has(ref))){
 </section>
 <section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div><p id="app-status" class="msg" role="status"></p></section>
 </main>
-<dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form"><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999"><div class="checkboxline"><input id="enroll-consent" type="checkbox" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
+<dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form"><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999"><div class="checkboxline"><input type="checkbox" id="enroll-consent" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
 <footer class="footer"><div class="wrap">WS Hub · Ambiente de aprendizagem · <a href="/wshub/">Página principal</a></div></footer>
 <script>
 (()=>{'use strict';
@@ -123,6 +123,7 @@ function node(tag,cls,content){const el=document.createElement(tag);if(cls)el.cl
 function setAuthenticated(on){$('auth-view').hidden=on;$('dashboard').hidden=!on}
 function coursePage(slug,experiencia){
  if(slug==='do-prompt-ao-site')return '/wshub/aluno/do-prompt-ao-site/?ref='+encodeURIComponent(slug);
+ if(slug==='do-prompt-ao-sistema')return '/wshub/aluno/do-prompt-ao-sistema/?ref='+encodeURIComponent(slug);
  if(slug==='autoridade-digital')return '/wshub/aluno/autoridade-digital/?ref='+encodeURIComponent(slug);
  if(slug==='ia-na-pratica'&&experiencia==='jovens')return '/wshub/aluno/ia-na-pratica/?ref='+encodeURIComponent(slug);
  if(experiencia==='jovens')return '/wshub/aluno/jovens/?ref='+encodeURIComponent(slug);
@@ -150,20 +151,23 @@ async function refresh(){
  else me.disponiveis.forEach(x=>available.append(card(x,false)));
  // Acesso direto pelo catálogo: usa o login existente e identifica a formação correta.
  if(!deepLinkHandled){
-   const query=new URLSearchParams(location.search);const requested=query.get('curso')||(query.get('ref')==='do-prompt-ao-site'?'do-prompt-ao-site':'');
+   const query=new URLSearchParams(location.search);const refParam=query.get('ref');
+   const requested=query.get('curso')||((refParam==='do-prompt-ao-site'||refParam==='do-prompt-ao-sistema')?refParam:'');
    if(requested){
-     deepLinkHandled=true;query.delete('curso');if(query.get('ref')==='do-prompt-ao-site')query.delete('ref');
+     deepLinkHandled=true;query.delete('curso');if(refParam==='do-prompt-ao-site'||refParam==='do-prompt-ao-sistema')query.delete('ref');
      history.replaceState(null,'',location.pathname+(query.toString()?'?'+query.toString():'')+location.hash);
      const aliases={'jovens':['jovens','curriculo-e-midias-digitais-para-jovens'],
        'ia-na-pratica':['ia-na-pratica','ia-na-pratica-do-estudo-ao-primeiro-emprego'],
        'autoridade-digital':['autoridade-digital','autoridade-digital-na-comunicacao-politica'],
-       'do-prompt-ao-site':['do-prompt-ao-site']};
+       'do-prompt-ao-site':['do-prompt-ao-site'],
+       'do-prompt-ao-sistema':['do-prompt-ao-sistema']};
      const terms=aliases[requested]||[requested];
      const match=(course)=>terms.some(term=>course.slug===term)||
        (requested==='jovens'&&/curr[ií]culo.*m[ií]dias digitais/i.test(course.titulo||''))||
        (requested==='ia-na-pratica'&&/ia na pr[aá]tica/i.test(course.titulo||''))||
        (requested==='autoridade-digital'&&/autoridade digital/i.test(course.titulo||''))||
-       (requested==='do-prompt-ao-site'&&/do prompt ao site/i.test(course.titulo||''));
+       (requested==='do-prompt-ao-site'&&/do prompt ao site/i.test(course.titulo||''))||
+       (requested==='do-prompt-ao-sistema'&&/do prompt ao sistema/i.test(course.titulo||''));
      const enrolled=(me.formacoes||[]).find(match);
      const open=(me.disponiveis||[]).find(match);
      if(enrolled&&['ativa','concluida'].includes(enrolled.situacao))openCourse(enrolled);
