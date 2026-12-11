@@ -1,15 +1,19 @@
-PUBLICAÇÃO DA PROPOSTA — RAFAEL GUIMARÃES
+PROPOSTA RAFAEL GUIMARÃES - WS HUB
 
-Conteúdo desta pasta:
-- index.html: proposta comercial interativa.
+ARQUIVOS
+- index.html: proposta comercial.
+- logo-simbolo.webp: símbolo da marca do Rafael, sem o nome.
 - diagnostico-tecnico.pdf: relatório Lighthouse usado no diagnóstico.
-- logo-simbolo.webp: símbolo da identidade visual de Rafael.
+- previa/index.html: demonstração da landing page para adultos neurodivergentes.
+- previa/assets/visual.css e interacao.js: arquivos da demonstração.
 
-Publicação:
-1. Envie a pasta rafael-guimaraes para /wshub/propostas/.
-2. A URL da proposta será /wshub/propostas/rafael-guimaraes/.
-3. Mantenha os arquivos compartilhados do WS Hub nos caminhos já utilizados pelo modelo Maikon (CSS, JavaScript e imagem institucional).
+PUBLICAÇÃO
+Envie a pasta completa "rafael-guimaraes" para:
+/wshub/propostas/
 
-A prévia navegável do novo site não faz parte desta entrega. Ela será desenvolvida após a aprovação da proposta.
+A proposta mantém as mesmas referências de CSS e JavaScript compartilhados do modelo Maikon/WS Hub. Não substitua os arquivos compartilhados.
 
-O prazo de até 10 dias começa após a aprovação, o pagamento inicial e a disponibilização dos acessos e materiais necessários.
+A demonstração da landing page abre em:
+/wshub/propostas/rafael-guimaraes/previa/
+
+A prévia é conceitual. Textos, links e experiências interativas devem ser validados pelo Rafael antes da publicação definitiva.
