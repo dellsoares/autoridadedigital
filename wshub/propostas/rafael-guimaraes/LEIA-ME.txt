@@ -1,19 +1,20 @@
 PROPOSTA RAFAEL GUIMARÃES - WS HUB
 
 ARQUIVOS
-- index.html: proposta comercial.
+- index.html: proposta comercial (mantida conforme aprovada).
 - logo-simbolo.webp: símbolo da marca do Rafael, sem o nome.
 - diagnostico-tecnico.pdf: relatório Lighthouse usado no diagnóstico.
-- previa/index.html: demonstração da landing page para adultos neurodivergentes.
-- previa/assets/visual.css e interacao.js: arquivos da demonstração.
+- previa/index.html: landing page demonstrativa aprofundada sobre TDAH em adultos.
+- previa/assets/visual.css e interacao.js: identidade visual e interações inspiradas no modelo Maikon.
+- previa/assets/logo.webp: símbolo usado no cabeçalho da landing page.
 
 PUBLICAÇÃO
 Envie a pasta completa "rafael-guimaraes" para:
 /wshub/propostas/
 
-A proposta mantém as mesmas referências de CSS e JavaScript compartilhados do modelo Maikon/WS Hub. Não substitua os arquivos compartilhados.
-
 A demonstração da landing page abre em:
 /wshub/propostas/rafael-guimaraes/previa/
 
-A prévia é conceitual. Textos, links e experiências interativas devem ser validados pelo Rafael antes da publicação definitiva.
+A prévia utiliza a tipografia, paleta, estrutura editorial e recursos interativos do modelo Maikon: cartas que viram, quiz, cartas de situações, pop-ups informativos, navegação por seções, FAQ e referências.
+
+O conteúdo é educativo e demonstrativo. Deve ser revisado e aprovado por Rafael Guimarães antes da publicação definitiva.

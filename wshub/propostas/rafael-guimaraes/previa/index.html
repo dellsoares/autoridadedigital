@@ -3,118 +3,315 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111b2a">
+<meta name="theme-color" content="#002349">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="description" content="Demonstração de página de atendimento psicológico para adultos neurodivergentes com TDAH, TEA e altas habilidades.">
-<title>Psicologia para adultos neurodivergentes | Rafael Guimarães</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<meta name="description" content="TDAH em adultos: funções executivas, avaliação neuropsicológica, investigação clínica e impactos no cotidiano. Conteúdo de Rafael Guimarães, psicólogo em Ouro Branco e online.">
+<title>TDAH em adultos: além da desatenção | Rafael Guimarães</title>
 <link rel="stylesheet" href="assets/visual.css">
+<style>
+/* Ajustes desta página: mesma identidade, tipografia e linguagem visual do projeto Maikon. */
+:root{--preview-h:48px}
+.revised-bar{position:fixed;inset:0 0 auto;z-index:90;min-height:42px;padding:6px max(16px,calc((100vw - 1160px)/2));align-items:center;letter-spacing:0;box-shadow:0 1px 0 #e7b97466}
+.revised-bar>div{display:flex;gap:12px;align-items:center}
+.revised-bar a,.motion-toggle{display:inline-flex;align-items:center;min-height:40px;font-size:13px;line-height:1.2}
+.revised-bar a{border:1px solid #e7b974;border-radius:8px;padding:6px 10px;text-decoration:none;color:#e7b974}
+.motion-toggle{color:#e7b974;background:none;border:0;cursor:pointer;padding:4px 5px;text-decoration:underline;text-underline-offset:3px}
+body{padding-top:var(--preview-h)}
+html{scroll-padding-top:calc(var(--preview-h) + 82px)}
+.header{top:var(--preview-h)}
+.brand img{width:48px;height:48px;object-fit:contain;background:#001a35;border:1px solid #e7b97466;padding:4px}
+.navlinks.open{position:absolute;left:0;right:0;top:100%;display:flex;flex-direction:column;align-items:stretch;padding:12px 24px;background:#002349;border-top:1px solid #e7b97455}
+.navlinks.open a{padding:11px 0;border-bottom:1px solid #e7b97433}
+.navlinks.open .btn{margin-top:8px}
+.menu{display:none}
+.hero-art{position:relative}
+.hero-art img{width:100%;max-height:590px;object-fit:cover;object-position:center 30%;border-radius:13px 13px 36px 13px}
+.hero-art .photo-caption{padding:0 8px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.hero-tags span{display:inline-flex;align-items:center;border:1px solid #e7b97477;padding:7px 10px;color:#f5e9d7;font-size:.78rem}
+.trust-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.trust-grid div{padding:18px 16px;border-right:1px solid #b9a991;text-align:center;font-size:.86rem;font-weight:650;color:#18324b}
+.trust-grid div:last-child{border:0}
+.trust-grid strong{display:block;color:#002349;font:700 1.25rem/1.2 var(--head);margin-bottom:4px}
+.identity-inner{width:min(920px,calc(100% - 48px));margin:auto}
+.identity-inner h2{max-width:850px}
+.intro-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.7fr);gap:42px;align-items:start}
+.intro-layout article{max-width:760px}
+.toc{padding:22px 24px;position:sticky;top:calc(var(--preview-h) + 100px)}
+.toc h3{font-size:1.35rem;margin-bottom:14px}
+.toc a{display:block;padding:9px 0;border-bottom:1px solid #c7bba8;text-decoration:none;font-size:.9rem}
+.toc a:last-child{border:0}
+.neuro-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flip-neuro{min-height:270px}
+.flip-neuro .flip-face{min-height:270px}
+.flip-neuro .flip-face strong{font:700 1.28rem/1.12 var(--head);color:inherit}
+.flip-neuro .flip-face span{font-size:.91rem;line-height:1.5}
+.flip-neuro .flip-back{background:#e7b974;color:#002349}
+.flip-neuro .flip-back span{color:#002349}
+.neuro-disclaimer{margin-top:24px}
+.data-feature{padding:clamp(22px,4vw,38px);margin:28px 0}
+.data-heading h3{font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.12;color:#f7eddf}
+.data-grid{display:grid;grid-template-columns:1fr .8fr;gap:30px;align-items:center;margin-top:20px}
+.research-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.research-metric{background:#123655;border:1px solid #e7b97466;border-radius:12px;padding:17px 14px;text-align:center}
+.research-metric strong{display:block;color:#e7b974;font:700 clamp(1.55rem,3vw,2.4rem)/1.1 var(--head)}
+.research-metric span{display:block;color:#e4ebf1;font-size:.8rem;line-height:1.35;margin-top:7px}
+.data-explainer{background:#e7b974;color:#002349;padding:22px;border-radius:13px}
+.data-explainer strong{font:700 1.25rem/1.2 var(--head);display:block;margin-bottom:8px}
+.data-explainer p{font-size:.9rem;line-height:1.5;margin:0}
+.data-feature figcaption{font-size:.78rem;line-height:1.5;margin-top:18px}
+.choice-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.topic-choice{min-width:0}
+.topic-flip .flip-face{min-height:285px}
+.topic-turn strong{font:700 1.2rem/1.18 var(--head)}
+.topic-flip .flip-back p{font-size:.86rem;line-height:1.45}
+.v4-deck{grid-template-columns:repeat(5,minmax(0,1fr))}
+.v4-story-face{min-height:330px}
+.v4-story-face h3{font-size:1.18rem}
+.stress-explorer{padding:clamp(20px,4vw,34px);margin:26px 0}
+.stress-explorer .explorer-head{max-width:780px;margin-bottom:20px}
+.stress-explorer .explorer-head h3{color:#f7eddf;font-size:clamp(1.55rem,2.8vw,2.2rem)}
+.explorer-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.explorer-side{padding:18px;background:#123655;border:1px solid #668098}
+.explorer-side h4{color:#e7b974;margin:0 0 10px;font:700 1.1rem/1.2 var(--head)}
+.factor{width:100%;display:flex;justify-content:space-between;gap:10px;text-align:left;margin:7px 0;background:#002349;color:#f5ecdf;border:1px solid #7890a5;cursor:pointer;font:600 .9rem/1.35 var(--body)}
+.factor .pop-label{color:#e7b974;white-space:nowrap}
+.stress-explorer figcaption{font-size:.78rem;line-height:1.5}
+.comparison-v3{margin:24px 0}
+.comparison-v3 .compare-conclusion{padding:22px}
+.minimal-timeline{margin-top:35px}
+.v4-rights-section{padding-top:12px}
+.v4-rights{grid-template-columns:.9fr 1.1fr}
+.v4-rights-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v4-right{min-height:112px}
+.profile{display:grid;grid-template-columns:.75fr 1.25fr;gap:34px;align-items:center}
+.profile .portrait{position:relative;overflow:hidden;border:1px solid #e7b974;border-radius:18px;background:#123655}
+.profile .portrait img{width:100%;max-height:520px;object-fit:cover;object-position:center 25%}
+.profile .profile-tag{padding:12px 15px;color:#f7eddf}
+.profile .profile-tag b{display:block}
+.faq{max-width:900px;margin:30px auto 0}
+.references-section{padding-top:12px!important}
+.references-toggle{max-width:1160px;margin:auto}
+.references-toggle .sources{font-size:.88rem;line-height:1.55}
+.site-end{padding-bottom:55px}
+.site-end .brand{margin-bottom:12px}
+.sticky-contact{position:fixed;z-index:60;bottom:18px;right:18px;background:#002349!important;color:#e7b974!important;border:1px solid #e7b974!important;border-radius:13px!important;box-shadow:0 8px 26px #001a3550;min-height:49px}
+@media(max-width:900px){.neuro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v4-deck{grid-template-columns:repeat(3,minmax(0,1fr))}.v4-rights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-grid{grid-template-columns:1fr}.trust-grid{grid-template-columns:repeat(2,1fr)}.trust-grid div:nth-child(2){border-right:0}.trust-grid div:nth-child(-n+2){border-bottom:1px solid #b9a991}}
+@media(max-width:740px){.nav{min-height:70px}.navlinks{display:none}.menu{display:inline-flex}.hero-grid,.intro-layout,.profile{grid-template-columns:1fr}.hero-art{max-width:440px;margin:22px auto 0}.toc{position:static}.neuro-grid{grid-template-columns:1fr 1fr}.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v4-deck{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(76%,260px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4px;overscroll-behavior-inline:contain;padding:5px 5px 14px;margin-inline:-4px}.v4-story{scroll-snap-align:start}.explorer-columns{grid-template-columns:1fr}.v4-rights{grid-template-columns:1fr}.v4-rights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.minimal-timeline{grid-template-columns:1fr;gap:20px}.minimal-timeline:before,.minimal-timeline:after{display:none}.timeline-step{padding:0 8px}.profile .portrait{max-width:400px;margin:auto}.comparison-v3 table{font-size:.86rem}}
+@media(max-width:480px){.wrap{width:min(100% - 32px,1160px)}.hero{padding:42px 0}.hero h1{font-size:clamp(2.2rem,10vw,3.1rem)}.trust-grid div{padding:14px 8px;font-size:.78rem}.trust-grid strong{font-size:1.05rem}.neuro-grid,.choice-grid{grid-template-columns:1fr}.flip-neuro,.flip-neuro .flip-face{min-height:225px}.v4-quiz-layout{grid-template-columns:1fr}.v4-quiz-tile{width:min(100%,320px);margin:auto}.research-metrics{grid-template-columns:1fr}.comparison-v3 thead th{padding:14px 7px}.comparison-v3 .compare-values td{padding:12px 7px;font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body>
-<header class="site-header">
- <a class="brand" href="#inicio" aria-label="Rafael Guimarães, início"><img src="../logo-simbolo.webp" alt=""><span><strong>Rafael Guimarães</strong><small>Psicólogo · CRP 04/30844</small></span></a>
- <nav aria-label="Navegação principal"><a href="#para-quem">Para quem é</a><a href="#atuacao">Atuação</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a></nav>
- <a class="back-link" href="../">Voltar à proposta</a><a class="header-cta" href="https://app2.psicomanager.com/agendamentos-online/psirafaelguimaraes" target="_blank" rel="noopener">Agendar consulta <span>↗</span></a>
+<body class="landing-page">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="preview-bar revised-bar">
+ <span>PRÉVIA DEMONSTRATIVA · CONTEÚDO PARA REVISÃO PROFISSIONAL</span>
+ <div><button class="motion-toggle" type="button" aria-pressed="false">Pausar movimento</button><a href="../">Voltar à proposta</a></div>
+</div>
+<header class="header">
+ <div class="wrap nav">
+  <a class="brand" href="#inicio" aria-label="Rafael Guimarães, início"><img src="assets/logo.webp" alt=""><span><b>Rafael Guimarães</b><small>Psicólogo · CRP 04/30844</small></span></a>
+  <nav class="navlinks" id="main-nav" aria-label="Navegação principal">
+   <a href="#funcoes">Funções executivas</a><a href="#investigacao">Investigação</a><a href="#avaliacao">Avaliação</a><a href="#faq">Dúvidas</a><a class="btn btn-primary" href="#contato">Atendimento</a>
+  </nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+ </div>
 </header>
-<main id="inicio">
- <section class="hero">
-  <div class="hero-copy">
-   <p class="eyebrow">PSICOLOGIA CLÍNICA · ADULTOS · OURO BRANCO E ONLINE</p>
-   <h1>Você sente que ninguém entende como sua <em>cabeça funciona?</em></h1>
-   <p class="hero-lead">Um espaço para compreender sua experiência, reconhecer suas necessidades e encontrar caminhos possíveis. Atendimento a adultos com TDAH, TEA e altas habilidades.</p>
-   <div class="hero-actions"><a class="button button-primary" href="#atuacao">Conheça a atuação</a><a class="text-link" href="https://app2.psicomanager.com/agendamentos-online/psirafaelguimaraes" target="_blank" rel="noopener">Agendar consulta ↗</a></div>
-   <div class="hero-meta"><span>Presencial em Ouro Branco/MG</span><span>Online para todo o Brasil</span></div>
-  </div>
-  <figure class="hero-portrait"><img src="https://psirafaelguimaraes.com.br/foto-rafael.jpg" alt="Rafael Guimarães, psicólogo" loading="eager"><figcaption><span>16 anos de prática clínica</span><span>CRP 04/30844</span></figcaption></figure>
-  <div class="hero-index">01 <span>NEURODIVERGÊNCIA ADULTA</span></div>
- </section>
-
- <section class="section section-audience" id="para-quem">
-  <div class="section-heading"><p class="eyebrow">PARA QUEM É</p><h2>Talvez você esteja tentando entender algo que sente há muito tempo.</h2><p>As experiências são individuais. A proposta é olhar para cada história sem reduzir a pessoa a um rótulo.</p></div>
-  <div class="audience-grid">
-   <article><span class="number">01</span><h3>TDAH na vida adulta</h3><p>Para quem busca compreender atenção, organização, impulsividade, sobrecarga e os desafios que aparecem na rotina.</p></article>
-   <article><span class="number">02</span><h3>Autismo em adultos</h3><p>Para pessoas com diagnóstico ou suspeita de TEA que desejam compreender seus limites, necessidades e formas de se relacionar com o mundo.</p></article>
-   <article><span class="number">03</span><h3>Altas habilidades</h3><p>Para quem percebe potencial elevado, intensidade e desafios que nem sempre são compreendidos pelas pessoas ao redor.</p></article>
-  </div>
-  <p class="quiet-note">Esta página não oferece testes de autodiagnóstico. A compreensão de cada experiência exige avaliação individual e contexto.</p>
- </section>
-
- <section class="section quote-section">
-  <div class="quote-mark">“</div>
-  <blockquote>A neurodivergência não é uma doença a ser curada, mas uma forma única de existir que merece ser compreendida e respeitada.</blockquote>
-  <span>Rafael Guimarães</span>
- </section>
-
- <section class="section about-section" id="sobre">
-  <div class="about-image"><img src="https://psirafaelguimaraes.com.br/foto-rafael.jpg" alt="Retrato de Rafael Guimarães" loading="lazy"></div>
-  <div class="about-copy"><p class="eyebrow">SOBRE RAFAEL</p><h2>Experiência clínica e uma escuta que considera a singularidade.</h2><p>Sou psicólogo clínico, com formação em Gestalt-terapia e 16 anos de prática. Ao longo desse caminho, compreendi a importância de olhar para a pessoa além de um diagnóstico ou de uma expectativa sobre como ela deveria funcionar.</p><p>Também tenho TDAH. Essa vivência faz parte da minha história, mas o cuidado clínico se apoia na formação, na experiência profissional e na compreensão individual de cada pessoa.</p><a class="text-link" href="https://psirafaelguimaraes.com.br/" target="_blank" rel="noopener">Conheça o site atual ↗</a></div>
- </section>
-
- <section class="section practice-section" id="atuacao">
-  <div class="section-heading"><p class="eyebrow">COMO POSSO AJUDAR</p><h2>Um acompanhamento que considera contexto, história e necessidades.</h2></div>
-  <div class="practice-list">
-   <article><span>01</span><div><h3>Neurodivergência</h3><p>Acompanhamento clínico para adultos com TDAH, altas habilidades e pessoas no espectro autista ou em investigação.</p></div></article>
-   <article><span>02</span><div><h3>Avaliação neuropsicológica</h3><p>Investigação do funcionamento cognitivo e emocional, conforme a necessidade e os objetivos da avaliação.</p></div></article>
-   <article><span>03</span><div><h3>Sexologia clínica e relacionamentos</h3><p>Atuação em questões de sexualidade, diversidade e terapia de casal, com respeito à singularidade de cada pessoa.</p></div></article>
-  </div>
- </section>
-
- <section class="section interactive-section" id="experiencias">
-  <div class="section-heading"><p class="eyebrow">INFORMAÇÃO E REFLEXÃO</p><h2>Conhecimento também pode abrir novas perguntas.</h2><p>Experiências educativas para explorar ideias comuns sobre neurodivergência. Não são instrumentos de avaliação ou diagnóstico.</p></div>
-  <div class="interactive-grid">
-   <article class="interactive-card quiz-card">
-    <span class="card-kicker">01 · MITO OU REALIDADE</span><h3>O que você já ouviu sobre TDAH e autismo?</h3>
-    <div class="quiz-progress"><span id="quiz-count">Pergunta 1 de 4</span><div><i id="quiz-bar"></i></div></div>
-    <p class="quiz-question" id="quiz-question">Todas as pessoas adultas com TDAH enfrentam exatamente as mesmas dificuldades.</p>
-    <div class="quiz-options"><button type="button" data-answer="myth">Mito</button><button type="button" data-answer="truth">Realidade</button></div>
-    <p class="quiz-feedback" id="quiz-feedback" aria-live="polite">Escolha uma resposta para ver a explicação.</p>
-    <button class="next-question" id="quiz-next" type="button" disabled>Próxima pergunta →</button>
-   </article>
-   <article class="interactive-card scenario-card">
-    <span class="card-kicker">02 · E SE FOSSE COM VOCÊ?</span><h3>Uma situação cotidiana. Diferentes formas de vivenciar.</h3>
-    <div class="scenario-switcher"><button type="button" class="scenario-tab active" data-scenario="work">No trabalho</button><button type="button" class="scenario-tab" data-scenario="social">Nas relações</button><button type="button" class="scenario-tab" data-scenario="rest">No descanso</button></div>
-    <p class="scenario-text" id="scenario-text">Depois de uma reunião longa, você precisa de silêncio e algum tempo para reorganizar as ideias.</p>
-    <button class="reveal-button" id="scenario-reveal" type="button">Ver reflexão</button>
-    <p class="scenario-feedback" id="scenario-feedback" aria-live="polite">A situação pode ter diferentes significados. O contexto importa.</p>
-   </article>
-  </div>
-  <article class="rights-card">
-   <div><span class="card-kicker">03 · INFORMAÇÃO E ACOLHIMENTO</span><h3>Direitos na psicoterapia</h3><p>Alguns princípios ajudam a construir uma relação profissional clara e respeitosa.</p></div>
-   <div class="rights-list">
-    <details><summary>Sigilo profissional</summary><p>As informações compartilhadas são protegidas pelo sigilo, observados os limites éticos e legais da profissão.</p></details>
-    <details><summary>Informação e consentimento</summary><p>Você pode compreender a proposta de trabalho, esclarecer dúvidas e receber informações sobre os procedimentos.</p></details>
-    <details><summary>Autonomia</summary><p>O processo deve respeitar sua participação, suas escolhas e o ritmo possível para cada etapa.</p></details>
-    <details><summary>Respeito à singularidade</summary><p>O atendimento deve considerar a história, a identidade e as necessidades de cada pessoa, sem discriminação.</p></details>
+<main id="conteudo">
+ <section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+   <div>
+    <a class="crumb" href="../">← Proposta de autoridade digital</a>
+    <span class="eyebrow">Psicologia clínica · TDAH na vida adulta</span>
+    <h1>TDAH em adultos: <span>além da desatenção.</span></h1>
+    <p class="lead">Atenção, memória de trabalho, inibição e planejamento: compreenda como essas funções participam do cotidiano e o que uma avaliação neuropsicológica pode investigar.</p>
+    <div class="hero-tags"><span>Conteúdo técnico e educativo</span><span>Adultos</span><span>Ouro Branco/MG e online</span></div>
+    <div class="buttonrow"><a class="btn btn-primary" href="#funcoes">Explore as funções cognitivas</a><a class="btn btn-outline" href="#contato">Informações sobre atendimento</a></div>
+    <p class="note">Rafael Guimarães · Psicólogo · CRP 04/30844</p>
    </div>
-  </article>
- </section>
-
- <section class="section modalities-section">
-  <div class="section-heading"><p class="eyebrow">MODALIDADES</p><h2>Atendimento presencial e online.</h2></div>
-  <div class="modalities-grid">
-   <article><span class="modality-icon">01</span><h3>Presencial em Ouro Branco</h3><p>Consultório na Av. Patriótica, 1080, bairro Siderurgia, Ouro Branco/MG.</p></article>
-   <article><span class="modality-icon">02</span><h3>Online para todo o Brasil</h3><p>Atendimento remoto, com orientações sobre o funcionamento e agendamento.</p></article>
+   <div class="hero-art photo-frame">
+    <img src="https://psirafaelguimaraes.com.br/foto-rafael.jpg" alt="Retrato de Rafael Guimarães, psicólogo" width="820" height="1024" fetchpriority="high">
+    <span class="photo-caption">Psicologia clínica · avaliação neuropsicológica de adultos</span>
+    <svg aria-hidden="true" class="edge-neon edge-neon-v3" focusable="false" preserveAspectRatio="none" viewBox="0 0 100 100"><rect class="neon-halo" height="98.6" pathLength="100" rx="4" width="98.6" x=".7" y=".7" style="--dash:40 60;--phase:0px;--intensity:.15;--stroke:9px"/><rect class="neon-halo" height="98.6" pathLength="100" rx="4" width="98.6" x=".7" y=".7" style="--dash:24 76;--phase:-8px;--intensity:.52;--stroke:5px"/><rect class="neon-beam" height="98.6" pathLength="100" rx="4" width="98.6" x=".7" y=".7" style="--dash:12 88;--phase:-14px;--intensity:.33;--stroke:2.4px"/></svg>
+   </div>
   </div>
  </section>
-
- <section class="section faq-section" id="duvidas">
-  <div class="section-heading"><p class="eyebrow">DÚVIDAS FREQUENTES</p><h2>Antes de começar, você pode querer saber.</h2></div>
-  <div class="faq-list">
-   <details><summary>O que é a Gestalt-terapia?</summary><p>É uma abordagem psicológica humanista que amplia a consciência sobre como a pessoa funciona, sente e se relaciona no presente.</p></details>
-   <details><summary>Como funciona uma sessão?</summary><p>As sessões são construídas por meio do diálogo e da exploração da experiência de cada pessoa. A condução considera o contexto e os objetivos do acompanhamento.</p></details>
-   <details><summary>A Gestalt-terapia pode acompanhar adultos neurodivergentes?</summary><p>A proposta considera a singularidade, as necessidades e os limites de cada pessoa. A indicação e os objetivos do acompanhamento são conversados individualmente.</p></details>
-   <details><summary>O atendimento online está disponível fora de Minas Gerais?</summary><p>Sim. O atendimento online é oferecido para pessoas de todo o Brasil, conforme as condições profissionais e técnicas aplicáveis.</p></details>
+ <section class="trust"><div class="wrap trust-grid">
+  <div><strong>16 anos</strong>de prática clínica</div><div><strong>CRP 04/30844</strong>Psicólogo</div><div><strong>Ouro Branco/MG</strong>Atendimento presencial</div><div><strong>Brasil</strong>Atendimento online</div>
+ </div></section>
+ <section class="identity-band"><div class="identity-inner">
+  <span class="eyebrow">Uma leitura mais ampla do TDAH</span>
+  <h2>O TDAH não se resume a “ter dificuldade de prestar atenção”.</h2>
+  <p>Na vida adulta, a investigação considera um conjunto de manifestações, sua trajetória ao longo do desenvolvimento e os impactos em diferentes áreas da vida. Uma dificuldade isolada não define um diagnóstico.</p>
+ </div></section>
+ <section class="section" id="contexto">
+  <div class="wrap intro-layout">
+   <article>
+    <span class="eyebrow">Compreender o funcionamento</span>
+    <h2>O que pode estar por trás das dificuldades cotidianas?</h2>
+    <p>O TDAH é uma condição do neurodesenvolvimento cujas manifestações começam na infância e podem persistir na vida adulta. O modo como aparecem pode mudar com a idade, as responsabilidades e as exigências do ambiente.<a class="ref" href="#ref1">[1]</a></p>
+    <p>Na avaliação de adultos, não basta perguntar se a pessoa se distrai. É necessário compreender <strong>quando as dificuldades começaram, em quais contextos aparecem, com que frequência ocorrem e quanto interferem no funcionamento cotidiano.</strong></p>
+    <div class="quote">O objetivo não é encaixar a pessoa em uma lista de sintomas. É compreender o padrão, o contexto e o impacto das experiências relatadas.</div>
+    <p>As funções executivas ajudam a organizar essa conversa, mas não são um teste de autodiagnóstico. Elas representam processos cognitivos que podem ser investigados conforme a pergunta clínica.</p>
+   </article>
+   <aside class="toc">
+    <span class="eyebrow">Explore a página</span><h3>O que você vai encontrar</h3>
+    <a href="#funcoes">01 · Funções executivas</a><a href="#mito-realidade">02 · Mito ou realidade?</a><a href="#evidencias">03 · O que mostram as pesquisas</a><a href="#cotidiano">04 · Situações do cotidiano</a><a href="#investigacao">05 · Investigação clínica</a><a href="#avaliacao">06 · Avaliação neuropsicológica</a><a href="#rafael">07 · Conheça Rafael</a><a href="#faq">08 · Perguntas frequentes</a>
+   </aside>
   </div>
  </section>
-
- <section class="final-cta" id="contato">
-  <p class="eyebrow">UM PRÓXIMO PASSO POSSÍVEL</p><h2>Você não precisa entender tudo sozinho.</h2><p>Se fizer sentido para você, conheça as condições de atendimento e escolha como deseja iniciar a conversa.</p>
-  <div class="hero-actions"><a class="button button-primary" href="https://app2.psicomanager.com/agendamentos-online/psirafaelguimaraes" target="_blank" rel="noopener">Agendar consulta ↗</a><a class="button button-outline" href="https://wa.me/553181210936" target="_blank" rel="noopener">Falar pelo WhatsApp ↗</a></div>
+ <section class="section pale" id="funcoes">
+  <div class="wrap">
+   <span class="eyebrow">Neuropsicologia · processos cognitivos</span>
+   <div class="section-intro"><h2>Quatro funções que ajudam a compreender o cotidiano.</h2><p>Vire as cartas para conhecer cada domínio e exemplos do que pode ser investigado.</p></div>
+   <div class="neuro-grid">
+    <button class="neuro-card flip-neuro" type="button" aria-pressed="false"><span class="flip-stage"><span class="flip-face flip-front"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5m9 4h-5"/></svg><strong>Atenção sustentada</strong><span>Manter o foco em uma atividade ao longo do tempo, especialmente quando exige esforço contínuo.</span><span class="card-action">Vire a carta ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><strong>O que observar?</strong><span>Oscilações de foco, distrações, retomada da tarefa e influência de interesse, fadiga, ambiente e duração da atividade.</span><span class="card-action">↶ Voltar</span></span></span></button>
+    <button class="neuro-card flip-neuro" type="button" aria-pressed="false"><span class="flip-stage"><span class="flip-face flip-front"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg><strong>Memória de trabalho</strong><span>Manter e manipular informações enquanto se executa uma tarefa ou se acompanha uma sequência.</span><span class="card-action">Vire a carta ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><strong>O que observar?</strong><span>Perder etapas de uma instrução, esquecer o objetivo no meio da tarefa ou precisar consultar lembretes externos.</span><span class="card-action">↶ Voltar</span></span></span></button>
+    <button class="neuro-card flip-neuro" type="button" aria-pressed="false"><span class="flip-stage"><span class="flip-face flip-front"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5h14v14H5z"/><path d="m8 12 2.5 2.5L16 9"/></svg><strong>Inibição e controle</strong><span>Regular respostas, pausar antes de agir e filtrar estímulos que competem pela atenção.</span><span class="card-action">Vire a carta ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><strong>O que observar?</strong><span>Respostas precipitadas, interrupções, dificuldade de esperar ou de interromper uma ação em andamento.</span><span class="card-action">↶ Voltar</span></span></span></button>
+    <button class="neuro-card flip-neuro" type="button" aria-pressed="false"><span class="flip-stage"><span class="flip-face flip-front"><svg class="line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16M6 16V9m6 7V5m6 11v-4"/><path d="m4 6 4-3 4 3"/></svg><strong>Planejamento e organização</strong><span>Definir prioridades, estimar tempo, dividir objetivos e acompanhar etapas.</span><span class="card-action">Vire a carta ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><strong>O que observar?</strong><span>Começar sem sequência clara, subestimar duração, alternar tarefas ou ter dificuldade para concluir etapas.</span><span class="card-action">↶ Voltar</span></span></span></button>
+   </div>
+   <div class="neuro-disclaimer"><span class="eyebrow">Importante</span><strong>Uma função isolada não confirma TDAH.</strong><p>Esses processos também são influenciados por sono, estresse, saúde emocional, condições médicas e características do ambiente. A interpretação depende do conjunto de informações.</p></div>
+  </div>
  </section>
+ <section aria-labelledby="quiz-heading" class="section v4-quiz-section" id="mito-realidade">
+  <div class="wrap v4-quiz-layout">
+   <div class="v4-quiz-tile"><div aria-hidden="true" class="v4-quiz-art"><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12l5 5L20 6"/></svg><svg class="v4-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1.3 1-2 1.4-2 3M12 17h.01"/></svg></div><span class="eyebrow">Desafie suas certezas</span><h2 id="quiz-heading">Mito ou realidade?</h2><p>Seis afirmações sobre TDAH na vida adulta.</p><span class="v4-quiz-meta">6 perguntas · cerca de 2 minutos</span><button class="btn btn-primary" id="quiz-open" type="button">Começar o quiz →</button></div>
+   <div class="v4-quiz-intro"><span class="eyebrow">Conhecimento baseado em evidências</span><h3>Nem toda dificuldade de atenção significa TDAH. E nem todo TDAH aparece da mesma forma.</h3><p>Responda às afirmações e veja uma explicação breve para cada uma. O objetivo é esclarecer conceitos, não avaliar sintomas individuais.</p><p class="micro">Experiência educativa. Não é teste psicológico, triagem ou instrumento diagnóstico.</p></div>
+  </div>
+ </section>
+ <section class="section pale" id="evidencias">
+  <div class="wrap">
+   <span class="eyebrow">Pesquisa em neuropsicologia</span><h2>O que as pesquisas ajudam a compreender?</h2>
+   <div class="narrow"><p>Uma revisão sistemática sobre o perfil cognitivo de adultos com TDAH reuniu estudos que investigaram diferentes domínios, para além da atenção e das funções executivas.<a class="ref" href="#ref3">[3]</a></p></div>
+   <figure class="data-feature">
+    <div class="data-heading"><span class="eyebrow">Revisão sistemática · 2021</span><h3>O funcionamento cognitivo é <span>multidimensional.</span></h3><p>A revisão reuniu estudos com adultos com diagnóstico de TDAH e grupos de comparação.</p></div>
+    <div class="data-grid"><div class="research-metrics"><div class="research-metric"><strong>93</strong><span>estudos incluídos</span></div><div class="research-metric"><strong>5.574</strong><span>adultos com TDAH</span></div><div class="research-metric"><strong>4.880</strong><span>participantes nos grupos de comparação</span></div></div><div class="data-explainer"><strong>O que foi investigado?</strong><p>Atenção, velocidade de processamento, funções executivas, memória verbal, cognição social e outras habilidades. Os resultados descrevem tendências de grupo; não definem o perfil de cada indivíduo.</p></div></div>
+    <figcaption>Fonte: revisão sistemática com síntese narrativa publicada em 2021. Os números indicam a composição dos estudos incluídos, não prevalência nem probabilidade individual. <a href="https://pubmed.ncbi.nlm.nih.gov/33620582/" target="_blank" rel="noopener noreferrer">Consultar publicação no PubMed ↗</a></figcaption>
+    <svg aria-hidden="true" class="edge-neon edge-neon-v3" focusable="false" preserveAspectRatio="none" viewBox="0 0 100 100"><rect class="neon-halo" height="98.6" pathLength="100" rx="4" width="98.6" x=".7" y=".7" style="--dash:40 60;--phase:0px;--intensity:.15;--stroke:9px"/><rect class="neon-beam" height="98.6" pathLength="100" rx="4" width="98.6" x=".7" y=".7" style="--dash:12 88;--phase:-14px;--intensity:.33;--stroke:2.4px"/></svg>
+   </figure>
+   <p class="micro">A presença de diferenças médias entre grupos não significa que todas as pessoas com TDAH tenham as mesmas dificuldades ou que um teste cognitivo isolado determine um diagnóstico.</p>
+  </div>
+ </section>
+ <section class="section v4-stories" id="cotidiano">
+  <div class="wrap"><span class="eyebrow">Contexto e funcionamento</span><h2>E se fosse com você?</h2><p class="lead">Escolha uma carta, observe a situação e revele uma perspectiva sobre os processos envolvidos.</p>
+   <div class="v4-deck">
+    <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button aria-label="Revelar carta: trabalho e prazos" class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">01</span><span class="v4-card-ornament">01</span><span>Escolha uma carta</span><span class="v4-card-decoration">◇</span></button><div aria-hidden="true" class="v4-story-face v4-story-question" inert><span class="eyebrow">Situação cotidiana</span><h3 tabindex="-1">Trabalho e prazos</h3><p>Você sabe o que precisa entregar, mas demora a definir por onde começar e termina trabalhando sob pressão.</p><div class="v4-reflect-line"><span></span></div><span class="v4-count">Reflita por 6 segundos</span><button class="v4-perspective" disabled type="button">Revelar uma perspectiva</button></div><div aria-hidden="true" class="v4-story-face v4-story-comment" inert><span class="eyebrow">Uma perspectiva</span><h3 tabindex="-1">Planejamento e iniciação</h3><p>É possível investigar como a pessoa organiza etapas, estima tempo, prioriza demandas e inicia tarefas. O contexto e a frequência importam.</p><button class="v4-story-reset" type="button">Fechar carta</button></div></div></article>
+    <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button aria-label="Revelar carta: memória de trabalho" class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">02</span><span class="v4-card-ornament">02</span><span>Escolha uma carta</span><span class="v4-card-decoration">◇</span></button><div aria-hidden="true" class="v4-story-face v4-story-question" inert><span class="eyebrow">Situação cotidiana</span><h3 tabindex="-1">Memória de trabalho</h3><p>Você começa uma tarefa com várias etapas, mas perde a sequência depois de uma interrupção.</p><div class="v4-reflect-line"><span></span></div><span class="v4-count">Reflita por 6 segundos</span><button class="v4-perspective" disabled type="button">Revelar uma perspectiva</button></div><div aria-hidden="true" class="v4-story-face v4-story-comment" inert><span class="eyebrow">Uma perspectiva</span><h3 tabindex="-1">Manter informação ativa</h3><p>A investigação pode observar como informações são mantidas e manipuladas durante uma atividade, considerando também distrações e carga cognitiva.</p><button class="v4-story-reset" type="button">Fechar carta</button></div></div></article>
+    <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button aria-label="Revelar carta: relações e impulsividade" class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">03</span><span class="v4-card-ornament">03</span><span>Escolha uma carta</span><span class="v4-card-decoration">◇</span></button><div aria-hidden="true" class="v4-story-face v4-story-question" inert><span class="eyebrow">Situação cotidiana</span><h3 tabindex="-1">Relações e respostas</h3><p>Em uma conversa, você interrompe, responde antes do fim ou se arrepende de ter reagido rapidamente.</p><div class="v4-reflect-line"><span></span></div><span class="v4-count">Reflita por 6 segundos</span><button class="v4-perspective" disabled type="button">Revelar uma perspectiva</button></div><div aria-hidden="true" class="v4-story-face v4-story-comment" inert><span class="eyebrow">Uma perspectiva</span><h3 tabindex="-1">Inibição e contexto</h3><p>Controle de resposta pode ser um dos processos investigados. Uma situação isolada não é suficiente para caracterizar um padrão clínico.</p><button class="v4-story-reset" type="button">Fechar carta</button></div></div></article>
+    <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button aria-label="Revelar carta: tempo e rotina" class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">04</span><span class="v4-card-ornament">04</span><span>Escolha uma carta</span><span class="v4-card-decoration">◇</span></button><div aria-hidden="true" class="v4-story-face v4-story-question" inert><span class="eyebrow">Situação cotidiana</span><h3 tabindex="-1">Tempo e rotina</h3><p>Mesmo com lembretes, você costuma subestimar quanto tempo as tarefas vão levar.</p><div class="v4-reflect-line"><span></span></div><span class="v4-count">Reflita por 6 segundos</span><button class="v4-perspective" disabled type="button">Revelar uma perspectiva</button></div><div aria-hidden="true" class="v4-story-face v4-story-comment" inert><span class="eyebrow">Uma perspectiva</span><h3 tabindex="-1">Estimativa e organização</h3><p>Vale compreender a relação entre planejamento, percepção de tempo, rotina, exigências externas e estratégias compensatórias.</p><button class="v4-story-reset" type="button">Fechar carta</button></div></div></article>
+    <article class="v4-story" data-stage="0"><div class="v4-story-stage"><button aria-label="Revelar carta: decisões" class="v4-story-face v4-story-cover" type="button"><span class="v4-card-num">05</span><span class="v4-card-ornament">05</span><span>Escolha uma carta</span><span class="v4-card-decoration">◇</span></button><div aria-hidden="true" class="v4-story-face v4-story-question" inert><span class="eyebrow">Situação cotidiana</span><h3 tabindex="-1">Decisões</h3><p>Você toma decisões rapidamente e só depois percebe aspectos que gostaria de ter considerado.</p><div class="v4-reflect-line"><span></span></div><span class="v4-count">Reflita por 6 segundos</span><button class="v4-perspective" disabled type="button">Revelar uma perspectiva</button></div><div aria-hidden="true" class="v4-story-face v4-story-comment" inert><span class="eyebrow">Uma perspectiva</span><h3 tabindex="-1">Pausa e autorregulação</h3><p>É importante compreender a frequência, os contextos, as consequências e outros fatores que podem influenciar o comportamento.</p><button class="v4-story-reset" type="button">Fechar carta</button></div></div></article>
+   </div>
+   <p class="micro v4-center">Situações fictícias para reflexão. Não são sintomas exclusivos de TDAH nem permitem autodiagnóstico.</p>
+  </div>
+ </section>
+ <section class="section pale" id="investigacao">
+  <div class="wrap"><span class="eyebrow">Raciocínio clínico</span><h2>O que uma investigação de TDAH precisa considerar?</h2>
+   <div class="narrow"><p>As diretrizes recomendam uma avaliação abrangente. O raciocínio clínico considera história do desenvolvimento, manifestações atuais, funcionamento em diferentes contextos e condições que podem coexistir ou explicar parte das dificuldades.<a class="ref" href="#ref2">[2]</a></p></div>
+   <figure class="stress-explorer">
+    <div class="explorer-head"><span class="eyebrow">Infográfico interativo · diagnóstico diferencial</span><h3>Nem toda dificuldade de atenção tem a mesma origem.</h3><p>Selecione os fatores para entender por que eles entram na investigação.</p></div>
+    <div class="explorer-columns">
+     <div class="explorer-side pressure"><h4>Fatores que podem produzir queixas semelhantes</h4>
+      <button class="factor" type="button" data-popup-title="Sono e fadiga" data-popup-text="Alterações do sono e fadiga podem interferir em atenção, memória e autorregulação. A investigação considera padrões de sono e sua relação com as queixas relatadas.">Sono e fadiga <span class="pop-label">Detalhes +</span></button>
+      <button class="factor" type="button" data-popup-title="Ansiedade e estresse" data-popup-text="Ansiedade e estresse podem afetar concentração, memória de trabalho e tomada de decisão. Também podem coexistir com TDAH; por isso, é importante compreender a trajetória e o contexto.">Ansiedade e estresse <span class="pop-label">Detalhes +</span></button>
+      <button class="factor" type="button" data-popup-title="Humor e depressão" data-popup-text="Alterações de humor podem estar associadas a dificuldades cognitivas e de funcionamento. A avaliação considera início, duração, intensidade e relação com outras manifestações.">Humor e depressão <span class="pop-label">Detalhes +</span></button>
+     </div>
+     <div class="explorer-side support"><h4>Condições e informações associadas</h4>
+      <button class="factor" type="button" data-popup-title="Uso de substâncias e medicações" data-popup-text="Uso de álcool, outras substâncias e determinados medicamentos pode influenciar atenção, sono e comportamento. Essas informações fazem parte do histórico relevante à avaliação.">Substâncias e medicações <span class="pop-label">Detalhes +</span></button>
+      <button class="factor" type="button" data-popup-title="Dificuldades de aprendizagem" data-popup-text="Dificuldades específicas de aprendizagem podem coexistir com TDAH ou contribuir para queixas escolares e profissionais. O histórico de aprendizagem ajuda a compreender o quadro.">Aprendizagem <span class="pop-label">Detalhes +</span></button>
+      <button class="factor" type="button" data-popup-title="Condições de saúde" data-popup-text="Condições clínicas e neurológicas também podem influenciar o funcionamento cognitivo. Quando necessário, a investigação envolve articulação com outros profissionais de saúde.">Condições de saúde <span class="pop-label">Detalhes +</span></button>
+     </div>
+    </div>
+    <figcaption>Fatores citados em orientações clínicas para avaliação de adultos com suspeita de TDAH. A presença de um deles não confirma nem exclui o diagnóstico. <a href="https://www.cdc.gov/adhd/about/adhd-in-adults.html" target="_blank" rel="noopener noreferrer">CDC · TDAH em adultos ↗</a></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="section" id="avaliacao">
+  <div class="wrap"><span class="eyebrow">Avaliação neuropsicológica</span><h2>Por que um questionário não responde tudo?</h2>
+   <p class="lead">Escalas e testes podem oferecer informações importantes. Mas não substituem a integração entre história, entrevista, contexto e impacto funcional.</p>
+   <div class="comparison-v3">
+    <table aria-label="Comparação entre questionário isolado e investigação integrada">
+     <thead><tr><th scope="col"><strong>Questionário isolado</strong><span>Um recorte de informação</span></th><th scope="col"><strong>Investigação integrada</strong><span>Contexto e múltiplas fontes</span></th></tr></thead>
+     <tbody><tr class="compare-dimension"><th colspan="2" scope="rowgroup">O que oferece</th></tr><tr class="compare-values"><td>Registra respostas e frequência de comportamentos relatados.</td><td>Relaciona sintomas, trajetória do desenvolvimento, funcionamento e contexto.</td></tr></tbody>
+     <tbody><tr class="compare-dimension"><th colspan="2" scope="rowgroup">Limite principal</th></tr><tr class="compare-values"><td>Não confirma TDAH por conta própria.</td><td>Exige interpretação profissional e consideração de condições coexistentes ou alternativas.</td></tr></tbody>
+     <tbody><tr class="compare-dimension"><th colspan="2" scope="rowgroup">Como contribui</th></tr><tr class="compare-values"><td>Pode funcionar como recurso complementar de rastreio ou acompanhamento.</td><td>Ajuda a construir uma compreensão mais ampla e orientar próximos passos.</td></tr></tbody>
+    </table>
+    <div class="compare-conclusion"><strong>O diagnóstico não nasce de uma pontuação.</strong><p>Diretrizes clínicas recomendam avaliação completa e não recomendam concluir TDAH apenas com escalas de classificação ou observação isolada.<a class="ref" href="#ref2">[2]</a></p><a href="https://www.nice.org.uk/guidance/ng87/chapter/recommendations" target="_blank" rel="noopener noreferrer">Consultar diretriz NICE NG87 ↗</a></div>
+   </div>
+   <h3>Como as informações podem ser organizadas?</h3>
+   <p>O percurso varia conforme a demanda e os procedimentos indicados para cada pessoa.</p>
+   <div class="minimal-timeline">
+    <article class="timeline-step"><div class="journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v12H9l-5 5Z"/></svg></div><span class="number">01</span><h3>História e entrevista</h3><p>Compreender desenvolvimento, trajetória escolar, trabalho, saúde e experiências ao longo da vida.</p></article>
+    <article class="timeline-step"><div class="journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><span class="number">02</span><h3>Funcionamento atual</h3><p>Investigar manifestações em diferentes ambientes e os impactos nas atividades cotidianas.</p></article>
+    <article class="timeline-step"><div class="journey-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M4 8h16M6 8l-3 7h6Zm12 0-3 7h6Z"/></svg></div><span class="number">03</span><h3>Instrumentos e integração</h3><p>Selecionar procedimentos adequados à pergunta de avaliação e interpretar os dados em conjunto.</p></article>
+   </div>
+   <div class="v4-rights-section section" style="padding-bottom:0">
+    <div class="v4-rights"><div><span class="eyebrow">Transparência na avaliação</span><h2>O que deve ficar claro durante o processo?</h2><p>Selecione um item para conhecer pontos importantes de uma avaliação responsável.</p></div><div class="v4-rights-grid">
+     <button class="v4-right" type="button" data-right="0"><span class="v4-icon">◎</span><span>Objetivo</span></button>
+     <button class="v4-right" type="button" data-right="1"><span class="v4-icon">⌕</span><span>Métodos</span></button>
+     <button class="v4-right" type="button" data-right="2"><span class="v4-icon">⇄</span><span>Integração</span></button>
+     <button class="v4-right" type="button" data-right="3"><span class="v4-icon">✓</span><span>Devolutiva</span></button>
+    </div></div>
+   </div>
+  </div>
+ </section>
+ <section class="section pale" id="rafael">
+  <div class="wrap profile">
+   <div class="portrait"><img src="https://psirafaelguimaraes.com.br/foto-rafael.jpg" alt="Rafael Guimarães, psicólogo" loading="lazy"><div class="profile-tag"><b>Rafael Guimarães</b><span>Psicólogo · CRP 04/30844</span></div></div>
+   <div><span class="eyebrow">Conheça o profissional</span><h2>Experiência clínica e compreensão do TDAH na vida adulta.</h2><p>Rafael Guimarães é psicólogo clínico, com formação em Gestalt-terapia e 16 anos de prática. Atua com acompanhamento de adultos e avaliação neuropsicológica.</p><p>Também compartilha sua experiência de ter recebido o diagnóstico de TDAH na vida adulta. Essa vivência faz parte de sua trajetória, enquanto a atuação profissional se apoia na formação, na experiência clínica e na análise individual de cada caso.</p><div class="hero-tags"><span>Presencial em Ouro Branco/MG</span><span>Online para todo o Brasil</span></div><a class="btn btn-dark" href="https://psirafaelguimaraes.com.br/" target="_blank" rel="noopener noreferrer">Conheça o site profissional ↗</a></div>
+  </div>
+ </section>
+ <section class="section" id="faq">
+  <div class="wrap"><div class="center"><span class="eyebrow">Perguntas frequentes</span><h2>Entenda melhor o TDAH em adultos</h2><p class="lead">Respostas objetivas para dúvidas comuns sobre investigação e avaliação.</p></div>
+   <div class="faq">
+    <details class="faq-group" name="faq-categorias"><summary>Reconhecimento e manifestações <small>3 perguntas</small></summary><div class="faq-questions">
+     <details name="faq-0"><summary>É possível receber o diagnóstico de TDAH somente na vida adulta?</summary><div class="answer"><p>Sim. Os sintomas começam na infância, mas podem não ter sido reconhecidos naquele período. A investigação considera a história do desenvolvimento e as manifestações atuais.<a class="ref" href="#ref1">[1]</a></p></div></details>
+     <details name="faq-0"><summary>Toda pessoa adulta com TDAH apresenta as mesmas dificuldades?</summary><div class="answer"><p>Não. As manifestações e os impactos variam. A avaliação considera o perfil individual, os contextos e as necessidades de cada pessoa.</p></div></details>
+     <details name="faq-0"><summary>TDAH é apenas dificuldade de concentração?</summary><div class="answer"><p>Não. A investigação considera padrões de desatenção e/ou hiperatividade-impulsividade, além do impacto no funcionamento e da trajetória ao longo do desenvolvimento.<a class="ref" href="#ref2">[2]</a></p></div></details>
+    </div></details>
+    <details class="faq-group" name="faq-categorias"><summary>Investigação e avaliação <small>4 perguntas</small></summary><div class="faq-questions">
+     <details name="faq-1"><summary>Um teste online confirma TDAH?</summary><div class="answer"><p>Não. Questionários podem oferecer informações complementares, mas não substituem uma avaliação profissional abrangente.</p></div></details>
+     <details name="faq-1"><summary>Por que investigar sono, ansiedade e humor?</summary><div class="answer"><p>Esses fatores podem influenciar a atenção e o funcionamento cotidiano, além de poderem coexistir com TDAH. Por isso, entram na análise clínica.<a class="ref" href="#ref1">[1]</a></p></div></details>
+     <details name="faq-1"><summary>Qual é a contribuição da avaliação neuropsicológica?</summary><div class="answer"><p>Ela pode investigar diferentes domínios cognitivos e contribuir para a compreensão do perfil individual. Seus resultados precisam ser interpretados junto à história e às demais informações clínicas.</p></div></details>
+     <details name="faq-1"><summary>Uma pontuação alta em uma escala significa que tenho TDAH?</summary><div class="answer"><p>Não. Escalas não devem ser utilizadas isoladamente para estabelecer diagnóstico. O resultado precisa ser contextualizado e interpretado por profissional habilitado.<a class="ref" href="#ref2">[2]</a></p></div></details>
+    </div></details>
+    <details class="faq-group" name="faq-categorias"><summary>Atendimento e modalidades <small>3 perguntas</small></summary><div class="faq-questions">
+     <details name="faq-2"><summary>Rafael atende presencialmente?</summary><div class="answer"><p>Sim. O atendimento presencial informado fica em Ouro Branco/MG, na Av. Patriótica, 1080, bairro Siderurgia.</p></div></details>
+     <details name="faq-2"><summary>O atendimento online está disponível para outras cidades?</summary><div class="answer"><p>Sim. O site profissional informa atendimento online para todo o Brasil. As condições e a disponibilidade devem ser confirmadas diretamente com o profissional.</p></div></details>
+     <details name="faq-2"><summary>Como solicitar informações sobre avaliação ou acompanhamento?</summary><div class="answer"><p>Você pode entrar em contato pelos canais profissionais para esclarecer a modalidade, disponibilidade e condições de atendimento.</p></div></details>
+    </div></details>
+   </div>
+  </div>
+ </section>
+ <section class="section dark" id="contato">
+  <div class="wrap center"><span class="eyebrow">Atendimento psicológico · adultos</span><h2>Uma investigação cuidadosa começa com uma boa conversa.</h2><p class="lead">Conheça as possibilidades de avaliação neuropsicológica e acompanhamento com Rafael Guimarães.</p><div class="buttonrow" style="justify-content:center"><a class="btn btn-primary" href="https://app2.psicomanager.com/agendamentos-online/psirafaelguimaraes" target="_blank" rel="noopener noreferrer">Agendar consulta ↗</a><a class="btn btn-outline" href="https://wa.me/553181210936" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp ↗</a></div><p class="note">Atendimento presencial em Ouro Branco/MG e online para todo o Brasil.</p></div>
+ </section>
+ <section class="section references-section"><div class="wrap"><details class="references-toggle" id="referencias"><summary><span class="refs-icon">▤</span><span><strong>Referências científicas e clínicas</strong><small>Fontes utilizadas para fundamentar este conteúdo</small></span></summary><div class="refs-body"><ol class="sources">
+  <li id="ref1">Centers for Disease Control and Prevention (CDC). <strong>ADHD in Adults.</strong> Atualização de 9 de outubro de 2026. <a href="https://www.cdc.gov/adhd/about/adhd-in-adults.html" target="_blank" rel="noopener noreferrer">Consultar fonte ↗</a></li>
+  <li id="ref2">National Institute for Health and Care Excellence (NICE). <strong>Attention deficit hyperactivity disorder: diagnosis and management (NG87).</strong> Recomendações sobre reconhecimento, avaliação e diagnóstico. <a href="https://www.nice.org.uk/guidance/ng87/chapter/recommendations" target="_blank" rel="noopener noreferrer">Consultar diretriz ↗</a></li>
+  <li id="ref3">Cognitive characterization of adult attention deficit hyperactivity disorder by domains: a systematic review. <strong>PubMed PMID 33620582.</strong> 2021. <a href="https://pubmed.ncbi.nlm.nih.gov/33620582/" target="_blank" rel="noopener noreferrer">Consultar publicação ↗</a></li>
+ </ol><p class="micro">Conteúdo educativo para apresentação demonstrativa. Não substitui avaliação individual, diagnóstico ou orientação profissional. A versão final deve ser revisada e aprovada por Rafael Guimarães antes da publicação.</p></div></details></div></section>
 </main>
-<footer class="site-footer"><a class="brand" href="#inicio"><img src="../logo-simbolo.webp" alt=""><span><strong>Rafael Guimarães</strong><small>Psicólogo · CRP 04/30844</small></span></a><p>Atendimento presencial em Ouro Branco/MG e online para todo o Brasil.</p><small>Prévia conceitual para avaliação. Conteúdos e recursos sujeitos à revisão e aprovação do profissional antes da publicação.</small></footer>
+<footer class="site-end"><div class="wrap end-grid"><div><a class="brand" href="#inicio"><img src="assets/logo.webp" alt=""><span><b>Rafael Guimarães</b><small>Psicólogo · CRP 04/30844</small></span></a><p>Psicologia clínica · TDAH na vida adulta.</p></div><div><strong>Atendimento</strong><p>Av. Patriótica, 1080 · Siderurgia<br>Ouro Branco/MG · 36492-258</p><p>Online para todo o Brasil.</p></div><div><strong>Contato</strong><p><a href="https://wa.me/553181210936" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><br><a href="https://www.instagram.com/psirafaelguimaraes/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></p><a href="../">Voltar à proposta</a></div></div></footer>
+<a class="btn sticky-contact" href="https://wa.me/553181210936" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+
+<dialog class="info-dialog" id="info-dialog"><button class="dialog-close" type="button" aria-label="Fechar">×</button><span class="eyebrow">Mais informações</span><h2 id="popup-title">Detalhes</h2><p id="popup-text"></p><button class="btn btn-primary dialog-done" type="button">Entendi</button></dialog>
+<dialog aria-labelledby="quiz-dialog-title" class="info-dialog v4-quiz-dialog" id="quiz-dialog"><button aria-label="Fechar quiz" class="dialog-close" type="button">×</button><span class="eyebrow">Mito ou realidade?</span><h2 id="quiz-dialog-title">Uma descoberta por vez</h2><div aria-live="polite" class="v4-progress-label" id="quiz-progress-label">Pergunta 1 de 6</div><progress aria-label="Progresso do quiz" id="quiz-progress" max="6" value="0"></progress>
+ <div class="v4-quiz-step" data-correct="nao"><h3 tabindex="-1">O TDAH é apenas falta de atenção?</h3><div class="v4-answers"><button data-answer="sim" type="button">Sim</button><button data-answer="nao" type="button">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Não. A investigação considera padrões de desatenção e/ou hiperatividade-impulsividade, com manifestações que podem variar na vida adulta.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+ <div class="v4-quiz-step" data-correct="sim" hidden><h3 tabindex="-1">Os sinais começam na infância, mesmo quando só são reconhecidos na vida adulta?</h3><div class="v4-answers"><button data-answer="sim" type="button">Sim</button><button data-answer="nao" type="button">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Sim. O reconhecimento pode ocorrer mais tarde, mas a história do desenvolvimento é parte importante da investigação.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+ <div class="v4-quiz-step" data-correct="nao" hidden><h3 tabindex="-1">Uma escala online é suficiente para confirmar TDAH?</h3><div class="v4-answers"><button data-answer="sim" type="button">Sim</button><button data-answer="nao" type="button">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Não. Escalas podem complementar a avaliação, mas não substituem entrevista, histórico e análise do funcionamento em diferentes contextos.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+ <div class="v4-quiz-step" data-correct="sim" hidden><h3 tabindex="-1">A investigação considera o impacto das dificuldades em mais de um contexto da vida?</h3><div class="v4-answers"><button data-answer="sim" type="button">Sim</button><button data-answer="nao" type="button">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Sim. Trabalho, família, vida social e outras áreas podem ajudar a compreender a frequência e o impacto das manifestações.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+ <div class="v4-quiz-step" data-correct="nao" hidden><h3 tabindex="-1">Dificuldade de concentração, isoladamente, confirma TDAH?</h3><div class="v4-answers"><button data-answer="sim" type="button">Sim</button><button data-answer="nao" type="button">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Não. Sono, ansiedade, humor, saúde e contexto também podem influenciar a atenção. A avaliação considera o conjunto.</p><button class="btn btn-primary v4-next" type="button">Próxima pergunta</button></div></div>
+ <div class="v4-quiz-step" data-correct="sim" hidden><h3 tabindex="-1">Testes cognitivos devem ser interpretados junto à história e a outras informações?</h3><div class="v4-answers"><button data-answer="sim" type="button">Sim</button><button data-answer="nao" type="button">Não</button></div><div class="v4-feedback" hidden><strong class="v4-feedback-title"></strong><p>Sim. O resultado de um instrumento é uma fonte de informação, não uma conclusão independente sobre a pessoa.</p><button class="btn btn-primary v4-next" type="button">Concluir experiência</button></div></div>
+ <div hidden id="quiz-complete"><h3 tabindex="-1">O contexto muda a interpretação.</h3><p>O quiz é educativo. A investigação de TDAH depende de uma avaliação profissional abrangente e individualizada.</p><button class="btn btn-primary" id="quiz-finish" type="button">Continuar a leitura</button><button class="v4-text-button" id="quiz-restart" type="button">Refazer o quiz</button></div><p class="micro">Experiência educativa. Não é um teste psicológico ou instrumento diagnóstico.</p></dialog>
+<dialog aria-labelledby="right-dialog-heading" class="info-dialog v4-right-dialog" id="right-dialog"><button aria-label="Fechar informação" class="dialog-close" type="button">×</button><span class="eyebrow" id="right-dialog-heading">Sobre a avaliação</span>
+ <div class="v4-right-detail" data-right-detail="0" hidden><h2>Objetivo</h2><p>A pergunta que orienta a avaliação deve ser esclarecida no início. Ela ajuda a selecionar os procedimentos adequados e a definir o que precisa ser investigado.</p><p class="micro">O objetivo é compreender o funcionamento e responder à demanda, não produzir um rótulo automático.</p></div>
+ <div class="v4-right-detail" data-right-detail="1" hidden><h2>Métodos</h2><p>Entrevistas, histórico, escalas e instrumentos padronizados podem ser utilizados conforme a pergunta de avaliação e as características da pessoa.</p><p class="micro">Nenhum instrumento deve ser interpretado fora do contexto.</p></div>
+ <div class="v4-right-detail" data-right-detail="2" hidden><h2>Integração</h2><p>Os dados precisam ser analisados em conjunto: trajetória de desenvolvimento, manifestações atuais, contextos, impacto funcional e condições coexistentes.</p><p class="micro">A interpretação exige conhecimento técnico e julgamento profissional.</p></div>
+ <div class="v4-right-detail" data-right-detail="3" hidden><h2>Devolutiva</h2><p>A devolutiva deve comunicar os achados de forma compreensível, esclarecer limites e indicar orientações ou encaminhamentos pertinentes.</p><p class="micro">O conteúdo e a forma de entrega dependem dos procedimentos realizados.</p></div>
+ <button class="btn btn-primary v4-right-done" type="button">Entendi</button></dialog>
 <script src="assets/interacao.js"></script>
+<script>
+(()=>{'use strict';const menu=document.querySelector('.menu'),nav=document.querySelector('.navlinks');if(menu&&nav){menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}})}})();
+</script>
 </body>
 </html>
