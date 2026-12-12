@@ -471,5 +471,27 @@ body.page-proposta .hero .hero-lead{font-size:15px!important}
  });
  $('#pdf-action')?.addEventListener('click',()=>window.print());
 })();</script>
+
+<style id="rg-visit-popup-style">
+#rg-visit-popup{width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 36px);overflow:auto;padding:25px;border:1px solid #e7b974;border-radius:14px;background:#071831;color:#f3f7fc;box-shadow:0 18px 70px #0008;box-sizing:border-box;text-align:center;position:fixed;margin:auto}#rg-visit-popup::backdrop{background:#020a16a8}#rg-visit-popup h2{color:#f6c459;font-size:clamp(20px,5vw,26px);line-height:1.2;margin:8px 0 14px}#rg-visit-popup p{font-size:16px;line-height:1.55;margin:0 0 20px;color:#f3f7fc}#rg-visit-close{position:absolute;right:10px;top:10px;width:42px;height:42px;border:1px solid #ffffff55;background:#102d4d;color:white;font-size:24px;border-radius:8px;cursor:pointer;z-index:2}#rg-visit-continue{min-height:46px;padding:10px 22px;border:0;border-radius:8px;background:#f6c459;color:#071831;font:inherit;font-weight:800;cursor:pointer}#rg-visit-popup.rg-image-only{width:min(700px,calc(100vw - 28px));padding:8px}#rg-visit-popup.rg-image-only img{display:block;width:100%;height:auto;max-height:calc(100dvh - 54px);object-fit:contain;border-radius:8px}#rg-visit-popup [hidden]{display:none!important}
+</style>
+<dialog id="rg-visit-popup" aria-labelledby="rg-visit-title"><button type="button" id="rg-visit-close" aria-label="Fechar">×</button><h2 id="rg-visit-title">Rafael, seja bem-vindo!</h2><p id="rg-visit-message"></p><button type="button" id="rg-visit-continue">Continuar</button><img id="rg-visit-image" alt="Mensagem especial de Wendell para Rafael" hidden></dialog>
+<script id="rg-visit-trigger">(()=>{
+ const start=Date.parse('2026-12-12T08:00:00-03:00');
+ const key='wshub-rafael-visitas-20261212-v1';
+ if(Date.now()<start)return;
+ const navigation=performance.getEntriesByType('navigation')[0];
+ if(navigation && ['reload','back_forward'].includes(navigation.type))return;
+ // A volta da landing page não é tratada como uma nova visita à proposta.
+ try{if(document.referrer && new URL(document.referrer).origin===location.origin && new URL(document.referrer).pathname.includes('/rafael-guimaraes/previa/'))return;}catch(e){}
+ let n;try{n=Math.min(4,Math.max(0,Number(localStorage.getItem(key))||0)+1);if(Number(localStorage.getItem(key))>=4)return;localStorage.setItem(key,String(n));}catch(e){return;}
+ const dialog=document.getElementById('rg-visit-popup'),title=document.getElementById('rg-visit-title'),message=document.getElementById('rg-visit-message'),image=document.getElementById('rg-visit-image'),next=document.getElementById('rg-visit-continue');
+ if(!dialog||typeof dialog.showModal!=='function')return;
+ const messages=['Rafael, preparei esta proposta especialmente para você. Seja bem-vindo e fique à vontade para explorar.','Olha você de novo aqui. Proposta boa é assim, atrai interesse mais de uma vez.','Alguém se interessou mesmo. Então bora fechar agora que o Wendell até te convida pra uma cerveja.'];
+ const show=()=>{if(!dialog.open)dialog.showModal();};
+ const close=()=>dialog.close();document.getElementById('rg-visit-close').addEventListener('click',close);next.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog)close();});
+ if(n===4){dialog.classList.add('rg-image-only');title.textContent='Mensagem especial';title.style.position='absolute';title.style.clipPath='inset(50%)';message.hidden=true;next.hidden=true;image.hidden=false;image.onerror=()=>{if(!image.dataset.fallback){image.dataset.fallback='1';image.src='https://raw.githubusercontent.com/dellsoares/autoridadedigital/f46872a8598a920ef96d8150db84bb51e2e211ab/wshub/propostas/rafael-guimaraes/pop%20up.webp';}else{image.hidden=true;title.style.position='';title.style.clipPath='';message.hidden=false;message.textContent='Rafael, vamos fechar essa parceria?';next.hidden=false;}};image.src='pop%20up.webp';}else{title.textContent=n===1?'Rafael, seja bem-vindo!':n===2?'Que bom ver você de novo!':'Vamos fechar?';message.textContent=messages[n-1];}
+ setTimeout(show,850);
+})();</script>
 </body>
 </html>
