@@ -126,6 +126,19 @@
   </div>
 </dialog>
 
+<!-- Pop-up de recapitulação em áudio antes da avaliação final -->
+<dialog id="ws-recap-dialog" class="ws-exit-dialog" aria-labelledby="ws-recap-title">
+  <div class="ws-exit-box">
+    <span class="small-label">Antes de finalizar</span>
+    <h2 id="ws-recap-title">Vamos recapitular</h2>
+    <p>Dê play e ouça o áudio completo para liberar o botão de prosseguir.</p>
+    <audio id="ws-recap-audio" src="assets/podcast_prompt_site.mp3" controls controlsList="nodownload noplaybackrate" preload="metadata" style="width:100%;margin:14px 0"></audio>
+    <div class="ws-exit-actions">
+      <button type="button" class="btn btn-gold" id="ws-recap-continue" disabled>Prosseguir</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- Abertura padrão preservada integralmente -->
 <dialog id="ws-ia-boas-vindas" class="ws-ia-dialog" aria-label="Boas-vindas a Do prompt ao site">
   <div class="ws-ia-modal">

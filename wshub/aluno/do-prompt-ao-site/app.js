@@ -21,7 +21,7 @@ let KEY='wshub:do-prompt-ao-site:progresso:v3';
 const defaultState=()=>({
   completed:{},maxStep:{},discovery:{},practical:{},promptDone:{},
   notes:{},draftText:'',checkpoints:{},majorViewed:{},majorPresented:{},
-  answers:{},published:false,current:0,step:0,welcomeSeen:false,
+  answers:{},published:false,current:0,step:0,welcomeSeen:false,recapHeard:false,
   activeLibrary:0,focusGraphic:'',subtab:{},
   raioX:{before:{},after:{},saved:false,phase:'before'},
   lighthouse:{before:{},after:{},error:'',phase:'before',saved:false}
@@ -42,7 +42,24 @@ const countGroup=g=>LESSONS.filter(l=>l.group===g&&S.completed[l.id]).length;
 const totalGroup=g=>LESSONS.filter(l=>l.group===g).length;
 const groupById=id=>GROUPS.find(g=>g.id===id)||GROUPS[0];
 
-let route='home',previousRoute='home',majorOpen=false,majorActiveKey=null,majorSelectedKey=null,majorHistoryOpen=false,majorMode='dica',toastTimer=0,pendingExitHref='';
+let route='home',previousRoute='home',majorOpen=false,majorActiveKey=null,majorSelectedKey=null,majorHistoryOpen=false,majorMode='dica',toastTimer=0,pendingExitHref='',recapMaxTime=0;
+
+const recapDlg=$('#ws-recap-dialog'),recapAudio=$('#ws-recap-audio'),recapBtn=$('#ws-recap-continue');
+if(recapDlg){
+  recapDlg.addEventListener('cancel',e=>{if(!S.recapHeard)e.preventDefault();});
+}
+if(recapAudio){
+  recapAudio.addEventListener('timeupdate',()=>{if(!recapAudio.seeking&&recapAudio.currentTime>recapMaxTime)recapMaxTime=recapAudio.currentTime;});
+  recapAudio.addEventListener('seeking',()=>{if(!S.recapHeard&&recapAudio.currentTime>recapMaxTime+1)recapAudio.currentTime=recapMaxTime;});
+  recapAudio.addEventListener('ended',()=>{S.recapHeard=true;save();if(recapBtn)recapBtn.disabled=false;});
+}
+
+function openRecap(){
+  if(S.recapHeard||!recapDlg||!recapAudio||!recapBtn)return;
+  recapBtn.disabled=true;
+  recapMaxTime=0;
+  try{if(!recapDlg.open)recapDlg.showModal()}catch(_){recapDlg.setAttribute('open','')}
+}
 
 function notify(msg){
   const el=$('#toast');if(!el)return;
@@ -781,6 +798,7 @@ function renderFinal(){
   }
   main.innerHTML=content;
   showMajorFor(null);
+  openRecap();
 }
 
 async function sendFeedback(e){
@@ -823,6 +841,7 @@ function onClick(ev){
   if(exitLink){ev.preventDefault();askExit(exitLink.href);return;}
   const el=ev.target.closest('button');if(!el)return;
   if(el.id==='welcome-start'){S.welcomeSeen=true;save();$('#ws-ia-boas-vindas')?.close();return;}
+  if(el.id==='ws-recap-continue'){if(!S.recapHeard)return;if(recapAudio)recapAudio.pause();recapDlg?.close();return;}
   if(el.id==='ws-exit-cancel'){cancelExit();return;}
   if(el.id==='ws-exit-confirm'){const href=pendingExitHref||'/wshub/';cancelExit();location.href=href;return;}
   if(el.id==='menu-button'){const open=$('#rail').classList.toggle('open');$('#mobile-shade').hidden=!open;el.setAttribute('aria-expanded',String(open));return;}
