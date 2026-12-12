@@ -1,0 +1,48 @@
+{
+  "domain": "https://wendellsoares.jor.br",
+  "image_dir": "/assets/og/",
+  "families": {
+    "institucional": ["Wendell Soares e o símbolo da marca em azul e dourado"],
+    "musicos": ["Instrumentos musicais e equipamentos de áudio em azul e dourado"],
+    "beleza": ["Cadeira de barbearia, acessórios de beleza e agenda digital"],
+    "blog": ["Conteúdos e temas editoriais conectados em um ambiente digital"],
+    "widgets": ["Painéis digitais de análise, ferramentas e indicadores"],
+    "treinamentos": ["Ambiente de aprendizagem online e capacitação digital"],
+    "wshub": ["Plataforma de aprendizagem digital com cursos e recursos conectados"],
+    "faq": ["Mascote Major H com símbolos de perguntas e respostas"]
+  },
+  "prefixes": {
+    "/musicos/": "musicos", "/beleza/": "beleza", "/blog/": "blog",
+    "/autoridade-digital/": "blog", "/experiencia-e-dados/": "blog", "/fora-de-orbita/": "blog", "/ia-na-pratica/": "blog", "/manual-de-sobrevivencia/": "blog", "/mergulho-profundo/": "blog", "/pitacos-digitais/": "blog", "/radar-de-novidades/": "blog",
+    "/widgets/": "widgets", "/widget/": "widgets", "/treinamentos/": "treinamentos", "/cursos/": "treinamentos", "/corporativo/": "treinamentos", "/wshub/": "wshub", "/faq/": "faq"
+  },
+  "pages": {
+    "/": ["Seja autoridade para pessoas. Referência para algoritmos.", "Estratégia digital, conteúdo e IA para sua marca ser encontrada e reconhecida."],
+    "/sobre/": ["Experiência compartilhada. Estratégia construída.", "Entenda como vendas, comunicação e tecnologias convergem no meu trabalho."],
+    "/musicos/": ["Sua música não precisa caber só no feed.", "Reúna músicas, vídeos, trajetória, projetos e informações para contratação."],
+    "/beleza/": ["Sua agenda. Seus clientes. Sua autonomia.", "Sistema próprio de agendamento, sem assinatura mensal de plataforma."],
+    "/blog/": ["Conhecimento para quem não quer ficar fora de órbita.", "Artigos sobre estratégia digital, SEO, GEO, inteligência artificial e tecnologia."],
+    "/autoridade-digital/": ["Autoridade digital não se improvisa. Se constrói.", "Estratégias e conhecimentos para transformar presença em reconhecimento."],
+    "/experiencia-e-dados/": ["A prática ensina. Os dados ajudam a compreender.", "Análises de experiências reais e seus impactos nas decisões digitais."],
+    "/fora-de-orbita/": ["Existe vida além dos algoritmos.", "Reflexões, curiosidades e conexões que escapam do roteiro convencional."],
+    "/ia-na-pratica/": ["Da primeira pergunta às grandes possibilidades da IA.", "Descubra ferramentas e processos para aproveitar melhor a inteligência artificial."],
+    "/manual-de-sobrevivencia/": ["Problemas digitais? Vamos direto à solução.", "Aprenda a resolver desafios tecnológicos com orientações práticas."],
+    "/mergulho-profundo/": ["Porque compreender exige ir além da superfície.", "Análises aprofundadas sobre tecnologia, comunicação e inteligência digital."],
+    "/pitacos-digitais/": ["Entre tendências, certezas e alguns bons pitacos.", "Reflexões sobre as transformações digitais e seus possíveis desdobramentos."],
+    "/radar-de-novidades/": ["O universo digital não para. Fique no radar.", "Novidades, movimentos e acontecimentos que merecem sua atenção."],
+    "/widgets/": ["Transforme dúvidas digitais em decisões estratégicas.", "Recursos interativos para avaliar sites, conteúdos, autoridade e preparo para IA."],
+    "/widgets/publicadorwp/": ["Seu próprio publicador WordPress, sem plugin pago.", "Configure uma integração entre Google Docs e WordPress com um guia prático."],
+    "/treinamentos/": ["Estratégia para comunicar. Conhecimento para evoluir.", "Palestras, consultorias, assessorias e treinamentos personalizados."],
+    "/cursos/": ["Estratégia para comunicar. Conhecimento para evoluir.", "Palestras, consultorias, assessorias e treinamentos personalizados."],
+    "/wshub/aluno/": ["WS Hub: sua jornada de aprendizagem digital.", "Explore suas formações, acompanhe seu progresso e desenvolva novas habilidades."],
+    "/faq/": ["Perguntas reais. Respostas que fazem sentido.", "Entenda os conceitos que estão transformando a comunicação digital."]
+  },
+  "pending_anchors": {
+    "Soluções": ["Performance, conversão e autoridade.", "Três frequências, uma estratégia para fortalecer sua presença digital."],
+    "Cases": ["O que acontece quando estratégia encontra tecnologia?", "Conheça experiências digitais desenvolvidas para pessoas, marcas e negócios."],
+    "Contato": ["Sua ideia merece encontrar a órbita certa.", "Entre em contato e descubra como podemos transformar seu projeto em realidade."]
+  },
+  "exclude_prefixes": ["/wshub/admin/", "/wshub/propostas/", "/wshub/aluno/conta/", "/wshub/aluno/acesso-por-codigo/", "/wshub/aluno/certificado/", "/wshub/aluno/curso/", "/wshub/certificado/", "/wshub/convite/", "/wshub/inscricao/", "/wshub/presenca/"],
+  "exclude_paths": ["/404.html"],
+  "allow_noindex_prefixes": ["/wshub/aluno/"]
+}
