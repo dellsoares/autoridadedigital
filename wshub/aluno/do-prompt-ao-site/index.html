@@ -37,7 +37,7 @@
     </div>
     <p class="railheading">Etapas do curso</p>
     <nav id="course-nav" class="lesson-nav" aria-label="Aulas, etapas e biblioteca"></nav>
-    <div class="railfoot">
+    <div id="ws-lab-course-entry" style="padding:10px 0;margin:8px 0;border-top:1px solid #385e80"><a href="/wshub/lab/" data-confirm-exit style="display:block;color:#f4c365;font-weight:750;padding:8px 4px;text-decoration:none">WS Hub Lab — Turbine seu site ↗</a><small style="display:block;color:#b4d0e5;padding:0 4px">Acesso integral após a conclusão da formação.</small></div><div class="railfoot">
       <span>WS Hub · Formação online</span>
       <small>Faça cada etapa no seu ritmo.</small>
       <a href="/wshub/" data-confirm-exit>Voltar ao portal</a>
@@ -159,5 +159,8 @@
     </figure>
   </div>
 </dialog>
+<script id="ws-lab-final-integration">
+(()=>{'use strict';function init(){const root=document.getElementById('conteudo');if(!root)return;function refresh(){const cert=root.querySelector('#certificado-oficial');if(!cert||root.querySelector('#ws-lab-final'))return;const emitted=!!window.WSDP?.status?.certificadoEmitido;const section=document.createElement('section');section.id='ws-lab-final';section.className='finish-card';section.style.borderColor='#f4c365';const tag=document.createElement('span');tag.className='small-label';tag.textContent='WS HUB LAB · EVOLUÇÃO CONTÍNUA';const h=document.createElement('h2');h.textContent='Seu primeiro site foi apenas o começo.';const p=document.createElement('p');p.textContent=emitted?'Continue evoluindo com experiências práticas e conquistas digitais. O acesso integral é confirmado pelo Portal do Aluno.':'Após concluir a formação, explore o laboratório gratuitamente. Você já pode conhecer as demonstrações.';const a=document.createElement('a');a.className='btn btn-gold';a.href='/wshub/lab/';a.setAttribute('data-confirm-exit','');a.textContent=emitted?'Acessar meu laboratório →':'Conhecer meu laboratório →';section.append(tag,h,p,a);cert.after(section)}const observer=new MutationObserver(refresh);observer.observe(root,{childList:true,subtree:true});refresh()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
 </body>
 </html>
