@@ -79,6 +79,38 @@ def update(p):
     if result!=source: p.write_bytes(result.encode('utf-8'))
     return 'updated'
 
+def configure_student_shortcut():
+    """Configura apenas o atalho do Portal do aluno na saída publicada."""
+    portal=OUT/'wshub/aluno/index.html'
+    manifest=OUT/'wshub/aluno/manifest.webmanifest'
+    if not portal.is_file() or not manifest.is_file():
+        raise SystemExit('Portal do aluno ou manifesto de atalho ausente.')
+    for icon in ('icon-192.png','icon-512.png'):
+        if not (OUT/'wshub'/icon).is_file():
+            raise SystemExit(f'Ícone oficial do WS Hub ausente: {icon}')
+    source=portal.read_bytes().decode('utf-8')
+    match=HEAD.search(source)
+    if not match: raise SystemExit('Head do Portal do aluno não encontrado.')
+    head=match.group(2)
+    # Remover apenas tags de ícones/manifesto do portal, caso existam, evitando duplicatas.
+    class ShortcutParser(HTMLParser):
+        def __init__(self, content):
+            super().__init__(convert_charrefs=True); self.spans=[]; self.offsets=[0]
+            for line in content.splitlines(keepends=True): self.offsets.append(self.offsets[-1]+len(line))
+            self.feed(content); self.close()
+        def handle_starttag(self, name, attrs):
+            a=dict(attrs); rel=(a.get('rel') or '').lower().split()
+            if name=='link' and any(x in rel for x in ('manifest','icon','apple-touch-icon','apple-touch-icon-precomposed')):
+                row,col=self.getpos(); start=self.offsets[row-1]+col
+                self.spans.append((start,start+len(self.get_starttag_text())))
+        def handle_startendtag(self, name, attrs): self.handle_starttag(name,attrs)
+    for a,b in reversed(ShortcutParser(head).spans): head=head[:a]+head[b:]
+    head=re.sub(r'\n[ \t]*<!-- WS HUB STUDENT SHORTCUT -->[ \t]*','',head)
+    head=head.rstrip()+'\n  <!-- WS HUB STUDENT SHORTCUT -->\n  <link rel="manifest" href="/wshub/aluno/manifest.webmanifest">\n  <link rel="icon" type="image/png" sizes="192x192" href="/wshub/icon-192.png">\n  <link rel="apple-touch-icon" href="/wshub/icon-192.png">\n'
+    result=source[:match.start(2)]+head+source[match.end(2):]
+    if result!=source: portal.write_bytes(result.encode('utf-8'))
+    print('Atalho do Portal do aluno configurado.')
+
 def main():
     if not OUT.is_dir(): raise SystemExit(f'Saída inexistente: {OUT}. Execute build-blog.py antes.')
     for family in CONFIG['families']:
@@ -88,4 +120,5 @@ def main():
     for p in sorted(OUT.rglob('*.html')):
         status=update(p); counts[status]=counts.get(status,0)+1
     print('Open Graph:',json.dumps(counts,ensure_ascii=False))
+    configure_student_shortcut()
 if __name__=='__main__': main()

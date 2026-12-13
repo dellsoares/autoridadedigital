@@ -1,0 +1,26 @@
+{
+  "id": "/wshub/aluno/",
+  "name": "Portal do aluno | WS Hub",
+  "short_name": "WS Hub Aluno",
+  "description": "Acesse seus cursos e continue sua formação no WS Hub.",
+  "lang": "pt-BR",
+  "start_url": "/wshub/aluno/",
+  "scope": "/wshub/aluno/",
+  "display": "standalone",
+  "background_color": "#06162b",
+  "theme_color": "#06162b",
+  "icons": [
+    {
+      "src": "/wshub/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/wshub/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
