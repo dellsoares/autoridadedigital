@@ -1,102 +1,39 @@
-/* WS Hub · Catálogo automático, v1.9. Sem dados pessoais. */
-(()=>{
 'use strict';
-const API='https://ws-hub-api.dell-soares.workers.dev';
-const filters=Array.from(document.querySelectorAll('.filter'));
-const grid=document.getElementById('course-grid');
-const empty=document.getElementById('catalog-empty');
-const status=document.getElementById('catalog-sync');
-const known={
- 'jovens':{image:'curriculo.webp',alt:'Jovem em ambiente de aprendizagem',categories:['carreira'],description:'Prepare-se para o mercado com um currículo atrativo e presença digital profissional.'},
- 'ia-na-pratica':{image:'ia-na-pratica.webp',alt:'Jovem e robô da imagem original de IA na prática',categories:['tecnologia','carreira'],description:'Aprenda a utilizar inteligência artificial nos estudos e no trabalho.'},
- 'voz-ativa':{image:'jornal-voz-ativa.webp',alt:'Pessoa navegando pelo Jornal Voz Ativa no computador',categories:['comunicacao','institucional'],description:'Comunicação, apuração e produção de conteúdo com foco na cidadania.',restricted:'/wshub/aluno/acesso-por-codigo/?ref=voz-ativa'},
- 'naboa':{image:'naboa.webp',alt:'Pessoa navegando pelo NABOA no computador',categories:['comunicacao','institucional'],description:'Formação personalizada para participantes do projeto NABOA.',restricted:'/wshub/aluno/naboa/'},
- 'autoridade-digital':{image:'autoridade.webp',alt:'Comunicação política e presença digital',categories:['comunicacao','carreira'],description:'Estratégias para fortalecer a presença digital e comunicar propostas.'},
- 'do-prompt-ao-site':{image:'do-prompt-ao-site.webp',alt:'Pessoa usando tablet com a identidade de Do prompt ao site',categories:['tecnologia'],description:'Crie, publique e evolua um site com inteligência artificial.'}
-};
-const validSlug=/^[a-z0-9][a-z0-9_-]{0,79}$/;
-let selected='todos';
-function categories(course,meta){
- const cat=String(course.categoria||'').toLowerCase().trim();
- if(['tecnologia','comunicacao','carreira','institucional'].includes(cat))return [...new Set([cat,...(course.situacao==='restrita'?['institucional']:[])])];
- if(meta?.categories)return meta.categories;
- const content=(course.titulo+' '+course.descricao).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- let categories=[];
- if(/\b(ia|inteligencia artificial|informatica|tecnologia|programa|digital|site|dados|web|sistema|software)\b/.test(content))categories.push('tecnologia');
- if(/comunic|jornal|midia|podcast|politic|marketing|noticia|relacionamento/.test(content))categories.push('comunicacao');
- if(/carreira|emprego|curriculo|lideran|desenvolv|produtiv|trabalho|planejamento|resultado|gestao/.test(content))categories.push('carreira');
- if(course.situacao==='restrita')categories.push('institucional');
- return categories.length?[...new Set(categories)]:['carreira'];
-}
-function cover(course,meta){
- if(meta)return 'assets/'+meta.image;
- const raw=String(course.imagem||'').trim();
- if(raw){
-  try{const url=new URL(raw,location.origin);if(url.origin===location.origin&&url.protocol==='https:')return url.href;}catch{}
- }
- return 'assets/capa-padrao.webp';
-}
-function el(tag,cls,content){const x=document.createElement(tag);if(cls)x.className=cls;if(content!==undefined)x.textContent=content;return x;}
-function href(course,meta){
- if(course.situacao==='restrita')return meta?.restricted||'/wshub/aluno/acesso-por-codigo/?ref='+encodeURIComponent(course.slug);
- return '/wshub/aluno/?curso='+encodeURIComponent(course.slug);
-}
-function makeCard(course){
- if(!validSlug.test(String(course.slug||'')))return null;
- const meta=known[course.slug], title=String(course.titulo||'').trim().slice(0,180);
- if(!title)return null;
- const closed=course.situacao==='encerrada',restricted=course.situacao==='restrita';
- const article=el('article','course-card'+(restricted?' restricted':'')+(closed?' is-closed':''));
- article.dataset.slug=course.slug;article.dataset.categories=categories(course,meta).join(' ');
- const img=el('img');img.src=cover(course,meta);img.alt=meta?.alt||'Imagem ilustrativa da formação '+title;
- img.loading='lazy';img.decoding='async';img.width=780;img.height=442;
- const media=closed?el('div','course-image'):el('a','course-image');
- if(!closed){media.href=href(course,meta);media.setAttribute('aria-label',restricted?'Consultar acesso à formação '+title:'Fazer inscrição em '+title);}
- media.append(img);article.append(media);
- const info=el('div','course-info'),h=el('h2');
- if(closed)h.textContent=title;else{const a=el('a','',title);a.href=href(course,meta);h.append(a);}
- info.append(h);
- let desc=String(course.descricao||'').trim().slice(0,260)||meta?.description||'Formação prática do WS Hub.';
- info.append(el('p','',desc));
- if(closed){info.append(el('span','course-btn','Inscrições encerradas'));}
- else{const a=el('a','course-btn',restricted?'Acesso restrito':'Faça sua inscrição');a.href=href(course,meta);info.append(a);}
- if(course.aprovacao && !closed&&!restricted) info.append(el('p','course-note','Matrícula sujeita à aprovação'));
- article.append(info);
- return article;
-}
-function apply(){
- let shown=0;
- Array.from(grid.querySelectorAll('.course-card')).forEach(card=>{
-  const tags=(card.dataset.categories||'').split(/\s+/);
-  const display=selected==='todos'||tags.includes(selected);
-  card.hidden=!display;if(display)shown++;
- });
- filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===selected)));
- empty.hidden=shown>0;
-}
-filters.forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.filter;apply();}));
-apply(); // Conteúdo existente continua visível enquanto a API carrega.
-async function update(){
- try{
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),9000);
-  let response;
-  try{response=await fetch(API+'/api/publico/catalogo-cursos',{headers:{'Accept':'application/json'},cache:'no-store',signal:controller.signal});}
-  finally{clearTimeout(timer);}
-  if(!response.ok)throw new Error('Não foi possível consultar a lista.');
-  const data=await response.json();
-  if(!data||data.ok!==true||!Array.isArray(data.formacoes))throw new Error('Resposta inválida.');
-  const frag=document.createDocumentFragment();
-  const seen=new Set();
-  data.formacoes.forEach(course=>{if(!course||seen.has(course.slug))return;const card=makeCard(course);if(card){frag.append(card);seen.add(course.slug);}});
-  grid.replaceChildren(frag);
-  status.hidden=true;
-  apply();
- }catch(error){
-  status.hidden=false;
-  status.textContent='Não foi possível atualizar o catálogo agora. Exibindo a lista de referência; confirme a disponibilidade ao entrar no Portal do aluno.';
-  apply();
- }
-}
-update();
+(()=>{
+const API='https://ws-hub-api.dell-soares.workers.dev/api/publico/catalogo-cursos', ASSETS='/wshub/cursos/assets/';
+const $=id=>document.getElementById(id), norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(), txt=v=>typeof v==='string'?v.trim():'';
+const E=(tag,cls='',text='')=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;return el};
+const categories=[['jovens','Jovens','<circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m2-7a4 4 0 0 1 4 4v3"/>'],['ia','Inteligência artificial','<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>'],['comunicacao','Comunicação','<path d="M21 11a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.9-5A9 9 0 1 1 21 11Z"/>'],['tecnologia','Sites e tecnologia','<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>'],['carreira','Carreira','<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/>'],['institucional','Personalizados','<path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6M9 15v6"/>']];
+const fixed=[
+['curriculo-e-midias-digitais','Currículo e mídias digitais para jovens','Prepare-se para o mercado com um currículo atrativo e presença digital profissional.','curriculo.webp',['jovens','carreira'],'Jovens, estudantes e quem busca o primeiro emprego','aberta','01',['Jovem Aprendiz','Iniciante','Carreira'],{level:'iniciante',goals:['estudos','profissional'],topics:['carreira','curriculo','digital','comunicacao'],difficulty:['comecar','aplicar'],styles:['pratico','visual','passo','rapido']}],
+['ia-na-pratica','IA na prática: do estudo ao primeiro emprego','Aprenda a utilizar a inteligência artificial em estudos, projetos e atividades do dia a dia.','ia-na-pratica.webp',['jovens','ia','carreira','tecnologia'],'Jovens, estudantes e quem busca o primeiro emprego','aberta','02',['Jovem Aprendiz','Iniciante','Inteligência Artificial'],{level:'iniciante',goals:['pessoal','estudos','profissional'],topics:['ia','tarefas','ferramentas','pesquisa','criacao','tecnologia'],difficulty:['comecar','ferramentas','aplicar','prompts','nao-uso'],styles:['pratico','visual','passo','rapido','criativo']}],
+['voz-ativa','Jornal Voz Ativa','Jornalismo, conteúdo e comunicação cidadã na prática. Formação destinada a participantes autorizados.','jornal-voz-ativa.webp',['comunicacao','institucional'],'Participantes autorizados','restrita','03',['Comunicação','Jornalismo','Acesso restrito'],{goals:['profissional','estudos'],topics:['comunicacao','jornalismo','conteudo','escrita','pesquisa'],difficulty:['aplicar','ferramentas'],styles:['aprofundado','pratico','visual']}],
+['naboa','NABOA','Formação personalizada em tecnologia e comunicação para participantes do projeto NABOA.','naboa.webp',['comunicacao','tecnologia','institucional'],'Participantes do projeto NABOA','restrita','04',['Tecnologia','Comunicação','Acesso restrito'],{goals:['profissional','estudos'],topics:['tecnologia','comunicacao','ferramentas','digital'],difficulty:['ferramentas','aplicar'],styles:['pratico','aprofundado','passo']}],
+['autoridade-digital','Autoridade digital na comunicação política','Estratégias para comunicar propostas, fortalecer a presença digital e ampliar resultados.','autoridade.webp',['comunicacao','carreira'],'Profissionais da comunicação e da atuação política','aberta','05',['Comunicação','Profissional','Estratégia'],{goals:['profissional','negocio'],topics:['comunicacao','conteudo','marketing','digital','criacao'],difficulty:['aplicar','pesquisa'],styles:['aprofundado','criativo','pratico']}],
+['do-prompt-ao-site','Do prompt ao site','Crie, publique e evolua um site de verdade com IA, mesmo sem saber programar.','do-prompt-ao-site.webp',['ia','tecnologia'],'Adultos, profissionais e criadores que querem construir sites','aberta','06',['Iniciante','Inteligência Artificial','Criação de sites'],{level:'iniciante',goals:['profissional','negocio','pessoal'],topics:['ia','tecnologia','criacao','automacao','ferramentas'],difficulty:['comecar','prompts','ferramentas','aplicar'],styles:['pratico','passo','criativo','visual']}]
+].map(([slug,title,desc,image,cats,audience,status,code,tags,meta])=>({slug,title,desc,image:ASSETS+image,cats,audience,status,code,tags,meta}));
+const aliases={'curriculo-e-midias-digitais':['curriculo-e-midias-digitais','curriculo-e-midias-digitais-para-jovens'],'ia-na-pratica':['ia-na-pratica','ia na pratica'],'voz-ativa':['voz-ativa','voz ativa','jornal voz ativa','seo para jornalismo'],'naboa':['naboa','na boa'],'autoridade-digital':['autoridade-digital','autoridade digital','comunicacao politica'],'do-prompt-ao-site':['do-prompt-ao-site','do prompt ao site']};
+const knownExtra={'do-prompt-ao-sistema':{image:'/wshub/aluno/do-prompt-ao-sistema/assets/do-prompt-ao-sistema-identidade.webp',cats:['ia','tecnologia']}};
+let courses=fixed.map(c=>({...c})), category='', search='', selected='', page=1, size=12, live=false;
+const mobile=matchMedia('(max-width:860px)');
+function validImage(raw){try{const u=new URL(raw,location.origin+'/wshub/cursos/');return u.origin===location.origin&&/^https?:$/.test(u.protocol)&&/\.(webp|png|jpe?g)$/i.test(u.pathname)?u.href:''}catch{return ''}}
+function listValue(v){return Array.isArray(v)?v.filter(x=>typeof x==='string'):typeof v==='string'?v.split(/[;,|]/).map(x=>x.trim()).filter(Boolean):[]}
+function infer(c){const t=norm([c.slug,c.titulo,c.descricao,c.experiencia,c.categoria,c.publico,c.publico_alvo,c.nivel,...listValue(c.tags),...listValue(c.categorias)].join(' '));const a=new Set();if(/jovem|jovens|aprendiz|primeiro emprego|estudante/.test(t))a.add('jovens');if(/\b(ia|inteligencia artificial|prompts?)\b/.test(t))a.add('ia');if(/comunic|jornal|politic|marketing|midia|podcast/.test(t))a.add('comunicacao');if(/tecnolog|\b(site|sites|web|software|programacao|automacao|sistema)\b/.test(t))a.add('tecnologia');if(/carreira|emprego|curriculo|trabalho|desenvolvimento profissional|lideranca|gestao/.test(t))a.add('carreira');if(/institucional|personaliz|sob medida/.test(t)||c.situacao==='restrita')a.add('institucional');return [...a]}
+function identify(c){if(fixed.some(f=>f.slug===c.slug))return c.slug;const t=norm([c.slug,c.titulo,c.experiencia].join(' '));for(const [id,pats] of Object.entries(aliases)){if(pats.some(p=>t===norm(p)||t.startsWith(norm(p)+' ')||t.endsWith(' '+norm(p))||t.includes(' '+norm(p)+' ')))return id}return ''}
+function href(c){if(c.status==='encerrada')return '';if(c.slug==='naboa')return '/wshub/aluno/naboa/';if(c.slug==='voz-ativa')return '/wshub/aluno/acesso-por-codigo/?ref=voz-ativa';const s=encodeURIComponent(c.apiSlug||c.slug);return c.status==='restrita'?'/wshub/aluno/acesso-por-codigo/?ref='+s:'/wshub/aluno/?curso='+s}
+function cta(c){return c.status==='encerrada'?'Inscrições encerradas':c.slug==='naboa'?'Acessar formação':c.status==='restrita'?'Acessar com código':'Faça sua inscrição'}
+function statusText(c){return c.status==='encerrada'?'Encerrado':c.status==='restrita'?'Acesso restrito':'Inscrições abertas'}
+
+function dynamicMeta(c){let t=norm(c.title+' '+c.desc+' '+c.tags.join(' '));return {level:norm(c.level)||(/iniciante|do zero/.test(t)?'iniciante':''),goals:['estudos',...(c.cats.includes('carreira')?['profissional']:[]),...(c.cats.includes('tecnologia')?['negocio','pessoal','profissional']:[])],topics:[...c.cats,...(/ia|prompt/.test(t)?['ia','tarefas','ferramentas']:[]),...(/conteudo|cria/.test(t)?['criacao','conteudo']:[]),...(/pesquis/.test(t)?['pesquisa']:[]),...(/automacao|sistema/.test(t)?['automacao']:[])],difficulty:['aplicar',...(/iniciante|do zero/.test(t)?['comecar']:[]),...(/prompt/.test(t)?['prompts']:[])],styles:['pratico',...(/passo/.test(t)?['passo']:[])]}}
+function detail(c){const root=E('div','detail');root.append(E('h3','',c.title));const top=E('div','detail-top'),media=E('div','detail-media');if(c.image){const img=E('img');img.src=c.image;img.alt='Capa da formação '+c.title;img.width=780;img.height=442;img.decoding='async';img.loading='lazy';img.addEventListener('error',()=>media.replaceChildren(E('span','','Imagem da formação indisponível.')),{once:true});media.append(img)}else media.append(E('span','','Imagem da formação ainda não cadastrada.'));const info=E('div','detail-text');info.append(E('h4','','Para quem é'),E('p','',c.audience||'Consulte os detalhes da formação no Portal do aluno.'));const tags=E('div','tags');for(const tag of c.tags){const b=E('button','tag',tag);b.type='button';b.addEventListener('click',()=>{category='';search=tag;$('course-search').value=tag;page=1;selected='';render();$('course-search').focus()});tags.append(b)}info.append(tags,E('p','',c.desc));top.append(media,info);root.append(top);const footer=E('div','detail-footer'),meta=E('div','detail-meta');for(const [label,value] of [['Acesso',statusText(c)],['Formato','Online'],['Duração',c.duration]]){if(!value)continue;const m=E('div','',label);m.append(E('strong','',value));meta.append(m)}footer.append(meta);const link=href(c);const btn=E(link?'a':'button','gold-btn',cta(c));if(link)btn.href=link;else btn.disabled=true;footer.append(btn);root.append(footer);if(c.approval&&c.status==='aberta')root.append(E('p','fine','Matrícula sujeita à aprovação.'));return root}
+function filtered(){const q=norm(search);return courses.filter(c=>(!category||c.cats.includes(category))&&(!q||norm([c.title,c.slug,c.code,c.desc,c.audience,...c.tags,...c.cats,...categories.filter(k=>c.cats.includes(k[0])).map(k=>k[1])].join(' ')).includes(q)))}
+function render(){for(const [id,label,svg] of categories){let b=$('filters').querySelector(`[data-cat="${id}"]`);if(!b){b=E('button','filter');b.type='button';b.dataset.cat=id;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>`;b.append(E('span','cat-name',label),E('span','cat-count'));b.addEventListener('click',()=>{category=category===id?'':id;page=1;selected='';render()});$('filters').append(b)}b.setAttribute('aria-pressed',String(category===id));b.querySelector('.cat-count').textContent=courses.filter(c=>c.cats.includes(id)).length}
+const visible=filtered(),pages=Math.max(1,Math.ceil(visible.length/size));page=Math.min(page,pages);const slice=visible.slice((page-1)*size,page*size);if(!slice.some(c=>c.slug===selected))selected='';$('count').textContent=`${visible.length} ${visible.length===1?'curso':'cursos'}`;$('list-title').textContent=category?categories.find(c=>c[0]===category)[1]:'Catálogo de cursos';$('all').hidden=!category&&!search;const grid=$('course-grid');grid.replaceChildren();const preview=$('preview');preview.replaceChildren();if(!slice.length)grid.append(E('p','empty','Nenhuma formação encontrada. Experimente outro termo ou categoria.'));for(const c of slice){const row=E('article','course-row'+(selected===c.slug?' selected':''));const b=E('button','course-toggle');b.type='button';b.setAttribute('aria-expanded',String(selected===c.slug));b.setAttribute('aria-controls',mobile.matches?'inline-'+c.slug:'preview');b.append(E('span','course-code',c.code),E('span','course-name',c.title));if(c.status!=='aberta')b.append(E('span','mini-status',statusText(c)));b.append(E('span','chev','›'));row.append(b);const inline=E('div','detail-inline');inline.id='inline-'+c.slug;inline.hidden=true;row.append(inline);b.addEventListener('click',()=>{selected=selected===c.slug?'':c.slug;render();const focus=$('course-grid').querySelector(`[data-slug="${c.slug}"] .course-toggle`);focus?.focus({preventScroll:true})});row.dataset.slug=c.slug;grid.append(row);if(selected===c.slug){if(mobile.matches){inline.hidden=false;inline.append(detail(c))}else preview.append(detail(c))}}
+if(!selected&&!mobile.matches){const p=E('div','placeholder');p.append(E('span','orb','↗'),E('strong','','Escolha sua próxima formação'),E('p','','Selecione um curso para conhecer o conteúdo, o público e as condições de acesso.'));preview.append(p)}$('pager').hidden=pages<2;$('page-label').textContent=`Página ${page} de ${pages}`;$('prev').disabled=page===1;$('next').disabled=page===pages;}
+$('course-search').addEventListener('input',e=>{search=e.target.value;page=1;selected='';render()});$('all').addEventListener('click',()=>{category='';search='';$('course-search').value='';page=1;selected='';render()});$('prev').addEventListener('click',()=>{page--;selected='';render()});$('next').addEventListener('click',()=>{page++;selected='';render()});mobile.addEventListener('change',render);
+async function sync(){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8500);try{const r=await fetch(API,{headers:{Accept:'application/json'},cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('API');const data=await r.json();if(data?.ok!==true||!Array.isArray(data.formacoes))throw Error('Formato');const seen=new Set(),matches=new Map(),extra=[];for(const c of data.formacoes){if(!c||typeof c.slug!=='string'||!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(c.slug)||seen.has(c.slug)||!txt(c.titulo)||!['aberta','encerrada','restrita'].includes(c.situacao)||['jovens','curriculo-e-midias-digitais-para-jovens'].includes(c.slug))continue;seen.add(c.slug);const id=identify(c);if(id){if(!matches.has(id))matches.set(id,c);continue}const x=knownExtra[c.slug]||{},cats=[...new Set([...(x.cats||[]),...infer(c)])];const item={slug:c.slug,apiSlug:c.slug,title:txt(c.titulo).slice(0,180),desc:txt(c.descricao||c.experiencia)||'Formação do WS Hub.',image:validImage(x.image||c.imagem),cats:cats.length?cats:['carreira'],audience:txt(c.publico||c.publico_alvo),status:c.situacao,code:'',tags:[...new Set([...listValue(c.tags),...categories.filter(k=>cats.includes(k[0])).map(k=>k[1]),txt(c.nivel)].filter(Boolean))].slice(0,5),approval:!!c.aprovacao,duration:txt(c.carga_horaria||c.duracao),level:txt(c.nivel)};item.meta=dynamicMeta(item);extra.push(item)}
+// Respeita o catálogo da API; se nenhum slug conhecido for reconhecido, mantém a referência para evitar ocultação acidental.
+const recognized=matches.size>0||seen.size===0;const base=fixed.filter(f=>!recognized||matches.has(f.slug)).map(f=>{const c=matches.get(f.slug);if(!c)return {...f};return {...f,apiSlug:c.slug,status:['voz-ativa','naboa'].includes(f.slug)&&c.situacao!=='encerrada'?'restrita':c.situacao,approval:!!c.aprovacao,duration:txt(c.carga_horaria||c.duracao),audience:txt(c.publico||c.publico_alvo)||f.audience,tags:[...new Set([...f.tags,...listValue(c.tags)])].slice(0,6)}});courses=[...base,...extra.sort((a,b)=>Number(b.slug==='do-prompt-ao-sistema')-Number(a.slug==='do-prompt-ao-sistema')||a.title.localeCompare(b.title,'pt-BR')||a.slug.localeCompare(b.slug)).map((c,i)=>({...c,code:String(fixed.length+i+1).padStart(2,'0')}))];live=true;$('sync').hidden=recognized;if(!recognized)$('sync').textContent='O catálogo retornou identificadores diferentes. Confirme a disponibilidade no Portal do aluno.';render()}catch(e){$('sync').hidden=false;$('sync').textContent='Não foi possível atualizar o catálogo agora. Confirme a disponibilidade ao entrar no Portal do aluno.';render()}finally{clearTimeout(timer)}}
+$('personal-open').addEventListener('click',()=>$('proposal-dialog').showModal());for(const d of document.querySelectorAll('dialog')){d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+$('major-launch').addEventListener('click',()=>$('major-dialog').showModal());render();sync();
 })();
