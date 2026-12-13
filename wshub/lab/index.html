@@ -16,10 +16,13 @@
 
 /* Expansão 05C */
 .lab-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:290px;overflow:auto;background:#06162b;color:#d9edf9;border:1px solid #385e80;border-radius:8px;padding:12px;font:12px/1.55 ui-monospace,monospace;text-align:left}.lab-demo-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.lab-demo-actions button,.lab-demo-actions a{min-height:44px}.lab-img-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.lab-img-compare img{width:100%;max-height:190px;object-fit:contain;background:#14283c;border-radius:8px}.lab-meter{height:12px;background:#c6d7e4;border-radius:8px;overflow:hidden;margin:5px 0 12px}.lab-meter span{display:block;height:100%;background:#126e78}.lab-demo-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}.lab-demo-form .sample-action{width:auto}.lab-sample .sample-action:disabled{opacity:.5}@media(max-width:430px){.lab-img-compare{grid-template-columns:1fr}}
+
+/* Etapa 05D */
+.lab-memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.lab-memory-grid button{border:1px solid #77a6cc;border-radius:10px;min-height:72px;padding:8px;font-weight:800;overflow-wrap:anywhere}.lab-memory-grid button:disabled{opacity:.85}.lab-qr{display:grid;justify-items:center;gap:12px;text-align:center}.lab-qr svg{display:block;width:100%;height:auto}.lab-qr a{overflow-wrap:anywhere;max-width:100%}.lab-phone{max-width:280px;margin:0 auto 15px;border:5px solid #385e80;border-radius:24px;overflow:hidden;background:#071728}.lab-phone-bar{padding:10px;font-size:12px;text-align:center}.lab-phone .lab-sample{border-radius:0;min-height:240px}.lab-app-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid currentColor;border-radius:15px}.lab-app-icon svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body><header><div class="wrap head"><a class="brand" href="https://wendellsoares.jor.br/wshub/" aria-label="WS Hub, página principal"><img src="https://wendellsoares.jor.br/wshub/assets/logo-wendell-soares.png" alt="" onerror="this.hidden=true"><span><strong>WS <span>Hub</span> Lab</strong><small>Conhecimento, tecnologia e propósito.</small></span></a><a class="nav" href="https://wendellsoares.jor.br/wshub/aluno/">Portal do aluno ↗</a></div></header>
-<main class="wrap" id="main"><section id="home"><div class="hero"><div><span class="eyebrow">Do prompt ao site · Laboratório de evolução</span><h1>Seu primeiro site foi <span class="gold">apenas o começo.</span></h1><p class="muted">Experimente novas funcionalidades, personalize o resultado e peça à IA para atualizar seu projeto. Sem editar código manualmente.</p></div><div class="journey" aria-label="Jornada de aprendizagem"><div><span class="num">01</span> Do prompt ao site</div><div class="active"><span class="num">02</span> WS Hub Lab · Turbine seu site</div><div><span class="num">03</span> Do prompt ao sistema</div></div></div><div id="access-panel" class="access-panel" role="status">Verificando seu acesso…</div><section class="achievement-panel" aria-labelledby="achievement-title"><div class="achievement-head"><div><span class="eyebrow">Edição 01 · 30 conquistas</span><h2 id="achievement-title">Minha evolução</h2><p class="meta" id="achievement-summary"></p></div><div id="achievement-count" class="achievement-count">0/30</div></div><div class="achievement-track"><div id="achievement-bar"></div></div><div id="milestones" class="milestones"></div><p class="meta">Conquistas por aplicação prática autodeclarada. Não substituem o certificado do curso. Progresso salvo neste navegador por conta.</p></section><div class="toolbar"><div><h2>Escolha sua próxima conquista</h2><p class="meta" id="catalog-progress"></p></div><div class="filters" id="filters" aria-label="Filtrar laboratórios"></div></div><div class="catalog" id="catalog"></div><div class="note"><strong>Gratuito primeiro.</strong> Use a IA que você já tem acesso. O modo Turbo é opcional: se sua ferramenta possui acesso autorizado aos arquivos ou repositório, ela pode aplicar mudanças diretamente. GitHub não é obrigatório.</div></section><section id="lab" hidden></section></main>
+<main class="wrap" id="main"><section id="home"><div class="hero"><div><span class="eyebrow" id="hero-kicker">WS Hub Lab · Experimente novas possibilidades</span><h1 id="hero-title">Descubra o que a inteligência artificial pode fazer pelo <span class="gold">seu projeto.</span></h1><p class="muted" id="hero-description">Explore experiências interativas, descubra novas funcionalidades e veja como transformar ideias em soluções digitais.</p></div><div class="journey" id="lab-journey" aria-label="Jornada de aprendizagem" hidden><div><span class="num">01</span> Do prompt ao site</div><div class="active"><span class="num">02</span> WS Hub Lab · Turbine seu site</div><div><span class="num">03</span> Do prompt ao sistema</div></div></div><div id="access-panel" class="access-panel" role="status">Verificando seu acesso…</div><section class="achievement-panel" aria-labelledby="achievement-title" hidden><div class="achievement-head"><div><span class="eyebrow">Edição 01 · 30 conquistas</span><h2 id="achievement-title">Minha evolução</h2><p class="meta" id="achievement-summary"></p></div><div id="achievement-count" class="achievement-count">0/30</div></div><div class="achievement-track"><div id="achievement-bar"></div></div><div id="milestones" class="milestones"></div><p class="meta">Conquistas por aplicação prática autodeclarada. Não substituem o certificado do curso. Progresso salvo neste navegador por conta.</p></section><div class="toolbar"><div><h2 id="catalog-heading">Explore os laboratórios</h2><p class="meta" id="catalog-progress"></p></div><div class="filters" id="filters" aria-label="Filtrar laboratórios"></div></div><div class="catalog" id="catalog"></div><div class="note"><strong>Gratuito primeiro.</strong> Use a IA que você já tem acesso. O modo Turbo é opcional: se sua ferramenta possui acesso autorizado aos arquivos ou repositório, ela pode aplicar mudanças diretamente. GitHub não é obrigatório.</div></section><section id="lab" hidden></section></main>
 <footer class="footer"><div class="wrap">WS Hub Lab · Ambiente de aprendizagem · <a href="https://wendellsoares.jor.br/wshub/">WS Hub</a></div></footer><dialog id="gallery-dialog"><div class="dialoghead"><strong id="gallery-title">Prévia ampliada</strong><button class="button alt small" id="close-gallery" aria-label="Fechar imagem">Fechar ×</button></div><img id="gallery-big" alt="Imagem ampliada"><div class="btnrow"><button class="button alt small" id="gallery-prev">← Anterior</button><button class="button alt small" id="gallery-next">Próxima →</button></div></dialog>
 <script>
 'use strict';
@@ -28,8 +31,1260 @@ const icons={whatsapp:'<path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-4.8A8 8 0 1 1 2
 Object.assign(icons,{"identity": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8\" cy=\"9\" r=\"1\"/><circle cx=\"14\" cy=\"7\" r=\"1\"/><circle cx=\"17\" cy=\"13\" r=\"1\"/><path d=\"M12 21v-4\"/>", "mobile": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M9 7h6m-6 4h6m-6 4h6\"/>", "immersive": "<path d=\"m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5\"/>", "popup": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18m-7 3 3 3m0-3-3 3\"/>", "compare": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16m-3-8-3 0m9 0h3\"/>", "theme": "<path d=\"M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z\"/>"});
 Object.assign(icons,{"lead": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8m-8 4h8m-8 4h5\"/>", "schedule": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2\"/>", "conversion": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "seo": "<circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/>", "a11y": "<circle cx=\"12\" cy=\"4\" r=\"2\"/><path d=\"M4 8h16m-8 0v7m0-3-5 9m5-9 5 9\"/>", "charts": "<path d=\"M3 3v18h18M7 17v-5m5 5V7m5 10v-8\"/>"});
 Object.assign(icons,{"sitemap": "<rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M12 8v5M5 17v-4h14v4\"/><rect x=\"2\" y=\"17\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"16\" y=\"17\" width=\"6\" height=\"5\" rx=\"1\"/>", "schema": "<path d=\"M9 3H6v7l-3 2 3 2v7h3m6-18h3v7l3 2-3 2v7h-3\"/><path d=\"M10 12h4\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m3 17 5-5 4 4 4-6 5 6\"/>", "speed": "<path d=\"M4 19a9 9 0 1 1 16 0Z\"/><path d=\"m12 15 5-6M5 15h2m10 0h2\"/>", "privacy": "<path d=\"M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z\"/><path d=\"m8 12 3 3 5-6\"/>", "backup": "<path d=\"M4 8a8 8 0 1 1 1 10M4 3v5h5m3-1v5l4 2\"/>"});
+Object.assign(icons,{"game": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"5\"/><path d=\"M7 10v4m-2-2h4m6 0h.1m3 2h.1\"/>", "qr": "<path d=\"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm4 4h3v3h-3zm0-4h3m-7 7h3\"/>", "geo": "<path d=\"M12 3v3m0 12v3M3 12h3m12 0h3M7 7l2 2m6 6 2 2M7 17l2-2m6-6 2-2\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "languages": "<path d=\"M3 5h12M9 3v2m-4 4c2 5 5 7 9 9M13 5c-1 5-5 10-10 13m12 3 4-10 4 10m-6-4h4\"/>", "memory": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 3v7h8V3M8 21v-7h8v7\"/>", "pwa": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"3\"/><path d=\"M9 6h6m-5 12h4m-2-9v6m-3-3 3 3 3-3\"/>"});
 const icon=id=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg>`;
 const field=(key,label,type,value,opts,help)=>({key,label,type,value,opts,help});
+/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/
+MIT License. Adapted for Node by qrcode-terminal; bundled here for browser use.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+const LabQRCode=(()=>{const mods={"QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function load(id){id=id.replace(/^\.\//,'');if(cache[id])return cache[id].exports;const m={exports:{}};cache[id]=m;mods[id](m,m.exports,load);return m.exports}return load('index')})();
 const labs=[
 {id:'whatsapp',cat:'Funcionalidades',title:'WhatsApp que facilita o contato',desc:'Botão flutuante com mensagem personalizada, posição e estilo definidos por você.',time:'7 min',why:'Reduza o número de cliques entre o interesse e o contato. Ideal para serviços, portfólios e páginas comerciais.',avoid:'Não cubra o menu inferior, os avisos de cookies ou outros botões no celular. Evite animações que disputem atenção com o conteúdo.',fields:[field('phone','WhatsApp com DDI e DDD','tel','','','Ex.: 5562999999999. Sem espaços, + ou símbolos.'),field('message','Mensagem inicial','textarea','Olá! Vim pelo site e gostaria de mais informações.'),field('position','Posição','select','direita',['direita','esquerda']),field('style','Estilo','select','expandido',['expandido','circular']),field('label','Texto do botão','text','Fale conosco'),field('color','Cor','color','#128c7e'),field('pulse','Animação pulsante discreta','checkbox',false)],spec:s=>`Implemente um botão flutuante de WhatsApp com o número ${s.phone||'[PEÇA MEU NÚMERO ANTES DE IMPLEMENTAR]'}, mensagem inicial ${JSON.stringify(s.message)}, posição inferior à ${s.position}, formato ${s.style}, texto ${JSON.stringify(s.label)}, cor ${s.color} e animação pulsante ${s.pulse?'ativada, discreta':'desativada'}. Use o endereço wa.me com número internacional e mensagem codificada. Se já existir um botão, atualize-o em vez de duplicar. Garanta contraste do ícone/texto, foco de teclado, área de toque de pelo menos 44px, respeito a prefers-reduced-motion e não sobreponha navegação, cookies ou outros CTAs.`,checks:['O botão aparece no celular e no desktop sem encobrir conteúdo.','O número e a mensagem inicial estão corretos ao abrir o WhatsApp.','O botão não foi duplicado; links e navegação antigos continuam funcionando.']},
 {id:'motion',cat:'Design',title:'Animações que valorizam seu site',desc:'Revele seções durante a rolagem com movimento leve, sem prejudicar a leitura.',time:'8 min',why:'Direcione o olhar para informações importantes e crie transições suaves entre seções. Use em cards de serviços, benefícios ou portfólio.',avoid:'Não anime tudo. Evite esconder conteúdo essencial e respeite quem prefere movimentos reduzidos.',fields:[field('effect','Efeito','select','subir',['subir','deslizar da esquerda','aparecer']),field('duration','Duração','select','600 ms',['300 ms','600 ms','900 ms']),field('target','Onde aplicar','select','cards de serviços e benefícios',['cards de serviços e benefícios','seções de portfólio','títulos secundários']),field('once','Animar apenas na primeira aparição','checkbox',true)],spec:s=>`Adicione animações de entrada ao rolar apenas em ${s.target}. Efeito: ${s.effect}; duração: ${s.duration}; ${s.once?'executar uma vez por carregamento':'repetir quando o elemento voltar à área visível'}. Use IntersectionObserver e CSS leve, sem biblioteca externa. Conteúdo deve continuar visível se JavaScript falhar ou se prefers-reduced-motion estiver ativo. Não anime hero, navegação, elementos fixos ou conteúdo crítico para LCP. Evite deslocamento de layout e não use animação para ocultar informação essencial.`,checks:['Os elementos entram suavemente quando aparecem na tela.','O site permanece legível com JavaScript desativado ou movimento reduzido.','Não há saltos de layout, travamentos nem animação no conteúdo principal.']},
@@ -57,6 +1312,13 @@ const labs=[
 {id:"speed",title:"Monte um plano para acelerar seu site",desc:"Compare um orçamento de transferência antes e depois de otimizações.",time:"14 min",why:"Um orçamento de recursos ajuda a decidir onde reduzir peso antes de medir o efeito real. Use medições para identificar os gargalos.",avoid:"O peso total não determina sozinho o LCP ou a nota do PageSpeed. Não apresente estimativas como resultados reais.",fields:[field("images","Imagens (KB)","number",1500),field("scripts","JavaScript (KB)","number",450),field("styles","CSS e outros (KB)","number",250),field("cutImages","Redução estimada das imagens (%)","number",50),field("cutScripts","Redução estimada de JS (%)","number",30),field("cutStyles","Redução estimada de CSS e outros (%)","number",20)],spec:s=>`Faça diagnóstico de performance com as evidências que eu fornecer (PageSpeed, Lighthouse, waterfall ou métricas reais). Orçamento estimado em KB: imagens ${s.images}, JS ${s.scripts}, CSS/outros ${s.styles}. Hipóteses de redução: imagens ${s.cutImages}%, JS ${s.cutScripts}%, CSS/outros ${s.cutStyles}%. Não trate hipóteses como medições. Priorize LCP, INP e CLS conforme diagnóstico, otimize recursos críticos sem quebrar funcionalidades, evite remover dependências necessárias e documente testes antes/depois. Não prometa nota 100.`,checks:["Medi a página antes e depois em condições comparáveis.", "Testei menus, formulários e demais recursos após a otimização.", "Não houve regressão relevante na experiência visual ou funcional."]},
 {id:"privacy",title:"Revise a privacidade do seu site",desc:"Experimente preferências de uso de recursos opcionais em uma simulação local.",time:"12 min",why:"Identifique quais dados e serviços são necessários, quais são opcionais e como informar o visitante de forma clara.",avoid:"Não afirme que um banner, sozinho, garante conformidade com a LGPD. Não carregue rastreadores opcionais antes de uma escolha quando o consentimento for a base aplicável.",fields:[field("analytics","Meu site usa analytics opcional","checkbox",true),field("marketing","Meu site usa publicidade ou remarketing","checkbox",true),field("external","Meu site incorpora conteúdo externo opcional","checkbox",false),field("policy","Caminho da política de privacidade","text","/privacidade/")],spec:s=>`Mapeie cookies, armazenamento, formulários, dados e serviços externos reais. Analytics opcional: ${s.analytics?"sim":"não"}; publicidade/remarketing: ${s.marketing?"sim":"não"}; conteúdo externo opcional: ${s.external?"sim":"não"}. Política: ${JSON.stringify(s.policy)}. Avalie a base legal aplicável a cada tratamento, minimize dados, e implemente escolha granular, revogação e bloqueio prévio dos recursos dependentes de consentimento, quando necessário. Não invente política jurídica ou declare conformidade automática; indique o que requer validação do responsável.`,checks:["Identifiquei os serviços e os dados realmente utilizados.", "Testei aceitar, recusar e alterar preferências quando aplicável.", "Revisei os avisos e a política com o responsável pelo site."]},
 {id:"backup",title:"Proteja seu projeto antes de publicar",desc:"Crie versões de exemplo e experimente restaurar uma cópia.",time:"10 min",why:"Uma cópia de segurança antes de alterar arquivos torna possível recuperar uma versão funcional. Preserve versões fora do ambiente publicado.",avoid:"Não sobrescreva a produção sem testar uma restauração. Não inclua credenciais em repositórios públicos ou arquivos enviados à IA.",fields:[field("hosting","Ambiente de publicação","select","GitHub Pages",["GitHub Pages", "Cloudflare Pages", "Hospedagem com painel/FTP", "Outro"]),field("label","Nome da próxima versão","text","Versão com melhorias"),field("include","Incluir instruções de recuperação","checkbox",true)],spec:s=>`Planeje uma alteração reversível no meu ambiente: ${s.hosting}. Nome da versão: ${JSON.stringify(s.label)}. Instruções de recuperação: ${s.include?"incluir em detalhes":"incluir o mínimo necessário"}. Oriente backup seguro dos arquivos e, se aplicável, banco de dados e configurações (sem expor segredos), identificação da versão atual e teste da nova versão fora da produção. Explique como retornar à versão anterior no ambiente escolhido, sem pedir edição manual de código. Não execute ações destrutivas sem autorização.`,checks:["Tenho uma cópia íntegra da versão anterior.", "Testei a versão modificada antes de publicar.", "Sei como recuperar a versão anterior no meu ambiente."]},
+
+{id:"game",title:"Crie um minijogo para envolver seu visitante",desc:"Experimente um jogo de memória com três pares e configure as mensagens e o tema.",time:"14 min",why:"Um jogo curto pode apresentar conceitos, serviços ou temas de forma ativa. Escolha um objetivo claro e ofereça uma alternativa textual acessível.",avoid:"Não obrigue o visitante a jogar para acessar informações essenciais. Evite coleta de dados, contagem regressiva obrigatória e premiações enganosas.",fields:[field("heading","Título do jogo","text","Jogo da memória digital"),field("pairs","Três palavras ou temas (separados por vírgula)","text","Ideia, Site, IA"),field("win","Mensagem de conclusão","text","Parabéns! Você encontrou todos os pares."),field("color","Cor das cartas","color","#16466f")],spec:s=>`Crie um jogo da memória responsivo com três pares de cartas, tema ${JSON.stringify(s.pairs)}, título ${JSON.stringify(s.heading)}, mensagem final ${JSON.stringify(s.win)} e cor ${s.color}. Implemente embaralhamento, contagem de tentativas, reinício, navegação por teclado e feedback acessível. Não envie dados a serviços externos. Ofereça alternativa textual e não bloqueie conteúdo essencial.`,checks:["Testei todas as combinações e o reinício.","O jogo funciona por toque e teclado.","O jogo não bloqueia conteúdo nem coleta dados sem necessidade."]},
+{id:"qr",title:"Conecte materiais físicos ao seu site com QR Code",desc:"Gere um QR Code real no navegador, teste a leitura e planeje sua aplicação.",time:"9 min",why:"Um QR Code facilita o acesso a um endereço em cartões, cartazes, embalagens e apresentações. Use um destino público, estável e fácil de conferir.",avoid:"Não use QR Codes sem indicar o destino. Preserve margem branca, contraste e tamanho suficiente; teste a impressão em mais de um aparelho.",fields:[field("url","Endereço público (HTTPS)","text","https://wendellsoares.jor.br/wshub/"),field("label","Texto de apoio","text","Aponte a câmera para acessar"),field("size","Tamanho visual","select","240",["180","240","300"])],spec:s=>`Crie um QR Code estático para ${JSON.stringify(s.url)}, com texto de apoio ${JSON.stringify(s.label)} e tamanho visual ${s.size}px. Valide o destino HTTPS e gere uma imagem SVG ou PNG real com margem de quatro módulos e contraste alto. Inclua um link textual alternativo. Se houver material impresso, entregue a imagem separada em resolução adequada e explique como testar com a câmera antes de distribuir. Não use redirecionadores ou rastreadores sem autorização.`,checks:["O endereço está correto e abre sem login indevido.","Li o QR Code com a câmera de outro dispositivo.","A versão final mantém contraste, margem e alternativa textual."]},
+{id:"geo",title:"Organize conteúdo para respostas de mecanismos de IA",desc:"Compare uma apresentação genérica com uma resposta clara, verificável e contextualizada.",time:"13 min",why:"Informações explícitas, fontes identificáveis e conteúdo acessível ajudam pessoas e sistemas a interpretar uma página. Isso não garante citações, indexação ou posições em respostas de IA.",avoid:"Não invente números, fontes, avaliações, autoria ou credenciais. Não confunda organização editorial com garantia de aparecer nas respostas de uma IA.",fields:[field("question","Pergunta que o público faz","text","O que este serviço oferece?"),field("answer","Resposta direta e factual","textarea","Descreva o serviço, a quem se destina e suas condições."),field("context","Contexto ou limitações","textarea","Informe a área de atendimento e o que não está incluído."),field("source","Fonte verificável (URL, documento ou referência)","text",""),field("author","Responsável pela informação","text","Equipe responsável pelo site")],spec:s=>`Reorganize o conteúdo existente para facilitar leitura humana e interpretação por mecanismos de busca e IA. Pergunta: ${JSON.stringify(s.question)}; resposta fornecida: ${JSON.stringify(s.answer)}; contexto: ${JSON.stringify(s.context)}; fonte: ${JSON.stringify(s.source)}; responsável: ${JSON.stringify(s.author)}. Verifique cada afirmação contra os materiais anexados; sinalize lacunas e não invente fontes. Priorize resposta direta, títulos semânticos, autoria real, links internos úteis e conteúdo acessível. Mantenha regras de indexação legítimas e não prometa citações ou rankings.`,checks:["As afirmações importantes são verificáveis.","As respostas têm contexto, limites e autoria quando pertinente.","O conteúdo é acessível e não promete visibilidade garantida."]},
+{id:"languages",title:"Ofereça seu site em mais de um idioma",desc:"Experimente a alternância entre português e outro idioma sem perder o contexto.",time:"14 min",why:"Uma interface multilíngue precisa traduzir conteúdo e navegação de forma consistente. Para páginas públicas, endereços próprios por idioma podem facilitar acesso e descoberta.",avoid:"Não publique traduções automáticas sem revisão. Evite redirecionar visitantes à força ou usar bandeiras como única indicação de idioma.",fields:[field("language","Segundo idioma","select","English",["English","Español"]),field("heading","Título em português","text","Conheça nossos serviços"),field("translated","Título traduzido (revisado)","text","Discover our services"),field("cta","Ação em português","text","Fale conosco"),field("translatedCta","Ação traduzida (revisada)","text","Contact us")],spec:s=>`Implemente versão em português e ${s.language}, com alternância por nome do idioma e preferência opcional. Título PT: ${JSON.stringify(s.heading)}; título traduzido: ${JSON.stringify(s.translated)}; CTA PT: ${JSON.stringify(s.cta)}; CTA traduzido: ${JSON.stringify(s.translatedCta)}. Revise a consistência, peça validação das traduções faltantes e preserve a navegação. Ajuste atributo lang, títulos, descrições e, se houver URLs por idioma, hreflang recíproco e canonical coerente. Não force redirecionamentos por localização.`,checks:["Os idiomas e suas traduções foram revisados.","A alternância não quebra navegação ou chamadas para ação.","Os atributos de idioma e URLs, quando aplicáveis, estão corretos."]},
+{id:"memory",title:"Faça seu site lembrar preferências do visitante",desc:"Salve e recupere uma preferência simples no navegador e experimente apagá-la.",time:"12 min",why:"Preferências locais podem tornar a próxima visita mais conveniente. O armazenamento no navegador não equivale a uma conta, banco de dados ou sincronização entre dispositivos.",avoid:"Não armazene senhas, tokens, informações sensíveis ou dados de terceiros neste recurso. Ofereça controle para limpar as preferências.",fields:[field("label","Nome da preferência","text","Modo de leitura"),field("first","Opção 1","text","Confortável"),field("second","Opção 2","text","Compacto"),field("default","Opção padrão","select","1",["1","2"])],spec:s=>`Implemente uma preferência não sensível chamada ${JSON.stringify(s.label)} com opções ${JSON.stringify(s.first)} e ${JSON.stringify(s.second)} e padrão ${s.default}. Use armazenamento local com chave exclusiva do projeto, tratamento de indisponibilidade, botão para limpar apenas essa preferência e comportamento padrão quando ausente. Não armazene dados pessoais, credenciais ou informações sensíveis. Explique que não há sincronização entre dispositivos sem infraestrutura própria.`,checks:["A preferência é restaurada ao reabrir o site no mesmo navegador.","O controle de limpeza restaura o padrão sem apagar outros dados.","O recurso funciona mesmo se o navegador bloquear armazenamento."]},
+{id:"pwa",title:"Prepare seu site para funcionar como um aplicativo",desc:"Simule a instalação, o modo sem conexão e a atualização de um aplicativo web.",time:"16 min",why:"Uma aplicação web progressiva pode oferecer acesso pela tela inicial e recursos offline planejados. A instalação depende do navegador, do ambiente e dos requisitos aplicáveis.",avoid:"Não coloque páginas privadas ou dados sensíveis no cache indiscriminadamente. Não prometa funcionamento offline integral nem instalação automática em todos os dispositivos.",fields:[field("name","Nome do aplicativo","text","Meu projeto"),field("short","Nome curto","text","Meu projeto"),field("color","Cor do aplicativo","color","#06162b"),field("offline","Experiência offline","select","Página de aviso",["Página de aviso","Conteúdo público essencial"]),field("update","Atualização","select","Avisar o usuário",["Avisar o usuário","Atualizar ao reabrir"])],spec:s=>`Avalie se o projeto pode ser uma PWA. Nome ${JSON.stringify(s.name)}, nome curto ${JSON.stringify(s.short)}, cor ${s.color}, estratégia offline ${s.offline}, atualização ${s.update}. Entregue manifest, ícones adequados, registro e estratégia de service worker somente se compatíveis com o projeto existente; preserve os já existentes. Defina start_url, scope, display, HTTPS e cache versionado de recursos públicos. Não armazene respostas autenticadas ou dados sensíveis em cache. Inclua instruções de instalação por navegador e testes de atualização, offline, recuperação e desinstalação. Não alegue que instalabilidade foi verificada sem testar.`,checks:["Validei manifest, ícones, escopo e HTTPS no ambiente publicado.","Testei instalação e comportamento offline nos dispositivos-alvo.","Atualizações e cache não prejudicam login, dados privados ou navegação."]},
 ];
 const groups=[{"cat": "Design", "master": "Design Master", "color": "#F4C365", "items": [{"id": "motion", "title": "Site em movimento", "desc": "Animações profissionais durante a rolagem."}, {"id": "identity", "title": "Identidade própria", "desc": "Paleta, fontes e identidade visual."}, {"id": "mobile", "title": "Mobile Expert", "desc": "Menu responsivo e experiência mobile-first."}, {"id": "immersive", "title": "Design imersivo", "desc": "Degradês, iluminação e profundidade."}, {"id": "gallery", "title": "Galeria premium", "desc": "Galerias com ampliação de imagens."}]}, {"cat": "Interatividade", "master": "Interaction Master", "color": "#77E1F0", "items": [{"id": "quiz", "title": "Quiz Creator", "desc": "Quiz com resultados personalizados."}, {"id": "calc", "title": "Calculadora inteligente", "desc": "Simulador de preços ou medidas."}, {"id": "popup", "title": "Pop-up estratégico", "desc": "Janelas acionadas por comportamento."}, {"id": "compare", "title": "Antes e depois", "desc": "Comparador interativo de imagens."}, {"id": "game", "title": "Game Creator", "desc": "Minijogo integrado ao site."}]}, {"cat": "Comunicação", "master": "Connection Master", "color": "#6DDEA7", "items": [{"id": "whatsapp", "title": "WhatsApp inteligente", "desc": "Botão com mensagem personalizada."}, {"id": "lead", "title": "Lead Creator", "desc": "Formulário funcional de captação."}, {"id": "qr", "title": "Conexão instantânea", "desc": "QR Codes para experiências digitais."}, {"id": "schedule", "title": "Agenda conectada", "desc": "Integração com agendamento."}, {"id": "conversion", "title": "Conversão estratégica", "desc": "Chamadas para ação e percursos de conversão."}]}, {"cat": "Visibilidade", "master": "Visibility Master", "color": "#B5A5FF", "items": [{"id": "share", "title": "Primeira impressão", "desc": "Prévia personalizada nas redes sociais."}, {"id": "seo", "title": "Encontre-me no Google", "desc": "Títulos, descrições e conteúdo."}, {"id": "sitemap", "title": "Mapa digital", "desc": "Sitemap, robots.txt e indexação."}, {"id": "schema", "title": "Dados inteligentes", "desc": "Dados estruturados e validação."}, {"id": "geo", "title": "Preparado para IA", "desc": "Conteúdo organizado para buscas generativas."}]}, {"cat": "Qualidade", "master": "Performance Master", "color": "#FFAD76", "items": [{"id": "image", "title": "Imagem otimizada", "desc": "Compressão e dimensionamento de imagens."}, {"id": "speed", "title": "Velocidade máxima", "desc": "Diagnóstico e melhoria com PageSpeed."}, {"id": "a11y", "title": "Site para todos", "desc": "Contraste e acessibilidade."}, {"id": "privacy", "title": "Privacidade digital", "desc": "Proteção de dados e permissões."}, {"id": "backup", "title": "Controle total", "desc": "Backup, versionamento e recuperação."}]}, {"cat": "Funcionalidades", "master": "Digital Builder", "color": "#F28DAF", "items": [{"id": "languages", "title": "Sem fronteiras", "desc": "Alternância de idiomas."}, {"id": "theme", "title": "Interface adaptável", "desc": "Temas claro e escuro."}, {"id": "charts", "title": "Dados em movimento", "desc": "Gráficos e painéis interativos."}, {"id": "memory", "title": "Memória digital", "desc": "Preferências salvas no navegador."}, {"id": "pwa", "title": "Meu primeiro aplicativo", "desc": "Aplicação web instalável."}]}];
 for(const g of groups)for(const item of g.items){const l=labs.find(x=>x.id===item.id);if(l)l.cat=g.cat;}
@@ -65,8 +1327,8 @@ function store(){if(access!=='granted'||!storageKey)return;try{localStorage.setI
 function state(l){if(!saved[l.id]||typeof saved[l.id]!=='object')saved[l.id]={};const x=saved[l.id];x.config={...Object.fromEntries(l.fields.map(f=>[f.key,f.value])),...x.config};x.checks=Array.isArray(x.checks)&&x.checks.length===l.checks.length?x.checks:Array(l.checks.length).fill(false);return x}
 function config(){return state(current).config}function done(l){return state(l).checks.every(Boolean)}function earned(l){return access==='granted'&&Boolean(state(l).earned)}
 function count(){return labs.filter(earned).length}
-function catalog(){const cats=['Todos',...groups.map(g=>g.cat)];$('#filters').innerHTML=cats.map(c=>`<button class="chip ${c===filter?'active':''}" aria-pressed="${c===filter}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');const n=count();$('#catalog-progress').textContent=`${labs.length} laboratórios disponíveis · ${30-labs.length} em desenvolvimento`;$('#achievement-summary').textContent=access==='granted'?`${n} conquistas desbloqueadas nesta conta, neste navegador.`:'Conclua Do prompt ao site para começar a conquistar.';$('#achievement-count').textContent=`${n}/30`;$('#achievement-bar').style.width=`${n/30*100}%`;$('#milestones').innerHTML=[[1,'Explorador'],[5,'Inovador'],[10,'Criador Digital'],[15,'Especialista'],[20,'Visionário'],[30,'WS Hub Master · E1']].map(([t,name])=>`<div class="milestone ${n>=t?'earned':''}"><span class="medal" aria-hidden="true">${n>=t?'◆':'◇'}</span><strong>${name}</strong>${t} conquista${t===1?'':'s'}</div>`).join('');$('#catalog').innerHTML=groups.filter(g=>filter==='Todos'||g.cat===filter).map(g=>{const total=g.items.filter(i=>{const l=labs.find(x=>x.id===i.id);return l&&earned(l)}).length;return `<section class="cat-group" style="--cat:${g.color}"><div class="cat-head"><h3>${g.cat}</h3><span class="meta">${g.master} · ${total}/5${total===5?' ✓':''}</span></div><div class="cat-grid">${g.items.map(i=>{const l=labs.find(x=>x.id===i.id);const got=l&&earned(l);return l?`<button class="tile ${got?'earned':''}" data-lab="${l.id}"><span class="ico">${icon(l.id)}</span><h3>${i.title}</h3><p>${i.desc}</p><span class="end"><span class="${got?'progressnote':'meta'}">${got?'✓ Conquistada':'Disponível'}</span><span class="launch">${access==='granted'?'Abrir':'Demonstrar'} →</span></span></button>`:`<article class="tile planned"><span class="ico" aria-hidden="true">◇</span><h3>${i.title}</h3><p>${i.desc}</p><span class="end"><span class="meta">Em breve</span></span></article>`}).join('')}</div></section>`}).join('')}
-function accessPanel(){const p=$('#access-panel');if(access==='granted'){p.innerHTML='<strong>Acesso liberado</strong><p>Experimente, personalize, aplique com IA e valide no seu site. Sem ordem obrigatória.</p>';return}if(access==='checking'){p.textContent='Verificando seu acesso…';return}p.innerHTML=`<strong>${access==='unavailable'?'Não foi possível verificar seu acesso':access==='locked'?'Seu laboratório será liberado após a conclusão':'Conheça o laboratório'}</strong><p>As demonstrações são públicas. As etapas de aplicação e as conquistas ficam disponíveis aos concluintes de Do prompt ao site.</p><div class="btnrow"><a class="button" href="/wshub/aluno/">${access==='locked'?'Meu curso':'Entrar no Portal do aluno'}</a>${access==='unavailable'?'<button id="retry-access" class="button outline">Tentar novamente</button>':''}</div>`;$('#retry-access')?.addEventListener('click',verifyAccess)}
+function catalog(){const cats=['Todos',...groups.map(g=>g.cat)];$('#filters').innerHTML=cats.map(c=>`<button class="chip ${c===filter?'active':''}" aria-pressed="${c===filter}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');const n=count();$('#catalog-progress').textContent=`${labs.length} laboratórios disponíveis${labs.length<30?` · ${30-labs.length} em desenvolvimento`:" · Edição 01 completa"}`;$('#achievement-summary').textContent=access==='granted'?`${n} conquistas desbloqueadas nesta conta, neste navegador.`:'Conclua Do prompt ao site para começar a conquistar.';$('#achievement-count').textContent=`${n}/30`;$('#achievement-bar').style.width=`${n/30*100}%`;$('#milestones').innerHTML=[[1,'Explorador'],[5,'Inovador'],[10,'Criador Digital'],[15,'Especialista'],[20,'Visionário'],[30,'WS Hub Master · E1']].map(([t,name])=>`<div class="milestone ${n>=t?'earned':''}"><span class="medal" aria-hidden="true">${n>=t?'◆':'◇'}</span><strong>${name}</strong>${t} conquista${t===1?'':'s'}</div>`).join('');$('#catalog').innerHTML=groups.filter(g=>filter==='Todos'||g.cat===filter).map(g=>{const total=g.items.filter(i=>{const l=labs.find(x=>x.id===i.id);return l&&earned(l)}).length;return `<section class="cat-group" style="--cat:${g.color}"><div class="cat-head"><h3>${g.cat}</h3><span class="meta">${access==='granted'?`${g.master} · ${total}/5${total===5?' ✓':''}`:'5 experiências'}</span></div><div class="cat-grid">${g.items.map(i=>{const l=labs.find(x=>x.id===i.id);const got=l&&earned(l);return l?`<button class="tile ${got?'earned':''}" data-lab="${l.id}"><span class="ico">${icon(l.id)}</span><h3>${i.title}</h3><p>${i.desc}</p><span class="end"><span class="${got?'progressnote':'meta'}">${got?'✓ Conquistada':'Disponível'}</span><span class="launch">${access==='granted'?'Abrir':'Demonstrar'} →</span></span></button>`:`<article class="tile planned"><span class="ico" aria-hidden="true">◇</span><h3>${i.title}</h3><p>${i.desc}</p><span class="end"><span class="meta">Em breve</span></span></article>`}).join('')}</div></section>`}).join('')}
+function accessPanel(){const granted=access==='granted';$('#hero-kicker').textContent=granted?'WS Hub Lab · Turbine seu site':'WS Hub Lab · Experimente novas possibilidades';$('#hero-title').innerHTML=granted?'Seu primeiro site foi <span class="gold">apenas o começo.</span>':'Descubra o que a inteligência artificial pode fazer pelo <span class="gold">seu projeto.</span>';$('#hero-description').textContent=granted?'Aprimore seu projeto, experimente novas funcionalidades e desbloqueie suas conquistas digitais.':'Explore experiências interativas, descubra novas funcionalidades e veja como transformar ideias em soluções digitais.';$('#lab-journey').hidden=!granted;$('.achievement-panel').hidden=!granted;$('#catalog-heading').textContent=granted?'Escolha sua próxima conquista':'Explore os laboratórios';const p=$('#access-panel');if(access==='granted'){p.innerHTML='<strong>Acesso liberado</strong><p>Experimente, personalize, aplique com IA e valide no seu site. Sem ordem obrigatória.</p>';return}if(access==='checking'){p.textContent='Verificando seu acesso…';return}p.innerHTML=`<strong>${access==='unavailable'?'Não foi possível verificar seu acesso':access==='locked'?'Seu laboratório será liberado após a conclusão':'Experimente gratuitamente, sem cadastro'}</strong><p>As demonstrações são públicas. As etapas de aplicação e as conquistas ficam disponíveis aos concluintes de Do prompt ao site.</p><div class="btnrow"><a class="button" href="/wshub/aluno/">${access==='locked'?'Meu curso':'Entrar no Portal do aluno'}</a><a class="button outline" href="/wshub/aluno/?curso=do-prompt-ao-site">Conheça a formação</a>${access==='unavailable'?'<button id="retry-access" class="button outline">Tentar novamente</button>':''}</div>`;$('#retry-access')?.addEventListener('click',verifyAccess)}
 async function verifyAccess(){access='checking';saved={};storageKey='';accessPanel();let token='';try{token=sessionStorage.getItem('wshub:conta:token')||''}catch{}if(!token){access='visitor';accessPanel();route();return}try{const r=await fetch('https://ws-hub-api.dell-soares.workers.dev/api/conta/eu',{cache:'no-store',headers:{Authorization:'Bearer '+token}});if(r.status===401||r.status===403){access='visitor';return}if(!r.ok)throw Error('API');const me=await r.json();const course=(me.formacoes||[]).find(c=>c.slug==='do-prompt-ao-site');if(!course||course.situacao!=='concluida'){access='locked';return}const id=String(me.aluno?.id||me.aluno?.email||'');if(!id)throw Error('Conta sem identificação');const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id.trim().toLowerCase()));storageKey='wshub:lab:edition1:'+Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}access='granted';}catch{access='unavailable'}finally{accessPanel();route()}}
 function showHome(){previewCleanup();current=null;$('#home').hidden=false;$('#lab').hidden=true;catalog();window.scrollTo(0,0)}
 function openLab(id){const l=labs.find(x=>x.id===id);if(!l){showHome();return}previewCleanup();current=l;stage=0;fileNames=[];ogImage='';quizChoice=null;$('#home').hidden=true;$('#lab').hidden=false;render();window.scrollTo(0,0)}
@@ -114,6 +1376,27 @@ function renderNewPreview(el,note,s){
  }
  case 'backup':{
   let published='Versão original',previous=null;el.innerHTML=`<div class="lab-sample sample-paper"><small>AMBIENTE SIMULADO · ${e(s.hosting)}</small><h3>Controle de versões</h3><p id="lab-version">Versão publicada: Versão original</p><p id="lab-snapshot">Nenhum backup criado.</p><div class="lab-demo-actions"><button class="sample-action" id="lab-save-version">Criar cópia</button><button class="sample-action" id="lab-deploy-version" disabled>Publicar teste</button><button class="sample-action" id="lab-restore-version" disabled>Restaurar cópia</button></div><p id="lab-version-status" role="status">Crie a cópia antes de publicar.</p></div>`;const refresh=()=>{$('#lab-version').textContent='Versão publicada: '+published;$('#lab-snapshot').textContent=previous?'Cópia preservada: '+previous:'Nenhum backup criado.';$('#lab-deploy-version').disabled=!previous;$('#lab-restore-version').disabled=!previous||previous===published};$('#lab-save-version').onclick=()=>{previous=published;refresh();$('#lab-version-status').textContent='Cópia simulada criada.'};$('#lab-deploy-version').onclick=()=>{published=String(s.label).trim()||'Nova versão';refresh();$('#lab-version-status').textContent='Nova versão de exemplo publicada.'};$('#lab-restore-version').onclick=()=>{published=previous;refresh();$('#lab-version-status').textContent='Versão anterior recuperada na simulação.'};note.textContent='Nenhum arquivo real é alterado, publicado ou restaurado. Faça backups reais no ambiente que você utiliza.';return true;
+ }
+
+ case 'game':{
+  let words=String(s.pairs).split(',').map(x=>x.trim().slice(0,30)).filter(Boolean).slice(0,3);if(words.length!==3||new Set(words).size!==3)words=['Ideia','Site','IA'];let deck=[...words,...words],open=[],matched=new Set(),attempts=0,timer=null;for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  el.innerHTML=`<h3>${e(s.heading)}</h3><p>Encontre os três pares.</p><div class="lab-memory-grid">${deck.map((_,i)=>`<button type="button" data-card="${i}" aria-label="Carta ${i+1} fechada" style="background:${c(s.color)};color:${contrastInk(c(s.color))}">?</button>`).join('')}</div><p id="game-status" role="status">0 tentativas</p><button class="button alt small" id="game-reset">Reiniciar jogo</button>`;
+  const paint=()=>{el.querySelectorAll('[data-card]').forEach(b=>{const i=Number(b.dataset.card),visible=open.includes(i)||matched.has(i);b.textContent=visible?deck[i]:'?';b.disabled=matched.has(i)||open.includes(i);b.setAttribute('aria-label',visible?`Carta ${i+1}: ${deck[i]}${matched.has(i)?', par encontrado':''}`:`Carta ${i+1} fechada`)});$('#game-status').textContent=matched.size===6?`${s.win} · ${attempts} tentativas`:`${attempts} tentativas · ${matched.size/2}/3 pares`};el.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.card);if(open.length===2||open.includes(i)||matched.has(i))return;open.push(i);if(open.length===2){attempts++;if(deck[open[0]]===deck[open[1]]){open.forEach(j=>matched.add(j));open=[]}else timer=setTimeout(()=>{open=[];paint()},850)}paint()});$('#game-reset').onclick=()=>renderPreview();previewCleanup=()=>{if(timer)clearTimeout(timer)};note.textContent='Jogo real nesta demonstração; nenhuma informação pessoal é coletada.';return true;
+ }
+ case 'qr':{
+  let url;try{url=new URL(s.url);if(url.protocol!=='https:'||url.username||url.password||url.href.length>500)throw Error()}catch{el.textContent='Informe um endereço HTTPS válido, público, com até 500 caracteres e sem credenciais.';note.textContent='O código só será gerado para um endereço válido.';return true}try{const qr=new LabQRCode(-1,0);qr.addData(url.href);qr.make();const n=qr.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg>`;const size=[180,240,300].includes(Number(s.size))?Number(s.size):240;el.innerHTML=`<div class="lab-qr"><strong>${e(s.label)}</strong><div style="width:${size}px;max-width:100%" role="img" aria-label="QR Code para ${e(url.href)}">${svg}</div><a href="${e(url.href)}" target="_blank" rel="noopener noreferrer">${e(url.href)}</a><button id="qr-download" class="button alt small">Baixar QR Code SVG</button></div>`;$('#qr-download').onclick=()=>{const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=u;a.download='ws-hub-qr.svg';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};note.textContent='Código QR gerado localmente. Leia com a câmera de outro aparelho e confirme o endereço.'}catch{el.textContent='Não foi possível gerar este QR Code. Reduza o endereço.';note.textContent='Nenhum dado foi enviado a um serviço externo.'}return true;
+ }
+ case 'geo':{
+  el.innerHTML=`<div class="lab-sample sample-paper"><small>ANTES · EXEMPLO GENÉRICO</small><h3>Temos as melhores soluções!</h3><p>Conheça nossa empresa e nossos diferenciais.</p><hr><small>DEPOIS · INFORMAÇÃO ORGANIZADA</small><h3>${e(s.question)}</h3><p>${e(s.answer)}</p><details><summary>Contexto e limites</summary><p>${e(s.context)}</p></details><details><summary>Fonte e responsável</summary><p>${e(s.source||'Fonte ainda não informada — valide antes de publicar.')}</p><p>${e(s.author)}</p></details></div><p class="meta">Checklist editorial: ${s.answer.trim()?'✓ Resposta direta':'Resposta pendente'} · ${s.source.trim()?'✓ Referência informada (não verificada)':'Fonte pendente'} · ${s.author.trim()?'✓ Responsável informado':'Autoria pendente'}</p>`;note.textContent='Comparação editorial, não uma simulação de ranking ou previsão de citações.';return true;
+ }
+ case 'languages':{
+  let alt=false;el.innerHTML=`<div class="lab-sample sample-paper" id="lang-sample" lang="pt-BR"><div class="btnrow"><button class="button alt small" id="lang-pt" aria-pressed="true">Português</button><button class="button alt small" id="lang-alt" aria-pressed="false">${e(s.language)}</button></div><h3 id="lang-title"></h3><p id="lang-desc"></p><button class="button small" id="lang-cta"></button><p id="lang-status" role="status"></p></div>`;const paint=()=>{const en=s.language==='English';$('#lang-sample').lang=alt?(en?'en':'es'):'pt-BR';$('#lang-pt').setAttribute('aria-pressed',String(!alt));$('#lang-alt').setAttribute('aria-pressed',String(alt));$('#lang-title').textContent=alt?s.translated:s.heading;$('#lang-desc').textContent=alt?(en?'Choose the language you prefer.':'Elige el idioma que prefieras.'):'Escolha o idioma que prefere.';$('#lang-cta').textContent=alt?s.translatedCta:s.cta;$('#lang-status').textContent=''};$('#lang-pt').onclick=()=>{alt=false;paint()};$('#lang-alt').onclick=()=>{alt=true;paint()};$('#lang-cta').onclick=()=>{$('#lang-status').textContent=alt?(s.language==='English'?'Demo action.':'Acción de prueba.'):'Ação demonstrativa.'};paint();note.textContent='A tradução do título e do botão vem dos campos de personalização. Revise o texto ao mudar o idioma.';return true;
+ }
+ case 'memory':{
+  const key='wshub:lab:demo:memory:v1',def=s.default==='2'?'2':'1';let val=def,available=true;try{const v=localStorage.getItem(key);if(['1','2'].includes(v))val=v}catch{available=false}el.innerHTML=`<div class="lab-sample sample-paper"><h3>${e(s.label)}</h3><label>Preferência<select id="memory-choice"><option value="1">${e(s.first)}</option><option value="2">${e(s.second)}</option></select></label><div class="btnrow"><button class="button small" id="memory-save">Salvar</button><button class="button alt small" id="memory-reload">Simular reabertura</button><button class="button alt small" id="memory-clear">Limpar</button></div><p id="memory-status" role="status"></p></div>`;$('#memory-choice').value=val;$('#memory-status').textContent=available?'Preferência da demonstração, separada das conquistas.':'Armazenamento indisponível neste navegador.';$('#memory-save').onclick=()=>{val=$('#memory-choice').value;try{localStorage.setItem(key,val);$('#memory-status').textContent='Preferência salva neste navegador.'}catch{$('#memory-status').textContent='Não foi possível salvar; escolha mantida somente na tela.'}};$('#memory-reload').onclick=()=>renderPreview();$('#memory-clear').onclick=()=>{try{localStorage.removeItem(key);$('#memory-status').textContent='Preferência removida.'}catch{$('#memory-status').textContent='Armazenamento indisponível.'}$('#memory-choice').value=def};note.textContent='Somente a opção 1 ou 2 é armazenada localmente; nenhum dado pessoal é enviado.';return true;
+ }
+ case 'pwa':{
+  let installed=false,online=true,updated=false;el.innerHTML=`<div class="lab-phone"><div class="lab-phone-bar" id="pwa-bar">Navegador · simulação</div><div class="lab-sample" style="background:${c(s.color)};color:${contrastInk(c(s.color))}"><small>APLICATIVO WEB · DEMONSTRAÇÃO</small><h3>${e(s.name)}</h3><div class="lab-app-icon" aria-hidden="true">${icon('pwa')}</div><p id="pwa-state" role="status"></p></div></div><div class="btnrow"><button class="button small" id="pwa-install">Simular instalação</button><button class="button alt small" id="pwa-offline">Simular sem internet</button><button class="button alt small" id="pwa-update">Simular atualização</button></div>`;const paint=()=>{$('#pwa-bar').textContent=installed?`${s.short} · aplicativo simulado`:'Navegador · simulação';$('#pwa-state').textContent=(online?'Conexão disponível':s.offline==='Página de aviso'?'Sem conexão — tente novamente quando voltar à internet.':'Sem conexão — conteúdo público essencial simulado.')+' · '+(updated?'Versão 2':'Versão 1');$('#pwa-install').textContent=installed?'Simular desinstalação':'Simular instalação';$('#pwa-offline').textContent=online?'Simular sem internet':'Simular conexão restaurada';$('#pwa-update').disabled=!online;$('#pwa-update').textContent=s.update==='Avisar o usuário'?'Simular aviso e atualização':'Simular reabertura e atualização'};$('#pwa-install').onclick=()=>{installed=!installed;paint()};$('#pwa-offline').onclick=()=>{online=!online;paint()};$('#pwa-update').onclick=()=>{updated=true;paint()};paint();note.textContent='Simulação educativa. Nenhum aplicativo é instalado e nenhum service worker ou cache é criado pelo exemplo.';return true;
  }
  default:return false;
  }
