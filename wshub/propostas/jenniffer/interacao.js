@@ -11,8 +11,15 @@ function makeMessage(){let a=['Olá, Wendell! Vi a apresentação do meu novo si
 function openDialog(d){if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else d.setAttribute('open','')}
 function closeDialog(d){if(typeof d.close==='function')d.close();else d.removeAttribute('open')}
 $('#preview').addEventListener('click',()=>{if(!$('#email').reportValidity())return;const message=makeMessage();$('#md-message-preview').textContent=message;$('#md-send').href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);openDialog($('#md-summary-dialog'))});
+const reviewDialog=$('#jl-review-dialog');
+$('#jl-review-trigger').addEventListener('click',e=>{e.preventDefault();openDialog(reviewDialog)});
+reviewDialog.querySelector('.jl-review-go').addEventListener('click',()=>closeDialog(reviewDialog));
 $$('[data-close]').forEach(x=>x.addEventListener('click',()=>closeDialog(document.getElementById(x.dataset.close))));
 $('#clear').addEventListener('click',()=>{if(!window.confirm('Limpar todas as suas respostas neste navegador?'))return;fields.forEach(x=>{if(x.type==='radio')x.checked=false;else x.value=''});try{localStorage.removeItem(key)}catch(e){}refresh()});
 $('#pdf-action').addEventListener('click',()=>window.print());
 const welcome=$('#md-welcome');function markWelcome(){try{sessionStorage.setItem(key+'-welcome','1')}catch(e){}}$$('[data-welcome-close]').forEach(x=>x.addEventListener('click',()=>{markWelcome();closeDialog(welcome)}));welcome.addEventListener('cancel',markWelcome);try{if(!sessionStorage.getItem(key+'-welcome'))openDialog(welcome)}catch(e){}
+// Cards interativos, acessíveis por mouse, toque e teclado.
+$$('.jl-flip').forEach(card=>{card.addEventListener('click',()=>{const open=card.getAttribute('aria-expanded')!=='true';card.setAttribute('aria-expanded',String(open));card.querySelector('.jl-flip-front').setAttribute('aria-hidden',String(open));card.querySelector('.jl-flip-back').setAttribute('aria-hidden',String(!open));if(card.classList.contains('jl-price-card')&&open)$('#jl-payment-reveal').open=true;});});
+// Abrir condições se uma preferência de pagamento foi restaurada.
+if(getRadio('payment'))$('#jl-payment-reveal').open=true;
 })();
