@@ -11,13 +11,13 @@
   "theme_color": "#06162b",
   "icons": [
     {
-      "src": "/wshub/icon-192.png",
+      "src": "/wshub/aluno/icon-aluno-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/wshub/icon-512.png",
+      "src": "/wshub/aluno/icon-aluno-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
