@@ -70,9 +70,49 @@ if(p.get('modo')==='acesso'||(ref&&!googleCourses.has(ref))){
 <meta name="twitter:description" content="Acesse suas formações no WS Hub.">
 <meta name="twitter:image" content="https://wendellsoares.jor.br/wshub/propostas/assets/imagem-proposta-original.webp">
 <!-- Fim da prévia -->
+<!-- WS Hub Aluno: instalação PWA v1 -->
+<link rel="manifest" href="/wshub/aluno/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/wshub/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="WS Hub Aluno">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+#ws-install-open{min-height:40px;padding:8px 12px;white-space:nowrap;font-size:13px;display:inline-flex;align-items:center;gap:6px}#ws-install-open[hidden]{display:none!important}.ws-install-nav{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:flex-end}.ws-install-nav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#ws-install-dialog{max-width:min(92vw,440px);max-height:90dvh;overflow:auto;margin:auto;padding:25px}#ws-install-dialog .ws-install-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}#ws-install-dialog .ws-install-brand img{width:52px;height:52px;object-fit:contain;border-radius:12px}#ws-install-dialog .ws-install-brand strong{display:block;font-size:18px}#ws-install-dialog .ws-install-brand small{color:var(--muted)}#ws-install-dialog h2{font-size:clamp(23px,5vw,29px);letter-spacing:-.035em}#ws-install-guide{border:1px solid var(--edge);background:#071d35;border-radius:10px;padding:12px 14px;font-size:14px;margin:12px 0}#ws-install-dialog .btns{display:grid;gap:8px}#ws-install-dialog .button{width:100%;white-space:normal}#ws-install-dialog .fine{text-align:center;margin:12px 0 0}@media(max-width:500px){.ws-install-nav{flex-direction:column;align-items:flex-end;gap:5px}#ws-install-open{font-size:11px;min-height:32px;padding:5px 8px}.ws-install-nav .nav{font-size:11px}}
+</style>
+<script>
+(function(){
+'use strict';
+let pending=null,installed=false,guideShown=false;
+const media=matchMedia('(display-mode: standalone)');
+const isApp=()=>installed||media.matches||navigator.standalone===true;
+const key='wshub:aluno:install-tip:v1';
+const seen=()=>{try{return localStorage.getItem(key)==='1'}catch{return false}};
+const remember=()=>{try{localStorage.setItem(key,'1')}catch{}};
+const get=id=>document.getElementById(id);
+const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const android=/Android/i.test(navigator.userAgent);
+const mac=/Macintosh|Mac OS X/i.test(navigator.userAgent);
+const safari=/Safari/i.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR|CriOS|FxiOS/i.test(navigator.userAgent);
+function instructions(){if(ios)return 'No Safari, toque em Compartilhar → Adicionar à Tela de Início → Adicionar. Se aparecer “Abrir como App da Web”, mantenha essa opção ativada.';if(android)return 'No Chrome, toque no menu ⋮ → Adicionar à tela inicial → Instalar, se disponível.';if(mac&&safari)return 'No Safari, abra Arquivo → Adicionar ao Dock e confirme.';return 'No Chrome ou Edge, procure o ícone de instalação na barra de endereço ou a opção Instalar aplicativo no menu. Se não aparecer, tente abrir o portal no Chrome ou Edge atualizado.';}
+function sync(){const open=get('ws-install-open'),dialog=get('ws-install-dialog'),action=get('ws-install-action');if(!open||!dialog||!action)return;open.hidden=isApp();if(isApp()){if(dialog.open)dialog.close();return;}action.textContent=pending?'Instalar WS Hub':guideShown?'Entendi':ios?'Como adicionar à Tela de Início':'Como instalar';}
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();pending=event;sync();});
+window.addEventListener('appinstalled',()=>{installed=true;pending=null;remember();sync();});
+if(media.addEventListener)media.addEventListener('change',sync);else if(media.addListener)media.addListener(sync);
+document.addEventListener('DOMContentLoaded',()=>{
+const open=get('ws-install-open'),dialog=get('ws-install-dialog'),action=get('ws-install-action'),guide=get('ws-install-guide'),dismiss=get('ws-install-dismiss');
+if(!open||!dialog||!action||!guide||!dismiss)return;
+function show(){if(isApp()||dialog.open||document.querySelector('dialog[open]'))return;guideShown=false;guide.hidden=true;dismiss.textContent='Agora não. Continuar aprendendo.';sync();dialog.showModal();remember();}
+open.addEventListener('click',show);dismiss.addEventListener('click',()=>dialog.close());
+action.addEventListener('click',async()=>{if(pending){const event=pending;pending=null;try{await event.prompt();const choice=await event.userChoice;if(choice&&choice.outcome==='accepted'){installed=true;remember();}dialog.close();sync();return;}catch{}}if(guideShown){dialog.close();return;}guideShown=true;guide.textContent=instructions();guide.hidden=false;dismiss.textContent='Continuar para o portal';sync();});
+sync();
+if(!location.search&&!location.hash&&!seen()&&!isApp())setTimeout(()=>{if(!seen()&&!isApp()&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select,button,a,iframe'))show();},650);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/wshub/sw.js',{scope:'/wshub/',updateViaCache:'none'}).catch(()=>{});
+});
+})();
+</script>
+
 </head>
 <body>
-<header><div class="wrap head"><a class="brand" href="/wshub/"><img src="/wshub/assets/logo-wendell-soares.png" alt="Símbolo oficial WS Hub"><span><strong>WS <span>Hub</span></strong><small>Conhecimento, tecnologia e propósito.</small></span></a><a class="nav" href="/wshub/">Voltar ao WS Hub</a></div></header>
+<header><div class="wrap head"><a class="brand" href="/wshub/"><img src="/wshub/assets/logo-wendell-soares.png" alt="Símbolo oficial WS Hub"><span><strong>WS <span>Hub</span></strong><small>Conhecimento, tecnologia e propósito.</small></span></a><div class="ws-install-nav"><button type="button" class="button outline small" id="ws-install-open" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>Instalar WS Hub</button><a class="nav" href="/wshub/">Voltar ao WS Hub</a></div></div></header>
 <main class="wrap">
 <section id="auth-view" class="grid">
   <div class="intro">
@@ -263,4 +303,14 @@ window.addEventListener('load',mountGoogle);
 if(token){refresh().catch(err=>{token='';try{sessionStorage.removeItem(STORE)}catch{}setAuthenticated(false);info('auth-status','Entre novamente. '+err.message)})}
 })();
 </script>
+<dialog id="ws-install-dialog" aria-labelledby="ws-install-title" aria-describedby="ws-install-description">
+<div class="ws-install-brand"><img src="/wshub/icon-192.png" width="52" height="52" alt=""><div><strong>WS Hub Aluno</strong><small>Seu espaço de aprendizagem</small></div></div>
+<span class="eyebrow">Acesso rápido</span>
+<h2 id="ws-install-title">Seus cursos a um clique de distância.</h2>
+<p id="ws-install-description">Adicione o Portal do Aluno ao seu celular ou computador e abra seus cursos como um aplicativo, sem precisar procurar o site.</p>
+<div id="ws-install-guide" role="status" hidden></div>
+<div class="btns"><button type="button" class="button" id="ws-install-action">Como instalar</button><button type="button" class="button outline" id="ws-install-dismiss" autofocus>Agora não. Continuar aprendendo.</button></div>
+<p class="fine">Gratuito e opcional. Não precisa de loja de aplicativos.</p>
+</dialog>
+
 </body></html>
