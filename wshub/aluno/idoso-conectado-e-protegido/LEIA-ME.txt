@@ -1,0 +1,13 @@
+WS HUB — Idoso conectado e protegido · v1.0.1
+
+Este pacote cria um novo curso. Não substitua a pasta autoridade-digital.
+
+1. Extraia o ZIP. Envie a pasta idoso-conectado-e-protegido para /wshub/aluno/.
+2. No cadastro/gestão de cursos do WS Hub, crie o registro com o slug idoso-conectado-e-protegido e URL /wshub/aluno/idoso-conectado-e-protegido/.
+3. Configure modalidade, preço ou gratuidade, regras de acesso e divulgação conforme sua decisão. O curso não altera o Worker, o catálogo, os pagamentos ou as configurações de outros cursos.
+4. Faça um teste com uma inscrição de aluno autorizada e com a prévia MASTER. O access.js segue o contrato de acesso do curso original com o novo slug. É necessário que o backend reconheça o novo curso; integração ao vivo não verificada. O gate do curso-modelo é uma proteção de interface, não uma garantia de proteção server-side do conteúdo estático.
+5. Para testar sem login antes de subir, abra o HTML de prévia independente enviado separadamente (não deve ser publicado). O index.html da pasta também permite revisão via file:// quando aberto localmente; em HTTP/HTTPS exige o acesso do portal.
+
+Componentes reutilizados: index.html (estrutura), legacy-course.css, style.css, major-h.css, logo, avatar original do Major H e ilustrações originais de Wendell. App, conteúdo e simulações foram adaptados ao novo curso. Progresso, respostas e anotações são registrados localmente; não há certificado ou sincronização com servidor. Aulas em texto interativo; vídeos gravados não estão incluídos. Guia rápido imprimível (imprimir/salvar PDF). Telas fictícias criadas em SVG e HTML, não são capturas oficiais. Fontes oficiais consultadas em 17/12/2026. Não há referências ao Grupo Aconchego ou identidade Cruz Vermelha.
+
+6. O guia completo em PDF está incluído em assets/downloads/ e pode ser baixado pela página “Guia rápido” dentro do curso. A versão incluída foi otimizada para 142,7 KB, preservando as cinco páginas e os links clicáveis.
