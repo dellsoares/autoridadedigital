@@ -14,7 +14,7 @@ const fixed=[
 ].map(([slug,title,desc,image,cats,audience,status,code,tags,meta])=>({slug,title,desc,image:ASSETS+image,cats,audience,status,code,tags,meta}));
 const aliases={'curriculo-e-midias-digitais':['curriculo-e-midias-digitais','curriculo-e-midias-digitais-para-jovens'],'ia-na-pratica':['ia-na-pratica','ia na pratica'],'voz-ativa':['voz-ativa','voz ativa','jornal voz ativa','seo para jornalismo'],'naboa':['naboa','na boa'],'autoridade-digital':['autoridade-digital','autoridade digital','comunicacao politica'],'do-prompt-ao-site':['do-prompt-ao-site','do prompt ao site']};
 const knownExtra={'do-prompt-ao-sistema':{image:'/wshub/aluno/do-prompt-ao-sistema/assets/do-prompt-ao-sistema-identidade.webp',cats:['ia','tecnologia']},'idoso-conectado-e-protegido':{image:'/wshub/aluno/idoso-conectado-e-protegido/assets/capa-curso.webp',cats:['tecnologia'],audience:'Pessoas idosas que desejam usar o celular com segurança e autonomia',tags:['Inclusão digital','Pessoas idosas','Segurança digital','Iniciante']}};
-let courses=fixed.map(c=>({...c})), category='', search='', selected='', page=1, size=12, live=false;
+let courses=fixed.map(c=>({...c})), category='', search='', selected='', page=1, size=9, live=false;
 const mobile=matchMedia('(max-width:860px)');
 function validImage(raw){try{const u=new URL(raw,location.origin+'/wshub/cursos/');return u.origin===location.origin&&/^https?:$/.test(u.protocol)&&/\.(webp|png|jpe?g)$/i.test(u.pathname)?u.href:''}catch{return ''}}
 function listValue(v){return Array.isArray(v)?v.filter(x=>typeof x==='string'):typeof v==='string'?v.split(/[;,|]/).map(x=>x.trim()).filter(Boolean):[]}
