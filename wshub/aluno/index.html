@@ -166,6 +166,7 @@ function moneyFromCents(value){const n=Number(value);return Number.isSafeInteger
 function coursePriceText(course){if(course?.cobranca!=='pago')return 'Gratuito';const normal=moneyFromCents(course.precoCentavos),current=moneyFromCents(course.precoAtualCentavos||course.precoPromocionalCentavos||course.precoCentavos);if(!normal||!current)return 'Preço indisponível';return current!==normal?current+' · promoção (de '+normal+')':normal}
 function setAuthenticated(on){$('auth-view').hidden=on;$('dashboard').hidden=!on}
 function coursePage(slug,experiencia){
+ if(slug==='idoso-conectado-e-protegido')return '/wshub/aluno/idoso-conectado-e-protegido/?ref='+encodeURIComponent(slug);
  if(slug==='do-prompt-ao-site')return '/wshub/aluno/do-prompt-ao-site/?ref='+encodeURIComponent(slug);
  if(slug==='do-prompt-ao-sistema')return '/wshub/aluno/do-prompt-ao-sistema/?ref='+encodeURIComponent(slug);
  if(slug==='autoridade-digital')return '/wshub/aluno/autoridade-digital/?ref='+encodeURIComponent(slug);
