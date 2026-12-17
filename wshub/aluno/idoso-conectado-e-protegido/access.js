@@ -11,7 +11,7 @@
  let masterGranted=false,accessStarted=false;
  const baseOrigin=(()=>{try{return new URL(document.baseURI).origin}catch(_){return location.origin}})();
  link?.addEventListener('click',()=>{try{sessionStorage.setItem('wshub:retorno:idoso-conectado-e-protegido','1')}catch(_){}});
- function fail(message){if(masterGranted)return;if(title)title.textContent='Acesso necessário';if(msg)msg.textContent=message||'Informe o código da sua formação para continuar.';}
+ function fail(message){if(masterGranted)return;if(title)title.textContent='Acesso necessário';if(msg)msg.textContent=message||'Entre pelo Portal do aluno do WS Hub para continuar.';}
  function unlockMaster(){
   if(masterGranted)return;masterGranted=true;window.WSHUB_MASTER_PREVIEW=true;
   document.documentElement.classList.remove('ws-course-locked');
@@ -27,7 +27,7 @@
  async function openStudentCourse(){
   let token='';
   try{token=sessionStorage.getItem('wshub:curso:'+slug+':token')||localStorage.getItem('wshub:aluno:'+slug+':token')||''}catch(_){ }
-  if(!token){fail('Entre no portal do aluno usando o código de acesso recebido.');return}
+  if(!token){fail('Entre no Portal do aluno com sua conta Google/Gmail ou utilize a opção alternativa disponível. Depois, abra esta formação no próprio portal.');return}
   try{
    const resp=await fetch(API+'/api/publico/formacoes/'+encodeURIComponent(slug),{headers:{Authorization:'Bearer '+token},cache:'no-store'});
    if(!resp.ok){let data={};try{data=await resp.json()}catch(_){};throw Error(data.erro||'Acesso não confirmado. Entre novamente pelo portal do aluno.');}
