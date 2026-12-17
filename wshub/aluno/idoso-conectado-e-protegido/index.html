@@ -23,7 +23,7 @@
 
 
 
-<script defer="" src="dados.js?v=1.0.0"></script><script defer="" src="app.js?v=1.0.2"></script><script defer="" src="access.js?v=1.0.2"></script><link href="idoso.css?v=1.0.2" rel="stylesheet"/></head>
+<script defer="" src="dados.js?v=1.0.0"></script><script defer="" src="app.js?v=1.0.3"></script><script defer="" src="access.js?v=1.0.2"></script><link href="idoso.css?v=1.0.3" rel="stylesheet"/></head>
 <body><script>if(location.protocol!=='file:')document.documentElement.classList.add('ws-course-locked');else document.getElementById('ws-course-access')?.setAttribute('hidden','');</script>
 
 <div aria-labelledby="wsg-title" aria-modal="true" id="ws-course-access" role="dialog">
@@ -127,5 +127,18 @@
 </aside>
 
 <div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
+
+<dialog class="ws-exit-dialog" id="ws-exit-dialog" aria-labelledby="ws-exit-title" aria-describedby="ws-exit-description">
+  <div class="ws-exit-dialog__content">
+    <span class="ws-exit-dialog__eyebrow">WS Hub · Sua aprendizagem</span>
+    <h2 id="ws-exit-title">Deseja mesmo sair do curso?</h2>
+    <p id="ws-exit-description">Seu progresso salvo continuará disponível. Se sair agora, você voltará ao ambiente do WS Hub.</p>
+    <div class="ws-exit-dialog__actions">
+      <button type="button" class="action secondary" data-exit-cancel>Continuar no curso</button>
+      <button type="button" class="action" data-exit-confirm>Sair do curso</button>
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>

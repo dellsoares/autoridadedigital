@@ -52,3 +52,45 @@
  .final-actions{flex-direction:column}
  .final-actions .action{width:100%}
 }
+
+
+/* v1.0.3 · progresso independente por módulo */
+.module-progress-card{margin:2px 0 8px;padding:12px 13px;border:1px solid #355b79;border-radius:11px;background:#091f38}
+.module-progress-label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#dceaf6;font-size:14px;line-height:1.35}
+.module-progress-label strong{color:#f4c365;font-size:17px;font-variant-numeric:tabular-nums}
+.module-progress-track,.section-part-track{height:9px;overflow:hidden;border-radius:99px;background:#294761;margin-top:8px}
+.module-progress-track span,.section-part-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d99d1b,#ffd66c);transition:width .25s ease}
+.module-progress-card small{display:block;margin-top:6px;color:#a9c2d5;font-size:12px}
+.module-progress-card[data-complete="true"]{border-color:#4c987b;background:#0d302f}
+.module-progress-card[data-complete="true"] .module-progress-label strong{color:#9de2c4}
+.module-progress-card[data-complete="true"] .module-progress-track span{background:#54bd91}
+.sections-desktop{display:block}
+.sections-mobile{display:none}
+.section-part-head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#f4c365;font-size:14px;font-weight:800}
+.section-part-head strong{font-variant-numeric:tabular-nums}
+.section-part-track{height:8px;margin:9px 0 18px}
+.section-part-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid #345775}
+.section-part-spacer{min-width:1px}
+.section-part-end{color:#c8dbea;font-size:14px;line-height:1.5}
+@media(max-width:700px){
+ .sections-desktop{display:none!important}
+ .sections-mobile{display:block!important}
+ .sections-mobile>h3{margin-top:14px}
+ .section-part-controls .action{min-height:48px;font-size:16px}
+ .section-part-end{width:100%;padding:4px 0}
+ .module-progress-card{padding:11px}
+ .module-progress-label{font-size:13px}
+ .module-progress-label strong{font-size:16px}
+}
+
+
+/* v1.0.3 · confirmação de saída no padrão visual WS Hub */
+.ws-exit-dialog{width:min(500px,calc(100vw - 30px));max-width:500px;padding:0;border:1px solid #6686a2;border-radius:18px;background:#0b2442;color:#f6f9ff;box-shadow:0 24px 80px #000b}
+.ws-exit-dialog::backdrop{background:#020b17c9;backdrop-filter:blur(4px)}
+.ws-exit-dialog__content{padding:clamp(22px,4vw,30px)}
+.ws-exit-dialog__eyebrow{display:block;color:#f4c365;font-size:12px;font-weight:850;letter-spacing:.08em;margin-bottom:9px}
+.ws-exit-dialog h2{margin:0 0 10px;color:#fff;font-size:clamp(23px,4vw,29px);line-height:1.2}
+.ws-exit-dialog p{margin:0;color:#d3e4f2;font-size:16px;line-height:1.6}
+.ws-exit-dialog__actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ws-exit-dialog__actions button{min-height:48px}
+@media(max-width:560px){.ws-exit-dialog__actions{flex-direction:column-reverse}.ws-exit-dialog__actions button{width:100%}}
