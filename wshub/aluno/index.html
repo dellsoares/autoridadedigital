@@ -145,7 +145,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 </section>
 <section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><section id="ws-lab-access" hidden style="margin-top:24px" aria-labelledby="ws-lab-title"><div class="separator"></div><h2 id="ws-lab-title">Meu laboratório</h2><article class="course" style="border-color:#957b53"><div><span class="tag" id="ws-lab-status">WS HUB LAB</span><h3>Turbine seu site</h3><p class="muted" id="ws-lab-description"></p></div><a id="ws-lab-link" class="button outline" href="/wshub/lab/">Conhecer laboratório</a></article></section><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div><p id="app-status" class="msg" role="status"></p></section>
 </main>
-<dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form"><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999"><div class="checkboxline"><input type="checkbox" id="enroll-consent" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
+<dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form"><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999"><div class="checkboxline"><input type="checkbox" id="enroll-consent" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
 <footer class="footer"><div class="wrap">WS Hub · Ambiente de aprendizagem · <a href="/wshub/">Página principal</a></div></footer>
 <script>
 (()=>{'use strict';
@@ -153,7 +153,7 @@ const API='https://ws-hub-api.dell-soares.workers.dev';
 const CLIENT_ID='697072957831-sm4l8viflco9duib5eu0fhtvb6drebld.apps.googleusercontent.com';
 const STORE='wshub:conta:token';
 const $=id=>document.getElementById(id);
-let token='',enrollSlug=null,me=null,pendingToken='',deepLinkHandled=false;
+let token='',enrollSlug=null,enrollCourse=null,me=null,pendingToken='',deepLinkHandled=false,paymentReturnHandled=false;
 try{token=sessionStorage.getItem(STORE)||''}catch{}
 async function call(path,{method='GET',data=null,auth=true}={}){
  const response=await fetch(API+path,{method,cache:'no-store',headers:{...(auth?{'Authorization':'Bearer '+token}:{}),...(data===null?{}:{'Content-Type':'application/json'})},...(data===null?{}:{body:JSON.stringify(data)})});
@@ -162,6 +162,8 @@ async function call(path,{method='GET',data=null,auth=true}={}){
 }
 function info(id,message){$(id).textContent=message||''}
 function node(tag,cls,content){const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el}
+function moneyFromCents(value){const n=Number(value);return Number.isSafeInteger(n)&&n>=100?(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''}
+function coursePriceText(course){if(course?.cobranca!=='pago')return 'Gratuito';const normal=moneyFromCents(course.precoCentavos),current=moneyFromCents(course.precoAtualCentavos||course.precoPromocionalCentavos||course.precoCentavos);if(!normal||!current)return 'Preço indisponível';return current!==normal?current+' · promoção (de '+normal+')':normal}
 function setAuthenticated(on){$('auth-view').hidden=on;$('dashboard').hidden=!on}
 function coursePage(slug,experiencia){
  if(slug==='do-prompt-ao-site')return '/wshub/aluno/do-prompt-ao-site/?ref='+encodeURIComponent(slug);
@@ -177,8 +179,9 @@ function card(course,active){
  left.append(node('h3','',course.titulo));
  if(course.subtitulo)left.append(node('p','muted',course.subtitulo));
  if(active)left.append(node('p','muted',(course.concluidas||0)+' de '+(course.totalAulas||0)+' aulas concluídas'+(course.certificadoId?' · Certificado emitido':'')));
+ else left.append(node('p','muted','Investimento: '+coursePriceText(course)));
  wrapper.append(left);
- const btn=node('button','button '+(active?'':'alt'),active?(course.situacao==='pendente'?'Aguardando aprovação':'Continuar meu curso'):'Inscrever-me');
+ const btn=node('button','button '+(active?'':'alt'),active?(course.situacao==='pendente'?'Aguardando aprovação':'Continuar meu curso'):(course.cobranca==='pago'?'Comprar curso':'Inscrever-me'));
  if(active&&course.situacao!=='ativa'&&course.situacao!=='concluida')btn.disabled=true;
  btn.addEventListener('click',()=>active?openCourse(course):openEnrollment(course));wrapper.append(btn);return wrapper;
 }
@@ -229,6 +232,28 @@ async function refresh(){
      else info('app-status','Esta formação não está com inscrições abertas para sua conta. Confira as formações disponíveis abaixo.');
    }
  }
+ await handlePaymentReturn();
+}
+async function handlePaymentReturn(){
+ if(paymentReturnHandled)return;
+ const params=new URLSearchParams(location.search),order=params.get('order_nsu')||'';
+ if(!order)return;
+ paymentReturnHandled=true;
+ const invoiceSlug=params.get('slug')||params.get('invoice_slug')||'';
+ const transaction=params.get('transaction_nsu')||'';
+ if(!invoiceSlug||!transaction){info('app-status','Retorno recebido. A confirmação do pagamento pode levar alguns instantes. Atualize esta página para consultar novamente.');return}
+ try{
+  const result=await call('/api/conta/pagamento/confirmar',{method:'POST',data:{order_nsu:order,invoice_slug:invoiceSlug,transaction_nsu:transaction,receipt_url:params.get('receipt_url')||''}});
+  if(result.pago){
+   info('app-status','Pagamento confirmado! Sua matrícula foi liberada automaticamente.');
+   const clean=new URL(location.href);
+   ['order_nsu','slug','invoice_slug','transaction_nsu','capture_method','receipt_url','pagamento'].forEach(k=>clean.searchParams.delete(k));
+   history.replaceState(null,'',clean.pathname+(clean.search?clean.search:'')+clean.hash);
+   await refresh();
+  }else{
+   info('app-status','Pagamento ainda não confirmado. Se você já pagou, aguarde alguns instantes e atualize esta página. A confirmação automática também está ativa.');
+  }
+ }catch(err){paymentReturnHandled=false;info('app-status','Não foi possível confirmar o pagamento agora. Atualize a página em alguns instantes. '+err.message)}
 }
 async function openCourse(course){
  info('app-status','Confirmando seu acesso...');
@@ -242,11 +267,19 @@ async function openCourse(course){
   location.assign(coursePage(course.slug,result.experiencia||course.experiencia));
  }catch(err){info('app-status',err.message)}
 }
-function openEnrollment(course){enrollSlug=course.slug;$('enroll-title').textContent=course.titulo;info('enroll-error','');$('enroll-phone').value=me?.aluno?.telefone||'';$('enroll-phone').closest('label')?.removeAttribute('hidden');$('enroll-consent').checked=false;$('enroll-dialog').showModal()}
+function openEnrollment(course){enrollCourse=course;enrollSlug=course.slug;$('enroll-title').textContent=course.titulo+' · '+coursePriceText(course);info('enroll-error','');$('enroll-phone').value=me?.aluno?.telefone||'';$('enroll-phone').closest('label')?.removeAttribute('hidden');$('enroll-consent').checked=false;$('enroll-submit').textContent=course.cobranca==='pago'?'Ir para pagamento':'Confirmar matrícula';$('enroll-dialog').showModal()}
 $('enroll-cancel').addEventListener('click',()=>$('enroll-dialog').close());
 $('enroll-form').addEventListener('submit',async event=>{
  event.preventDefault();const button=$('enroll-submit');button.disabled=true;info('enroll-error','');
- try{const result=await call('/api/conta/matricular',{method:'POST',data:{slug:enrollSlug,whatsapp:$('enroll-phone').value,consentimento:$('enroll-consent').checked}});
+ try{
+  const payload={slug:enrollSlug,whatsapp:$('enroll-phone').value,consentimento:$('enroll-consent').checked};
+  if(enrollCourse?.cobranca==='pago'){
+   const result=await call('/api/conta/checkout',{method:'POST',data:payload});
+   if(result.pago){$('enroll-dialog').close();info('app-status','Pagamento confirmado. Atualizando sua matrícula…');await refresh();return}
+   if(!result.checkout_url)throw Error('O checkout não retornou um endereço válido.');
+   info('enroll-error','Abrindo o checkout seguro da InfinitePay…');location.assign(result.checkout_url);return;
+  }
+  const result=await call('/api/conta/matricular',{method:'POST',data:payload});
   $('enroll-dialog').close();info('app-status',result.aprovada?'Matrícula confirmada. Seu curso já aparece acima.':'Matrícula recebida. Aguarde a aprovação.');await refresh();
  }catch(err){info('enroll-error',err.message)}finally{button.disabled=false}
 });
