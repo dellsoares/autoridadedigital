@@ -166,7 +166,7 @@ function render(){
  const ct=($('filter-clientes').value||'').toLowerCase();
  $('rows-clientes').innerHTML=db.clientes.filter(c=>(c.nome+' '+c.organizacao+' '+c.email).toLowerCase().includes(ct)).map(c=>`<tr><td><strong>${esc(c.nome)}</strong><small>${esc(c.organizacao||'—')}</small></td><td>${esc(c.email||'—')}<small>${esc(c.whatsapp||'')}</small></td><td>${db.propostas.filter(p=>p.clientId===c.id).length}</td><td><div class="actions"><button class="btn small" data-edit="cliente" data-id="${esc(c.id)}">Editar</button><button class="btn small danger" data-delete="cliente" data-id="${esc(c.id)}">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nenhum cliente encontrado.</td></tr>';
  const ft=($('filter-formacoes').value||'').toLowerCase();
- $('rows-formacoes').innerHTML=db.formacoes.filter(c=>(c.titulo+' '+c.slug).toLowerCase().includes(ft)).map(c=>`<tr><td><strong>${esc(c.titulo)}</strong><small>${esc(c.slug)}</small></td><td>${Number(c.encontros)||0} encontros · ${Number(c.cargaHoraria)||0}h <small>${(c.aulas||[]).length} aulas ${c.original?'· Conteúdo existente preservado':''}</small></td><td><span class="status">${esc(c.status||'Em preparação')}</span></td><td><div class="actions"><button class="btn small" data-edit="formacao" data-id="${esc(c.id)}">Editar</button><button class="btn small" data-duplicate="formacao" data-id="${esc(c.id)}">Duplicar</button><button class="btn small danger" data-delete="formacao" data-id="${esc(c.id)}">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Nenhuma formação encontrada.</td></tr>';
+ $('rows-formacoes').innerHTML=db.formacoes.filter(c=>(c.titulo+' '+c.slug).toLowerCase().includes(ft)).map(c=>{const paid=c.cobranca==='pago',price=Number(c.precoPromocionalCentavos)||Number(c.precoCentavos)||0;const money=price?((price/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})):'Preço pendente';return `<tr><td><strong>${esc(c.titulo)}</strong><small>${esc(c.slug)}</small></td><td>${Number(c.encontros)||0} encontros · ${Number(c.cargaHoraria)||0}h <small>${(c.aulas||[]).length} aulas ${c.original?'· Conteúdo existente preservado':''}</small></td><td><span class="status">${esc(c.status||'Em preparação')}</span><small>${paid?'Pago · '+esc(money):'Gratuito'}</small></td><td><div class="actions"><button class="btn small" data-edit="formacao" data-id="${esc(c.id)}">Editar</button><button class="btn small" data-duplicate="formacao" data-id="${esc(c.id)}">Duplicar</button><button class="btn small danger" data-delete="formacao" data-id="${esc(c.id)}">Excluir</button></div></td></tr>`}).join('')||'<tr><td colspan="4" class="empty">Nenhuma formação encontrada.</td></tr>';
  const pt=($('filter-propostas').value||'').toLowerCase(),st=$('status-filter').value,from=$('proposal-from').value,to=$('proposal-to').value,onlyExpired=$('proposal-expired').checked;
  const filtered=db.propostas.filter(p=>[p.id,p.titulo,proposalClient(p),p.urlExterna].join(' ').toLowerCase().includes(pt)&&(!st||p.status===st)&&(!from||displayProposalDate(p)>=from)&&(!to||displayProposalDate(p)&&displayProposalDate(p)<=to)&&(!onlyExpired||expiredProposal(p)));
  const sums=[['Em negociação / enviadas',filtered.filter(p=>['Em negociação','Enviada'].includes(p.status))],['Aprovadas / concluídas',filtered.filter(p=>['Aprovada','Concluída'].includes(p.status))]];
@@ -188,6 +188,10 @@ function openEditor(type,id,full=false){
   h+=field('observacoes','Observações internas',v.observacoes,'textarea','full');
  }else if(type==='formacao'){
   h+=field('titulo','Título da formação',v.titulo,'text','full required')+field('subtitulo','Subtítulo',v.subtitulo,'text','full')+field('slug','Endereço curto (sem espaços)',v.slug,'text','required')+field('senha','Código padrão (opcional para cursos com inscrição individual)',v.senha,'text')+field('encontros','Número de encontros',v.encontros??'','number')+field('cargaHoraria','Carga horária total',v.cargaHoraria??'','number');
+  h+=optionsField('cobranca','Modelo de cobrança',v.cobranca||'gratuito',[{value:'gratuito',label:'Gratuito'},{value:'pago',label:'Pago'}]);
+  h+=`<div class="field" id="billing-price-field"><label for="f-preco">Preço normal (R$)</label><input class="inp" id="f-preco" name="preco" type="number" min="1" step="0.01" inputmode="decimal" value="${esc(((Number(v.precoCentavos)||0)/100)||'')}"></div>
+  <div class="field" id="billing-promo-field"><label for="f-precoPromocional">Preço promocional (R$) · opcional</label><input class="inp" id="f-precoPromocional" name="precoPromocional" type="number" min="1" step="0.01" inputmode="decimal" value="${esc(((Number(v.precoPromocionalCentavos)||0)/100)||'')}"></div>
+  <div class="field full"><small>A InfinitePay é configurada uma única vez no servidor. Aqui você escolhe apenas se esta formação é gratuita ou paga e define os valores. Novas formações recebem inscrição online individual automática; se precisar, altere modalidade, limite ou aprovação em Gestão de inscritos. Formações legadas por código continuam preservadas.</small></div>`;
   h+=optionsField('status','Situação',v.status||'Em preparação',['Em preparação','Ativa','Arquivada']);
   h+=field('objetivo','Objetivo da formação',v.objetivo,'textarea','full');
   h+=field('boasVindas','Mensagem de boas-vindas',v.boasVindas,'textarea','full');
@@ -217,6 +221,9 @@ function openEditor(type,id,full=false){
  q('[name="slug"]')?.addEventListener('input',e=>e.target.dataset.touched='1');
  q('[name="clientId"]')?.addEventListener('change',fillProposalFromClient);
  q('[name="courseId"]')?.addEventListener('change',fillProposalFromCourse);
+ const billingSelect=q('[name="cobranca"]');
+ const toggleBilling=()=>{const paid=billingSelect?.value==='pago';$('billing-price-field')?.toggleAttribute('hidden',!paid);$('billing-promo-field')?.toggleAttribute('hidden',!paid);};
+ billingSelect?.addEventListener('change',toggleBilling);toggleBilling();
  $('add-lesson')?.addEventListener('click',()=>{$('lesson-repeater').insertAdjacentHTML('beforeend',lessonHTML({},qa('.lesson').length));});
 }
 function openLinkEditor(id){
@@ -252,7 +259,22 @@ async function saveEditor(e){e.preventDefault();const {type,id}=editing;if(type=
   const slug=idify(val('slug'));
   if(!val('titulo')||!slug){toast('Informe título e endereço curto.');return}
   if(db.formacoes.some(c=>c.slug===slug&&c.id!==id)){toast('Este endereço curto já está em uso.');return}
-  const newId=id||uniqueId(slug,'formacoes');v={...v,id:newId,slug,titulo:val('titulo'),subtitulo:val('subtitulo'),senha:val('senha').toLocaleUpperCase('pt-BR'),encontros:Number(val('encontros'))||0,cargaHoraria:Number(val('cargaHoraria'))||0,status:val('status'),objetivo:val('objetivo'),boasVindas:val('boasVindas'),modulos:Array.isArray(v.modulos)?v.modulos:[],aulas:Array.isArray(v.aulas)?v.aulas:[],biblioteca:Array.isArray(v.biblioteca)?v.biblioteca:[],cronograma:Array.isArray(v.cronograma)?v.cronograma:[],participantes:Array.isArray(v.participantes)?v.participantes:[]};
+  const cobranca=val('cobranca')==='pago'?'pago':'gratuito';
+  const senha=val('senha').toLocaleUpperCase('pt-BR');
+  let inscricaoIndividual=v.inscricaoIndividual||null;
+  if(!inscricaoIndividual&&(!id||(cobranca==='pago'&&!senha))){
+   inscricaoIndividual={tipo:'online',inicio:null,termino:null,consultaAte:null,liberacao:'automatica',inscricoesAbertas:true,limiteInscritos:500,presencaChave:null};
+  }
+  if(cobranca==='pago'&&!inscricaoIndividual?.tipo){
+   toast('Esta formação usa acesso legado por código. Antes de cobrar, configure inscrições individuais em Gestão de inscritos.');
+   return;
+  }
+  const precoNormal=toBRLNum(val('preco')),precoPromo=val('precoPromocional')?toBRLNum(val('precoPromocional')):0;
+  const precoCentavos=cobranca==='pago'?Math.round(precoNormal*100):0;
+  const precoPromocionalCentavos=cobranca==='pago'&&precoPromo>0?Math.round(precoPromo*100):0;
+  if(cobranca==='pago'&&(!Number.isSafeInteger(precoCentavos)||precoCentavos<100)){toast('Informe um preço normal de pelo menos R$ 1,00.');return}
+  if(precoPromocionalCentavos&&(!Number.isSafeInteger(precoPromocionalCentavos)||precoPromocionalCentavos<100||precoPromocionalCentavos>=precoCentavos)){toast('O preço promocional deve ser de pelo menos R$ 1,00 e menor que o preço normal.');return}
+  const newId=id||uniqueId(slug,'formacoes');v={...v,id:newId,slug,titulo:val('titulo'),subtitulo:val('subtitulo'),senha,encontros:Number(val('encontros'))||0,cargaHoraria:Number(val('cargaHoraria'))||0,status:val('status'),cobranca,precoCentavos,precoPromocionalCentavos,inscricaoIndividual,objetivo:val('objetivo'),boasVindas:val('boasVindas'),modulos:Array.isArray(v.modulos)?v.modulos:[],aulas:Array.isArray(v.aulas)?v.aulas:[],biblioteca:Array.isArray(v.biblioteca)?v.biblioteca:[],cronograma:Array.isArray(v.cronograma)?v.cronograma:[],participantes:Array.isArray(v.participantes)?v.participantes:[]};
   const duplicated=!!v.senha&&db.formacoes.some(c=>String(c.senha||'').toLocaleUpperCase('pt-BR')===v.senha&&c.id!==id);if(duplicated){toast('Esse código de acesso já pertence a outra formação.');return}
   if(id)db.formacoes=db.formacoes.map(x=>x.id===id?v:x);else db.formacoes.push(v);
  }else if(type==='proposta'){
