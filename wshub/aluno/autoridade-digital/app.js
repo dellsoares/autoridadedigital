@@ -1,7 +1,7 @@
 /* WS Hub · Autoridade Digital na Comunicação Política · versão 5.1.0. Conteúdo e fluxo pedagógico preservados; horários do laboratório alinhados ao cronograma oficial. */
 
 (()=>{'use strict';const d=window.WSHUB_POLITICA_DADOS;const $=s=>document.querySelector(s),icon=n=>`<svg class="icon" aria-hidden="true"><use href="#icon-${n}"></use></svg>`;
-const wsV39=window.WSHUB_POLITICA_V39;const B=d.blocks,keys=['inicio','rede','posicionamento','conteudo','gestao','cronograma','biblioteca','fontes','final'];const titleMap={inicio:'Visão geral',rede:'A política mudou de endereço',posicionamento:'Identidade e percepção',conteudo:'Conteúdo com propósito',gestao:'Gestão e confiança',cronograma:'Roteiro dos dois dias',biblioteca:'Kit de ferramentas',fontes:'Fontes e referências',final:'Laboratório de contingências'};
+const wsV39=window.WSHUB_POLITICA_V39;const B=d.blocks,keys=['inicio','rede','posicionamento','conteudo','gestao','cronograma','biblioteca','fontes','final','experiencias','lab-01','lab-02','lab-03','lab-04'];const titleMap={inicio:'Visão geral',rede:'A política mudou de endereço',posicionamento:'Identidade e percepção',conteudo:'Conteúdo com propósito',gestao:'Gestão e confiança',cronograma:'Roteiro dos dois dias',biblioteca:'Kit de ferramentas',fontes:'Fontes e referências',final:'Laboratório de contingências',experiencias:'Experiências complementares','lab-01':'Diagnóstico digital','lab-02':'Mensuração digital','lab-03':'Auditoria de redes sociais','lab-04':'Gestão de gabinete'};
 const STORAGE='wshub:politica:aluno:v39';const MASTER_STORAGE='wshub:politica:master-review:v38';let masterView=false,reviewOpen=false,masterNotes={};try{masterNotes=JSON.parse(localStorage.getItem(MASTER_STORAGE)||'{}')||{}}catch(_){};const OLD_STORAGE='wshub:politica:preview:v38-migrated-not-used';let st={started:false,unlocked:0,visited:{},answered:{},screens:{},tab:'modelos',micro:{},notes:{},checklist:{},editorial:{},reviews:{}};try{st={...st,...JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem(OLD_STORAGE)||'{}')};st.micro=st.micro||{};st.notes=st.notes||{};st.checklist=st.checklist||{};st.editorial=st.editorial||{}}catch(_){}
 st.reviews=st.reviews||{};st.viral=st.viral||{idx:0,answers:{},shown:{}};
 st.subpages=st.subpages||{};st.maxSubpages=st.maxSubpages||{};st.maxScreens=st.maxScreens||{};
@@ -17,8 +17,8 @@ let clockState={durationMs:1200000,remainingMs:1200000,running:false,deadline:nu
 try{clockState={...clockState,...JSON.parse(localStorage.getItem('wshub:politica:master-clock:v1')||'{}')}}catch(_){}
 let clockTickHandle=null;
 // A revisão livre MASTER nunca desbloqueia atividades da simulação do aluno.
-const PROFILE_FIELDS=['started','unlocked','visited','answered','screens','subpages','maxSubpages','maxScreens','micro','viral','notes','checklist','editorial','reviews','tab','caseReveal','majorSeen','majorAnnounced'];
-function emptyProfile(){return {started:false,unlocked:0,visited:{},answered:{},screens:{},subpages:{},maxSubpages:{},maxScreens:{},micro:{},viral:{idx:0,answers:{},shown:{}},notes:{},checklist:{},editorial:{},reviews:{},tab:'modelos',caseReveal:false,majorSeen:{},majorAnnounced:false}}
+const PROFILE_FIELDS=['started','unlocked','visited','answered','screens','subpages','maxSubpages','maxScreens','micro','viral','notes','checklist','editorial','reviews','tab','caseReveal','majorSeen','majorAnnounced','welcomeSeen','labNotices'];
+function emptyProfile(){return {started:false,unlocked:0,visited:{},answered:{},screens:{},subpages:{},maxSubpages:{},maxScreens:{},micro:{},viral:{idx:0,answers:{},shown:{}},notes:{},checklist:{},editorial:{},reviews:{},tab:'modelos',caseReveal:false,majorSeen:{},majorAnnounced:false,welcomeSeen:false,labNotices:{}}}
 function profileSnapshot(){const v={};for(const k of PROFILE_FIELDS){if(st[k]!==undefined)v[k]=JSON.parse(JSON.stringify(st[k]))}return v}
 function restoreProfile(p){const v={...emptyProfile(),...(p||{})};for(const k of PROFILE_FIELDS)st[k]=JSON.parse(JSON.stringify(v[k]));}
 st.masterProgress=st.masterProgress||profileSnapshot();
@@ -48,11 +48,12 @@ function exportMasterReview(){const lines=['REVISÃO DA PRÉVIA DO CURSO — MAS
 function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.hidden=true,3500)}
 function progress(){return B.reduce((n,b)=>n+(st.visited[b.id]?.length||0),0)}
 function navigate(k){
+ window.WSHUB_LAB_UI?.remember(current,k);
  closeMajor(false);closeMobileMenu();
  current=keys.includes(k)?k:'inicio';window.location.hash='#'+current;
  render();window.scrollTo(0,0);
 }
-function nav(){const map=[['inicio','Mapa geral'],...B.map((b,i)=>[b.id,'Bloco '+(i+1)]),['final','Encerramento']];$('#navigation').innerHTML=map.map(([id,label])=>{let b=B.find(x=>x.id===id),index=B.indexOf(b);return `<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">${b?index+1:id==='final'?'5':'⌂'}</span><span>${label}<small>${titleMap[id]}</small></span></button>`}).join('');$('#othernav').innerHTML=[['cronograma','Cronograma'],['biblioteca','Ferramentas e modelos'],['fontes','Referências verificadas']].map(([id,label])=>`<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">↗</span><span>${label}</span></button>`).join('');$('#live').classList.toggle('started',true);$('#liveLabel').textContent=masterView?'Prévia MASTER · leitura livre':'Acesso conforme calendário';const done=masterView?B.length:B.filter(b=>!!st.answered[b.id]).length,pct=Math.round(done/B.length*100);if($('#side-percent'))$('#side-percent').textContent=pct+'%';if($('#side-count'))$('#side-count').textContent=done+' de '+B.length+' checkpoints';if($('#side-bar'))$('#side-bar').style.width=pct+'%';}
+function nav(){const map=[['inicio','Mapa geral'],...B.map((b,i)=>[b.id,'Bloco '+(i+1)]),['final','Encerramento']];$('#navigation').innerHTML=map.map(([id,label])=>{let b=B.find(x=>x.id===id),index=B.indexOf(b);return `<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">${b?index+1:id==='final'?'5':'⌂'}</span><span>${label}<small>${titleMap[id]}</small></span></button>`}).join('');$('#othernav').innerHTML=[['cronograma','Cronograma'],['biblioteca','Ferramentas e modelos'],['experiencias','Experiências complementares'],['fontes','Referências verificadas']].map(([id,label])=>`<button type="button" class="navbtn ${current===id?'active':''}" data-nav="${id}"><span class="num">↗</span><span>${label}</span></button>`).join('');$('#live').classList.toggle('started',true);$('#liveLabel').textContent=masterView?'Prévia MASTER · leitura livre':'Acesso conforme calendário';const done=masterView?B.length:B.filter(b=>!!st.answered[b.id]).length,pct=Math.round(done/B.length*100);if($('#side-percent'))$('#side-percent').textContent=pct+'%';if($('#side-count'))$('#side-count').textContent=done+' de '+B.length+' checkpoints';if($('#side-bar'))$('#side-bar').style.width=pct+'%';}
 
 function hero(){return `<div class="hero"><div class="heroText"><div class="eyebrow">Formação presencial · WS Hub</div><h1>Autoridade digital na <em>comunicação política</em></h1><p>Uma imersão para assessorias que querem tornar a atuação política visível, compreendida e reconhecida no ambiente digital.</p><div class="chips"><span class="chip">${icon('clock')} 15 horas</span><span class="chip">${icon('network')} 4 blocos</span><span class="chip">${icon('shield')} Contingências reais ao final</span></div></div><img class="hero-visual" src="assets/visuais/ilustracao-01.webp" width="480" height="360" alt="Ilustração de comunicação pública, documentos e conexões digitais" fetchpriority="high"></div>`}
 function home(){const done=masterView?B.length:Object.keys(st.answered).length,microDone=masterView?19:Object.keys(st.micro||{}).filter(k=>st.micro[k]).length,parts=B.map((b,i)=>`<article class="blockcard"><span class="watermark">0${i+1}</span><div class="meta">${b.day} · ${b.time}</div><h3>${b.title}</h3><p>${b.subtitle}</p><button type="button" data-nav="${b.id}" class="action small">${st.answered[b.id]?'Revisar conteúdo':'Entrar no bloco'}</button></article>`).join('');return `${hero()}${masterView?`<div class="panel" style="margin:17px 0;border-color:#b98d44;background:#112b46"><div class="minihead" style="color:#f6cd7a">PRÉVIA ADMINISTRATIVA · MASTER</div><h3>Visualização integral da formação</h3><p>Você está visualizando o curso pelo MASTER do WS Hub. Todas as etapas, materiais e atividades estão disponíveis para revisão. Esta prévia não altera o progresso dos participantes.</p></div>`:''}<div class="ribbon"><article><strong>01 · Ser encontrado</strong><span>Existir além do feed: fontes, busca e documentação pública.</span></article><article><strong>02 · Ser compreendido</strong><span>Explicar ações e decisões com contexto e evidências.</span></article><article><strong>03 · Ser reconhecido</strong><span>Coerência entre atuação pública e percepção externa.</span></article></div><div class="two"><div class="panel"><div class="minihead">Acesso à formação</div><h3>Liberação programada pelo WS Hub</h3><p>O acesso ao conteúdo segue a modalidade presencial, a aprovação da inscrição e as datas configuradas na área de inscrições do WS Hub. A abertura e o encerramento ocorrem automaticamente, sem comando manual do instrutor.</p><div class="timerbar"><strong>Importante:</strong> a janela de acesso é administrada no painel de inscrições. O curso não simula nem altera essa liberação localmente.</div></div><div class="panel soft"><div class="minihead">Passaporte profissional</div><h3>Quatro competências, quatro conquistas</h3><div class="timeline">${B.map((b,i)=>`<article><span><strong>${st.answered[b.id]||masterView?'✓':'○'} ${b.medal}</strong><br><small>Checkpoint do bloco ${i+1}</small></span><span style="color:${st.answered[b.id]||masterView?'#93e0c3':'#cbd8e5'}">${st.answered[b.id]||masterView?'Conquistado':'Pendente'}</span></article>`).join('')}</div><p style="font-size:11px;margin-top:15px">Conquistas registram ações de aprendizagem. Não representam avaliação de políticos nem aprovação pública.</p></div></div><div class="sectionHeading"><div><div class="eyebrow">Programa completo</div><h2>Uma jornada de decisões, não de rolagem infinita</h2></div></div><div class="gridblocks">${parts}</div><div class="pending" style="margin-top:17px"><h3>Laboratório final · 2 horas · caso real documentado</h3><p>A bancada de análise combina situações fictícias e documentos reais. O material já inclui publicações reais, casos documentados e simulações fictícias para treino.</p><button class="action secondary small" data-nav="final">Ver estrutura do laboratório</button></div><div class="ws-v39-note"><strong>Novidade V3.9:</strong> oficina de indicação para Instagram, cinco casos de repercussão e planilha de acompanhamento do mandato. A revisão MASTER dispensa travas de tempo, avanço e checkpoints — neste acesso de revisão.</div><div class="wb-home"><strong>Acervo aplicável · V3.9</strong><p>Registre o aprendizado nos exercícios e organize até quatro semanas de pautas verificáveis.</p><button type="button" class="action small" data-open-workbook="1">Abrir meu caderno de exercícios</button></div>`}
@@ -173,46 +174,34 @@ function advanceCourse(direction){
   else if(n>0){st.screens[b.id]=n-1;st.subpages[stageId(b,n-1)]=stageCount(b,n-1)-1}
   else{navigate('inicio');return}
  }else if(step<last){
-  if(!masterView&&step===5&&!st.micro[id]){toast('Responda à decisão de campo antes de avançar.');return}
-  if(!masterView&&b.id==='rede'&&n===1&&step===4&&!wsV39.cases.every((_,i)=>st.viral.shown?.[i])){toast('Confira a orientação dos cinco cenários antes de avançar.');return}
+  
+  
   st.subpages[id]=step+1;
   st.maxSubpages[id]=Math.max(st.maxSubpages[id]||0,step+1);
  }else{
-  if(!masterView&&!st.micro[id]){toast('Conclua a decisão de campo antes de avançar.');return}
+  
   if(!st.visited[b.id])st.visited[b.id]=[];
   if(!st.visited[b.id].includes(n))st.visited[b.id].push(n);
   st.screens[b.id]=n+1;
   st.maxScreens[b.id]=Math.max(st.maxScreens[b.id]||0,n+1);
  }
  closeMajor(false);save();render();window.scrollTo(0,0);
+ if(direction>0&&step===last)window.WSHUB_LAB_UI?.notice(b.id,n,st,save,navigate);
 }
 function moduleView(){
  const b=B.find(x=>x.id===current),i=B.indexOf(b),n=Math.max(0,Math.min(Number(st.screens[b.id]||0),b.lessons.length)),isQuiz=n===b.lessons.length;
  const l=isQuiz?null:b.lessons[n],step=isQuiz?0:stageNumber(b,n),total=isQuiz?1:stageCount(b,n);
- const maxAllowed=st.maxScreens[b.id]||0;
- const navSteps=b.lessons.map((_,j)=>`<button type="button" title="Etapa ${j+1}" data-screen="${j}" class="${n===j?'active':''}" ${!masterView&&j>maxAllowed?'disabled aria-label="Etapa '+(j+1)+' bloqueada"':''}>${j+1}</button>`).join('');
+ const maxAllowed=b.lessons.length;
+ const navSteps=b.lessons.map((_,j)=>`<button type="button" title="Etapa ${j+1}" data-screen="${j}" class="${n===j?'active':''}" >${j+1}</button>`).join('');
  return `<div class="eyebrow">${b.day} · ${b.time} · Bloco ${i+1}/4</div><div class="sectionHeading"><div><h2 style="font-size:clamp(25px,3.6vw,42px)">${esc(b.title)}</h2></div></div>
- <div class="panel stage-panel"><div class="stage-toolbar"><div class="stage-intro"><span class="stage-eyebrow">${isQuiz?'Checkpoint':'ETAPA '+String(n+1).padStart(2,'0')+' DE '+b.lessons.length}</span><span class="stage-status">${st.answered[b.id]?'✓ Concluído':isQuiz?'Avaliação de encerramento':'Aprendizagem em etapas'}</span></div><div class="lessonnav" aria-label="Navegar pelas etapas do bloco">${navSteps}<button type="button" class="${isQuiz?'active':''}" data-screen="${b.lessons.length}" ${!masterView&&b.lessons.length>maxAllowed?'disabled':''}>✓</button></div></div>
+ <div class="panel stage-panel"><div class="stage-toolbar"><div class="stage-intro"><span class="stage-eyebrow">${isQuiz?'Checkpoint':'ETAPA '+String(n+1).padStart(2,'0')+' DE '+b.lessons.length}</span><span class="stage-status">${st.answered[b.id]?'✓ Concluído':isQuiz?'Avaliação de encerramento':'Aprendizagem em etapas'}</span></div><div class="lessonnav" aria-label="Navegar pelas etapas do bloco">${navSteps}<button type="button" class="${isQuiz?'active':''}" data-screen="${b.lessons.length}" >✓</button></div></div>
  ${isQuiz?quiz(b):`<div class="stage-screen" aria-live="polite"><h3 class="lesson-title">${esc(l.title)}</h3><div class="stage-progress-head"><span>${stageNames[step]}</span><strong>Tela ${step+1} de ${total}</strong></div><div class="stage-progress" role="progressbar" aria-label="Progresso da etapa" aria-valuenow="${step+1}" aria-valuemin="1" aria-valuemax="${total}"><span style="width:${((step+1)/total)*100}%"></span></div>${lessonStage(b,l,n,step)}</div>`}
  <div class="pager stage-pager"><button type="button" class="action secondary" data-page="previous">← ${isQuiz?'Última tela':n===0&&step===0?'Mapa geral':'Voltar'}</button>
- ${isQuiz?`<button type="button" class="action secondary" data-nav="inicio">Voltar ao mapa</button>`:`<button type="button" class="action" data-page="next" ${!masterView&&(step===5||step===total-1)&&!st.micro[stageId(b,n)]?'disabled':''}>${step<total-1?'Próxima tela →':n===b.lessons.length-1?'Ir ao checkpoint →':'Próxima etapa →'}</button>`}</div></div>`;
+ ${isQuiz?`<button type="button" class="action secondary" data-nav="inicio">Voltar ao mapa</button>`:`<button type="button" class="action" data-page="next" >${step<total-1?'Próxima tela →':n===b.lessons.length-1?'Ir ao checkpoint →':'Próxima etapa →'}</button>`}</div></div>`;
 }
 
 function quiz(b){const q=b.question,correct=st.answered[b.id];return `<div class="lesson-header">CHECKPOINT · CONQUISTA PROFISSIONAL</div><h3 class="lesson-title">${b.medal}</h3><div class="question"><div class="minihead">Decisão aplicada</div><h3>${q.q}</h3><div class="options">${q.options.map((x,j)=>`<button type="button" data-answer="${j}" ${correct?'disabled':''}>${String.fromCharCode(65+j)}. ${x}</button>`).join('')}</div><div id="qresult" class="result" role="status">${correct?'✓ Checkpoint já concluído. '+q.explain:'Escolha uma alternativa e veja a fundamentação.'}</div></div>`}
-function libraryAccessible(tab){
- if(masterView)return true;
- const step=(b,n,s)=>((st.maxScreens[b]||0)>n)||((st.maxScreens[b]||0)===n&&(st.maxSubpages[b+':'+n]||0)>=s);
- const blk=b=>!!st.answered[b];
- const flags={
-  modelos:step('rede',0,4),prompts:step('rede',0,4),
-  ferramentas:step('rede',2,4),wikidata:step('posicionamento',4,4),
-  cuidados:blk('rede'),caderno:step('posicionamento',2,4),
-  calendario:step('conteudo',4,4),implementacao:blk('gestao'),
-  publicacoes:step('conteudo',4,4),guia:!!st.caseReveal&&B.every(b=>st.answered[b.id]),
-  resposta:step('rede',1,4),planilha:step('rede',2,4)
- };
- return !!flags[tab];
-}
+function libraryAccessible(tab){return true;}
 function library(){
 let what=st.tab;
  const visible=masterView?null:new Set(['modelos','prompts','ferramentas','wikidata','cuidados','caderno','calendario','implementacao','publicacoes','guia','resposta','planilha'].filter(libraryAccessible));
@@ -463,7 +452,7 @@ function showTemplate(obj,type){
  w.document.querySelector('#copy').onclick=()=>{w.navigator.clipboard?.writeText(txt).then(()=>toast('Texto copiado!')).catch(()=>{})};
  w.document.querySelector('#print').onclick=()=>w.print();
 }
-function render(){nav();document.querySelectorAll('.view').forEach(x=>x.hidden=true);const id=['rede','posicionamento','conteudo','gestao'].includes(current)?'module':({inicio:'home',biblioteca:'library',cronograma:'schedule',fontes:'sources'}[current]||current);let el=$('#view-'+id);if(!el){current='inicio';el=$('#view-home')}el.hidden=false;el.innerHTML=current==='inicio'?home():id==='module'?moduleView():id==='library'?library():id==='schedule'?sched():id==='final'?finalLab():sources();renderMajor();updateMasterReview();}
+function render(){nav();document.querySelectorAll('.view').forEach(x=>x.hidden=true);if(window.WSHUB_LAB_UI?.isRoute(current)){const el=$('#view-experiencias');el.hidden=false;closeMajor(false);const root=$('#ws-major-aluno');if(root)root.hidden=true;window.WSHUB_LAB_UI.render(el,current,{navigate,render});updateMasterReview();return;}window.WSHUB_LAB_UI?.leave();const id=['rede','posicionamento','conteudo','gestao'].includes(current)?'module':({inicio:'home',biblioteca:'library',cronograma:'schedule',fontes:'sources'}[current]||current);let el=$('#view-'+id);if(!el){current='inicio';el=$('#view-home')}el.hidden=false;el.innerHTML=current==='inicio'?home():id==='module'?moduleView():id==='library'?library():id==='schedule'?sched():id==='final'?finalLab():sources();renderMajor();updateMasterReview();}
 function allCourseLessons(){return B.flatMap(b=>b.lessons.map((lesson,index)=>({b,lesson,index,key:`${b.id}:${index}`})));}
 function currentMajorContext(){
  const b=B.find(x=>x.id===current);
@@ -547,7 +536,7 @@ function toggleMobileMenu(){const rail=$('#rail'),btn=$('#mobilemenu'),dim=$('#m
 document.addEventListener('click',e=>{if(majorOpen&&!e.target.closest('#ws-major-aluno'))closeMajor();},true);
 window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!==current)navigate(k)});
 document.addEventListener('click',ev=>{if(ev.target.id==='menu-dim'){closeMobileMenu();return}let navBtn=ev.target.closest('[data-nav]');if(navBtn){ev.preventDefault();navigate(navBtn.dataset.nav);return}let action=ev.target.closest('button');if(!action)return;
- if(action.id==='masterToggle'){switchMode();toast(masterView?'Modo MASTER de teste ativado':'Visão do aluno: atividades liberadas progressivamente');return;}
+ if(action.id==='masterToggle'){switchMode();toast(masterView?'Modo MASTER de teste ativado':'Visão do aluno: navegação livre após o acesso');return;}
  if(action.id==='masterReviewOpen'){reviewOpen=!reviewOpen;updateMasterReview();return;}
  if(action.id==='masterReviewClose'){reviewOpen=false;updateMasterReview();return;}
  if(action.dataset.masterStatus!==undefined){const key=masterReviewKey();const rec=masterNotes[key]||{};rec.status=action.dataset.masterStatus==='pendente'?'':action.dataset.masterStatus;masterNotes[key]=rec;saveMasterNotes();updateMasterReview();return;}
@@ -585,7 +574,7 @@ document.addEventListener('click',ev=>{if(ev.target.id==='menu-dim'){closeMobile
  if(action.dataset.openGuide!==undefined){st.tab='guia';save();navigate('biblioteca');return}
  if(action.dataset.downloadGuide!==undefined){downloadGuide();return}
  if(action.dataset.downloadCase!==undefined){downloadCase();return}
- if(action.dataset.revealReal!==undefined){if(!masterView&&(!(st.notes.case_lilian||'').trim()||!(st.notes.case_vantuir||'').trim())){toast('Preencha os três elementos para cada nota antes da revelação.');return}st.caseReveal=true;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
+ if(action.dataset.revealReal!==undefined){st.caseReveal=true;save();const y=window.scrollY;render();window.scrollTo(0,y);return}
  if(action.dataset.hideReal!==undefined){st.caseReveal=false;save();render();return}
  if(action.id==='download-lab'){downloadLab();return}
  if(action.id==='download-prompts'){downloadPrompts();return}
@@ -594,7 +583,7 @@ document.addEventListener('click',ev=>{if(ev.target.id==='menu-dim'){closeMobile
  if(action.dataset.openLibrary){if(!libraryAccessible('prompts')){toast('Biblioteca de prompts ainda não liberada.');return}st.tab='prompts';save();navigate('biblioteca');return}
  if(action.dataset.template!==undefined){showTemplate(d.materials[Number(action.dataset.template)],'template');return}
  if(action.dataset.prompt!==undefined){showTemplate(d.prompts[Number(action.dataset.prompt)],'prompt');return}
- if(action.dataset.screen!==undefined){const b=B.find(x=>x.id===current),x=Number(action.dataset.screen),allowed=Number(st.maxScreens[b.id]||0);if(masterView||x<=allowed){closeMajor(false);st.screens[b.id]=x;save();render();window.scrollTo(0,0)}else toast('Esta etapa será liberada após a anterior.');return}
+ if(action.dataset.screen!==undefined){const b=B.find(x=>x.id===current),x=Number(action.dataset.screen),allowed=Number(st.maxScreens[b.id]||0);if(Number.isInteger(x)&&x>=0&&x<=b.lessons.length){closeMajor(false);st.screens[b.id]=x;save();render();window.scrollTo(0,0)}else toast('Etapa inválida.');return}
 });
 document.addEventListener('input',ev=>{
  if(ev.target.id==='major-draft-area'){majorDraftText=ev.target.value;saveMajorDraft();return;}
@@ -611,5 +600,9 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(majorOpen)clos
 // Lembretes discretos e optativos; só enquanto a prévia estiver aberta e ativa.
 setInterval(()=>{if(st.started){previewMinutes++;if(previewMinutes%20===0)toast('Pausa rápida: que tal beber água?');if(previewMinutes%45===0)toast('Momento de mudar de posição e alongar um pouco.')}},60000);
 navigate(location.hash.slice(1)||'inicio');updateClock();
+// A autorização continua exclusivamente no mecanismo de acesso original.
+const welcomeAfterAccess=()=>{if(!document.documentElement.classList.contains('ws-course-locked'))window.WSHUB_LAB_UI?.welcome(st,save);};
+const welcomeObserver=new MutationObserver(welcomeAfterAccess);welcomeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+setTimeout(welcomeAfterAccess,150);
 })();
 
