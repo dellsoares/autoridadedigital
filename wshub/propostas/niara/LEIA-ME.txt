@@ -1,21 +1,7 @@
-PROPOSTA — ODONTO CACHOEIRA
+PROPOSTA PERSONALIZADA — NIARA | ODONTO CACHOEIRA
 
-Pasta de destino no repositório:
-wshub/propostas/niara/
+Abra index.html no navegador. Para publicar, envie a pasta niara inteira para wshub/propostas/niara/, mantendo assets/ e previa/. A demonstração odontológica e FAQ estão incluídos em previa/ e funcionam localmente. Os links do Google Drive e WhatsApp exigem conexão.
 
-Arquivo principal:
-index.html
-
-Arquivos incluídos:
-- assets/logo-odonto-cachoeira.webp
-- assets/demonstracao-site-desktop-mobile.webp
-- assets/carrossel-endodontia-degustacao.webp
-
-Links utilizados:
-- Prévia da landing page: ../odonto-cachoeira/index.html
-- Carrossel de cortesia: pasta Google Drive fornecida pelo cliente.
-
-A proposta mantém a estrutura visual do modelo Gabriel Amorim, com conteúdo adaptado à Odonto Cachoeira.
-A página da proposta está configurada como noindex,nofollow,noarchive.
-
-Observação: confirmar que o arquivo da demonstração está publicado na pasta irmã odonto-cachoeira antes de publicar a proposta.
+Condições: valor original R$ 1.200,00; especial R$ 800,00; Pix R$ 720,00; cartão até 4x sem juros ou até 10x com juros da máquina. Entrega até 7 dias após fechamento e recebimento dos materiais.
+Escopo: landing page responsiva, FAQ completo, SEO local, um carrossel de seis artes de cortesia, mini check-in de WhatsApp incluído, sem mensalidade de plataforma. Sistema personalizado é opcional, com orçamento à parte.
+A proposta e a demonstração estão configuradas para não indexação. Dados da clínica e conteúdo devem ser validados antes da publicação definitiva.
