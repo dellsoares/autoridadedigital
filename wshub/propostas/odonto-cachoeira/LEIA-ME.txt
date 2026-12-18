@@ -1,0 +1,25 @@
+ODONTO CACHOEIRA — DEMONSTRAÇÃO DE LANDING PAGE
+
+ARQUIVOS
+- index.html: página principal
+- styles.css: identidade visual e responsividade
+- script.js: menu mobile e formulário de solicitação via WhatsApp
+- assets/: logotipo e fotografias fornecidas para o projeto
+
+COMO VISUALIZAR
+Abra o arquivo index.html em um navegador. Para publicar em hospedagem estática, envie todos os arquivos mantendo a estrutura de pastas.
+
+IMPORTANTE
+Esta versão está marcada com noindex, nofollow e noarchive para evitar indexação durante a apresentação comercial. Não remover essa configuração até a aprovação e publicação oficial.
+
+O formulário não consulta disponibilidade nem confirma horário. Ele prepara uma mensagem e abre o WhatsApp informado pela clínica.
+
+Antes da publicação definitiva, validar:
+- Nome completo, CRO, formação e especializações da profissional;
+- Tratamentos efetivamente oferecidos e profissionais responsáveis;
+- Endereço completo, horários e dados de contato;
+- Textos institucionais e informações cadastrais;
+- Autorizações e conformidade da publicidade odontológica;
+- Política de privacidade e tratamento dos dados enviados pelo formulário.
+
+As quatro áreas de tratamento aparecem como possibilidades preliminares e estão identificadas como pendentes de confirmação. Não há depoimentos inventados nem promessa de resultados.
