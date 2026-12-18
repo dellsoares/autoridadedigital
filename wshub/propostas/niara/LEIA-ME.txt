@@ -1,0 +1,21 @@
+PROPOSTA — ODONTO CACHOEIRA
+
+Pasta de destino no repositório:
+wshub/propostas/niara/
+
+Arquivo principal:
+index.html
+
+Arquivos incluídos:
+- assets/logo-odonto-cachoeira.webp
+- assets/demonstracao-site-desktop-mobile.webp
+- assets/carrossel-endodontia-degustacao.webp
+
+Links utilizados:
+- Prévia da landing page: ../odonto-cachoeira/index.html
+- Carrossel de cortesia: pasta Google Drive fornecida pelo cliente.
+
+A proposta mantém a estrutura visual do modelo Gabriel Amorim, com conteúdo adaptado à Odonto Cachoeira.
+A página da proposta está configurada como noindex,nofollow,noarchive.
+
+Observação: confirmar que o arquivo da demonstração está publicado na pasta irmã odonto-cachoeira antes de publicar a proposta.
