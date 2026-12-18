@@ -28,3 +28,61 @@
 .ws-promo-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#56738e}
 .ws-promo-dots button[aria-current=true]{width:20px;border-radius:6px;background:#f3bd4b}
 @media(max-width:720px){#wshub-promo-root .ws-promo{grid-template-columns:1fr;max-height:92dvh}#wshub-promo-root .ws-promo-main{padding:18px;gap:10px}#wshub-promo-root .ws-promo-image{height:105px;min-height:105px;grid-row:1}#wshub-promo-root .ws-promo-image img{height:105px;min-height:105px}.ws-promo-banners{padding:12px;margin:16px 0}.ws-promo-banner-card{grid-template-columns:minmax(0,1fr) 112px;min-height:160px}.ws-promo-banner-copy{padding:12px}.ws-promo-banner-card>img{min-height:160px}.ws-promo-banner-card p{font-size:11px}}
+
+/* Ajuste desktop Etapa 3.1 — banner horizontal compacto, sem altura inflada. */
+.ws-promo-banners{margin:18px 0 22px;padding:15px 17px;border-radius:13px}
+.ws-promo-banners-head{margin-bottom:10px}
+.ws-promo-track{grid-auto-rows:176px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory}
+.ws-promo-track::-webkit-scrollbar{display:none}
+.ws-promo-banner-card{height:176px;min-height:176px;max-height:176px;grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:176px;align-items:stretch}
+.ws-promo-banner-copy{justify-content:center;gap:0;padding:15px 22px}
+.ws-promo-banner-card h3{font-size:clamp(19px,1.7vw,25px);line-height:1.15;margin:8px 0 5px;max-width:720px}
+.ws-promo-banner-card p{font-size:13px;line-height:1.45;max-width:680px}
+.ws-promo-banner-bottom{margin-top:10px;padding-top:0;gap:16px}
+.ws-promo-banner-bottom strong{font-size:20px;white-space:nowrap}
+.ws-promo-banner-bottom a{padding:9px 15px;font-size:12px;white-space:nowrap}
+.ws-promo-banner-card>img{display:block;width:270px;height:176px;min-height:176px;max-height:176px;object-fit:cover;object-position:center}
+@media(min-width:861px){.ws-promo-banners{padding:16px 18px}.ws-promo-banner-card{grid-template-columns:minmax(0,1fr) 270px}}
+@media(max-width:720px){
+ .ws-promo-banners{padding:12px;margin:16px 0}
+ .ws-promo-track{grid-auto-rows:160px}
+ .ws-promo-banner-card{height:160px;min-height:160px;max-height:160px;grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:160px}
+ .ws-promo-banner-copy{justify-content:center;padding:11px 12px}
+ .ws-promo-banner-card h3{font-size:16px;margin:6px 0 4px}
+ .ws-promo-banner-card p{font-size:11px;line-height:1.3}
+ .ws-promo-banner-bottom{margin-top:7px;gap:8px}
+ .ws-promo-banner-bottom strong{font-size:15px}
+ .ws-promo-banner-bottom a{padding:7px 9px;font-size:10px}
+ .ws-promo-banner-card>img{width:112px;height:160px;min-height:160px;max-height:160px}
+}
+
+
+/* WS Hub · banner promocional premium aprovado — dezembro/2026 */
+.ws-promo-banners{position:relative;margin:22px 0 28px;padding:19px 20px 14px;border:1px solid rgba(126,174,211,.38);border-radius:17px;background:radial-gradient(ellipse at 12% 0%,rgba(31,91,139,.22),transparent 48%),linear-gradient(135deg,#071c35 0%,#0a2948 58%,#071a31 100%);box-shadow:0 14px 34px rgba(0,0,0,.16);color:#f8fbff;overflow:hidden}
+.ws-promo-banners:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 62%,rgba(226,185,98,.045) 62.1%,transparent 62.5%),radial-gradient(circle at 95% 12%,rgba(243,189,75,.09),transparent 23%)}
+.ws-promo-banners-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.ws-promo-banners-head span{display:block;font-size:10px;font-weight:850;letter-spacing:.17em;color:#91c9ef;text-transform:uppercase}
+.ws-promo-banners-head h2{font-size:20px;line-height:1.15;margin:4px 0 0;color:#fff;font-weight:800;letter-spacing:-.025em}
+.ws-promo-banners-controls{display:none!important}
+.ws-promo-track{position:relative;z-index:1;display:grid;grid-auto-columns:100%;grid-auto-flow:column;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ws-promo-track::-webkit-scrollbar{display:none}
+.ws-promo-banner-card{--promo-accent:#f3bd4b;position:relative;isolation:isolate;display:flex;align-items:stretch;min-height:222px;height:222px;max-height:222px;overflow:hidden;border:1px solid color-mix(in srgb,var(--promo-accent) 62%,#52718e);border-radius:14px;background:radial-gradient(ellipse at 15% 120%,rgba(38,105,153,.38),transparent 50%),linear-gradient(112deg,#071d36 0%,#0a2b4b 58%,#143d5c 100%);box-shadow:0 14px 34px rgba(0,0,0,.22);scroll-snap-align:start}
+.ws-promo-banner-card:before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(90deg,#071d36 0%,rgba(7,29,54,.98) 35%,rgba(7,29,54,.78) 56%,rgba(7,29,54,.08) 100%),linear-gradient(0deg,rgba(3,15,29,.42),transparent 55%)}
+.ws-promo-banner-card:after{content:"";position:absolute;z-index:1;right:31%;top:-65%;width:340px;height:230%;border:1px solid rgba(243,189,75,.17);border-radius:50%;transform:rotate(17deg);pointer-events:none}
+.ws-promo-banner-copy{position:relative;z-index:2;display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:23px clamp(22px,3.2vw,42px)}
+.ws-promo-banner-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid color-mix(in srgb,var(--promo-accent) 70%,transparent);border-radius:5px;background:linear-gradient(135deg,var(--promo-accent),color-mix(in srgb,var(--promo-accent) 78%,#fff));color:#07182b;font-size:9px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 5px 18px color-mix(in srgb,var(--promo-accent) 20%,transparent)}
+.ws-promo-banner-badge:before{content:"✦";font-size:13px}
+.ws-promo-banner-card h3{max-width:660px;font-size:clamp(23px,2.5vw,34px);line-height:1.08;letter-spacing:-.045em;margin:13px 0 8px;color:#fff;font-weight:850;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.2)}
+.ws-promo-banner-card p{max-width:570px;font-size:14px;line-height:1.5;color:#d9e7f3;margin:0}
+.ws-promo-banner-bottom{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:19px;padding-top:0}
+.ws-promo-banner-bottom strong{color:var(--promo-accent);font-size:clamp(23px,2.3vw,31px);font-weight:950;letter-spacing:-.04em;white-space:nowrap;text-shadow:0 3px 18px color-mix(in srgb,var(--promo-accent) 18%,transparent)}
+.ws-promo-banner-bottom a{display:inline-flex;align-items:center;justify-content:center;min-height:41px;padding:10px 19px;border:1px solid color-mix(in srgb,var(--promo-accent) 85%,#fff);border-radius:7px;background:linear-gradient(180deg,color-mix(in srgb,var(--promo-accent) 92%,#fff),var(--promo-accent));color:#07182b;font-size:12px;font-weight:900;letter-spacing:.01em;text-decoration:none;box-shadow:0 8px 24px color-mix(in srgb,var(--promo-accent) 23%,transparent);transition:filter .18s ease,transform .18s ease}
+.ws-promo-banner-bottom a:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ws-promo-banner-card>img{position:absolute;z-index:0;inset:0 0 0 auto;display:block;width:49%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center 48%;filter:saturate(.9) contrast(1.04)}
+.ws-promo-dots{position:relative;z-index:2;display:flex;justify-content:center;gap:7px;padding-top:12px}
+.ws-promo-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#66819a;cursor:pointer;transition:width .18s ease,background .18s ease}
+.ws-promo-dots button[aria-current=true]{width:23px;border-radius:8px;background:#f3bd4b}
+/* CTA do pop-up sem ícone de seta. */
+#wshub-promo-root .ws-promo-cta span{display:none!important}
+@media(max-width:860px){.ws-promo-banner-card{height:204px;min-height:204px;max-height:204px}.ws-promo-banner-copy{padding:18px 20px}.ws-promo-banner-card h3{font-size:clamp(19px,3vw,25px);max-width:65%}.ws-promo-banner-card p{font-size:12px;max-width:60%}.ws-promo-banner-card>img{width:43%}.ws-promo-banner-card:before{background:linear-gradient(90deg,#071d36 0%,rgba(7,29,54,.97) 44%,rgba(7,29,54,.55) 72%,rgba(7,29,54,.08) 100%)}}
+@media(max-width:600px){.ws-promo-banners{padding:13px 12px 11px;margin:16px 0 21px;border-radius:13px}.ws-promo-banners-head h2{font-size:17px}.ws-promo-banner-card{height:250px;min-height:250px;max-height:250px;align-items:flex-start}.ws-promo-banner-card>img{width:100%;height:100%;object-position:center 42%}.ws-promo-banner-card:before{background:linear-gradient(90deg,rgba(7,29,54,.96),rgba(7,29,54,.72) 68%,rgba(7,29,54,.35)),linear-gradient(0deg,rgba(3,15,29,.55),transparent 75%)}.ws-promo-banner-card:after{right:-25%;top:-60%}.ws-promo-banner-copy{justify-content:center;padding:19px 17px}.ws-promo-banner-card h3{max-width:100%;font-size:23px;margin:11px 0 7px}.ws-promo-banner-card p{max-width:100%;font-size:12px;line-height:1.45}.ws-promo-banner-bottom{margin-top:15px;gap:12px}.ws-promo-banner-bottom strong{font-size:23px}.ws-promo-banner-bottom a{min-height:38px;padding:9px 14px;font-size:11px}}
