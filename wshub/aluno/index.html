@@ -44,13 +44,15 @@
 @media(max-width:760px){#auth-view .login-area{max-width:none;padding-top:5px}#auth-view .intro-prompt{margin-top:18px}}
 @media(max-width:420px){#auth-view h1{font-size:clamp(31px,8.3vw,36px)}#auth-view .email-actions{flex-direction:column}#auth-view .email-actions .button{width:100%}}
 #enroll-coupon-wrap[hidden]{display:none!important}
+#app-status:empty,#enroll-error:empty{display:none}
+#app-status:not(:empty),#enroll-error:not(:empty){background:#102f50;border-left:3px solid var(--gold);padding:10px 12px;line-height:1.5;border-radius:6px;color:var(--ink);overflow-wrap:anywhere}
 </style>
 <script>
 // Encaminha somente acessos legados explícitos para o formulário preservado.
 (()=>{const p=new URLSearchParams(location.search);const ref=p.get('ref')||'';
 const googleCourses=new Set(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais']);
 if(['jovens','curriculo-e-midias-digitais-para-jovens'].includes(ref))return;
-if(p.get('modo')==='acesso'||(ref&&!googleCourses.has(ref))){
+if(p.get('modo')==='acesso'||(ref&&!p.get('curso')&&!googleCourses.has(ref))){
  location.replace('/wshub/aluno/acesso-por-codigo/'+location.search+location.hash);
 }})();
 </script>
@@ -144,9 +146,9 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
     <p id="auth-status" role="status" class="msg" aria-live="polite"></p>
   </div>
 </section>
-<section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><section id="ws-lab-access" hidden style="margin-top:24px" aria-labelledby="ws-lab-title"><div class="separator"></div><h2 id="ws-lab-title">Meu laboratório</h2><article class="course" style="border-color:#957b53"><div><span class="tag" id="ws-lab-status">WS HUB LAB</span><h3>Turbine seu site</h3><p class="muted" id="ws-lab-description"></p></div><a id="ws-lab-link" class="button outline" href="/wshub/lab/">Conhecer laboratório</a></article></section><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div><p id="app-status" class="msg" role="status"></p></section>
+<section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><p id="app-status" class="msg" role="status" aria-live="polite" tabindex="-1"></p><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><section id="ws-lab-access" hidden style="margin-top:24px" aria-labelledby="ws-lab-title"><div class="separator"></div><h2 id="ws-lab-title">Meu laboratório</h2><article class="course" style="border-color:#957b53"><div><span class="tag" id="ws-lab-status">WS HUB LAB</span><h3>Turbine seu site</h3><p class="muted" id="ws-lab-description"></p></div><a id="ws-lab-link" class="button outline" href="/wshub/lab/">Conhecer laboratório</a></article></section><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div></section>
 </main>
-<dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form"><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999"><label id="enroll-coupon-wrap" for="enroll-coupon" hidden>Cupom de desconto (opcional)<input id="enroll-coupon" type="text" autocomplete="off" maxlength="30" placeholder="Digite seu cupom"></label><div class="checkboxline"><input type="checkbox" id="enroll-consent" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
+<dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form" novalidate><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999"><label id="enroll-coupon-wrap" for="enroll-coupon" hidden>Cupom de desconto (opcional)<input id="enroll-coupon" type="text" autocomplete="off" maxlength="30" placeholder="Digite seu cupom"></label><div class="checkboxline"><input type="checkbox" id="enroll-consent" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
 <footer class="footer"><div class="wrap">WS Hub · Ambiente de aprendizagem · <a href="/wshub/">Página principal</a></div></footer>
 <script>
 (()=>{'use strict';
@@ -155,14 +157,25 @@ const CLIENT_ID='697072957831-sm4l8viflco9duib5eu0fhtvb6drebld.apps.googleuserco
 const STORE='wshub:conta:token';
 const promoParams=new URLSearchParams(location.search),promoParam=promoParams.get('campanha'),promoCourse=promoParams.get('curso');if(promoParam&&promoCourse){try{sessionStorage.setItem('wshub:promo-campaign:'+promoCourse,promoParam)}catch{}const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('campanha');history.replaceState({},'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash)}
 const $=id=>document.getElementById(id);
-let token='',enrollSlug=null,enrollCourse=null,me=null,pendingToken='',deepLinkHandled=false,paymentReturnHandled=false,checkoutPendingUrl='';
+let token='',enrollSlug=null,enrollCourse=null,me=null,pendingToken='',deepLinkHandled=false,paymentReturnHandled=false,checkoutPendingUrl='',enrollSubmitting=false;
 try{token=sessionStorage.getItem(STORE)||''}catch{}
 async function call(path,{method='GET',data=null,auth=true}={}){
- const response=await fetch(API+path,{method,cache:'no-store',headers:{...(auth?{'Authorization':'Bearer '+token}:{}),...(data===null?{}:{'Content-Type':'application/json'})},...(data===null?{}:{body:JSON.stringify(data)})});
- const result=await response.json().catch(()=>({}));
- if(!response.ok)throw Error(result.erro||'Não foi possível concluir esta solicitação.');return result;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+ try{
+  const response=await fetch(API+path,{method,cache:'no-store',signal:controller.signal,headers:{...(auth?{'Authorization':'Bearer '+token}:{}),...(data===null?{}:{'Content-Type':'application/json'})},...(data===null?{}:{body:JSON.stringify(data)})});
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result||result.erro)throw Error(result?.erro||'Não foi possível concluir esta solicitação ('+response.status+').');
+  return result;
+ }catch(err){if(controller.signal.aborted)throw Error('A resposta demorou mais que o esperado. Tente novamente em instantes. Se iniciou um pagamento, não pague duas vezes.');if(err instanceof TypeError)throw Error('Não foi possível conectar ao WS Hub. Confira a conexão e tente novamente.');throw err}
+ finally{clearTimeout(timer)}
 }
 function info(id,message){$(id).textContent=message||''}
+function appMessage(message){info('app-status',message);const box=$('app-status');if(message&&!$('dashboard').hidden){box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});}}
+function enrollLabel(course){return course?.cortesia?'Ativar cortesia':course?.cobranca==='pago'?'Ir para pagamento':'Confirmar matrícula';}
+function lockEnrollFields(lock){for(const id of ['enroll-phone','enroll-coupon','enroll-consent'])$(id).disabled=lock;}
+function clearCampaign(slug){try{sessionStorage.removeItem('wshub:promo-campaign:'+slug);sessionStorage.removeItem('wshub:skip-campaign:'+slug)}catch{}}
+function currentEnrollment(slug){return (me?.formacoes||[]).find(item=>item.slug===slug);}
+function checkoutLink(value){let url;try{url=new URL(value)}catch{}if(url?.protocol!=='https:')throw Error('O checkout não retornou um endereço válido. Tente novamente.');return url.href;}
 function node(tag,cls,content){const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el}
 function moneyFromCents(value){const n=Number(value);return Number.isSafeInteger(n)&&n>=100?(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''}
 function coursePriceText(course){if(course?.cobranca!=='pago')return 'Gratuito';const normal=moneyFromCents(course.precoCentavos),current=moneyFromCents(course.precoAtualCentavos||course.precoPromocionalCentavos||course.precoCentavos);if(!normal||!current)return 'Preço indisponível';return current!==normal?current+' · promoção (de '+normal+')':normal}
@@ -211,9 +224,9 @@ async function refresh(){
  // Acesso direto pelo catálogo: usa o login existente e identifica a formação correta.
  if(!deepLinkHandled){
    const query=new URLSearchParams(location.search);const refParam=query.get('ref');
-   const requested=query.get('curso')||(['do-prompt-ao-site','do-prompt-ao-sistema','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam)?refParam:'');
+   const requested=query.get('curso')||(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam)?refParam:'');
    if(requested){
-     deepLinkHandled=true;query.delete('curso');if(['do-prompt-ao-site','do-prompt-ao-sistema','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam))query.delete('ref');
+     deepLinkHandled=true;query.delete('curso');if(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam))query.delete('ref');
      history.replaceState(null,'',location.pathname+(query.toString()?'?'+query.toString():'')+location.hash);
      if(retired.has(requested)){info('app-status','Esta versão da formação foi desativada.');return;}
      const aliases={'curriculo-e-midias-digitais':['curriculo-e-midias-digitais'],
@@ -248,18 +261,20 @@ async function handlePaymentReturn(){
  try{
   const result=await call('/api/conta/pagamento/confirmar',{method:'POST',data:{order_nsu:order,invoice_slug:invoiceSlug,transaction_nsu:transaction,receipt_url:params.get('receipt_url')||''}});
   if(result.pago){
-   info('app-status','Pagamento confirmado! Sua matrícula foi liberada automaticamente.');
+   await refresh();
+   const enrolled=currentEnrollment(result.slug);
+   if(!enrolled||!['ativa','concluida'].includes(enrolled.situacao))throw Error('Pagamento reconhecido, mas a matrícula precisa de revisão. Não pague novamente.');
    const clean=new URL(location.href);
    ['order_nsu','slug','invoice_slug','transaction_nsu','capture_method','receipt_url','pagamento'].forEach(k=>clean.searchParams.delete(k));
    history.replaceState(null,'',clean.pathname+(clean.search?clean.search:'')+clean.hash);
-   await refresh();
+   appMessage('Pagamento confirmado! Sua matrícula foi liberada automaticamente.');
   }else{
    info('app-status','Pagamento ainda não confirmado. Se você já pagou, aguarde alguns instantes e atualize esta página. A confirmação automática também está ativa.');
   }
- }catch(err){paymentReturnHandled=false;info('app-status','Não foi possível confirmar o pagamento agora. Atualize a página em alguns instantes. '+err.message)}
+ }catch(err){paymentReturnHandled=false;appMessage('Não foi possível concluir a confirmação do pagamento. '+err.message)}
 }
 async function openCourse(course){
- info('app-status','Confirmando seu acesso...');
+ appMessage('Confirmando seu acesso...');
  try{
   const result=await call('/api/conta/formacoes/'+encodeURIComponent(course.slug)+'/acesso',{method:'POST'});
   sessionStorage.setItem('wshub:curso:'+course.slug+':token',result.token);
@@ -268,27 +283,72 @@ async function openCourse(course){
   localStorage.setItem('wshub:aluno:'+course.slug+':token',result.token);
   localStorage.setItem('wshub:aluno:'+course.slug+':tipo','individual');
   location.assign(coursePage(course.slug,result.experiencia||course.experiencia));
- }catch(err){info('app-status',err.message)}
+ }catch(err){appMessage(err.message)}
 }
-function openEnrollment(course){checkoutPendingUrl='';enrollCourse=course;enrollSlug=course.slug;$('enroll-title').textContent=course.titulo+' · '+(course.cortesia?'Cortesia disponível · sem cobrança':coursePriceText(course));info('enroll-error','');$('enroll-phone').value=me?.aluno?.telefone||'';$('enroll-phone').closest('label')?.removeAttribute('hidden');$('enroll-coupon-wrap').hidden=course.cobranca!=='pago'||!!course.cortesia;$('enroll-coupon').value='';$('enroll-consent').checked=false;$('enroll-submit').textContent=course.cortesia?'Ativar cortesia':course.cobranca==='pago'?'Ir para pagamento':'Confirmar matrícula';$('enroll-dialog').showModal()}
-$('enroll-cancel').addEventListener('click',()=>{checkoutPendingUrl='';$('enroll-dialog').close()});
+function openEnrollment(course){
+ if(enrollSubmitting)return;
+ checkoutPendingUrl='';enrollCourse=course;enrollSlug=course.slug;lockEnrollFields(false);
+ $('enroll-title').textContent=course.titulo+' · '+(course.cortesia?'Cortesia disponível · sem cobrança':coursePriceText(course));
+ info('enroll-error','');$('enroll-phone').value=me?.aluno?.telefone||'';
+ $('enroll-coupon-wrap').hidden=course.cobranca!=='pago'||!!course.cortesia;$('enroll-coupon').value='';
+ $('enroll-consent').checked=false;$('enroll-submit').textContent=enrollLabel(course);
+ if(!$('enroll-dialog').open)$('enroll-dialog').showModal();
+}
+$('enroll-cancel').addEventListener('click',()=>{if(enrollSubmitting)return;checkoutPendingUrl='';lockEnrollFields(false);$('enroll-dialog').close()});
+$('enroll-dialog').addEventListener('cancel',event=>{if(enrollSubmitting)event.preventDefault();else{checkoutPendingUrl='';lockEnrollFields(false)}});
 $('enroll-form').addEventListener('submit',async event=>{
- event.preventDefault();const button=$('enroll-submit');if(checkoutPendingUrl){try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.removeItem('wshub:skip-campaign:'+enrollSlug)}catch{}location.assign(checkoutPendingUrl);return}button.disabled=true;info('enroll-error','');
+ event.preventDefault();if(enrollSubmitting)return;
+ const button=$('enroll-submit'),cancel=$('enroll-cancel'),previousLabel=button.textContent;
+ if(checkoutPendingUrl){
+  try{const target=checkoutLink(checkoutPendingUrl);clearCampaign(enrollSlug);button.disabled=true;cancel.disabled=true;info('enroll-error','Abrindo o checkout seguro da InfinitePay…');location.assign(target);}
+  catch(err){checkoutPendingUrl='';lockEnrollFields(false);button.disabled=false;cancel.disabled=false;button.textContent=enrollLabel(enrollCourse);info('enroll-error',err.message)}
+  return;
+ }
+ const phone=$('enroll-phone').value.replace(/\D/g,'');
+ if(phone.length<10||phone.length>13){info('enroll-error','Informe um celular válido com DDD.');$('enroll-phone').focus();return}
+ if(!$('enroll-consent').checked){info('enroll-error','Marque a autorização de uso de dados para continuar.');$('enroll-consent').focus();return}
+ if(!enrollSlug||!enrollCourse){info('enroll-error','Selecione a formação novamente.');return}
+ enrollSubmitting=true;button.disabled=true;cancel.disabled=true;button.textContent='Aguarde…';info('enroll-error','Validando sua inscrição…');
+ let finalLabel=previousLabel,navigating=false;
  try{
-  const payload={slug:enrollSlug,whatsapp:$('enroll-phone').value,consentimento:$('enroll-consent').checked};
-  if(enrollCourse?.cobranca==='pago'){
+  const payload={slug:enrollSlug,whatsapp:$('enroll-phone').value,consentimento:true};
+  if(enrollCourse.cobranca==='pago'){
    payload.couponCode=$('enroll-coupon').value.trim();try{payload.campaignId=sessionStorage.getItem('wshub:promo-campaign:'+enrollSlug)||'';payload.skipCampaign=sessionStorage.getItem('wshub:skip-campaign:'+enrollSlug)==='1'}catch{}
    const result=await call('/api/conta/checkout',{method:'POST',data:payload});
-   if(result.pago){try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.removeItem('wshub:skip-campaign:'+enrollSlug)}catch{}$('enroll-dialog').close();info('app-status',result.cortesia?'Cortesia confirmada. Seu acesso foi liberado!':'Pagamento já confirmado. Atualizando sua matrícula…');await refresh();return}
-   if(!result.checkout_url)throw Error('O checkout não retornou um endereço válido.');
-   const total=(Number(result.valorCentavos)||0)/100;const desconto=(Number(result.descontoCentavos)||0)/100;
-   if(result.promoEsgotada){checkoutPendingUrl=result.checkout_url;try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.setItem('wshub:skip-campaign:'+enrollSlug,'1')}catch{}info('enroll-error','O limite de descontos foi atingido. O valor voltou ao preço normal: '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Clique novamente para confirmar.');button.textContent='Continuar por '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});button.disabled=false;return;}
-   if(desconto>0){checkoutPendingUrl=result.checkout_url;info('enroll-error','Desconto aplicado: '+desconto.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Total a pagar: '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Confira e clique para continuar.');button.textContent='Pagar '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' na InfinitePay';button.disabled=false;return;}
-   info('enroll-error','Abrindo o checkout seguro da InfinitePay…');try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.removeItem('wshub:skip-campaign:'+enrollSlug)}catch{}location.assign(result.checkout_url);return;
+   if(result.pago===true){
+    info('enroll-error','Confirmando o vínculo da matrícula…');await refresh();
+    const enrolled=currentEnrollment(enrollSlug);
+    if(!enrolled||!['ativa','concluida'].includes(enrolled.situacao))throw Error('Pagamento ou cortesia reconhecido, mas a matrícula ainda não aparece como liberada. Procure a administração; não pague novamente.');
+    clearCampaign(enrollSlug);$('enroll-dialog').close();
+    appMessage(result.cortesia?'Cortesia confirmada. Sua matrícula já aparece em Meus cursos!':'Pagamento confirmado. Sua matrícula já aparece em Meus cursos!');return;
+   }
+   if(result.pago!==false)throw Error('A confirmação do checkout não foi recebida. Tente novamente.');
+   const redirect=checkoutLink(result.checkout_url);
+   const total=Number(result.valorCentavos)/100,desconto=(Number(result.descontoCentavos)||0)/100;
+   if(!Number.isFinite(total)||total<1)throw Error('Não foi possível confirmar o valor do checkout.');
+   if(result.promoEsgotada){
+    checkoutPendingUrl=redirect;try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.setItem('wshub:skip-campaign:'+enrollSlug,'1')}catch{}
+    lockEnrollFields(true);info('enroll-error','O limite de descontos foi atingido. O valor voltou ao preço normal: '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Clique novamente para confirmar.');
+    finalLabel='Continuar por '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});return;
+   }
+   if(desconto>0){
+    checkoutPendingUrl=redirect;lockEnrollFields(true);info('enroll-error','Desconto aplicado: '+desconto.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Total a pagar: '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'. Confira e clique para continuar.');
+    finalLabel='Pagar '+total.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' na InfinitePay';return;
+   }
+   info('enroll-error','Abrindo o checkout seguro da InfinitePay…');clearCampaign(enrollSlug);location.assign(redirect);navigating=true;return;
   }
   const result=await call('/api/conta/matricular',{method:'POST',data:payload});
-  $('enroll-dialog').close();info('app-status',result.aprovada?'Matrícula confirmada. Seu curso já aparece acima.':'Matrícula recebida. Aguarde a aprovação.');await refresh();
- }catch(err){const message=err.message||'Não foi possível concluir a inscrição.';if(/limite de utilizações|promoção não está mais disponível/i.test(message)){try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.setItem('wshub:skip-campaign:'+enrollSlug,'1')}catch{}$('enroll-coupon').value='';checkoutPendingUrl='';button.textContent='Continuar sem desconto';info('enroll-error','A condição promocional não está mais disponível. Clique novamente para continuar pelo preço normal.')}else info('enroll-error',message)}finally{button.disabled=false}
+  if(result.ok!==true)throw Error('A confirmação da inscrição não foi recebida. Tente novamente.');
+  await refresh();const enrolled=currentEnrollment(enrollSlug);
+  if(!enrolled)throw Error('Sua matrícula ainda não aparece no portal. Tente atualizar esta página.');
+  $('enroll-dialog').close();appMessage(result.aprovada?'Matrícula confirmada. Seu curso já aparece em Meus cursos.':'Matrícula recebida. Aguarde a aprovação.');
+ }catch(err){
+  const message=err.message||'Não foi possível concluir a inscrição.';
+  if(/limite de utilizações|promoção não está mais disponível/i.test(message)){
+   try{sessionStorage.removeItem('wshub:promo-campaign:'+enrollSlug);sessionStorage.setItem('wshub:skip-campaign:'+enrollSlug,'1')}catch{}
+   $('enroll-coupon').value='';checkoutPendingUrl='';lockEnrollFields(false);finalLabel='Continuar sem desconto';info('enroll-error','A condição promocional não está mais disponível. Clique novamente para continuar pelo preço normal.');
+  }else info('enroll-error',message);
+ }finally{enrollSubmitting=false;if(!navigating){button.disabled=false;cancel.disabled=false;button.textContent=finalLabel;if(!checkoutPendingUrl)lockEnrollFields(false)}}
 });
 function clearLegacy(){for(const st of [sessionStorage,localStorage]){try{for(const key of Object.keys(st)){if(/^wshub:(curso|aluno):.*:token$/.test(key)||/^wshub:(curso|aluno):.*:tipo$/.test(key))st.removeItem(key)}}catch{}}}
 // Acesso alternativo sem fornecedor de e-mail.
@@ -341,6 +401,13 @@ function mountGoogle(){if(!(window.google&&google.accounts&&google.accounts.id))
  google.accounts.id.renderButton($('google-button'),{theme:'outline',size:'large',shape:'rectangular',text:'continue_with',width:280,locale:'pt-BR'});
 }
 window.addEventListener('load',mountGoogle);
+window.addEventListener('pageshow',event=>{
+ if(event.persisted&&$('enroll-dialog').open){
+  enrollSubmitting=false;checkoutPendingUrl='';lockEnrollFields(false);
+  $('enroll-submit').disabled=false;$('enroll-cancel').disabled=false;$('enroll-submit').textContent=enrollLabel(enrollCourse);
+  info('enroll-error','Você voltou do checkout. Clique novamente para consultar o estado do pedido antes de prosseguir.');
+ }
+});
 if(token){refresh().catch(err=>{token='';try{sessionStorage.removeItem(STORE)}catch{}setAuthenticated(false);info('auth-status','Entre novamente. '+err.message)})}
 })();
 </script>
