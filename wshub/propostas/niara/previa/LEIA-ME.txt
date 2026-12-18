@@ -51,3 +51,5 @@ Atualização de identidade visual:
 - O logotipo horizontal enviado pela clínica é utilizado no cabeçalho e no rodapé.
 - As marcas gráficas do dente, nas versões branca e verde, são aplicadas como sequência sutil em fotografias e áreas de destaque, seguindo a referência visual do Instagram.
 - Menções textuais a Odonto Cachoeira e Dra. Niara aparecem em negrito no conteúdo das páginas.
+
+ATUALIZAÇÃO: box flutuante removido do hero inicial. Nova landing page temática em endodontia/index.html. Mantidos noindex e validação profissional.

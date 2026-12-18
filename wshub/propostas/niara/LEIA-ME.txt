@@ -5,3 +5,11 @@ Abra index.html no navegador. Para publicar, envie a pasta niara inteira para ws
 Condições: valor original R$ 1.200,00; especial R$ 800,00; Pix R$ 720,00; cartão até 4x sem juros ou até 10x com juros da máquina. Entrega até 7 dias após fechamento e recebimento dos materiais.
 Escopo: landing page responsiva, FAQ completo, SEO local, um carrossel de seis artes de cortesia, mini check-in de WhatsApp incluído, sem mensalidade de plataforma. Sistema personalizado é opcional, com orçamento à parte.
 A proposta e a demonstração estão configuradas para não indexação. Dados da clínica e conteúdo devem ser validados antes da publicação definitiva.
+
+ATUALIZAÇÃO — PRÉVIA DE ENDODONTIA
+O box branco foi removido do hero da página inicial e da ilustração do site na proposta. A foto original segue intacta nas páginas web.
+A página temática encontra-se em previa/endodontia/index.html e está ligada à proposta, ao carrossel e à navegação da página inicial. Inclui sinais de atenção, informações sobre o tratamento, etapas, FAQ, estrutura da clínica e solicitação pelo WhatsApp. Trata-se de uma demonstração de página temática; o valor da proposta e o escopo original foram mantidos.
+Nenhuma página do pacote utiliza a antiga pasta odonto-cachoeira; publique a pasta niara completa.
+Conteúdo clínico informativo revisto a partir das fontes: https://www.aae.org/Patients/Root%20Canal%20Treatment/ ; https://www.nhs.uk/tests-and-treatments/root-canal-treatment/ ; https://www.nhs.uk/conditions/dental-abscess/. Validar com o responsável técnico antes de publicação.
+
+Retrato da página temática: dra-niara-endodontia.webp é uma variação fotográfica ilustrativa gerada por IA a partir da foto da Dra. Niara. A home mantém a foto original. Validar a semelhança e obter aprovação da profissional antes da publicação.
