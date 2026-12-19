@@ -607,6 +607,66 @@
 
   </style>
 
+
+  <style id="beauty-final-adjustments">
+    /* A faixa utiliza as mesmas classes e regras compartilhadas da home. */
+    @media (prefers-reduced-motion: reduce) {
+      .beauty-page .ticker-diagonal .ticker-track { animation: none !important; }
+    }
+    /* O site completo: frente e verso, sem alterar a grade original. */
+    .beauty-page #site .beauty-pillar-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; align-items:stretch; }
+    .beauty-page #site .beauty-pillar-flip { position:relative; display:block; padding:0; min-height:0; height:360px; border:0; background:transparent; box-shadow:none; overflow:visible; perspective:1100px; border-radius:12px; }
+    .beauty-page #site .beauty-pillar-flip-inner { position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform .62s cubic-bezier(.2,.72,.2,1); }
+    .beauty-page #site .beauty-pillar-flip.is-flipped .beauty-pillar-flip-inner { transform:rotateY(180deg); }
+    .beauty-page #site .beauty-pillar-face { position:absolute; inset:0; display:flex; flex-direction:column; min-width:0; padding:24px; border-radius:12px; border:1px solid #dbe3eb; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 12px 30px #102b4510; }
+    .beauty-page #site .beauty-pillar-front { background:#fff; color:#0d213c; }
+    .beauty-page #site .beauty-pillar-front .beauty-pillar-top { display:flex; align-items:center; justify-content:space-between; color:#326398; font-size:10px; letter-spacing:.13em; font-weight:850; }
+    .beauty-page #site .beauty-pillar-top b { color:#d4a53d; }
+    .beauty-page #site .beauty-pillar-front .beauty-pillar-art { flex:1 1 auto; min-height:90px; max-height:165px; margin:16px 0; }
+    .beauty-page #site .beauty-pillar-front h3 { margin:0 0 17px; color:#0d213c; font-size:clamp(22px,2.2vw,30px); line-height:1.16; }
+    .beauty-page #site .beauty-pillar-featured .beauty-pillar-front { background:#0e2d52; color:#fff; border-color:#214569; }
+    .beauty-page #site .beauty-pillar-featured .beauty-pillar-front h3 { color:#fff; }
+    .beauty-page #site .beauty-pillar-featured .beauty-pillar-front .beauty-pillar-top { color:#b9cde2; }
+    .beauty-page #site .beauty-pillar-back { transform:rotateY(180deg); background:linear-gradient(145deg,#173e66,#071831); color:#fff; border-color:#294e75; justify-content:flex-start; }
+    .beauty-page #site .beauty-pillar-back .beauty-pillar-top { display:flex; justify-content:space-between; color:#f7c65b; font-size:10px; font-weight:850; letter-spacing:.10em; margin-bottom:22px; }
+    .beauty-page #site .beauty-pillar-back p { color:#e0e9f2; font-size:14px; line-height:1.65; margin:0 0 18px; }
+    .beauty-page #site .beauty-pillar-back ul { list-style:none; padding:0; margin:0 0 16px; display:grid; gap:9px; }
+    .beauty-page #site .beauty-pillar-back li { color:#d2e0ef; font-size:12px; line-height:1.5; padding-left:16px; position:relative; }
+    .beauty-page #site .beauty-pillar-back li::before { content:'✦'; color:#f7c65b; position:absolute; left:0; font-size:10px; }
+    .beauty-page #site .beauty-pillar-flip-hint { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:13px; border-top:1px solid #7893ae44; font-size:11px; font-weight:800; color:#326398; }
+    .beauty-page #site .beauty-pillar-flip-hint b { color:#d4a53d; font-size:16px; }
+    .beauty-page #site .beauty-pillar-featured .beauty-pillar-front .beauty-pillar-flip-hint, .beauty-page #site .beauty-pillar-back .beauty-pillar-flip-hint { color:#f7c65b; }
+    .beauty-page #site .beauty-pillar-trigger { position:absolute; inset:0; width:100%; height:100%; z-index:3; border:0; border-radius:12px; background:transparent; cursor:pointer; }
+    .beauty-page #site .beauty-pillar-trigger:focus-visible { outline:3px solid #d4a53d; outline-offset:4px; }
+    /* Para quem é: azul da marca, movimento horizontal e navegação manual. */
+    .beauty-page #segmentos .beauty-segment-grid { display:flex; gap:14px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; scroll-snap-type:none; scroll-behavior:auto; overscroll-behavior-x:contain; padding:5px 2px 13px; }
+    .beauty-page #segmentos .beauty-segment-grid::-webkit-scrollbar { display:none; }
+    .beauty-page #segmentos .beauty-segment-card { flex:0 0 calc((100% - 56px)/5); width:auto; min-width:172px; height:242px; }
+    .beauty-page #segmentos .beauty-segment-front { border-color:#294e75; background:linear-gradient(150deg,#194b80 0%,#0e2d52 54%,#071831 100%); color:#fff; }
+    .beauty-page #segmentos .beauty-segment-icon { background:#ffffff0d; border-color:#f7c65b66; color:#f7c65b; }
+    .beauty-page #segmentos .beauty-segment-title { color:#fff; }
+    .beauty-page #segmentos .beauty-segment-hint { color:#cce0f5; }
+    .beauty-page #segmentos .beauty-segment-hint b { color:#f7c65b; }
+    .beauty-page #segmentos .beauty-segment-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin:7px 0 0; }
+    .beauty-page #segmentos .beauty-carousel-arrow { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid #d6e0e9; border-radius:50%; background:#fff; color:#173d63; font-size:17px; cursor:pointer; }
+    .beauty-page #segmentos .beauty-segment-dots { display:flex; align-items:center; gap:6px; }
+    .beauty-page #segmentos .beauty-segment-dot { width:7px; height:7px; padding:0; border:0; border-radius:99px; background:#a5b6c8; cursor:pointer; transition:width .2s ease,background .2s ease; }
+    .beauty-page #segmentos .beauty-segment-dot.is-active { width:20px; background:#a7791d; }
+    .beauty-page #segmentos .beauty-segment-instruction { text-align:center; }
+    @media (max-width:1100px) { .beauty-page #segmentos .beauty-segment-card { flex-basis:calc((100% - 42px)/4); } }
+    @media (max-width:850px) { .beauty-page #site .beauty-pillar-face { padding:18px; } .beauty-page #site .beauty-pillar-flip { height:365px; } .beauty-page #segmentos .beauty-segment-card { flex-basis:calc((100% - 28px)/3); } }
+    @media (max-width:700px) {
+      .beauty-page #site .beauty-pillar-grid { grid-template-columns:1fr; gap:12px; }
+      .beauty-page #site .beauty-pillar-flip { height:310px; }
+      .beauty-page #site .beauty-pillar-face { padding:22px; }
+      .beauty-page #segmentos .beauty-segment-card { flex-basis:80%; min-width:0; height:238px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .beauty-page #site .beauty-pillar-flip-inner { transition:none; }
+      .beauty-page #segmentos .beauty-segment-dot { transition:none; }
+    }
+  </style>
+
 </head>
 <body class="beauty-page">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -737,8 +797,8 @@
       <div class="beauty-hero-copy">
         <p class="beauty-eyebrow"><span class="beauty-dot"></span> SISTEMA PRÓPRIO DE AGENDAMENTO PARA NEGÓCIOS DA BELEZA</p>
         <h1>Sistema próprio de agendamento. <em>Sem mensalidade de plataforma.</em></h1>
-        <p class="beauty-lead">Seus clientes escolhem o serviço, o profissional e o horário pelo navegador. Você acompanha as reservas em uma agenda online atualizada em tempo real — sem exigir que o cliente instale um aplicativo.</p>
-        <p class="beauty-audience">Para barbearias, salões de beleza, manicures, nail designers, studios e profissionais de estética — com site próprio para apresentar serviços e equipe.</p>
+        <p class="beauty-lead">Seus clientes escolhem o serviço, o profissional e o horário pelo navegador. Você acompanha as reservas em uma agenda online atualizada em tempo real - sem exigir que o cliente instale um aplicativo.</p>
+        <p class="beauty-audience">Para barbearias, salões de beleza, manicures, nail designers, studios e profissionais de estética - com site próprio para apresentar serviços e equipe.</p>
         <div class="beauty-actions">
           <a class="btn btn-gold" href="/#contato" data-track="beauty_cta_hero">Quero meu sistema de agendamento <span aria-hidden="true">↗</span></a>
           <a class="beauty-text-link" href="#como-funciona">Ver como funciona <span aria-hidden="true">↓</span></a>
@@ -766,12 +826,9 @@
     </div>
   </section>
 
-<div class="beauty-ticker" aria-label="Estratégia, experiência, presença digital e agendamento">
-    <div class="beauty-ticker-track" aria-hidden="true">
-      <span>ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧</span>
-      <span>ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧</span>
-    </div>
-  </div>
+<div aria-hidden="true" class="ticker ticker-diagonal">
+  <div class="ticker-track"><span>ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧ ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧</span><span>ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧ ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧</span></div>
+</div>
 
   <section class="beauty-section beauty-path-section" id="agendamento">
     <div class="beauty-shell">
@@ -892,30 +949,60 @@
           <span class="beauty-kicker">03 / O SITE COMPLETO</span>
           <h2>O site apresenta seu trabalho. <em>A agenda transforma interesse em reserva.</em></h2>
         </div>
-        <p>O Instagram continua importante para atrair pessoas. O site resolve o passo seguinte: reúne, em um endereço próprio, as informações que ajudam o cliente a conhecer o negócio, comparar serviços e seguir para o agendamento — sem montar o quebra-cabeça entre posts e mensagens.</p>
+        <p>O Instagram continua importante para atrair pessoas. O site resolve o passo seguinte: reúne, em um endereço próprio, as informações que ajudam o cliente a conhecer o negócio, comparar serviços e seguir para o agendamento - sem montar o quebra-cabeça entre posts e mensagens.</p>
       </div>
 
       <div class="beauty-pillar-grid">
-        <article class="beauty-pillar">
-          <div class="beauty-pillar-top"><span>01 / APRESENTAÇÃO</span><b>✧</b></div>
-          <div class="beauty-pillar-art beauty-pillar-art-one"><span>01</span><i></i></div>
-          <h3>Seu negócio em contexto.</h3>
-          <p>Apresente sua identidade, o espaço, a equipe e os diferenciais. Mostre o que torna seu atendimento reconhecível.</p>
-          <ul><li>Sobre o negócio</li><li>Ambiente e resultados</li><li>Localização e contato</li></ul>
+        <article class="beauty-pillar beauty-pillar-flip" data-pillar-flip>
+          <div class="beauty-pillar-flip-inner">
+            <div class="beauty-pillar-face beauty-pillar-front">
+              <div class="beauty-pillar-top"><span>01 / APRESENTAÇÃO</span><b>✧</b></div>
+              <div class="beauty-pillar-art beauty-pillar-art-one"><span>01</span><i></i></div>
+              <h3>Seu negócio em contexto.</h3>
+              <span class="beauty-pillar-flip-hint" aria-hidden="true">Conhecer detalhes <b>↗</b></span>
+            </div>
+            <div class="beauty-pillar-face beauty-pillar-back" id="beauty-pillar-detail-1">
+              <div class="beauty-pillar-top"><span>01 / APRESENTAÇÃO</span><b>✧</b></div>
+              <p>Apresente sua identidade, o espaço, a equipe e os diferenciais. Mostre o que torna seu atendimento reconhecível.</p>
+              <ul><li>Sobre o negócio</li><li>Ambiente e resultados</li><li>Localização e contato</li></ul>
+              <span class="beauty-pillar-flip-hint" aria-hidden="true">Voltar <b>↻</b></span>
+            </div>
+          </div>
+          <button class="beauty-pillar-trigger" type="button" aria-expanded="false" aria-controls="beauty-pillar-detail-1" aria-label="Seu negócio em contexto. Mostrar detalhes"></button>
         </article>
-        <article class="beauty-pillar beauty-pillar-featured">
-          <div class="beauty-pillar-top"><span>02 / SERVIÇOS</span><b>✧</b></div>
-          <div class="beauty-pillar-art beauty-pillar-art-two"><span>02</span><i></i></div>
-          <h3>Serviços sem informação perdida.</h3>
-          <p>Reúna procedimentos, descrições, valores, duração e opções de atendimento. O cliente consulta o que precisa com mais autonomia.</p>
-          <ul><li>Serviços por categoria</li><li>Preços e duração</li><li>Profissionais e especialidades</li></ul>
+        <article class="beauty-pillar beauty-pillar-featured beauty-pillar-flip" data-pillar-flip>
+          <div class="beauty-pillar-flip-inner">
+            <div class="beauty-pillar-face beauty-pillar-front">
+              <div class="beauty-pillar-top"><span>02 / SERVIÇOS</span><b>✧</b></div>
+              <div class="beauty-pillar-art beauty-pillar-art-two"><span>02</span><i></i></div>
+              <h3>Serviços sem informação perdida.</h3>
+              <span class="beauty-pillar-flip-hint" aria-hidden="true">Conhecer detalhes <b>↗</b></span>
+            </div>
+            <div class="beauty-pillar-face beauty-pillar-back" id="beauty-pillar-detail-2">
+              <div class="beauty-pillar-top"><span>02 / SERVIÇOS</span><b>✧</b></div>
+              <p>Reúna procedimentos, descrições, valores, duração e opções de atendimento. O cliente consulta o que precisa com mais autonomia.</p>
+              <ul><li>Serviços por categoria</li><li>Preços e duração</li><li>Profissionais e especialidades</li></ul>
+              <span class="beauty-pillar-flip-hint" aria-hidden="true">Voltar <b>↻</b></span>
+            </div>
+          </div>
+          <button class="beauty-pillar-trigger" type="button" aria-expanded="false" aria-controls="beauty-pillar-detail-2" aria-label="Serviços sem informação perdida. Mostrar detalhes"></button>
         </article>
-        <article class="beauty-pillar">
-          <div class="beauty-pillar-top"><span>03 / SITE + AGENDA</span><b>✧</b></div>
-          <div class="beauty-pillar-art beauty-pillar-art-three"><span>03</span><i></i></div>
-          <h3>O caminho até a reserva.</h3>
-          <p>Integre o acesso ao agendamento para que o visitante saia da consulta de informações e avance para escolher um horário.</p>
-          <ul><li>Link de agendamento</li><li>Experiência adaptada ao celular</li><li>Contato e localização</li></ul>
+        <article class="beauty-pillar beauty-pillar-flip" data-pillar-flip>
+          <div class="beauty-pillar-flip-inner">
+            <div class="beauty-pillar-face beauty-pillar-front">
+              <div class="beauty-pillar-top"><span>03 / SITE + AGENDA</span><b>✧</b></div>
+              <div class="beauty-pillar-art beauty-pillar-art-three"><span>03</span><i></i></div>
+              <h3>O caminho até a reserva.</h3>
+              <span class="beauty-pillar-flip-hint" aria-hidden="true">Conhecer detalhes <b>↗</b></span>
+            </div>
+            <div class="beauty-pillar-face beauty-pillar-back" id="beauty-pillar-detail-3">
+              <div class="beauty-pillar-top"><span>03 / SITE + AGENDA</span><b>✧</b></div>
+              <p>Integre o acesso ao agendamento para que o visitante saia da consulta de informações e avance para escolher um horário.</p>
+              <ul><li>Link de agendamento</li><li>Experiência adaptada ao celular</li><li>Contato e localização</li></ul>
+              <span class="beauty-pillar-flip-hint" aria-hidden="true">Voltar <b>↻</b></span>
+            </div>
+          </div>
+          <button class="beauty-pillar-trigger" type="button" aria-expanded="false" aria-controls="beauty-pillar-detail-3" aria-label="O caminho até a reserva. Mostrar detalhes"></button>
         </article>
       </div>
     </div>
@@ -936,7 +1023,7 @@
 
       <div class="beauty-case-grid">
         <figure class="beauty-case-card beauty-case-card-tall">
-          <button class="beauty-case-image" type="button" data-case-image data-caption="Site institucional responsivo — versão para celular">
+          <button class="beauty-case-image" type="button" data-case-image data-caption="Site institucional responsivo - versão para celular">
             <img src="assets/site-mobile-alcapone.webp" alt="Site da Al Capone Barbearia aberto em um celular" loading="lazy">
             <span class="beauty-zoom" aria-hidden="true">↗</span>
           </button>
@@ -1097,9 +1184,10 @@
         <div class="beauty-segment-controls" aria-label="Controles do carrossel de segmentos">
           <button class="beauty-carousel-arrow" type="button" data-segment-prev aria-label="Segmento anterior">←</button>
           <div class="beauty-segment-dots" data-segment-dots aria-label="Selecionar segmento"></div>
+          <button class="beauty-carousel-arrow beauty-carousel-pause" type="button" data-segment-pause aria-label="Pausar carrossel" aria-pressed="false" title="Pausar carrossel">Ⅱ</button>
           <button class="beauty-carousel-arrow" type="button" data-segment-next aria-label="Próximo segmento">→</button>
         </div>
-        <p class="beauty-segment-instruction">No celular, deslize para explorar os segmentos. Toque em um card para virar e ver os detalhes.</p>
+        <p class="beauty-segment-instruction">Explore os segmentos em movimento. Clique ou toque em um card para ver os detalhes. No celular, deslize para navegar.</p>
       </div>
     </div>
   </section>
@@ -1357,17 +1445,80 @@
 (() => {
   "use strict";
 
+  // Cards do site completo: apenas um aberto; mouse, toque e teclado.
+  const pillars = [...document.querySelectorAll("[data-pillar-flip]")];
+  let activePillar = null, pinnedPillar = null;
+  function setPillar(selected) {
+    activePillar = selected;
+    pillars.forEach(card => {
+      const open = card === selected;
+      card.classList.toggle("is-flipped", open);
+      card.querySelector(".beauty-pillar-trigger").setAttribute("aria-expanded", String(open));
+      card.querySelector(".beauty-pillar-back").setAttribute("aria-hidden", String(!open));
+    });
+  }
+  setPillar(null);
+  pillars.forEach(card => {
+    const trigger = card.querySelector(".beauty-pillar-trigger");
+    card.addEventListener("pointerenter", e => {
+      if (e.pointerType !== "mouse") return;
+      if (pinnedPillar !== card) pinnedPillar = null;
+      setPillar(card);
+    });
+    card.addEventListener("pointerleave", e => {
+      if (e.pointerType === "mouse" && activePillar === card && pinnedPillar !== card) setPillar(null);
+    });
+    trigger.addEventListener("click", () => {
+      if (pinnedPillar === card) { pinnedPillar = null; setPillar(null); }
+      else { pinnedPillar = card; setPillar(card); }
+    });
+    trigger.addEventListener("keydown", e => {
+      if (e.key === "Escape") { pinnedPillar = null; setPillar(null); }
+    });
+  });
+
+  // Carrossel contínuo: uma cópia para fechar o ciclo sem salto visual.
   const carousel = document.querySelector("[data-segment-carousel]");
   if (carousel) {
     const track = carousel.querySelector("[data-segment-track]");
-    const cards = Array.from(track.querySelectorAll(".beauty-segment-card"));
+    const originals = [...track.querySelectorAll(".beauty-segment-card")];
     const dotsHost = carousel.querySelector("[data-segment-dots]");
     const previous = carousel.querySelector("[data-segment-prev]");
     const next = carousel.querySelector("[data-segment-next]");
-    let activeIndex = 0;
-    let scrollFrame = 0;
-
-    const dots = cards.map((card, index) => {
+    const pause = carousel.querySelector("[data-segment-pause]");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cards = originals.slice(), clones = [], activeIndex = 0, openIndex = -1;
+    let hover = false, userPaused = false, touchActive = false, visible = true;
+    let resumeAt = 0, lastTime = 0, remainder = 0, scrollFrame = 0;
+    originals.forEach((card,i) => card.dataset.loopIndex = i);
+    function syncClones() {
+      clones.forEach(card => card.remove());
+      clones = [];
+      if (!motion.matches) {
+        clones = originals.map(card => {
+          const clone = card.cloneNode(true);
+          clone.tabIndex = -1;
+          clone.setAttribute("aria-hidden","true");
+          track.appendChild(clone);
+          return clone;
+        });
+      }
+      cards = originals.concat(clones);
+      if (motion.matches) track.scrollLeft = 0;
+      setOpen(-1);
+      if (pause) pause.hidden = motion.matches;
+    }
+    function cycleWidth() { return clones.length ? clones[0].offsetLeft - originals[0].offsetLeft : 0; }
+    function setOpen(index) {
+      openIndex = index;
+      cards.forEach(card => {
+        const selected = Number(card.dataset.loopIndex) === index;
+        card.classList.toggle("is-flipped",selected);
+        card.setAttribute("aria-pressed",String(selected));
+      });
+    }
+    syncClones();
+    const dots = originals.map((card,index) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "beauty-segment-dot";
@@ -1376,57 +1527,89 @@
       dotsHost.appendChild(dot);
       return dot;
     });
-
-    function updateCarouselState(index) {
-      activeIndex = Math.max(0, Math.min(cards.length - 1, index));
-      dots.forEach((dot, i) => {
-        dot.classList.toggle("is-active", i === activeIndex);
-        dot.setAttribute("aria-current", i === activeIndex ? "true" : "false");
+    function updateState(index) {
+      activeIndex = index;
+      dots.forEach((dot,i) => {
+        dot.classList.toggle("is-active",i === index);
+        dot.setAttribute("aria-current",i === index ? "true" : "false");
       });
-      if (previous) previous.disabled = activeIndex === 0;
-      if (next) next.disabled = activeIndex === cards.length - 1;
     }
-
     function goTo(index) {
-      const target = Math.max(0, Math.min(cards.length - 1, index));
-      cards[target].scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "nearest",
-        inline: "center"
-      });
-      updateCarouselState(target);
+      const target = (index + originals.length) % originals.length;
+      setOpen(-1);
+      resumeAt = performance.now() + 4500;
+      const options = cards.filter(card => Number(card.dataset.loopIndex) === target);
+      const current = track.scrollLeft;
+      const offset = card => card.offsetLeft - originals[0].offsetLeft;
+      let chosen = options.reduce((best,card) => Math.abs(offset(card)-current) < Math.abs(offset(best)-current) ? card : best);
+      if (offset(chosen) > track.scrollWidth-track.clientWidth) chosen = originals[target];
+      track.scrollTo({left:offset(chosen),behavior:motion.matches ? "auto" : "smooth"});
+      updateState(target);
     }
-
-    cards.forEach((card) => {
-      card.addEventListener("click", () => {
-        const flipped = card.classList.toggle("is-flipped");
-        card.setAttribute("aria-pressed", flipped ? "true" : "false");
-      });
+    track.addEventListener("click", e => {
+      const card = e.target.closest(".beauty-segment-card");
+      if (!card || !track.contains(card)) return;
+      const index = Number(card.dataset.loopIndex);
+      setOpen(openIndex === index ? -1 : index);
+      resumeAt = performance.now() + 1800;
     });
-
+    track.addEventListener("keydown",e => { if (e.key === "Escape") setOpen(-1); });
     previous?.addEventListener("click", () => goTo(activeIndex - 1));
     next?.addEventListener("click", () => goTo(activeIndex + 1));
-
+    pause?.addEventListener("click", () => {
+      userPaused = !userPaused;
+      pause.setAttribute("aria-pressed",String(userPaused));
+      pause.setAttribute("aria-label",userPaused ? "Retomar carrossel" : "Pausar carrossel");
+      pause.title = userPaused ? "Retomar carrossel" : "Pausar carrossel";
+      pause.textContent = userPaused ? "▶" : "Ⅱ";
+      if (!userPaused) { setOpen(-1); resumeAt = 0; }
+    });
+    carousel.addEventListener("pointerenter", e => { if(e.pointerType === "mouse") hover = true; });
+    carousel.addEventListener("pointerleave", e => { if(e.pointerType === "mouse") { hover = false; setOpen(-1); } });
+    track.addEventListener("touchstart", () => { touchActive = true; }, {passive:true});
+    track.addEventListener("touchmove", () => { setOpen(-1); }, {passive:true});
+    function endTouch() { touchActive = false; resumeAt = performance.now() + 3000; }
+    track.addEventListener("touchend",endTouch,{passive:true});
+    track.addEventListener("touchcancel",endTouch,{passive:true});
+    track.addEventListener("wheel", () => { resumeAt = performance.now() + 2500; }, {passive:true});
     track.addEventListener("scroll", () => {
-      if (scrollFrame) cancelAnimationFrame(scrollFrame);
+      if (scrollFrame) return;
       scrollFrame = requestAnimationFrame(() => {
-        const center = track.scrollLeft + track.clientWidth / 2;
-        let nearest = 0;
-        let distance = Infinity;
-        cards.forEach((card, index) => {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const nextDistance = Math.abs(cardCenter - center);
-          if (nextDistance < distance) {
-            distance = nextDistance;
-            nearest = index;
-          }
+        const left = track.scrollLeft;
+        let nearest = cards[0], distance = Infinity;
+        cards.forEach(card => {
+          const d = Math.abs(card.offsetLeft-originals[0].offsetLeft-left);
+          if(d < distance) { distance=d; nearest=card; }
         });
-        updateCarouselState(nearest);
+        updateState(Number(nearest.dataset.loopIndex));
         scrollFrame = 0;
       });
-    }, { passive: true });
-
-    updateCarouselState(0);
+    },{passive:true});
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; },{threshold:0.01}).observe(carousel);
+    }
+    function animate(now) {
+      const dt = Math.min(50,now - (lastTime || now));
+      lastTime = now;
+      const keyboardFocus = carousel.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+      if (!motion.matches && visible && !document.hidden && !hover && !userPaused && !touchActive && !keyboardFocus && openIndex < 0 && now >= resumeAt) {
+        const width = cycleWidth();
+        if (width > 0) {
+          remainder += dt * .025;
+          const step = Math.floor(remainder);
+          if(step) {
+            remainder -= step;
+            let position = track.scrollLeft + step;
+            if(position >= width) position %= width;
+            track.scrollLeft = position;
+          }
+        }
+      } else remainder = 0;
+      requestAnimationFrame(animate);
+    }
+    motion.addEventListener?.("change",syncClones);
+    updateState(0);
+    requestAnimationFrame(animate);
   }
 
   const timeline = document.querySelector("[data-project-timeline]");
@@ -1465,11 +1648,14 @@
     ".beauty-path-card",
     ".beauty-no-monthly",
     ".beauty-capability-card",
+    ".beauty-pillar-flip",
+    ".beauty-capabilities-heading",
+    ".ws-voice--beauty",
     ".beauty-case-heading",
     ".beauty-case-card",
     ".beauty-case-flow",
     ".beauty-segment-carousel",
-    ".beauty-process-grid",
+    ".beauty-process-grid > article",
     ".beauty-timeline",
     ".beauty-faq-intro",
     ".beauty-faq-item",
@@ -1492,7 +1678,7 @@
       entry.target.classList.add("is-visible");
       currentObserver.unobserve(entry.target);
     });
-  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: 0.04, rootMargin: "0px 0px -3% 0px" });
 
   targets.forEach((element) => observer.observe(element));
 })();
