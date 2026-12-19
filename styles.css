@@ -1042,3 +1042,32 @@ body.about-page main section[id] { scroll-margin-top: 24px; }
 .ws-home .journal-all {
   justify-content: center;
 }
+
+
+/* Home — ajustes finais do cabeçalho e das três frequências. */
+body.ws-home .header .logo-lockup .logo-animated {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.ws-home .header .logo-lockup .logo-animated::before,
+body.ws-home .header .logo-lockup .logo-animated::after {
+  content: none !important;
+  animation: none !important;
+}
+body.ws-home .header .logo-lockup .logo-animated img {
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+/* Preserve o indicador de foco do link para navegação por teclado. */
+body.ws-home #visao .frequency-point,
+body.ws-home #visao .frequency-point-label {
+  color: #fbfbfc;
+}
+body.ws-home #visao .frequency-point-caption {
+  color: #d5e5f5;
+}
+body.ws-home #visao .frequency-point:focus-visible .frequency-point-marker {
+  outline-color: #f7c65b;
+}
