@@ -40,3 +40,11 @@
 :where(.ws-reputation-page) :where([hidden]){display:none!important}
 @media(max-width:1000px){:where(.ws-reputation-page) :where(.desktop-nav,.header-contact){display:none}:where(.ws-reputation-page) :where(.menu-toggle){display:block}}
 @media(max-width:640px){:where(.ws-reputation-page) :where(.container){width:calc(100% - 32px)}:where(.ws-reputation-page) :where(.footer-map-grid){grid-template-columns:1fr}}
+
+/* Contingência da faixa, sem sobrepor as classes originais do site. */
+:where(.ws-reputation-page) :where(.ticker){overflow:hidden;white-space:nowrap}
+:where(.ws-reputation-page) :where(.ticker-diagonal){position:relative;z-index:9;background:#f7f8fb;color:#0b2050;font-size:clamp(14px,1.42vw,19px);font-weight:900;letter-spacing:.17em;padding:20px 0 18px;margin:10px 0 -8px;transform:skewY(-2deg);box-shadow:0 10px 40px #021b3852}
+:where(.ws-reputation-page) :where(.ticker-track){display:flex;width:max-content;gap:36px;animation:repFallbackTicker 64s linear infinite}
+:where(.ws-reputation-page) :where(.ticker-track span){flex:none;white-space:nowrap}
+@keyframes repFallbackTicker{to{transform:translateX(calc(-50% - 18px))}}
+@media(max-width:700px){:where(.ws-reputation-page) :where(.ticker-diagonal){font-size:14px;margin:4px 0 -6px;padding:15px 0;transform:skewY(-1.6deg)}:where(.ws-reputation-page) :where(.ticker-track){animation-duration:42s}}

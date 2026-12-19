@@ -30,3 +30,27 @@
     } finally { button.disabled = false; }
   });
 })();
+
+/* Entradas ao rolar, independentes do script da home. */
+(() => {
+  const page = document.querySelector('.ws-reputation-page');
+  if (!page || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const targets = [...page.querySelectorAll('main .rep-section-intro, main .rep-case-heading, main .rep-context-card, main .rep-audience-layout > *, main .rep-front-card, main .rep-option-card, main .rep-method-grid > article, main .rep-case-layout > *, main .rep-limits-layout > *, main .rep-law-card, main .rep-faq-layout > *, main .rep-contact-layout > *')];
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) return;
+      target.classList.add('rep-visible');
+      observer.unobserve(target);
+    });
+  }, {threshold: .06});
+  targets.forEach((el, i) => {
+    el.classList.add('rep-reveal');
+    if (el.parentElement.matches('.rep-case-layout,.rep-limits-layout,.rep-faq-layout,.rep-contact-layout,.rep-audience-layout,.rep-fronts-grid')) el.dataset.repMotion = el === el.parentElement.firstElementChild ? 'left' : 'right';
+    el.style.transitionDelay = `${Math.min([...el.parentElement.children].indexOf(el), 3) * 75}ms`;
+    observer.observe(el);
+  });
+  page.classList.add('rep-motion-ready');
+  document.addEventListener('focusin', event => {
+    event.target.closest('.rep-reveal')?.classList.add('rep-visible');
+  });
+})();
