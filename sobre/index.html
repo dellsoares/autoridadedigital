@@ -10,7 +10,7 @@
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Sobre Wendell Soares | Experiência que vira solução">
-  <meta property="og:description" content="Uma trajetória construída entre vendas, comunicação, marketing digital e tecnologia — com foco em soluções que funcionam na prática.">
+  <meta property="og:description" content="Uma trajetória construída entre vendas, comunicação, marketing digital e tecnologia - com foco em soluções que funcionam na prática.">
   <meta property="og:url" content="https://wendellsoares.jor.br/sobre/">
   <meta property="og:image" content="https://wendellsoares.jor.br/assets/sobre/ia-experiencias-interativas.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@
   <style id="about-page-styles">
     .about-page { background: #071831; color: #f7f9fc; }
 
-    /* HERO — preservado */
+    /* HERO - preservado */
     .about-page-hero { position: relative; overflow: hidden; padding: clamp(76px, 9vw, 124px) 0 clamp(72px, 8vw, 108px); }
     .about-page-hero::after { content: ""; position: absolute; width: min(54vw, 720px); aspect-ratio: 1; right: -10%; top: -28%; border: 1px solid rgba(247,198,91,.13); border-radius: 50%; box-shadow: 0 0 0 55px rgba(150,190,230,.025), 0 0 0 115px rgba(150,190,230,.018); pointer-events: none; }
     .about-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: clamp(28px, 6vw, 90px); align-items: center; }
@@ -64,7 +64,7 @@
     .about-route-strip-track span { display: inline-flex; align-items: center; gap: 34px; }
     .about-route-strip-track b { color: #f7c65b; font-weight: 500; }
 
-    /* LINHA DO TEMPO — cards compactos e alternados */
+    /* LINHA DO TEMPO - cards compactos e alternados */
     .about-timeline-section { position: relative; overflow: hidden; padding: clamp(68px, 7vw, 96px) 0 clamp(76px, 8vw, 108px); background: #eaf0f6; color: #0d213c; }
     .about-timeline-section::before { content: ""; position: absolute; width: 520px; height: 520px; left: -360px; top: 18%; border: 1px solid rgba(50,99,152,.08); border-radius: 50%; box-shadow: 0 0 0 55px rgba(50,99,152,.025), 0 0 0 110px rgba(50,99,152,.018); pointer-events: none; }
     .about-section-head { position: relative; z-index: 1; max-width: 850px; margin: 0 auto 28px; text-align: center; }
@@ -230,7 +230,7 @@
       width: min(90%, 320px);
     }
 
-    /* FAIXA CONTÍNUA — mesma linguagem visual da home */
+    /* FAIXA CONTÍNUA - mesma linguagem visual da home */
     .about-route-strip {
       position: relative;
       z-index: 9;
@@ -570,7 +570,7 @@
 
 
 
-    /* AJUSTES FINAIS — MINIATURAS CIRCULARES E HERO */
+    /* AJUSTES FINAIS - MINIATURAS CIRCULARES E HERO */
     .timeline-node {
       padding: 0;
     }
@@ -678,6 +678,24 @@
       }
     }
 
+
+    /* Menu: destaca somente a página Sobre, sem alterar o CSS global. */
+    body.about-page .header .desktop-nav > a,
+    body.about-page .header .desktop-nav > .nav-dropdown > a,
+    body.about-page #mobile-menu > a,
+    body.about-page #mobile-menu .mobile-nav-group > a {
+      color: #becada;
+    }
+    body.about-page .header .desktop-nav > a:hover,
+    body.about-page .header .desktop-nav > .nav-dropdown > a:hover,
+    body.about-page #mobile-menu > a:hover,
+    body.about-page #mobile-menu .mobile-nav-group > a:hover {
+      color: var(--gold, #f7c65b);
+    }
+    body.about-page .header .desktop-nav > a[aria-current="page"],
+    body.about-page #mobile-menu > a[aria-current="page"] {
+      color: #fff !important;
+    }
   </style>
 </head>
 <body class="about-page">
@@ -788,7 +806,7 @@
         <div class="about-hero-copy" data-about-reveal>
           <div class="kicker"><span class="dot"></span> 05 / QUEM CONECTA AS PEÇAS</div>
           <h1 id="about-page-title">De vendas à inteligência artificial: uma trajetória construída <em>na prática.</em></h1>
-          <p>Minha história passa por vendas, comunicação institucional, setor público, projetos sociais, marketing digital e tecnologia. Cada etapa me aproximou de problemas diferentes — e me ensinou a olhar para cada projeto com atenção à mensagem, à operação e às pessoas que precisam tomar uma decisão.</p>
+          <p>Minha história passa por vendas, comunicação institucional, setor público, projetos sociais, marketing digital e tecnologia. Cada etapa me aproximou de problemas diferentes - e me ensinou a olhar para cada projeto com atenção à mensagem, à operação e às pessoas que precisam tomar uma decisão.</p>
           <div class="about-hero-actions">
             <a class="btn btn-gold" href="#trajetoria">Percorrer a linha do tempo <span aria-hidden="true">↘</span></a>
             <a class="about-text-link" href="/#contato">Conversar sobre um projeto ↗</a>
@@ -796,7 +814,7 @@
         </div>
         <div class="about-hero-mark" aria-label="Símbolo da marca Wendell Soares">
           <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/d55039d8ee3612ff43ed9807cc6dea86c215ff3d/avatar_wendell.png" alt="Retrato de Wendell Soares" width="1254" height="1254" fetchpriority="high">
-          <span>WS / 2007—2025</span>
+          <span>WS / 2007-2025</span>
         </div>
       </div>
     </div>
@@ -812,12 +830,12 @@
     <div class="container">
       <div class="about-section-head" data-about-reveal>
         <div class="kicker">01 / LINHA DO TEMPO</div>
-        <h2 id="timeline-title">O que cada etapa me ensinou — e o que levo para <em>cada projeto.</em></h2>
+        <h2 id="timeline-title">O que cada etapa me ensinou - e o que levo para <em>cada projeto.</em></h2>
         <p>Uma trajetória feita de experiências que se cruzam. Veja o que cada fase acrescentou ao meu jeito de pensar, comunicar e criar soluções.</p>
       </div>
       <aside class="timeline-overlap-note" data-about-reveal>
         <strong>PERÍODOS QUE SE CRUZAM</strong>
-        <p>Estudo e trabalho aconteceram em paralelo — e uma experiência foi alimentando a outra.</p>
+        <p>Estudo e trabalho aconteceram em paralelo - e uma experiência foi alimentando a outra.</p>
       </aside>
       <p class="timeline-instruction" data-about-reveal>A linha percorre as experiências continuamente. Selecione uma etapa para ampliar a imagem e explorar o que ela acrescentou ao meu trabalho.</p>
 
@@ -825,10 +843,10 @@
         <div class="timeline-track" id="timeline-track">
           <div class="timeline-track-group" id="timeline-track-group">
         <article class="about-timeline-item" data-about-reveal
-          data-period="2007–2017"
+          data-period="2007-2017"
           data-category="VENDAS E GESTÃO COMERCIAL"
           data-title="Antes de tudo, vendedor."
-          data-summary="Aprendi a ajustar a oferta à necessidade real — e a reconhecer onde uma venda pode se perder.">
+          data-summary="Aprendi a ajustar a oferta à necessidade real - e a reconhecer onde uma venda pode se perder.">
           <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
             aria-label="Selecionar etapa: Antes de tudo, vendedor.">
             <span class="timeline-node-image">
@@ -837,20 +855,20 @@
             <span class="timeline-node-halo" aria-hidden="true"></span>
           </button>
           <div class="timeline-node-copy">
-            <span class="timeline-period">2007–2017</span>
+            <span class="timeline-period">2007-2017</span>
             <h3>Antes de tudo, vendedor.</h3>
             <span class="timeline-category">VENDAS E GESTÃO COMERCIAL</span>
           </div>
           <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Antes de trabalhar com estratégia digital, estive diretamente ligado a vendas e à gestão de equipes comerciais. Comercializei produtos e serviços e aprendi que uma boa oferta começa pela escuta: entender a necessidade de cada pessoa, ajustar a abordagem e mostrar o valor da solução.</p>
-              <p>Essa vivência me ajuda hoje a enxergar sites, conteúdos e atendimentos como partes de uma jornada — e a identificar onde o interesse pode se perder antes da conversão.</p>
+              <p>Essa vivência me ajuda hoje a enxergar sites, conteúdos e atendimentos como partes de uma jornada - e a identificar onde o interesse pode se perder antes da conversão.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Escuta comercial, personalização da oferta e atenção aos pontos que influenciam a conversão.</p></div>
           </template>
         </article>
         <article class="about-timeline-item" data-about-reveal
-          data-period="2012–2017"
+          data-period="2012-2017"
           data-category="GRADUAÇÃO"
           data-title="Conhecimento que encontra a prática."
           data-summary="A teoria ganhou sentido quando aprendi a traduzi-la para a realidade de cada contexto.">
@@ -862,7 +880,7 @@
             <span class="timeline-node-halo" aria-hidden="true"></span>
           </button>
           <div class="timeline-node-copy">
-            <span class="timeline-period">2012–2017</span>
+            <span class="timeline-period">2012-2017</span>
             <h3>Conhecimento que encontra a prática.</h3>
             <span class="timeline-category">GRADUAÇÃO</span>
           </div>
@@ -875,7 +893,7 @@
           </template>
         </article>
         <article class="about-timeline-item" data-about-reveal
-          data-period="2015–2020"
+          data-period="2015-2020"
           data-category="COMUNICAÇÃO INSTITUCIONAL"
           data-title="Perto de quem empreende."
           data-summary="Pequenos negócios, equipe enxuta e um aplicativo comercial que chegou a cerca de 9 mil usuários.">
@@ -887,7 +905,7 @@
             <span class="timeline-node-halo" aria-hidden="true"></span>
           </button>
           <div class="timeline-node-copy">
-            <span class="timeline-period">2015–2020</span>
+            <span class="timeline-period">2015-2020</span>
             <h3>Perto de quem empreende.</h3>
             <span class="timeline-category">COMUNICAÇÃO INSTITUCIONAL</span>
           </div>
@@ -901,7 +919,7 @@
           </template>
         </article>
         <article class="about-timeline-item" data-about-reveal
-          data-period="2015–2021"
+          data-period="2015-2021"
           data-category="COMUNICAÇÃO PÚBLICA E POLÍTICA"
           data-title="Comunicar com responsabilidade."
           data-summary="Aprendi a equilibrar o que uma liderança deseja dizer com o que é adequado comunicar.">
@@ -913,7 +931,7 @@
             <span class="timeline-node-halo" aria-hidden="true"></span>
           </button>
           <div class="timeline-node-copy">
-            <span class="timeline-period">2015–2021</span>
+            <span class="timeline-period">2015-2021</span>
             <h3>Comunicar com responsabilidade.</h3>
             <span class="timeline-category">COMUNICAÇÃO PÚBLICA E POLÍTICA</span>
           </div>
@@ -952,7 +970,7 @@
           </template>
         </article>
         <article class="about-timeline-item" data-about-reveal
-          data-period="2021–2025"
+          data-period="2021-2025"
           data-category="COMUNICAÇÃO E SOCIAL MEDIA · CVB-MG"
           data-title="Informar sem espetacularizar."
           data-summary="Comunicação humanizada, produção multimídia e mobilização social com respeito às pessoas.">
@@ -964,13 +982,13 @@
             <span class="timeline-node-halo" aria-hidden="true"></span>
           </button>
           <div class="timeline-node-copy">
-            <span class="timeline-period">2021–2025</span>
+            <span class="timeline-period">2021-2025</span>
             <h3>Informar sem espetacularizar.</h3>
             <span class="timeline-category">COMUNICAÇÃO E SOCIAL MEDIA · CVB-MG</span>
           </div>
           <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
-              <p>Na Cruz Vermelha Brasileira em Minas Gerais, atuei como assessor de comunicação e social media. Vivi na prática o desafio de dar visibilidade a ações sociais sem transformar a realidade das pessoas atendidas em espetáculo — buscando informar de forma humanizada, gerar engajamento, respeito e aproximar possíveis doadores.</p>
+              <p>Na Cruz Vermelha Brasileira em Minas Gerais, atuei como assessor de comunicação e social media. Vivi na prática o desafio de dar visibilidade a ações sociais sem transformar a realidade das pessoas atendidas em espetáculo - buscando informar de forma humanizada, gerar engajamento, respeito e aproximar possíveis doadores.</p>
               <p>Fiz a gestão de redes sociais e a produção de conteúdo, com captação de imagens em ações, edição de vídeos e otimização do site institucional. Também elaborei materiais de treinamento, ministrei palestras para jovens aprendizes sobre comunicação digital, inteligência artificial e posicionamento virtual e participei da criação de um marketplace.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Comunicação sensível, produção multimídia e capacidade de mobilizar sem perder o respeito pelo contexto e pelas pessoas.</p></div>
@@ -1012,11 +1030,11 @@
         </figure>
         <div class="timeline-feature-copy">
           <div class="timeline-feature-meta">
-            <span id="timeline-feature-period">2007–2017</span>
+            <span id="timeline-feature-period">2007-2017</span>
             <span id="timeline-feature-category">VENDAS E GESTÃO COMERCIAL</span>
           </div>
           <h3 id="timeline-feature-title">Antes de tudo, vendedor.</h3>
-          <p id="timeline-feature-summary">Aprendi a ajustar a oferta à necessidade real — e a reconhecer onde uma venda pode se perder.</p>
+          <p id="timeline-feature-summary">Aprendi a ajustar a oferta à necessidade real - e a reconhecer onde uma venda pode se perder.</p>
           <button class="timeline-feature-open" id="timeline-feature-open" type="button">Conhecer essa etapa <span aria-hidden="true">↗</span></button>
         </div>
       </div>
