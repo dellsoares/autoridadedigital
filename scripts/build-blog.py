@@ -21,6 +21,15 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '_site'
 DOMAIN = 'https://wendellsoares.jor.br'
+MANIFEST = ROOT / 'scripts/blog-generated.json'
+
+def previous_slugs():
+    if not MANIFEST.exists(): return set()
+    data=json.loads(MANIFEST.read_text(encoding='utf-8'))
+    if not isinstance(data,list) or any(not isinstance(x,str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',x) for x in data):
+        raise ValueError('Manifesto de artigos gerados inválido')
+    return set(data)
+
 CATEGORIES = {'autoridade-digital':'Autoridade digital','experiencia-e-dados':'Experiência e dados','fora-de-orbita':'Fora de órbita','ia-na-pratica':'IA na prática','manual-de-sobrevivencia':'Manual de sobrevivência','mergulho-profundo':'Mergulho profundo','pitacos-digitais':'Pitacos digitais','radar-de-novidades':'Radar de novidades'}
 RENDER = mistune.create_markdown(escape=False, plugins=['table', 'strikethrough'])
 ENV = Environment(autoescape=select_autoescape(default=True))
@@ -182,7 +191,7 @@ def load_posts():
             raise ValueError(f'{path.name}: slug deve usar letras minúsculas sem acento, números e hífens')
         if slug in slugs: raise ValueError(f'Slug repetido: {slug}')
         slugs.add(slug)
-        if (ROOT/'blog'/slug).exists():
+        if (ROOT/'blog'/slug).exists() and slug not in previous_slugs():
             raise ValueError(f'A URL /blog/{slug}/ já existe; escolha outro slug')
         if data['category'] not in CATEGORIES:
             raise ValueError(f'{path.name}: categoria desconhecida')
@@ -253,26 +262,52 @@ def update_listings(posts):
         path=OUT/key/'index.html'
         if not path.is_file():raise ValueError(f'Categoria existente não encontrada: {key}/index.html')
         group=[p for p in posts if p['category']==key]
-        if not group:continue
         soup=BeautifulSoup(path.read_text(),'html.parser')
-        empty=soup.select_one('.ws-category-empty')
         archive=soup.select_one('.ws-category-archive')
         if not archive:raise ValueError(f'{key}: bloco .ws-category-archive não encontrado; abortado para preservar layout')
-        grid=listing(group)
-        if empty:empty.replace_with(grid)
-        else:archive.append(grid)
-        ensure_css(soup);path.write_text(str(soup),encoding='utf-8')
+        old_grids=archive.select('[data-ws-blog-generated="category"]')
+        empty=archive.select_one('.ws-category-empty')
+        if group:
+            grid=listing(group).find('div');grid['data-ws-blog-generated']='category'
+            if old_grids:
+                old_grids[0].replace_with(grid)
+                for old in old_grids[1:]:old.decompose()
+                if empty:empty.decompose()
+            elif empty:empty.replace_with(grid)
+            else:
+                back=archive.select_one('.ws-category-back')
+                if back:back.insert_before(grid)
+                else:archive.append(grid)
+            ensure_css(soup)
+        elif not empty:
+            for old in old_grids:old.decompose()
+            placeholder=BeautifulSoup('<div class="ws-category-empty"><strong>Arquivo em organização</strong><p>Novos artigos serão adicionados aqui.</p></div>','html.parser').div
+            back=archive.select_one('.ws-category-back')
+            if back:back.insert_before(placeholder)
+            else:archive.append(placeholder)
+        else:
+            for old in old_grids:old.decompose()
+            # Não reformatar categorias que nunca receberam artigos.
+            if 'data-ws-blog-generated="category"' not in path.read_text():continue
+        path.write_text(str(soup),encoding='utf-8')
     path=OUT/'blog/index.html'
+    if not path.is_file():raise ValueError('blog/index.html não encontrado')
+    soup=BeautifulSoup(path.read_text(),'html.parser');main=soup.find('main')
+    if not main:raise ValueError('Página do blog sem <main>')
+    old_blocks=main.select('#ultimos-artigos[data-ws-blog-generated="listing"]')
     if posts:
-        if not path.is_file():raise ValueError('blog/index.html não encontrado')
-        soup=BeautifulSoup(path.read_text(),'html.parser');main=soup.find('main')
-        if not main:raise ValueError('Página do blog sem <main>')
-        block=soup.new_tag('section',attrs={'class':'ap-latest section','id':'ultimos-artigos'})
+        block=soup.new_tag('section',attrs={'class':'ap-latest section','id':'ultimos-artigos','data-ws-blog-generated':'listing'})
         wrap=soup.new_tag('div',attrs={'class':'container'})
         wrap.append(BeautifulSoup('<p class="ap-kicker">ARQUIVO EM MOVIMENTO</p><h2>Últimas publicações.</h2>','html.parser'))
         wrap.append(listing(posts));block.append(wrap)
-        # Preserva todas as seções editoriais existentes; acrescenta o arquivo de artigos.
-        main.append(block);ensure_css(soup);path.write_text(str(soup),encoding='utf-8')
+        if old_blocks:
+            old_blocks[0].replace_with(block)
+            for old in old_blocks[1:]:old.decompose()
+        else:main.append(block)
+        ensure_css(soup)
+    else:
+        for old in old_blocks:old.decompose()
+    path.write_text(str(soup),encoding='utf-8')
 
 def sitemap(posts):
     namespace='http://www.sitemaps.org/schemas/sitemap/0.9';ET.register_namespace('',namespace)
@@ -281,18 +316,23 @@ def sitemap(posts):
         tree=ET.parse(path);root=tree.getroot()
         if root.tag!='{'+namespace+'}urlset':raise ValueError('sitemap.xml precisa ser um urlset padrão')
     else:root=ET.Element('{'+namespace+'}urlset');tree=ET.ElementTree(root)
-    found={x.text for x in root.findall('.//{'+namespace+'}loc')}
+    managed={DOMAIN+'/blog/'+slug+'/' for slug in previous_slugs()} | {DOMAIN+p['url'] for p in posts}
+    for entry in list(root):
+        if entry.findtext('{'+namespace+'}loc') in managed:root.remove(entry)
     for p in posts:
-        url=DOMAIN+p['url']
-        if url not in found:
-            element=ET.SubElement(root,'{'+namespace+'}url');ET.SubElement(element,'{'+namespace+'}loc').text=url;ET.SubElement(element,'{'+namespace+'}lastmod').text=p['modified']
+        element=ET.SubElement(root,'{'+namespace+'}url');ET.SubElement(element,'{'+namespace+'}loc').text=DOMAIN+p['url'];ET.SubElement(element,'{'+namespace+'}lastmod').text=p['modified']
     tree.write(path,encoding='utf-8',xml_declaration=True)
 
 def build():
     if OUT.exists():shutil.rmtree(OUT)
     ignore=shutil.ignore_patterns('.git','.github','.pages.yml','_site','content','scripts','__pycache__','node_modules','.venv','integracao-blog','LEIA-ME-INTEGRACAO.txt')
     shutil.copytree(ROOT,OUT,ignore=ignore)
-    posts=load_posts();make_articles(posts);update_listings(posts);sitemap(posts)
+    posts=load_posts()
+    current={p['slug'] for p in posts}
+    for slug in previous_slugs()-current:
+        (OUT/'blog'/slug/'index.html').unlink(missing_ok=True)
+    make_articles(posts);update_listings(posts);sitemap(posts)
+    (OUT/'blog-generated.json').write_text(json.dumps(sorted(current),indent=2)+'\n',encoding='utf-8')
     (OUT/'.nojekyll').touch()
     print(f'Build concluído: {len(posts)} artigo(s) publicado(s). Fontes preservadas. Saída: _site/')
 
