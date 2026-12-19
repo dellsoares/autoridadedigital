@@ -37,6 +37,80 @@
   <script src="/shared/global.js" defer></script>
   <script src="/shared/major-h-context.js?v=3" defer></script>
   <script src="/privacy.js" defer></script>
+  <style id="ws-blog-final-adjustments">
+    /* Escala tipografica do hero: mesmos valores e breakpoints da home. */
+    .ws-blog-page .ws-blog-hero-copy h1 {
+      font-size: clamp(43px, 4vw, 64px) !important;
+      line-height: 1.13 !important;
+      letter-spacing: -.062em;
+    }
+    @media (max-width: 1350px) {
+      .ws-blog-page .ws-blog-hero-copy h1 { font-size: clamp(40px, 4vw, 57px) !important; }
+    }
+    @media (max-width: 700px) {
+      .ws-blog-page .ws-blog-hero-copy h1 { font-size: clamp(38px, 9vw, 56px) !important; line-height: 1.1 !important; }
+    }
+    @media (max-width: 390px) {
+      .ws-blog-page .ws-blog-hero-copy h1 { font-size: 37px !important; }
+    }
+
+    /* Mais presenca para a imagem original do hero, sem modificar o arquivo da imagem. */
+    @media (min-width: 901px) {
+      .ws-blog-page .ws-blog-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+      .ws-blog-page .ws-blog-orbit-visual {
+        width: 100%; max-width: 560px; min-width: 0;
+        height: clamp(370px, 38vw, 540px); min-height: 370px;
+        justify-self: center;
+      }
+      .ws-blog-page .ws-blog-orbit-core {
+        width: clamp(260px, 30vw, 420px) !important;
+        height: auto !important; aspect-ratio: 1 / 1;
+        max-width: 84%; max-height: none; padding: 0;
+      }
+      .ws-blog-page .ws-blog-orbit-core .ws-blog-orbit-logo {
+        display: block; width: 100% !important; height: 100% !important;
+        max-width: none !important; max-height: none !important;
+        aspect-ratio: 1 / 1; object-fit: contain;
+      }
+      .ws-blog-page .ws-blog-orbit-ring.ring-one { width: 88%; height: 56%; }
+      .ws-blog-page .ws-blog-orbit-ring.ring-two { width: 99%; height: 70%; }
+      .ws-blog-page .ws-blog-orbit-ring.ring-three { width: 100%; height: 88%; }
+    }
+
+    /* Faixa: medidas, cores, inclinacao e ritmo da home. */
+    .ws-blog-page .ws-blog-ticker.ticker-diagonal {
+      display: block; width: auto; position: relative; z-index: 9;
+      overflow: hidden; margin: 10px 0 -8px; padding: 20px 0 18px;
+      height: auto; min-height: 0; border: 0; border-radius: 0;
+      transform: skewY(-2deg); background: #f7f8fb; color: #0b2050;
+      box-shadow: 0 10px 40px #021b3852;
+      font-size: clamp(14px, 1.42vw, 19px); font-weight: 800;
+      line-height: normal; letter-spacing: .17em;
+    }
+    .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track {
+      display: flex; align-items: center; width: max-content; max-width: none;
+      gap: 36px; padding: 0; margin: 0;
+      transform: skewY(0deg); animation: wsBlogHomeMarquee 64s linear infinite;
+    }
+    .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track span {
+      display: block; flex: 0 0 auto; padding: 0; margin: 0;
+      white-space: nowrap; color: inherit; font-size: inherit;
+      font-weight: 900; line-height: inherit; letter-spacing: inherit;
+    }
+    @keyframes wsBlogHomeMarquee { to { transform: translateX(-50%); } }
+    @media (max-width: 700px) {
+      .ws-blog-page .ws-blog-ticker.ticker-diagonal {
+        font-size: 14px; margin: 4px 0 -6px; padding: 15px 0; transform: skewY(-1.6deg);
+      }
+      .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track { animation-duration: 42s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track { animation: none; }
+    }
+
+    /* Botoes sem setas decorativas; mantem rotulos, links e controles. */
+    .ws-blog-page .btn { justify-content: center; gap: 0; }
+  </style>
 </head>
 <body class="ws-blog-page">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -50,14 +124,14 @@
     <a href="/#sobre">Sobre</a>
     <a href="/#servicos">Soluções</a>
     <div class="nav-dropdown">
-      <a href="/#cases" aria-haspopup="true">Cases <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <a href="/#cases" aria-haspopup="true">Cases </a>
       <div class="nav-submenu" aria-label="Cases">
         <span class="nav-submenu-heading">Explorar cases</span>
         <a href="/musicos/">Músicos</a>
       </div>
     </div>
     <div class="nav-dropdown">
-      <a href="/blog/" aria-haspopup="true" aria-current="page">Blog <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <a href="/blog/" aria-haspopup="true" aria-current="page">Blog </a>
       <div class="nav-submenu" aria-label="Categorias do Blog">
         <span class="nav-submenu-heading">Explorar categorias</span>
         <a href="/autoridade-digital/">Autoridade digital</a>
@@ -71,7 +145,7 @@
       </div>
     </div>
     <div class="nav-dropdown">
-      <a href="/#widgets">Widgets <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <a href="/#widgets">Widgets </a>
       <div class="nav-submenu" aria-label="Widgets">
         <span class="nav-submenu-heading">Explorar widgets</span>
         <a href="/widgets/publicadorwp/">Publicador WP</a>
@@ -79,7 +153,7 @@
       </div>
     </div>
     <div class="nav-dropdown">
-<a href="/treinamentos/">Treinamentos <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+<a href="/treinamentos/">Treinamentos </a>
 <div class="nav-submenu" aria-label="Treinamentos">
 <span class="nav-submenu-heading">Formação e aprendizagem</span>
 <a href="/treinamentos/">Palestras e treinamentos</a>
@@ -89,7 +163,7 @@
     <a href="/faq/">FAQ</a>
   </nav>
   <div class="header-actions">
-    <a class="btn btn-gold header-contact" href="/#contato">Fale comigo<span aria-hidden="true">↗</span></a>
+    <a class="btn btn-gold header-contact" href="/#contato">Fale comigo</a>
     <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span></button>
   </div>
 </header>
@@ -99,14 +173,14 @@
   <a href="/#servicos">Soluções <span>03</span></a>
   <div class="mobile-nav-group">
     <a href="/#cases">Cases <span>04</span></a>
-    <button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cases <span aria-hidden="true">⌄</span></button>
+    <button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cases </button>
     <div class="mobile-submenu" hidden id="mobile-cases-submenu">
       <a href="/musicos/">Músicos</a>
     </div>
   </div>
   <div class="mobile-nav-group">
     <a href="/blog/" aria-current="page">Blog <span>05</span></a>
-    <button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Categorias do Blog <span aria-hidden="true">⌄</span></button>
+    <button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Categorias do Blog </button>
     <div class="mobile-submenu" hidden id="mobile-blog-submenu">
       <a href="/autoridade-digital/">Autoridade digital</a>
       <a href="/experiencia-e-dados/">Experiência e dados</a>
@@ -120,7 +194,7 @@
   </div>
   <div class="mobile-nav-group">
     <a href="/#widgets">Widgets <span>06</span></a>
-    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets <span aria-hidden="true">⌄</span></button>
+    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets </button>
     <div class="mobile-submenu" hidden id="mobile-widgets-submenu">
       <a href="/widgets/publicadorwp/">Publicador WP</a>
       <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
@@ -128,7 +202,7 @@
   </div>
   <div class="mobile-nav-group">
 <a href="/treinamentos/">Treinamentos <span>07</span></a>
-<button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar treinamentos <span aria-hidden="true">⌄</span></button>
+<button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar treinamentos </button>
 <div class="mobile-submenu" hidden id="mobile-cursos-submenu">
 <a href="/treinamentos/">Palestras e treinamentos</a>
 <a href="/wshub/aluno/">Portal do aluno</a>
@@ -182,11 +256,11 @@
                 <p><strong>Pode performar, sim.</strong> O uso de IA, por si só, não dá bônus de posicionamento nem torna o conteúdo uma infração. O resultado depende de entregar informação útil, original, confiável e alinhada à intenção de busca.</p>
                 <p class="mh-context-summary">A ferramenta não define o resultado. O valor que o conteúdo entrega, sim.</p>
               </div>
-              <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre conteúdo <span aria-hidden="true">↗</span></button></div>
+              <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre conteúdo </button></div>
             </section>
           </div>
         </div>
-        <a class="btn btn-gold ws-blog-hero-cta" href="#categorias">Escolha sua frequência <span aria-hidden="true">↘</span></a>
+        <a class="btn btn-gold ws-blog-hero-cta" href="#categorias">Escolha sua frequência </a>
       </div>
       <div class="ws-blog-orbit-visual ws-blog-reveal" aria-hidden="true">
         <div class="ws-blog-orbit-ring ring-one"></div>
@@ -200,9 +274,8 @@
     <div class="container ws-blog-hero-foot"><span>CLAREZA PARA PESSOAS</span><i>✳</i><span>CONTEXTO PARA ALGORITMOS</span></div>
   </section>
 
-  <div class="ws-blog-ticker" aria-hidden="true"><div class="ws-blog-ticker-track">
-    <span>AUTORIDADE</span><i>✧</i><span>EXPERIÊNCIA</span><i>✧</i><span>INTELIGÊNCIA ARTIFICIAL</span><i>✧</i><span>TECNOLOGIA</span><i>✧</i><span>DADOS</span><i>✧</i><span>REPUTAÇÃO</span><i>✧</i>
-    <span>AUTORIDADE</span><i>✧</i><span>EXPERIÊNCIA</span><i>✧</i><span>INTELIGÊNCIA ARTIFICIAL</span><i>✧</i><span>TECNOLOGIA</span><i>✧</i><span>DADOS</span><i>✧</i><span>REPUTAÇÃO</span><i>✧</i>
+  <div class="ws-blog-ticker ticker ticker-diagonal" aria-hidden="true"><div class="ws-blog-ticker-track ticker-track">
+    <span>AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧ AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧</span><span>AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧ AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧</span>
   </div></div>
 
   <section class="container ws-blog-categories" id="categorias" aria-labelledby="ws-blog-categories-title">
@@ -222,11 +295,11 @@
                 <button class="mh-context-close" type="button" data-major-h-context-close aria-label="Fechar explicação">×</button>
               </div>
               <div class="mh-context-panel-copy">
-                <p>O foco está na contribuição: informação original, análise, experiência demonstrável, fontes adequadas e uma resposta que ajude de verdade. O risco aparece quando muitas páginas são produzidas principalmente para manipular rankings e sem valor adicional — independentemente de terem sido feitas por IA ou por pessoas.</p>
+                <p>O foco está na contribuição: informação original, análise, experiência demonstrável, fontes adequadas e uma resposta que ajude de verdade. O risco aparece quando muitas páginas são produzidas principalmente para manipular rankings e sem valor adicional - independentemente de terem sido feitas por IA ou por pessoas.</p>
                 <p class="mh-context-summary">Mais páginas não significam mais relevância. O diferencial é acrescentar algo útil.</p>
-                <p><a class="blog-ai-source" href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener noreferrer">Consultar orientação oficial do Google ↗</a></p>
+                <p><a class="blog-ai-source" href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener noreferrer">Consultar orientação oficial do Google</a></p>
               </div>
-              <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre SEO <span aria-hidden="true">↗</span></button></div>
+              <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre SEO </button></div>
             </section>
           </div>
         </div>
@@ -240,80 +313,80 @@
           <img src="assets/capas/1-autoridade-digital_1_11zon.webp" alt="Capa editorial da categoria Autoridade digital" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 01</span>
         </div>
-        <div class="ws-blog-card-meta"><span>01 / POSICIONAMENTO</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>01 / POSICIONAMENTO</span></div>
         <h3>Autoridade digital</h3>
         <p>Estratégias, tutoriais e referências para construir uma presença forte e ser reconhecido por pessoas e mecanismos de busca.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../experiencia-e-dados/" aria-label="Explorar a categoria Experiência e dados">
         <div class="ws-blog-cover">
           <img src="assets/capas/2-experiencia-e-dados_2.webp" alt="Capa editorial da categoria Experiência e dados" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 02</span>
         </div>
-        <div class="ws-blog-card-meta"><span>02 / EVIDÊNCIAS</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>02 / EVIDÊNCIAS</span></div>
         <h3>Experiência e dados</h3>
         <p>Números, resultados e estudos de caso que mostram o que funciona, por que funciona e o impacto das decisões.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../fora-de-orbita/" aria-label="Explorar a categoria Fora de órbita">
         <div class="ws-blog-cover">
           <img src="assets/capas/3-fora-de-orbita_3.webp" alt="Capa editorial da categoria Fora de órbita" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 03</span>
         </div>
-        <div class="ws-blog-card-meta"><span>03 / DESVIOS CRIATIVOS</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>03 / DESVIOS CRIATIVOS</span></div>
         <h3>Fora de órbita</h3>
         <p>Cultura, comportamento, curiosidades e ideias que escapam do roteiro habitual do universo digital.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../ia-na-pratica/" aria-label="Explorar a categoria IA na prática">
         <div class="ws-blog-cover">
           <img src="assets/capas/4-ia-na-pratica_4.webp" alt="Capa editorial da categoria IA na prática" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 04</span>
         </div>
-        <div class="ws-blog-card-meta"><span>04 / APLICAÇÃO</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>04 / APLICAÇÃO</span></div>
         <h3>IA na prática</h3>
         <p>Ferramentas, recursos e processos de inteligência artificial explicados passo a passo, sem complicação.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../manual-de-sobrevivencia/" aria-label="Explorar a categoria Manual de sobrevivência">
         <div class="ws-blog-cover">
           <img src="assets/capas/5-manual-de-sobrevivencia_5.webp" alt="Capa editorial da categoria Manual de sobrevivência" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 05</span>
         </div>
-        <div class="ws-blog-card-meta"><span>05 / GUIAS ÚTEIS</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>05 / GUIAS ÚTEIS</span></div>
         <h3>Manual de sobrevivência</h3>
         <p>Guias diretos para resolver problemas, escolher ferramentas e lidar melhor com IA e tecnologia no dia a dia.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../mergulho-profundo/" aria-label="Explorar a categoria Mergulho profundo">
         <div class="ws-blog-cover">
           <img src="assets/capas/6-mergulho-profundo_6_11zon.webp" alt="Capa editorial da categoria Mergulho profundo" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 06</span>
         </div>
-        <div class="ws-blog-card-meta"><span>06 / ANÁLISE</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>06 / ANÁLISE</span></div>
         <h3>Mergulho profundo</h3>
         <p>Análises densas, contexto e reflexão para compreender assuntos importantes além da superfície.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../pitacos-digitais/" aria-label="Explorar a categoria Pitacos digitais">
         <div class="ws-blog-cover">
           <img src="assets/capas/7-pitacos-digitais_7_11zon.webp" alt="Capa editorial da categoria Pitacos digitais" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 07</span>
         </div>
-        <div class="ws-blog-card-meta"><span>07 / CENÁRIOS</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>07 / CENÁRIOS</span></div>
         <h3>Pitacos digitais</h3>
         <p>Tendências, previsões e leituras de cenário sobre os próximos movimentos do mundo online.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
       <a class="ws-blog-category-card ws-blog-reveal" href="../radar-de-novidades/" aria-label="Explorar a categoria Radar de novidades">
         <div class="ws-blog-cover">
           <img src="assets/capas/8-radas-de-novidades_8_11zon.webp" alt="Capa editorial da categoria Radar de novidades" width="1122" height="1402" loading="lazy" decoding="async">
           <span class="ws-blog-cover-code">CAPA / 08</span>
         </div>
-        <div class="ws-blog-card-meta"><span>08 / ATUALIZAÇÕES</span><span aria-hidden="true">↗</span></div>
+        <div class="ws-blog-card-meta"><span>08 / ATUALIZAÇÕES</span></div>
         <h3>Radar de novidades</h3>
         <p>Notícias e atualizações que merecem atenção no universo digital, da tecnologia à comunicação.</p>
-        <span class="ws-blog-card-link">Explorar categoria <b aria-hidden="true">↗</b></span>
+        <span class="ws-blog-card-link">Explorar categoria </span>
       </a>
     </div>
 
@@ -338,7 +411,7 @@
               <p>Use IA para organizar pautas, estruturar ideias e acelerar rascunhos. Antes de publicar, confira fatos, datas, números e fontes; acrescente exemplos, vivências e análises que vêm do seu conhecimento. Não trate a resposta do modelo como fonte nem publique o texto sem revisão. Se o uso de automação for relevante para o leitor, dê contexto sobre o processo.</p>
               <p class="mh-context-summary">IA ajuda a produzir. A revisão e a experiência humana dão consistência e confiança.</p>
             </div>
-            <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu processo <span aria-hidden="true">↗</span></button></div>
+            <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu processo </button></div>
           </section>
         </div>
       </div>
@@ -364,11 +437,11 @@
             <p>No Google Search Console, acompanhe se a página foi indexada, quais consultas geram impressões e cliques, a taxa de cliques (CTR) e a posição média. Depois combine esses dados com os registros de contatos, orçamentos, inscrições ou vendas que você já utiliza.</p>
             <p class="mh-context-summary">Meça visibilidade e resultado de negócio. Não avalie um conteúdo apenas pelo volume produzido ou pelo primeiro dia.</p>
           </div>
-          <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre resultados <span aria-hidden="true">↗</span></button></div>
+          <div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre resultados </button></div>
         </section>
       </div>
     </div>
-    <a class="underlink" href="../#inicio">Voltar ao site principal ↗</a>
+    <a class="underlink" href="../#inicio">Voltar ao site principal</a>
   </section>
 </main>
 
@@ -425,12 +498,12 @@
             <span aria-hidden="true" class="footer-map-indicator">+</span>
           </summary>
           <div class="footer-map-links">
-            <a href="/#inicio">Início <span>↗</span></a>
-            <a href="/#sobre">Sobre <span>↗</span></a>
-            <a href="/#servicos">Soluções <span>↗</span></a>
-            <a href="/#cases">Cases <span>↗</span></a>
-            <a href="/#widgets">Widgets <span>↗</span></a>
-            <a href="/#contato">Contato <span>↗</span></a>
+            <a href="/#inicio">Início </a>
+            <a href="/#sobre">Sobre </a>
+            <a href="/#servicos">Soluções </a>
+            <a href="/#cases">Cases </a>
+            <a href="/#widgets">Widgets </a>
+            <a href="/#contato">Contato </a>
           </div>
         </details>
 
@@ -441,9 +514,9 @@
             <span aria-hidden="true" class="footer-map-indicator">+</span>
           </summary>
           <div class="footer-map-links">
-            <a href="/musicos/">Músicos <span>↗</span></a>
-            <a href="/corporativo/">Corporativo <span>↗</span></a>
-            <a href="/wikidata/">Wikidata para empresas <span>↗</span></a>
+            <a href="/musicos/">Músicos </a>
+            <a href="/corporativo/">Corporativo </a>
+            <a href="/wikidata/">Wikidata para empresas </a>
           </div>
         </details>
 
@@ -454,16 +527,16 @@
             <span aria-hidden="true" class="footer-map-indicator">+</span>
           </summary>
           <div class="footer-map-links">
-            <a href="/blog/">Blog completo <span>↗</span></a>
-            <a href="/faq/">Perguntas frequentes <span>↗</span></a>
-            <a href="/autoridade-digital/">Autoridade digital <span>↗</span></a>
-            <a href="/experiencia-e-dados/">Experiência e dados <span>↗</span></a>
-            <a href="/fora-de-orbita/">Fora de órbita <span>↗</span></a>
-            <a href="/ia-na-pratica/">IA na prática <span>↗</span></a>
-            <a href="/manual-de-sobrevivencia/">Manual de sobrevivência <span>↗</span></a>
-            <a href="/mergulho-profundo/">Mergulho profundo <span>↗</span></a>
-            <a href="/pitacos-digitais/">Pitacos digitais <span>↗</span></a>
-            <a href="/radar-de-novidades/">Radar de novidades <span>↗</span></a>
+            <a href="/blog/">Blog completo </a>
+            <a href="/faq/">Perguntas frequentes </a>
+            <a href="/autoridade-digital/">Autoridade digital </a>
+            <a href="/experiencia-e-dados/">Experiência e dados </a>
+            <a href="/fora-de-orbita/">Fora de órbita </a>
+            <a href="/ia-na-pratica/">IA na prática </a>
+            <a href="/manual-de-sobrevivencia/">Manual de sobrevivência </a>
+            <a href="/mergulho-profundo/">Mergulho profundo </a>
+            <a href="/pitacos-digitais/">Pitacos digitais </a>
+            <a href="/radar-de-novidades/">Radar de novidades </a>
           </div>
         </details>
 
@@ -474,10 +547,10 @@
             <span aria-hidden="true" class="footer-map-indicator">+</span>
           </summary>
           <div class="footer-map-links">
-            <a href="/blog/seo-em-2027/">SEO em 2027: o que muda? <span>↗</span></a>
-            <a href="/blog/dicas-para-autoridade-digital/">Autoridade digital: 27 dicas <span>↗</span></a>
-            <a href="/blog/politica-online/">Campanha política online <span>↗</span></a>
-            <a href="/blog/wikidata-para-empresas/">Wikidata para empresas <span>↗</span></a>
+            <a href="/blog/seo-em-2027/">SEO em 2027: o que muda? </a>
+            <a href="/blog/dicas-para-autoridade-digital/">Autoridade digital: 27 dicas </a>
+            <a href="/blog/politica-online/">Campanha política online </a>
+            <a href="/blog/wikidata-para-empresas/">Wikidata para empresas </a>
           </div>
         </details>
 
@@ -488,10 +561,10 @@
             <span aria-hidden="true" class="footer-map-indicator">+</span>
           </summary>
           <div class="footer-map-links">
-            <a href="https://dellsoares.github.io/marcaoverview/" target="_blank" rel="noopener noreferrer">Checklist de autoridade <span>↗</span></a>
-            <a href="https://dellsoares.github.io/ias/" target="_blank" rel="noopener noreferrer">Termômetro de maturidade em IA <span>↗</span></a>
-            <a href="https://dellsoares.github.io/pauta/" target="_blank" rel="noopener noreferrer">Estúdio de pautas <span>↗</span></a>
-            <a href="https://scanner-ws.dell-soares.workers.dev/" target="_blank" rel="noopener noreferrer">Scanner WS <span>↗</span></a>
+            <a href="https://dellsoares.github.io/marcaoverview/" target="_blank" rel="noopener noreferrer">Checklist de autoridade </a>
+            <a href="https://dellsoares.github.io/ias/" target="_blank" rel="noopener noreferrer">Termômetro de maturidade em IA </a>
+            <a href="https://dellsoares.github.io/pauta/" target="_blank" rel="noopener noreferrer">Estúdio de pautas </a>
+            <a href="https://scanner-ws.dell-soares.workers.dev/" target="_blank" rel="noopener noreferrer">Scanner WS </a>
           </div>
         </details>
 <details class="footer-map-node">
@@ -501,8 +574,8 @@
 <span aria-hidden="true" class="footer-map-indicator">+</span>
 </summary>
 <div class="footer-map-links">
-<a href="/wshub/">Conhecer o WS Hub <span>↗</span></a>
-<a href="/wshub/aluno/">Portal do aluno <span>↗</span></a>
+<a href="/wshub/">Conhecer o WS Hub </a>
+<a href="/wshub/aluno/">Portal do aluno </a>
 </div>
 </details>
       </div>
@@ -510,7 +583,7 @@
 
     <div class="footer-bottom">
       <span class="footer-credit">Site criado por Wendell Soares · © 2026 Todos os direitos reservados</span>
-      <a href="/#topo">Voltar ao topo ↑</a>
+      <a href="/#topo">Voltar ao topo</a>
       <button aria-label="Abrir aviso de privacidade e cookies" class="footer-privacy" id="privacy-reopen" type="button">Privacidade e cookies</button>
     </div>
   </div>
