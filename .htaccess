@@ -1,0 +1,37 @@
+# WS Hub / Wendell Soares - SEO on Apache (HostGator)
+# If the server already has .htaccess, merge with existing rules, do not overwrite them blindly.
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Legacy public routes: permanent redirect, keep the query string.
+RewriteRule ^widget/publicadorwp(?:/index\.html|/)?$ https://wendellsoares.jor.br/widgets/publicadorwp/ [R=301,L,NE]
+RewriteRule ^widget(?:/index\.html|/)?$ https://wendellsoares.jor.br/widgets/ [R=301,L,NE]
+
+# Explicit public index.html only; avoid changing student/admin/payment paths.
+RewriteCond %{THE_REQUEST} \s/+((?:blog(?:/[a-z0-9-]+)?|sobre|musicos|beleza|treinamentos|faq|autoridade-digital|experiencia-e-dados|fora-de-orbita|ia-na-pratica|manual-de-sobrevivencia|mergulho-profundo|pitacos-digitais|radar-de-novidades|widgets(?:/publicadorwp)?|wshub(?:/cursos)?)/)?index\.html(?:[?\s]) [NC]
+RewriteRule ^((?:blog(?:/[a-z0-9-]+)?|sobre|musicos|beleza|treinamentos|faq|autoridade-digital|experiencia-e-dados|fora-de-orbita|ia-na-pratica|manual-de-sobrevivencia|mergulho-profundo|pitacos-digitais|radar-de-novidades|widgets(?:/publicadorwp)?|wshub(?:/cursos)?)/)?index\.html$ https://wendellsoares.jor.br/$1 [R=301,L,NE]
+
+# Canonical host; combine www and missing final slash on public directories.
+RewriteCond %{HTTP_HOST} ^(?:www\.)?wendellsoares\.jor\.br(?::[0-9]+)?$ [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^((?:blog(?:/[a-z0-9-]+)?|sobre|musicos|beleza|treinamentos|faq|autoridade-digital|experiencia-e-dados|fora-de-orbita|ia-na-pratica|manual-de-sobrevivencia|mergulho-profundo|pitacos-digitais|radar-de-novidades|widgets(?:/publicadorwp)?|wshub(?:/cursos)?))$ https://wendellsoares.jor.br/$1/ [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^www\.wendellsoares\.jor\.br(?::[0-9]+)?$ [NC]
+RewriteRule ^ https://wendellsoares.jor.br%{REQUEST_URI} [R=301,L,NE]
+
+# Do not create an HTTPS redirect loop behind Cloudflare Flexible SSL.
+# Prefer Full (strict) and Always Use HTTPS in Cloudflare.
+RewriteCond %{HTTP_HOST} ^wendellsoares\.jor\.br(?::[0-9]+)?$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:CF-Visitor} !"scheme"[[:space:]]*:[[:space:]]*"https" [NC]
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://wendellsoares.jor.br%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
+
+# Conservative HSTS for this hostname only (no includeSubDomains or preload).
+# Cloudflare may override/add headers at the edge; check the live response before extending duration.
+<IfModule mod_headers.c>
+Header always set Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on'"
+</IfModule>

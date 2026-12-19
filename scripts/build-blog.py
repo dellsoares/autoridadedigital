@@ -37,18 +37,18 @@ TEMPLATE = r"""<!doctype html><html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071831">
 <title>{{ p.seo_title or p.title }} | Wendell Soares</title><meta name="description" content="{{ p.description }}"><link rel="canonical" href="{{ domain }}{{ p.url }}">
 <meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Wendell Soares"><meta property="og:title" content="{{ p.title }}"><meta property="og:description" content="{{ p.description }}"><meta property="og:url" content="{{ domain }}{{ p.url }}"><meta property="og:image" content="{{ p.cover_absolute }}"><meta property="og:image:alt" content="{{ p.cover_alt }}"><meta property="article:published_time" content="{{ p.date }}"><meta property="article:modified_time" content="{{ p.modified }}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/simbolo-astronauta.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/simbolo-astronauta.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/shared/global.css"><link rel="stylesheet" href="/blog/artigo.css">
 <script type="application/ld+json">{{ structured|safe }}</script><script defer src="/shared/global.js"></script><script defer src="/blog/artigo.js"></script><script defer src="/privacy.js"></script></head>
 <body class="article-page"><a class="skip" href="#conteudo">Ir para o conteúdo</a>{{ header|safe }}{{ mobile|safe }}
 <main id="conteudo"><div class="ap-progress" aria-hidden="true"><span id="reading-progress"></span></div>
 <section class="ap-hero galaxy"><div class="container"><nav class="ap-crumbs" aria-label="Caminho de navegação"><a href="/">Início</a><span>/</span><a href="/blog/">Blog</a><span>/</span><a href="/{{ p.category }}/">{{ p.category_name }}</a></nav>
 <div class="ap-title-wrap"><p class="ap-kicker">{{ p.category_name|upper }}</p><h1>{{ p.title }}</h1><p class="ap-deck">{{ p.description }}</p><div class="ap-meta"><span class="ap-avatar">WS</span><span>Por <a href="#autor">Wendell Soares</a><small>Publicado em {{ p.display_date }}{% if p.updated %} · Atualizado em {{ p.display_updated }}{% endif %}</small></span><span class="ap-meta-time">{{ p.minutes }} min de leitura</span><button id="copy-link" type="button">Copiar link ↗</button></div></div>
-<figure class="ap-cover"><img src="{{ p.cover }}" alt="{{ p.cover_alt }}" width="{{ p.cover_width }}" height="{{ p.cover_height }}" fetchpriority="high">{% if p.cover_caption %}<figcaption>{{ p.cover_caption }}</figcaption>{% endif %}</figure></div></section>
+<figure class="ap-cover"><img src="{{ p.cover }}" alt="{{ p.cover_alt }}" width="{{ p.cover_width }}" height="{{ p.cover_height }}" fetchpriority="high"{% if p.cover_srcset %} srcset="{{ p.cover_srcset }}" sizes="(max-width: 700px) 92vw, (max-width: 1260px) 94vw, 1220px"{% endif %}>{% if p.cover_caption %}<figcaption>{{ p.cover_caption }}</figcaption>{% endif %}</figure></div></section>
 <div class="ap-paper"><div class="container ap-layout"><article class="ap-article">{{ p.body_html|safe }}
 {% if p.faq %}<h2 id="perguntas-frequentes">Perguntas frequentes</h2><div class="ap-accordion">{% for item in p.faq %}<details><summary>{{ item.question }}<span aria-hidden="true">+</span></summary><div class="ap-faq-answer">{{ item.answer_html|safe }}</div></details>{% endfor %}</div>{% endif %}
 <div class="ap-end-links"><a href="/{{ p.category }}/">← Mais em {{ p.category_name }}</a><button class="ap-print" id="print-article" type="button">Imprimir artigo ↗</button></div>
-<section class="ap-author" id="autor" aria-labelledby="author-name"><div class="ap-author-photo"><img src="/assets/wendell-recortado.png" alt="Wendell Soares" loading="lazy" width="120" height="150"><span aria-hidden="true">WS</span></div><div><p class="ap-kicker">QUEM ASSINA</p><h2 id="author-name">Wendell Soares</h2><p>Conecto conteúdo, experiência e tecnologia para construir presença digital com contexto, clareza e personalidade.</p><div class="ap-author-links"><a href="/#sobre">Conheça meu trabalho ↗</a><a href="/#contato">Vamos conversar ↗</a></div></div></section></article>
+<section class="ap-author" id="autor" aria-labelledby="author-name"><div class="ap-author-photo"><img src="/assets/seo-images/741d6afb431f4cdd9d.webp" alt="Wendell Soares" loading="lazy" width="120" height="150"><span aria-hidden="true">WS</span></div><div><p class="ap-kicker">QUEM ASSINA</p><h2 id="author-name">Wendell Soares</h2><p>Conecto conteúdo, experiência e tecnologia para construir presença digital com contexto, clareza e personalidade.</p><div class="ap-author-links"><a href="/#sobre">Conheça meu trabalho ↗</a><a href="/#contato">Vamos conversar ↗</a></div></div></section></article>
 <aside class="ap-sidebar" aria-label="Navegação complementar"><div class="ap-sticky">{% if p.toc %}<details class="ap-side-panel" open><summary>Nesta leitura <span aria-hidden="true">⌄</span></summary><nav aria-label="Sumário do artigo">{% for item in p.toc %}<a href="#{{ item.id }}">{{ item.text }}</a>{% endfor %}</nav></details>{% endif %}
 <section class="ap-side-panel"><p class="ap-side-label">CONTINUE EXPLORANDO</p><h2>Outras frequências.</h2>{% for other in related %}<a class="ap-side-card" href="{{ other.url }}"><small>{{ other.category_name|upper }}</small><span>{{ other.title }}</span><b aria-hidden="true">↗</b></a>{% else %}<a class="ap-side-card" href="/blog/"><small>ARQUIVO EDITORIAL</small><span>Explore as categorias do blog.</span><b aria-hidden="true">↗</b></a>{% endfor %}</section>
 <section class="ap-side-panel ap-side-cta"><p class="ap-side-label">LINKS ÚTEIS</p><h2>Conteúdo que vira direção.</h2><p>Conheça as frentes que conectam presença, estratégia e autoridade.</p><a href="/#servicos">Explorar soluções ↗</a><a href="/wikidata/">Wikidata para empresas ↗</a></section></div></aside></div></div></main>{{ footer|safe }}<div class="ap-toast" role="status" id="copy-status"></div></body></html>"""
@@ -100,6 +100,29 @@ def image_url(url):
     IMAGE_CACHE[url] = result
     return result
 
+RESPONSIVE_CACHE = {}
+def responsive_srcset(url):
+    if url in RESPONSIVE_CACHE: return RESPONSIVE_CACHE[url]
+    if not url.startswith('/assets/posts-optimized/'):
+        return ''
+    source = OUT / url.lstrip('/')
+    if not source.is_file(): return ''
+    candidates = []
+    with Image.open(source) as original:
+        for width in (480, 800):
+            if original.width <= width * 1.15: continue
+            target = source.with_name(source.stem + f'-{width}w.webp')
+            im = original.copy()
+            im.thumbnail((width,10000), Image.Resampling.LANCZOS)
+            im.save(target, 'WEBP', quality=85, method=4)
+            if target.stat().st_size < source.stat().st_size:
+                candidates.append(f'/assets/posts-optimized/{target.name} {im.width}w')
+            else: target.unlink()
+        if candidates: candidates.append(f'{url} {original.width}w')
+    result = ', '.join(candidates)
+    RESPONSIVE_CACHE[url] = result
+    return result
+
 def body_html(body):
     allowed = set(bleach.sanitizer.ALLOWED_TAGS) | {'p','h2','h3','h4','h5','h6','img','figure','figcaption','table','thead','tbody','tr','th','td','hr','br','pre','div','span','details','summary','del','cite'}
     safe = bleach.clean(RENDER(body),tags=allowed,attributes={'a':['href','title'], 'img':['src','alt','title','width','height'], 'th':['colspan','rowspan'], 'td':['colspan','rowspan'], 'details':['open']},protocols=['http','https','mailto','tel'],strip=True)
@@ -120,6 +143,9 @@ def body_html(body):
         url,width,height=image_url(src)
         image['src']=url;image['width']=str(width);image['height']=str(height)
         image['loading']='lazy';image['decoding']='async'
+        variants=responsive_srcset(url)
+        if variants:
+            image['srcset']=variants;image['sizes']='(max-width: 700px) 90vw, 780px'
         image['alt']=image.get('alt','')
     for detail in soup.select('details'):
         wrapper=soup.new_tag('div',attrs={'class':'ap-accordion'})
@@ -219,7 +245,7 @@ def load_posts():
             faq_words += answer_count
         if faq:toc.append({'id':'perguntas-frequentes','text':'Perguntas frequentes'})
         cover,width,height=image_url(str(data['cover']))
-        posts.append(dict(data,slug=slug,body_html=rendered,toc=toc,faq=faq,date=date.isoformat(),updated=updated.isoformat() if updated else '',modified=(updated or date).isoformat(),display_date=date.strftime('%d/%m/%Y'),display_updated=updated.strftime('%d/%m/%Y') if updated else '',category_name=CATEGORIES[data['category']],url='/blog/'+slug+'/',minutes=max(1,math.ceil((words+faq_words)/200)),cover=cover,cover_width=width,cover_height=height,cover_absolute=cover if urlparse(cover).scheme else DOMAIN+cover,cover_caption=data.get('cover_caption','')))
+        posts.append(dict(data,slug=slug,body_html=rendered,toc=toc,faq=faq,date=date.isoformat(),updated=updated.isoformat() if updated else '',modified=(updated or date).isoformat(),display_date=date.strftime('%d/%m/%Y'),display_updated=updated.strftime('%d/%m/%Y') if updated else '',category_name=CATEGORIES[data['category']],url='/blog/'+slug+'/',minutes=max(1,math.ceil((words+faq_words)/200)),cover=cover,cover_srcset=responsive_srcset(cover),cover_width=width,cover_height=height,cover_absolute=cover if urlparse(cover).scheme else DOMAIN+cover,cover_caption=data.get('cover_caption','')))
     return sorted(posts,key=lambda p:(p['date'],p['slug']),reverse=True)
 
 def component(name):
@@ -249,7 +275,7 @@ def make_articles(posts):
         target=OUT/'blog'/post['slug']/'index.html';target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(template.render(p=post,related=related,domain=DOMAIN,header=str(head),mobile=str(mobile),footer=str(footer),structured=structured),encoding='utf-8')
 
-CARD_TEMPLATE = r"""<div class="ap-post-grid">{% for p in posts %}<article class="ap-post-card"><a href="{{ p.url }}"><img src="{{ p.cover }}" alt="{{ p.cover_alt }}" width="{{ p.cover_width }}" height="{{ p.cover_height }}" loading="lazy"><div><small>{{ p.category_name }} · {{ p.display_date }}</small><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span>Ler artigo ↗</span></div></a></article>{% endfor %}</div>"""
+CARD_TEMPLATE = r"""<div class="ap-post-grid">{% for p in posts %}<article class="ap-post-card"><a href="{{ p.url }}"><img src="{{ p.cover }}" alt="{{ p.cover_alt }}" width="{{ p.cover_width }}" height="{{ p.cover_height }}" loading="lazy" decoding="async"{% if p.cover_srcset %} srcset="{{ p.cover_srcset }}" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px"{% endif %}><div><small>{{ p.category_name }} · {{ p.display_date }}</small><h3>{{ p.title }}</h3><p>{{ p.description }}</p><span>Ler artigo ↗</span></div></a></article>{% endfor %}</div>"""
 def listing(posts):
     return BeautifulSoup(ENV.from_string(CARD_TEMPLATE).render(posts=posts),'html.parser')
 
