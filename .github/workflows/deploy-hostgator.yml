@@ -1,0 +1,70 @@
+name: Build site for HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostgator-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código-fonte
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/blog-requirements.txt
+
+      - name: Instalar dependências
+        run: pip install -r scripts/blog-requirements.txt
+
+      - name: Gerar páginas e artigos
+        run: python scripts/build-blog.py
+
+      - name: Aplicar metadados de compartilhamento
+        run: python scripts/build-open-graph.py
+
+      - name: Aplicar ajustes finais de SEO
+        run: python scripts/seo-pos-build.py
+
+      - name: Conferir pacote gerado
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _site/index.html
+          test -s _site/blog/index.html
+          test -s _site/sitemap.xml
+          test -s _site/robots.txt
+          test -s _site/wshub/aluno/index.html
+          echo "Arquivos essenciais encontrados."
+          echo "Artigos gerados:"
+          find _site/blog -mindepth 2 -maxdepth 2 -name index.html -print | sort
+          echo "Total de arquivos:"
+          find _site -type f | wc -l
+
+      - name: Publicar pacote estático na branch hostgator-deploy
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C _site init
+          git -C _site config user.name "github-actions[bot]"
+          git -C _site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C _site add --all
+          git -C _site commit -m "Build do site para HostGator: ${GITHUB_SHA}"
+          git -C _site remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -C _site push --force origin HEAD:refs/heads/hostgator-deploy
