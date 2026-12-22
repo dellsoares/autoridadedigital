@@ -18,14 +18,20 @@ ARQUIVOS LOCAIS
 - assets/diagnostico-completo-limit.pdf: auditoria aprovada para download no final da proposta.
 - assets/logo-wendell-soares.png: favicon da proposta.
 
-LINK DA DEGUSTAÇÃO
-O botão está preparado. Quando a prévia estiver publicada, abra index.html e localize no script:
-const SITE_DEGUSTACAO_URL = '';
-Substitua as aspas vazias pelo endereço público da prévia. O botão será ativado automaticamente.
+LINKS DE DEMONSTRAÇÃO
+- Home da Limit: https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/home/
+- Landing page Resgate Técnico Industrial: https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/
+
+Os dois links estão configurados diretamente na proposta.
+
+CARROSSEL EDUCATIVO
+- Prévia visual: assets/preview-carrossel-8-cards.jpg
+- Download das oito artes individuais: assets/carrossel-limit-8-cards.zip
+- Formato das artes: JPG, 1080 x 1350 px (4:5).
 
 PONTOS PARA CONFERIR ANTES DO ENVIO AO CLIENTE
 1. Confirmar com Jonatas os dados técnicos, normas, cargas horárias, requisitos e certificações de cada treinamento.
-2. Inserir o link da degustação quando a prévia estiver publicada.
+2. Verificar se os links da Home e da landing page estão acessíveis após a sincronização do repositório.
 3. Confirmar o número de WhatsApp de Wendell no script, caso deseje alterar o destino da avaliação da proposta.
 4. Confirmar acesso ao Perfil da Empresa no Google, Search Console e Analytics para a implantação e mensuração.
 5. O relatório comparativo está previsto para 90 dias após a publicação; não é uma garantia de ranking ou conversões.
@@ -37,3 +43,10 @@ ATUALIZAÇÃO VISUAL — RODADA FINAL
 - Os dois quadros da reflexão estratégica agora acompanham o conteúdo, com texto em contraste escuro.
 - As cinco frentes de atuação foram convertidas em cards compactos com interação de virar/abrir, texto completo e controles de avaliação no verso.
 - A seção de SEO local usa fundo azul-marinho, textos brancos e detalhes amarelos.
+
+
+ATUALIZAÇÃO FINAL
+- Links da Home e da landing page inseridos na seção de entregas.
+- Prévia visual aprovada dos oito cards incorporada à proposta.
+- Pacote ZIP com as oito artes individuais incluído nos assets.
+- Quantidade do carrossel corrigida para oito cards em toda a proposta.
