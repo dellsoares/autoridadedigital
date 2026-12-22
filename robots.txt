@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Allow: /cdn-cgi/image/
+Disallow: /cdn-cgi/
 
-Sitemap: https://bunkerbhz.com.br/sitemap.xml
+Sitemap: https://wendellsoares.jor.br/sitemap.xml
