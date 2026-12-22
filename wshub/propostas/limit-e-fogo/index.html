@@ -553,7 +553,23 @@ body{font-size:15px}
 @media(max-width:650px){
   #seo-local-limit{padding:17px!important}
 }
-</style></head>
+</style>
+<style id="limit-carousel-preview-styles">
+#carrossel-limit .limit-carousel-showcase{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(230px,.75fr);gap:18px;align-items:center;margin:18px 0 22px}
+#carrossel-limit .limit-carousel-preview-link{display:block;overflow:hidden;border:1px solid #6e171c;border-radius:12px;background:#08090b;box-shadow:0 12px 28px rgba(7,12,20,.14)}
+#carrossel-limit .limit-carousel-preview-link img{display:block;width:100%;height:auto;object-fit:contain}
+#carrossel-limit .limit-carousel-download{min-width:0;border:1px solid #d7e1ec;border-left:4px solid #c40c15;border-radius:11px;background:#fff;padding:19px}
+#carrossel-limit .limit-carousel-kicker{display:block;color:#a30c14;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+#carrossel-limit .limit-carousel-download h3{margin:8px 0;color:#0b2850;font-size:20px;line-height:1.25}
+#carrossel-limit .limit-carousel-download p{margin:8px 0 14px;color:#48637c;font-size:13px;line-height:1.55}
+#carrossel-limit .limit-carousel-download>a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 13px;border-radius:8px;background:#c40c15;color:#fff!important;text-align:center;text-decoration:none!important;font-size:13px;font-weight:800}
+#carrossel-limit .limit-carousel-download .limit-carousel-spec{margin:10px 0;color:#6a7d90;font-size:11px}
+#carrossel-limit .limit-carousel-download>a.limit-carousel-secondary{display:block;min-height:0;padding:0;margin-top:13px;background:transparent;color:#145a92!important;text-decoration:underline!important;text-underline-offset:3px;font-size:12px;text-align:left}
+@media(max-width:720px){#carrossel-limit .limit-carousel-showcase{grid-template-columns:1fr}#carrossel-limit .limit-carousel-download{padding:16px}}
+@media print{#carrossel-limit .limit-carousel-download>a{display:none!important}}
+</style>
+
+</head>
 <body class="page-proposta apcef-proposal">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo da proposta</a>
 <svg aria-hidden="true" class="sprite" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -769,37 +785,51 @@ body{font-size:15px}
 <p class="limit-note">As informações técnicas, normas, cargas horárias, requisitos e certificações serão confirmados com a Limit antes da publicação. A estratégia não criará páginas repetitivas por cidade apenas para inserir nomes de localidades.</p>
 </section>
 <section aria-labelledby="heading-taste" class="content-section" id="entregas-limit">
-<div class="section-head"><svg class="icon section-icon"><use href="#i-spark"></use></svg><h2 id="heading-taste">Da estratégia à prática: veja uma prévia do que será construído.</h2></div>
-<p>Para tornar a proposta concreta, haverá uma demonstração visual da direção do novo site e uma página de serviço desenvolvida por inteiro. São amostras do trabalho que será concluído no projeto — não substituem as dez páginas finais.</p>
+<div class="section-head"><svg class="icon section-icon"><use href="#i-spark"></use></svg><h2 id="heading-taste">Da estratégia à prática: conheça as entregas preparadas para a Limit.</h2></div>
+<p>Explore a Home institucional, conheça a landing page completa de Resgate Técnico Industrial e veja como o conteúdo técnico também pode ganhar vida nas redes sociais.</p>
 <div class="limit-deliverable-grid">
 <article class="limit-deliverable">
-<span class="limit-deliverable-kicker">Prévia demonstrativa</span>
-<h3>Home parcialmente desenvolvida</h3>
-<p>Uma degustação visual da página inicial, para visualizar identidade, organização, hierarquia e caminhos de navegação.</p>
-<a aria-disabled="true" href="#link-degustacao-pendente" id="site-demo-link" tabindex="-1">Link da degustação será inserido</a>
+<span class="limit-deliverable-kicker">Home institucional</span>
+<h3>Home da Limit é Fogo</h3>
+<p>Apresentação da empresa, especialidades, públicos atendidos e caminhos de contato, com identidade visual alinhada à landing page.</p>
+<a href="https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/home/" id="site-demo-link" target="_blank" rel="noopener noreferrer">Acessar a Home da Limit ↗</a>
 </article>
 <article class="limit-deliverable">
-<span class="limit-deliverable-kicker">Uma página completa</span>
+<span class="limit-deliverable-kicker">Landing page completa</span>
 <h3>Resgate Técnico Industrial · NBR 16710</h3>
-<p>Minha recomendação para a demonstração completa: é uma especialidade que evidencia a dimensão prática e o diferencial de resgate da Limit.</p>
-<a href="#arquitetura-limit">Ver estrutura da página no projeto</a>
+<p>Página de serviço com conteúdo técnico, aplicações, imagens reais, orientações e direcionamento para solicitar informações e orçamento.</p>
+<a href="https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/" target="_blank" rel="noopener noreferrer">Acessar a landing page ↗</a>
 </article>
 <article class="limit-deliverable">
 <span class="limit-deliverable-kicker">Conteúdo visual incluído</span>
-<h3>Carrossel educativo de 10 cards</h3>
-<p>Peça construída a partir da landing page escolhida, conectando conteúdo, identidade visual e direcionamento para o site.</p>
-<a href="#carrossel-limit">Ver como será aplicado</a>
+<h3>Carrossel educativo de 8 cards</h3>
+<p>Sequência visual construída a partir da landing page, com conteúdo técnico, identidade da Limit e oito artes individuais.</p>
+<a href="#carrossel-limit">Ver carrossel e baixar as artes</a>
 </article>
 </div>
-<p class="limit-note">O link da demonstração será conectado quando a prévia estiver publicada. A landing page completa e o carrossel serão alinhados com Jonatas antes da produção.</p>
+<p class="limit-note">As páginas podem ser abertas pelos links acima. A prévia do carrossel está apresentada a seguir, com acesso ao pacote das oito artes individuais.</p>
 </section>
 <section aria-labelledby="heading-carousel" class="content-section md-social" id="carrossel-limit">
 <div class="section-head"><svg class="icon section-icon"><use href="#i-mega"></use></svg><h2 id="heading-carousel">Um conteúdo que prolonga a vida da página.</h2></div>
-<div class="aeamg-case-grid">
-<article class="aeamg-case"><span>10 CARDS · EDUCATIVO</span><h3>Conhecimento que gera confiança</h3><p>O carrossel será derivado da landing page de Resgate Técnico Industrial, com informação útil, linguagem acessível e identidade visual alinhada à Limit.</p></article>
-<article class="aeamg-case"><span>CONEXÃO ENTRE CANAIS</span><h3>Da rede social ao site</h3><p>A publicação convida o público a aprofundar o assunto na página completa e, quando houver interesse, solicitar informações e orçamento.</p></article>
+<p>O carrossel educativo de Resgate Técnico Industrial apresenta, em oito peças, a preparação, as técnicas, os equipamentos e a atuação em equipe. A prévia abaixo reúne os oito cards em uma única imagem.</p>
+<div class="limit-carousel-showcase">
+<a class="limit-carousel-preview-link" href="assets/preview-carrossel-8-cards.jpg" target="_blank" rel="noopener noreferrer" aria-label="Abrir a imagem completa da prévia do carrossel com oito cards">
+<img src="assets/preview-carrossel-8-cards.jpg" alt="Prévia do carrossel educativo da Limit é Fogo: oito cards sobre Resgate Técnico Industrial e NBR 16710, com fotografias reais e identidade visual preta, branca e vermelha." loading="lazy" />
+</a>
+<div class="limit-carousel-download">
+<span class="limit-carousel-kicker">Material visual · 8 cards</span>
+<h3>Conhecimento que gera confiança</h3>
+<p>As oito artes individuais estão reunidas em um pacote para consulta e utilização nas redes sociais.</p>
+<a href="assets/carrossel-limit-8-cards.zip" download>Baixar os 8 cards individuais ↓</a>
+<p class="limit-carousel-spec">JPG · 1080 × 1350 px · proporção 4:5</p>
+<a class="limit-carousel-secondary" href="https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/" target="_blank" rel="noopener noreferrer">Conhecer a landing page relacionada ↗</a>
 </div>
-<div class="apcef-notice"><strong>Importante:</strong> a entrega contempla o arquivo final do carrossel e seu conteúdo. Publicação, agendamento, gestão de redes sociais e respostas a seguidores não fazem parte do escopo.</div>
+</div>
+<div class="aeamg-case-grid">
+<article class="aeamg-case"><span>CONTEÚDO EDUCATIVO</span><h3>Conhecimento que gera confiança</h3><p>O conteúdo traduz aspectos do treinamento em informação visual, mantendo a linguagem técnica acessível e alinhada à identidade da Limit.</p></article>
+<article class="aeamg-case"><span>CONEXÃO ENTRE CANAIS</span><h3>Da rede social ao site</h3><p>A publicação convida o público a aprofundar o assunto na landing page e, quando houver interesse, solicitar informações e orçamento.</p></article>
+</div>
+<div class="apcef-notice"><strong>Importante:</strong> a entrega contempla as oito artes finais e seu conteúdo. Publicação, agendamento, gestão de redes sociais e respostas a seguidores não fazem parte do escopo.</div>
 </section>
 <section aria-labelledby="heading-local" class="content-section objective" id="seo-local-limit">
 <div class="section-head"><svg class="icon section-icon"><use href="#i-globe"></use></svg><h2 id="heading-local">SEO local: a Limit no mapa e nas buscas da região.</h2></div>
@@ -890,7 +920,7 @@ body{font-size:15px}
 <div><b>~10 mil</b><span>Palavras no conjunto</span></div>
 <div><b>01</b><span>Home demonstrativa parcial</span></div>
 <div><b>01</b><span>Landing page completa</span></div>
-<div><b>10</b><span>Cards para carrossel</span></div>
+<div><b>08</b><span>Cards para carrossel</span></div>
 <div><b>01</b><span>Perfil Google otimizado</span></div>
 <div><b>90</b><span>Dias até relatório comparativo</span></div>
 <div><b>30</b><span>Dias corridos para implantação</span></div>
@@ -905,7 +935,7 @@ body{font-size:15px}
 <p><b>Estratégia e arquitetura</b><br/>Pesquisa de intenção de busca, organização das dez páginas e direcionamento de posicionamento para o segmento da Limit.</p>
 <p><b>Site e conteúdo</b><br/>Três páginas institucionais, sete landing pages, aproximadamente 10.000 palavras no conjunto, SEO on-page, experiência responsiva e chamadas para orçamento.</p>
 <p><b>SEO local e mensuração</b><br/>Otimização do Perfil da Empresa no Google, configuração/validação de ferramentas de mensuração e relatório comparativo após 90 dias.</p>
-<p><b>Entregas demonstrativas</b><br/>Prévia parcial da Home, uma landing page completa e carrossel educativo com dez cards.</p>
+<p><b>Entregas demonstrativas</b><br/>Prévia parcial da Home, uma landing page completa e carrossel educativo com oito cards.</p>
 <p><b>Implantação e autonomia</b><br/>Publicação no domínio e hospedagem atuais, entrega dos acessos e materiais após validação.</p>
 </article>
 <article>
@@ -943,7 +973,7 @@ body{font-size:15px}
 </div>
 <p class="md-same-scope">O investimento contempla o escopo descrito nesta proposta, incluindo o relatório comparativo após 90 dias. Não há mensalidade obrigatória após a entrega.</p>
 <p class="md-exclusive-validity">Prazo máximo de implantação: 30 dias corridos, contados após o recebimento dos acessos e informações necessárias e considerando as validações do cliente.</p>
-<div class="limit-no-bonus"><strong>Sobre as demonstrações:</strong> a prévia parcial da Home, a landing page completa e o carrossel de dez cards são entregas previstas nesta proposta. Não há uma seção de bônus ou serviços adicionais condicionados a outro plano.</div>
+<div class="limit-no-bonus"><strong>Sobre as demonstrações:</strong> a prévia parcial da Home, a landing page completa e o carrossel de oito cards são entregas previstas nesta proposta. Não há uma seção de bônus ou serviços adicionais condicionados a outro plano.</div>
 </section>
 <section aria-labelledby="heading-audit-download" class="content-section">
 <div class="limit-download-audit">
@@ -991,7 +1021,7 @@ body{font-size:15px}
 <div class="program-dialog-body"><div class="program-details" id="program-details">
 <article class="program-detail"><div class="program-detail-head"><span class="program-detail-num">01</span><div><h3>Arquitetura e posicionamento</h3><span class="program-detail-time">Pesquisa · intenção de busca · estrutura</span></div></div><p>Definição da arquitetura das dez páginas, prioridades de palavras-chave, diferenciais e caminhos de navegação.</p><ul><li>Home, Cursos e Treinamentos e Sobre a Limit.</li><li>Sete páginas específicas para serviços e necessidades de busca.</li><li>Distribuição de conteúdos e links internos para que cada página tenha uma função clara.</li></ul></article>
 <article class="program-detail"><div class="program-detail-head"><span class="program-detail-num">02</span><div><h3>Site, experiência e SEO técnico</h3><span class="program-detail-time">Mobile · estrutura · indexação</span></div></div><p>Implantação na hospedagem e domínio atuais, após verificação de compatibilidade.</p><ul><li>Design responsivo, navegação e chamadas para orçamento.</li><li>Titles, descrições, H1/H2, imagens, links, sitemap e ajustes técnicos aplicáveis.</li><li>Preservação de URLs úteis e redirecionamentos necessários, quando aplicável.</li></ul></article>
-<article class="program-detail"><div class="program-detail-head"><span class="program-detail-num">03</span><div><h3>Conteúdo de autoridade</h3><span class="program-detail-time">Sete páginas · aproximadamente 10.000 palavras</span></div></div><p>Conteúdo original, aprofundado e orientado por intenção de busca.</p><ul><li>Descrição de escopo, público, aplicações, requisitos, práticas e dúvidas frequentes.</li><li>Referências e informações técnicas validadas com a Limit.</li><li>Uma landing page completa para demonstração e um carrossel educativo de dez cards.</li></ul></article>
+<article class="program-detail"><div class="program-detail-head"><span class="program-detail-num">03</span><div><h3>Conteúdo de autoridade</h3><span class="program-detail-time">Sete páginas · aproximadamente 10.000 palavras</span></div></div><p>Conteúdo original, aprofundado e orientado por intenção de busca.</p><ul><li>Descrição de escopo, público, aplicações, requisitos, práticas e dúvidas frequentes.</li><li>Referências e informações técnicas validadas com a Limit.</li><li>Uma landing page completa para demonstração e um carrossel educativo de oito cards.</li></ul></article>
 <article class="program-detail"><div class="program-detail-head"><span class="program-detail-num">04</span><div><h3>SEO local e Perfil da Empresa no Google</h3><span class="program-detail-time">Lafaiete · região · Google Maps</span></div></div><p>Otimização do perfil físico existente e alinhamento com a área real de atendimento.</p><ul><li>Categoria, descrição, serviços, endereço, horários, fotos e links.</li><li>Orientação para solicitar avaliações autênticas de clientes.</li><li>Conselheiro Lafaiete como base e atendimento in loco nas cidades indicadas.</li></ul></article>
 <article class="program-detail"><div class="program-detail-head"><span class="program-detail-num">05</span><div><h3>Conversão, mensuração e avaliação</h3><span class="program-detail-time">WhatsApp · Search Console · relatório</span></div></div><p>Configuração e validação dos indicadores disponíveis, com comparação após 90 dias da publicação.</p><ul><li>Mensuração de acessos e principais ações de contato.</li><li>Leitura de impressões, cliques, consultas, páginas e perfil local.</li><li>Relatório comparativo com os indicadores iniciais, sem promessa de ranking ou conversões.</li></ul></article>
 </div></div>
@@ -1148,7 +1178,7 @@ body{font-size:15px}
     'Forma de pagamento: '+(paymentLabels[v.payment]||'Não indicada'),
     'Observações: '+(v.general.trim()||'Nenhuma'),
     '',
-    'Escopo: 10 páginas, sete landing pages, otimização do Perfil da Empresa no Google, prévia da Home, uma landing page completa, carrossel de dez cards e relatório comparativo 90 dias após a publicação.',
+    'Escopo: 10 páginas, sete landing pages, otimização do Perfil da Empresa no Google, prévia da Home, uma landing page completa, carrossel de oito cards e relatório comparativo 90 dias após a publicação.',
     'Implantação: até 30 dias corridos após o recebimento dos acessos e informações necessárias.',
     'Investimento: R$ 1.500,00. Sem mensalidade obrigatória após a entrega.',
     'Esta manifestação não constitui contratação ou obrigação de pagamento.',
@@ -1173,11 +1203,11 @@ body{font-size:15px}
   });
   byId('pdf-action')?.addEventListener('click',()=>window.print());
   const demoLink=byId('site-demo-link');
-  const SITE_DEGUSTACAO_URL = '';
-  if(demoLink && SITE_DEGUSTACAO_URL){
-    demoLink.href=SITE_DEGUSTACAO_URL;demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.removeAttribute('aria-disabled');demoLink.removeAttribute('tabindex');demoLink.textContent='Acessar a prévia do site ↗';
+  const SITE_HOME_URL = 'https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/home/';
+  if(demoLink && SITE_HOME_URL){
+    demoLink.href=SITE_HOME_URL;demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.removeAttribute('aria-disabled');demoLink.removeAttribute('tabindex');demoLink.textContent='Acessar a Home da Limit ↗';
   } else if(demoLink){
-    demoLink.addEventListener('click',e=>{e.preventDefault();window.alert('O link da degustação será inserido quando a prévia estiver publicada.')});
+    demoLink.addEventListener('click',e=>{e.preventDefault();window.alert('A Home ainda não está disponível neste endereço.')});
   }
 })();
 </script></body>
