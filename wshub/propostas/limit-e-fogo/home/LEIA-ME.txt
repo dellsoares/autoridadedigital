@@ -1,0 +1,15 @@
+HOME DEGUSTAÇÃO — LIMIT É FOGO
+
+Estrutura entregue nesta prévia:
+1. Hero completo
+2. Especialidades completo
+3. Para quem atendemos completo
+4. Por que a Limit — placeholder “A construir”
+5. Experiência em campo — placeholder “A construir”
+6. Área de atendimento — placeholder “A construir”
+7. Fechamento e FAQ — placeholder “A construir”
+
+OBSERVAÇÕES
+- O card “Resgate Técnico Industrial — NBR 16710” aponta para ../resgate-tecnico-industrial/index.html, considerando a estrutura final do projeto.
+- Crédito da foto do hero: “Foto: Douglas Magno/AFP”, escrito na própria imagem.
+- Esta página é uma degustação comercial da Home, não a Home completa.
