@@ -1,15 +1,26 @@
-HOME DEGUSTAÇÃO — LIMIT É FOGO
+LIMIT É FOGO — HOME
+Versão revisada após os ajustes solicitados.
 
-Estrutura entregue nesta prévia:
-1. Hero completo
-2. Especialidades completo
-3. Para quem atendemos completo
-4. Por que a Limit — placeholder “A construir”
-5. Experiência em campo — placeholder “A construir”
-6. Área de atendimento — placeholder “A construir”
-7. Fechamento e FAQ — placeholder “A construir”
+ESTRUTURA
+- index.html: página inicial.
+- styles.css: identidade visual, composição responsiva, fundos em camadas e animações.
+- script.js: menu mobile, animações de entrada, accordion exclusivo e janela da landing page.
+- assets/: fotografias, logos e fundos utilizados na página.
 
-OBSERVAÇÕES
-- O card “Resgate Técnico Industrial — NBR 16710” aponta para ../resgate-tecnico-industrial/index.html, considerando a estrutura final do projeto.
-- Crédito da foto do hero: “Foto: Douglas Magno/AFP”, escrito na própria imagem.
-- Esta página é uma degustação comercial da Home, não a Home completa.
+AJUSTES APLICADOS
+1. Hero desktop reorganizado: texto à esquerda e foto do resgate à direita, com fade para preto e nuances de vermelho.
+2. Crédito “Foto: Douglas Magno/AFP” aplicado discretamente sobre a própria fotografia.
+3. Botões removidos do hero.
+4. Três indicadores convertidos em faixa vermelha contínua, com texto branco e movimento horizontal.
+5. Botões mantidos com cantos levemente arredondados, sem formato de pílula.
+6. Removidas referências a degustação, prévia, conteúdo demonstrativo e “a construir”.
+7. As sete especialidades foram alinhadas à arquitetura de serviços definida para o site.
+8. O destaque da primeira especialidade usa somente o selo WS com neon e indicador de clique. Ao clicar, abre uma janela com “Confira uma landing page pronta!” e acesso à landing page completa.
+9. “Para quem atendemos” apresenta os três públicos em formato accordion exclusivo.
+10. Textos e títulos seguem capitalização de frase; siglas e normas permanecem na grafia oficial.
+11. O fundo utiliza camadas de preto, vermelho e textura visual, seguindo a identidade da landing page aprovada.
+
+PUBLICAÇÃO
+- Manter a pasta assets, styles.css e script.js junto do index.html.
+- A landing page completa deve estar em uma subpasta chamada resgate-tecnico-industrial, no mesmo nível do index.html da Home. O link abre resgate-tecnico-industrial/index.html.
+- A meta robots permanece noindex, nofollow enquanto esta versão estiver em ambiente de proposta/teste. Ajustar antes da publicação definitiva.
