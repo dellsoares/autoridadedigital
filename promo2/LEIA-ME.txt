@@ -1,0 +1,21 @@
+PROMO2 — LANDING PAGE PARA MÚSICOS
+
+Estrutura:
+- promo2/index.html
+- promo2/css/styles.css
+- promo2/js/main.js
+- promo2/assets/
+
+Publicação:
+1. Extraia o ZIP.
+2. Envie a pasta promo2 para a raiz do repositório dellsoares/autoridadedigital, branch main.
+3. Preserve o nome da pasta e a estrutura interna.
+4. A página ficará disponível em https://wendellsoares.jor.br/promo2/
+
+A página usa:
+- imagens aprovadas nesta conversa;
+- logo circular Wendell Soares fornecida;
+- vídeo de Ció Balbino hospedado no GitHub Raw;
+- link para o projeto real ciobalbino.com.br.
+
+A chamada de contato aponta para https://wendellsoares.jor.br/#contato.
