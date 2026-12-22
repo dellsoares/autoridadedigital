@@ -22,5 +22,12 @@ AJUSTES APLICADOS
 
 PUBLICAÇÃO
 - Manter a pasta assets, styles.css e script.js junto do index.html.
-- A landing page completa deve estar em uma subpasta chamada resgate-tecnico-industrial, no mesmo nível do index.html da Home. O link abre resgate-tecnico-industrial/index.html.
+- O botão da Home abre a landing page completa no endereço público de demonstração: https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/.
 - A meta robots permanece noindex, nofollow enquanto esta versão estiver em ambiente de proposta/teste. Ajustar antes da publicação definitiva.
+
+
+DESTINO DA HOME
+Envie o conteúdo deste pacote para a pasta:
+wshub/propostas/limit-e-fogo/home/
+
+Mantenha index.html, styles.css, script.js e a pasta assets juntos na mesma pasta.
