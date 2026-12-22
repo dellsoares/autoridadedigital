@@ -171,7 +171,7 @@ async function call(path,{method='GET',data=null,auth=true}={}){
 }
 function info(id,message){$(id).textContent=message||''}
 function appMessage(message){info('app-status',message);const box=$('app-status');if(message&&!$('dashboard').hidden){box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'});}}
-function enrollLabel(course){return course?.cortesia?'Ativar cortesia':course?.cobranca==='pago'?'Ir para pagamento':'Confirmar matrícula';}
+function enrollLabel(course){if(course?.cortesia&&course?.cobranca==='pago')return 'Ativar cortesia';if(course?.cortesia&&course?.inscricaoIndividual?.liberacao==='manual')return 'Solicitar cortesia';if(course?.inscricaoIndividual?.liberacao==='manual')return 'Solicitar acesso';return course?.cobranca==='pago'?'Ir para pagamento':'Confirmar matrícula';}
 function lockEnrollFields(lock){for(const id of ['enroll-phone','enroll-coupon','enroll-consent'])$(id).disabled=lock;}
 function clearCampaign(slug){try{sessionStorage.removeItem('wshub:promo-campaign:'+slug);sessionStorage.removeItem('wshub:skip-campaign:'+slug)}catch{}}
 function currentEnrollment(slug){return (me?.formacoes||[]).find(item=>item.slug===slug);}
@@ -181,6 +181,7 @@ function moneyFromCents(value){const n=Number(value);return Number.isSafeInteger
 function coursePriceText(course){if(course?.cobranca!=='pago')return 'Gratuito';const normal=moneyFromCents(course.precoCentavos),current=moneyFromCents(course.precoAtualCentavos||course.precoPromocionalCentavos||course.precoCentavos);if(!normal||!current)return 'Preço indisponível';return current!==normal?current+' · promoção (de '+normal+')':normal}
 function setAuthenticated(on){$('auth-view').hidden=on;$('dashboard').hidden=!on}
 function coursePage(slug,experiencia){
+ if(typeof experiencia==='string'&&experiencia.startsWith('/wshub/aluno/')&&!experiencia.includes('..')){try{const target=new URL(experiencia,location.origin);if(target.origin===location.origin&&target.pathname.startsWith('/wshub/aluno/'))return target.pathname+target.search+target.hash}catch(_){}}
  if(slug==='idoso-conectado-e-protegido')return '/wshub/aluno/idoso-conectado-e-protegido/?ref='+encodeURIComponent(slug);
  if(slug==='do-prompt-ao-site')return '/wshub/aluno/do-prompt-ao-site/?ref='+encodeURIComponent(slug);
  if(slug==='do-prompt-ao-sistema')return '/wshub/aluno/do-prompt-ao-sistema/?ref='+encodeURIComponent(slug);
@@ -288,7 +289,7 @@ async function openCourse(course){
 function openEnrollment(course){
  if(enrollSubmitting)return;
  checkoutPendingUrl='';enrollCourse=course;enrollSlug=course.slug;lockEnrollFields(false);
- $('enroll-title').textContent=course.titulo+' · '+(course.cortesia?'Cortesia disponível · sem cobrança':coursePriceText(course));
+ $('enroll-title').textContent=course.titulo+' · '+(course.cortesia&&course.cobranca==='pago'?'Cortesia disponível · sem cobrança':course.cortesia?'Solicitação de cortesia · sujeita à aprovação':course.inscricaoIndividual?.liberacao==='manual'?'Acesso sujeito à aprovação':coursePriceText(course));
  info('enroll-error','');$('enroll-phone').value=me?.aluno?.telefone||'';
  $('enroll-coupon-wrap').hidden=course.cobranca!=='pago'||!!course.cortesia;$('enroll-coupon').value='';
  $('enroll-consent').checked=false;$('enroll-submit').textContent=enrollLabel(course);
@@ -341,7 +342,7 @@ $('enroll-form').addEventListener('submit',async event=>{
   if(result.ok!==true)throw Error('A confirmação da inscrição não foi recebida. Tente novamente.');
   await refresh();const enrolled=currentEnrollment(enrollSlug);
   if(!enrolled)throw Error('Sua matrícula ainda não aparece no portal. Tente atualizar esta página.');
-  $('enroll-dialog').close();appMessage(result.aprovada?'Matrícula confirmada. Seu curso já aparece em Meus cursos.':'Matrícula recebida. Aguarde a aprovação.');
+  $('enroll-dialog').close();appMessage(result.aprovada?'Matrícula confirmada. Seu curso já aparece em Meus cursos.':(enrollCourse.cortesia&&enrollCourse.cobranca!=='pago')?'Solicitação de cortesia recebida. Aguarde a aprovação.':'Matrícula recebida. Aguarde a aprovação.');
  }catch(err){
   const message=err.message||'Não foi possível concluir a inscrição.';
   if(/limite de utilizações|promoção não está mais disponível/i.test(message)){
