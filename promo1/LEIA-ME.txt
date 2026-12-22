@@ -36,3 +36,9 @@ PUBLICAÇÃO:
 Envie/substitua a pasta "promo1" na raiz do repositório dellsoares/autoridadedigital, branch main.
 A página ficará em:
 https://wendellsoares.jor.br/promo1/
+
+
+ATUALIZAÇÃO V2:
+- Hero da PROMO1 recebeu um painel visual atrás do retrato.
+- Foram adicionados 3 cases com imagens: alcapone.site, unhasdasimone.site e jennifer.site.
+- A seção 'O que você recebe' foi mantida abaixo dos cases.
