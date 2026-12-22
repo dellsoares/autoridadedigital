@@ -1,0 +1,33 @@
+/* Identidade visual das páginas legais do Bunker BHZ */
+:root{color-scheme:dark;--legal-bg:#101713;--legal-panel:#19241d;--legal-line:#35463b;--legal-text:#f3f2e9;--legal-muted:#b3bdb2;--legal-green:#c4f477}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--legal-bg);color:var(--legal-text);font:16px/1.7 Inter,Arial,sans-serif}
+a{color:var(--legal-green);text-underline-offset:3px}
+a:hover{color:#e2ffad}
+.legal-header{min-height:76px;padding:14px max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;background:#101713f5;border-bottom:1px solid var(--legal-line)}
+.legal-brand{color:var(--legal-text);text-decoration:none;font:800 24px/1 'Barlow Condensed',Impact,sans-serif;letter-spacing:.07em}
+.legal-brand span{color:var(--legal-green)}
+.legal-back{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 15px;border:1px solid rgba(196,244,119,.7);border-radius:2px;color:var(--legal-text);font-size:13px;font-weight:700;text-decoration:none}
+.legal-back:hover{background:var(--legal-green);color:#101713}
+.legal-wrap{width:min(900px,calc(100% - 40px));margin:0 auto;padding:72px 0 90px}
+.legal-eyebrow{margin:0 0 12px;color:#b9d0a9;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.legal-wrap h1{margin:0 0 14px;font:700 clamp(42px,7vw,72px)/.96 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.legal-updated{margin:0 0 34px;color:var(--legal-muted);font-size:13px}
+.legal-intro{margin:0 0 32px;padding:20px 22px;background:var(--legal-panel);border-left:3px solid var(--legal-green);color:#e1e9dd}
+.legal-wrap h2{margin:36px 0 12px;color:#e5efdf;font:700 27px/1.1 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+.legal-wrap p,.legal-wrap li{color:#c4cec1;font-size:15px;line-height:1.75}
+.legal-wrap p{margin:0 0 14px}
+.legal-wrap ul{padding-left:22px;margin:8px 0 18px}
+.legal-wrap li{margin:5px 0}
+.legal-wrap strong{color:#f3f2e9}
+.legal-table-wrap{overflow-x:auto;margin:18px 0 24px}
+.legal-wrap table{width:100%;border-collapse:collapse;background:var(--legal-panel);font-size:14px}
+.legal-wrap th,.legal-wrap td{padding:13px 14px;border:1px solid var(--legal-line);text-align:left;vertical-align:top;color:#c4cec1}
+.legal-wrap th{color:#f3f2e9;background:#223126}
+.legal-footer{border-top:1px solid var(--legal-line);padding:24px 20px 32px;text-align:center;color:var(--legal-muted);font-size:13px}
+.legal-footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-bottom:12px}
+.legal-footer a{color:var(--legal-green)}
+.legal-note{margin-top:24px;padding:16px 18px;border:1px solid rgba(196,244,119,.25);background:rgba(25,36,29,.7)}
+@media(max-width:600px){.legal-header{padding:14px 18px}.legal-wrap{padding:52px 0 64px}.legal-wrap h2{font-size:24px}.legal-wrap p,.legal-wrap li{font-size:14px}.legal-intro{padding:17px}.legal-wrap th,.legal-wrap td{padding:10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
