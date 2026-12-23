@@ -1,36 +1,39 @@
-WS MEDIA DOWNLOADER — MVP 0.2
-Aplicação independente para Wendell Soares
+WS VIP — PACOTE COM MÓDULO DOCERU
+Publicação independente: https://wendellsoares.jor.br/wsvip/
 
-PUBLICAÇÃO
-A aplicação deve existir somente nesta rota:
-https://wendellsoares.jor.br/wsdownloader
+ESTRUTURA
+/wsvip/index.html                       Painel inicial WS VIP
+/wsvip/media-downloader/index.html      Primeira ferramenta
+/wsvip/doceru/index.html                Doceru Downloader
 
-ESTRUTURA DE ARQUIVOS
-No diretório público do site, publicar:
-  /wsdownloader/index.html
-
-O servidor normalmente disponibiliza esse arquivo em:
-  /wsdownloader/
-e redireciona ou resolve a rota sem barra final conforme a configuração do servidor.
+COMO PUBLICAR
+1. Extraia o ZIP.
+2. Envie a pasta completa "wsvip" para a raiz pública do repositório do site.
+3. Preserve todos os demais arquivos e pastas existentes.
+4. O deploy atual deve publicar a nova pasta.
+5. Acesse:
+   https://wendellsoares.jor.br/wsvip/
+   https://wendellsoares.jor.br/wsvip/media-downloader/
+   https://wendellsoares.jor.br/wsvip/doceru/
 
 ISOLAMENTO
-- Não adicionar links para a ferramenta no menu, homepage, rodapé, banners ou Central WS.
-- Não incorporar a aplicação em outras páginas.
-- Não adicionar a rota ao sitemap.
-- O HTML inclui meta robots noindex,nofollow,noarchive.
-- A página não tem links de navegação para outras áreas do site.
-- É uma página HTML independente, sem bibliotecas ou APIs externas obrigatórias.
-- A rota continua pública: noindex evita indexação solicitada aos buscadores, mas não é controle de acesso nem senha.
+- Não altera a página inicial do site.
+- Não adiciona links ao menu, rodapé, banners ou Central WS.
+- As páginas incluem noindex,nofollow,noarchive.
+- Não adicionar /wsvip ao sitemap.
+- Noindex não é autenticação: qualquer pessoa com o endereço poderá acessar.
 
-O QUE ESTA VERSÃO FAZ
-- Reconhece URLs de plataformas populares.
-- Reconhece links diretos para arquivos de áudio, vídeo e imagem.
-- Exibe prévia quando o navegador e o servidor permitem.
-- Oferece acesso ao arquivo original quando a origem permite.
-- Não envia URLs a um servidor WS.
+MÓDULO DOCERU
+O ZIP enviado contém scripts Tampermonkey para doceru.com, docer.ar e docubra.com.
+Eles interceptam chamadas fetch/XHR feitas pela página original para capturar a URL de arquivo retornada pelo próprio serviço.
+A página WS VIP foi criada como uma interface auxiliar com bookmarklet:
+- O usuário abre a página do documento.
+- Ativa o favorito/bookmarklet WS VIP.
+- Clica no botão original de download do próprio site.
+- Se a resposta expuser uma URL de arquivo acessível, o bookmarklet exibe um painel de download.
 
-LIMITES
-Uma URL de página de rede social não é necessariamente uma URL de arquivo. CORS, login, tokens, APIs oficiais, DRM e restrições da plataforma limitam o que pode ser acessado. A ferramenta não contorna essas proteções. HLS/DASH são identificados, mas não são remontados em arquivos.
-
-IMPORTANTE PARA O DEPLOY
-Se o site é publicado a partir do repositório GitHub e sincronizado automaticamente com a hospedagem, adicionar apenas a pasta /wsdownloader/ ao repositório, sem alterar os demais arquivos. O deploy existente deverá publicar essa pasta. Não sobrescrever a raiz do site nem substituir index.html principal.
+IMPORTANTE
+Uma página hospedada em wendellsoares.jor.br não pode, por segurança do navegador (same-origin policy), inspecionar diretamente as requisições de doceru.com/docer.ar/docubra.com em outra aba. Por isso, o atalho precisa ser executado na página de origem. Não é necessário Tampermonkey.
+O atalho não contorna login, pagamentos, DRM, controles de acesso ou restrições. Se o servidor não permitir leitura cross-origin, a interface oferece abrir o link original, quando capturado.
+A captura depende de os sites continuarem usando os padrões de requisição observados nos scripts enviados; mudanças nesses sites podem exigir atualização.
+A adaptação mantém crédito de origem aos scripts enviados, originalmente atribuídos a Etoshy.
