@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="WS Media Downloader — identifique mídias em links públicos e baixe arquivos diretos quando permitido.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>WS Media Downloader | Wendell Soares</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#10131b;--panel:#171c27;--panel-2:#1d2431;--line:#303848;
+  --text:#f5f3ed;--muted:#a6adba;--gold:#d8b66b;--gold-2:#f0d99d;
+  --green:#91c9ad;--red:#e69b9b;--radius:22px;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(ellipse at 12% 0%,rgba(216,182,107,.12),transparent 35%),
+  radial-gradient(ellipse at 95% 18%,rgba(113,132,180,.12),transparent 32%),var(--bg);
+  color:var(--text);min-height:100vh}
+a{color:inherit}
+button,input{font:inherit}
+.shell{width:min(1060px,calc(100% - 36px));margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:26px 0 20px;border-bottom:1px solid rgba(255,255,255,.09)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{width:42px;height:42px;border:1px solid rgba(216,182,107,.55);border-radius:14px;display:grid;place-items:center;color:var(--gold-2);font-weight:800;letter-spacing:-2px;background:linear-gradient(145deg,rgba(216,182,107,.16),rgba(255,255,255,.02))}
+.brand-name{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;margin-top:3px}
+.backlink{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:10px 13px;border-radius:999px;transition:.2s}
+.backlink:hover{color:var(--text);border-color:var(--gold)}
+.hero{padding:58px 0 32px;max-width:800px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";width:25px;height:1px;background:var(--gold)}
+h1{font-size:clamp(38px,7vw,68px);line-height:.99;letter-spacing:-.055em;margin:18px 0 18px;font-weight:750}
+h1 span{color:var(--gold-2)}
+.lead{font-size:clamp(15px,2vw,18px);line-height:1.65;color:var(--muted);max-width:680px;margin:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,.75fr);gap:18px;align-items:start}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015)),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 18px 55px rgba(0,0,0,.16)}
+.panel-title{font-size:15px;font-weight:750;margin:0 0 7px}
+.panel-copy{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 20px}
+.field-label{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d5d9e0;margin-bottom:10px}
+.input-row{display:flex;gap:10px}
+.url-input{width:100%;min-width:0;background:#0f131c;border:1px solid #3a4354;border-radius:13px;padding:16px 15px;color:var(--text);outline:none;transition:.2s}
+.url-input::placeholder{color:#747e90}
+.url-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,182,107,.12)}
+.primary-btn{border:0;border-radius:13px;padding:0 20px;white-space:nowrap;background:var(--gold);color:#171717;font-weight:850;font-size:13px;cursor:pointer;transition:.2s}
+.primary-btn:hover{background:var(--gold-2);transform:translateY(-1px)}
+.primary-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.helper-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px}
+.helper{font-size:11px;color:var(--muted);line-height:1.45}
+.text-btn{background:none;border:0;color:var(--gold-2);font-size:11px;font-weight:750;cursor:pointer;padding:4px}
+.side-panel{padding:22px}
+.side-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.side-panel h2{font-size:18px;letter-spacing:-.025em;margin:11px 0 8px}
+.side-panel p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.capability-list{display:grid;gap:11px;margin-top:19px}
+.capability{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:#d9dde5;line-height:1.4}
+.cap-icon{flex:0 0 22px;width:22px;height:22px;border-radius:7px;background:rgba(216,182,107,.12);color:var(--gold-2);display:grid;place-items:center;font-size:12px}
+.result-wrap{margin-top:18px;display:none}
+.result-wrap.visible{display:block}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.result-head h2{font-size:18px;margin:0;letter-spacing:-.03em}
+.status-pill{font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(145,201,173,.35);color:var(--green);background:rgba(145,201,173,.08);padding:7px 10px;border-radius:999px;font-weight:800}
+.status-pill.warning{color:var(--gold-2);border-color:rgba(216,182,107,.35);background:rgba(216,182,107,.08)}
+.result-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;overflow:hidden}
+.result-top{display:flex;gap:15px;align-items:flex-start}
+.result-icon{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:rgba(216,182,107,.13);color:var(--gold-2);font-size:20px}
+.result-meta{min-width:0;flex:1}
+.result-title{font-size:16px;font-weight:800;margin:2px 0 5px}
+.result-url{font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere;margin:0}
+.result-description{font-size:12px;line-height:1.6;color:#c2c8d2;margin:16px 0 0}
+.preview{margin-top:18px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#090c12;display:grid;place-items:center;min-height:70px}
+.preview video,.preview audio,.preview img,.preview iframe{display:block;width:100%;max-height:520px;border:0}
+.preview video{background:#000}
+.preview audio{padding:16px}
+.preview img{object-fit:contain;max-height:520px}
+.preview iframe{aspect-ratio:16/9;height:auto}
+.preview-empty{padding:18px;color:var(--muted);font-size:12px;text-align:center}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.action-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-size:12px;font-weight:800;color:var(--text);background:var(--panel-2);cursor:pointer}
+.action-btn.primary{background:var(--gold);border-color:var(--gold);color:#171717}
+.action-btn:hover{border-color:var(--gold)}
+.notice{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(216,182,107,.08);border:1px solid rgba(216,182,107,.2);font-size:11px;line-height:1.55;color:#d9cba8}
+.notice.good{background:rgba(145,201,173,.07);border-color:rgba(145,201,173,.2);color:#b8d9c8}
+.notice.error{background:rgba(230,155,155,.07);border-color:rgba(230,155,155,.2);color:#edbcbc}
+.sources{margin-top:32px;padding:23px 0;border-top:1px solid rgba(255,255,255,.09);border-bottom:1px solid rgba(255,255,255,.09)}
+.sources-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:14px}
+.sources-head strong{font-size:12px}
+.sources-head span{font-size:10px;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:10px;color:#c8ced8;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);padding:7px 10px;border-radius:999px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 55px}
+.info-card{padding:17px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}
+.info-card b{font-size:12px;display:block;margin-bottom:7px}
+.info-card p{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+.footer{padding:20px 0 34px;display:flex;justify-content:space-between;gap:16px;color:#818a9b;font-size:10px;line-height:1.5}
+.footer a{color:#c9b47e;text-decoration:none}
+@media(max-width:760px){
+ .workspace{grid-template-columns:1fr}
+ .side-panel{display:none}
+ .hero{padding:42px 0 25px}
+ .panel{padding:19px}
+ .input-row{flex-direction:column}
+ .primary-btn{min-height:48px}
+ .info-grid{grid-template-columns:1fr;gap:9px;margin-bottom:35px}
+ .footer{flex-direction:column}
+ .topbar{padding-top:18px}
+ .backlink{font-size:10px;padding:9px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand" aria-label="Wendell Soares">
+      <span class="brand-mark">WS</span>
+      <span><span class="brand-name">Wendell Soares</span><span class="brand-sub">Ferramenta independente</span></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">WS / CENTRAL DE FERRAMENTAS</div>
+      <h1>Encontre sua mídia.<br><span>Escolha o formato.</span></h1>
+      <p class="lead">Cole um endereço público para identificar o tipo de conteúdo, visualizar mídias compatíveis e acessar as opções de download que a própria origem disponibiliza.</p>
+    </section>
+
+    <section class="workspace" aria-label="Analisador de mídia">
+      <div>
+        <form class="panel" id="analyzerForm">
+          <h2 class="panel-title">Analisar um endereço</h2>
+          <p class="panel-copy">Comece colando o link de um vídeo, áudio, imagem ou página pública.</p>
+          <label class="field-label" for="mediaUrl">URL do conteúdo</label>
+          <div class="input-row">
+            <input class="url-input" id="mediaUrl" name="mediaUrl" type="text" inputmode="url" autocomplete="url" placeholder="https://exemplo.com/video.mp4" required>
+            <button class="primary-btn" id="analyzeBtn" type="submit">Analisar mídia <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="helper-row">
+            <span class="helper">Aceita links com ou sem https://. Não precisa criar conta.</span>
+            <button class="text-btn" id="pasteBtn" type="button">Colar da área de transferência</button>
+          </div>
+        </form>
+
+        <section class="result-wrap" id="resultWrap" aria-live="polite">
+          <div class="result-head">
+            <h2>Resultado da análise</h2>
+            <span class="status-pill" id="resultStatus">Identificado</span>
+          </div>
+          <div class="result-card" id="resultCard"></div>
+        </section>
+      </div>
+
+      <aside class="panel side-panel">
+        <div class="side-kicker">Como funciona</div>
+        <h2>Da URL à opção disponível.</h2>
+        <p>A ferramenta identifica links de arquivos diretos e reconhece plataformas populares. O que pode ser baixado depende do tipo de endereço e das permissões da origem.</p>
+        <div class="capability-list">
+          <div class="capability"><span class="cap-icon">01</span><span>Reconhecimento de plataformas e tipos de arquivo.</span></div>
+          <div class="capability"><span class="cap-icon">02</span><span>Prévia de arquivos compatíveis com o navegador.</span></div>
+          <div class="capability"><span class="cap-icon">03</span><span>Download direto quando a origem disponibiliza o arquivo.</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="sources">
+      <div class="sources-head"><strong>Fontes reconhecidas</strong><span>Reconhecimento não significa extração automática.</span></div>
+      <div class="chips" aria-label="Plataformas reconhecidas">
+        <span class="chip">YouTube</span><span class="chip">Instagram</span><span class="chip">TikTok</span>
+        <span class="chip">Facebook</span><span class="chip">Vimeo</span><span class="chip">X / Twitter</span>
+        <span class="chip">Twitch</span><span class="chip">Dailymotion</span><span class="chip">Reddit</span>
+        <span class="chip">Pinterest</span><span class="chip">SoundCloud</span><span class="chip">Spotify</span>
+        <span class="chip">Rumble</span><span class="chip">Streamable</span><span class="chip">Threads</span><span class="chip">Snapchat</span><span class="chip">LinkedIn</span><span class="chip">Kick</span><span class="chip">Bandcamp</span><span class="chip">Mixcloud</span><span class="chip">Audiomack</span><span class="chip">Odysee</span><span class="chip">Bilibili</span><span class="chip">VK</span><span class="chip">Google Drive</span><span class="chip">Dropbox</span><span class="chip">OneDrive</span><span class="chip">MEGA</span><span class="chip">Outros sites</span>
+      </div>
+    </section>
+
+    <section class="info-grid" aria-label="Informações importantes">
+      <article class="info-card"><b>Arquivos diretos</b><p>MP4, WebM, MOV, MP3, M4A, WAV, OGG, imagens e outros formatos identificáveis pelo endereço.</p></article>
+      <article class="info-card"><b>Plataformas</b><p>O link é reconhecido e, quando possível, exibimos um player oficial. O download depende das ferramentas e permissões da plataforma.</p></article>
+      <article class="info-card"><b>Privacidade</b><p>Esta versão funciona no navegador, sem conta, sem chave de API e sem enviar o endereço para um servidor WS.</p></article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>WS MEDIA DOWNLOADER · Uma ferramenta Wendell Soares</span>
+    <span>Use somente conteúdos próprios, livres ou para os quais você tenha autorização.</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const form = document.getElementById("analyzerForm");
+  const input = document.getElementById("mediaUrl");
+  const button = document.getElementById("analyzeBtn");
+  const pasteButton = document.getElementById("pasteBtn");
+  const resultWrap = document.getElementById("resultWrap");
+  const resultCard = document.getElementById("resultCard");
+  const resultStatus = document.getElementById("resultStatus");
+
+  const platforms = [
+    {name:"YouTube", hosts:["youtube.com","www.youtube.com","m.youtube.com","youtu.be","youtube-nocookie.com"], match:u=>getYouTubeId(u), embed:id=>`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`},
+    {name:"Instagram", hosts:["instagram.com","www.instagram.com"], match:u=>((u.pathname.match(/\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/)||[])[1]||null)},
+    {name:"TikTok", hosts:["tiktok.com","www.tiktok.com","vm.tiktok.com","vt.tiktok.com"], match:u=>((u.pathname.match(/\/video\/(\d+)/)||[])[1]||null)},
+    {name:"Facebook", hosts:["facebook.com","www.facebook.com","m.facebook.com","fb.watch"], match:u=>true},
+    {name:"Vimeo", hosts:["vimeo.com","www.vimeo.com","player.vimeo.com"], match:u=>((u.pathname.match(/(?:video\/)?(\d+)/)||[])[1]||null), embed:id=>`https://player.vimeo.com/video/${encodeURIComponent(id)}`},
+    {name:"X / Twitter", hosts:["x.com","www.x.com","twitter.com","www.twitter.com"], match:u=>((u.pathname.match(/\/status\/(\d+)/)||[])[1]||null)},
+    {name:"Twitch", hosts:["twitch.tv","www.twitch.tv","clips.twitch.tv"], match:u=>true},
+    {name:"Dailymotion", hosts:["dailymotion.com","www.dailymotion.com","dai.ly"], match:u=>((u.pathname.match(/\/(?:video|embed\/video)\/([A-Za-z0-9]+)/)||u.pathname.match(/^\/([A-Za-z0-9]+)$/)||[])[1]||null), embed:id=>`https://www.dailymotion.com/embed/video/${encodeURIComponent(id)}`},
+    {name:"Reddit", hosts:["reddit.com","www.reddit.com","old.reddit.com","redd.it"], match:u=>true},
+    {name:"Pinterest", hosts:["pinterest.com","www.pinterest.com","pin.it"], match:u=>true},
+    {name:"SoundCloud", hosts:["soundcloud.com","www.soundcloud.com","on.soundcloud.com"], match:u=>true},
+    {name:"Spotify", hosts:["open.spotify.com","spotify.com"], match:u=>true},
+    {name:"Rumble", hosts:["rumble.com","www.rumble.com"], match:u=>true},
+    {name:"Streamable", hosts:["streamable.com","www.streamable.com"], match:u=>((u.pathname.match(/\/([A-Za-z0-9]+)/)||[])[1]||null)},
+    {name:"Threads", hosts:["threads.net","www.threads.net"], match:u=>((u.pathname.match(/\/@[^/]+\/post\/([A-Za-z0-9_-]+)/)||[])[1]||null)},
+    {name:"Snapchat", hosts:["snapchat.com","www.snapchat.com"], match:u=>true},
+    {name:"LinkedIn", hosts:["linkedin.com","www.linkedin.com"], match:u=>true},
+    {name:"Kick", hosts:["kick.com","www.kick.com"], match:u=>true},
+    {name:"Bandcamp", hosts:["bandcamp.com"], match:u=>true},
+    {name:"Mixcloud", hosts:["mixcloud.com","www.mixcloud.com"], match:u=>true},
+    {name:"Audiomack", hosts:["audiomack.com","www.audiomack.com"], match:u=>true},
+    {name:"Odysee", hosts:["odysee.com","www.odysee.com"], match:u=>true},
+    {name:"Bilibili", hosts:["bilibili.com","www.bilibili.com","b23.tv"], match:u=>true},
+    {name:"VK", hosts:["vk.com","www.vk.com"], match:u=>true},
+    {name:"Google Drive", hosts:["drive.google.com"], match:u=>true},
+    {name:"Dropbox", hosts:["dropbox.com","www.dropbox.com"], match:u=>true},
+    {name:"OneDrive", hosts:["onedrive.live.com","1drv.ms"], match:u=>true},
+    {name:"MEGA", hosts:["mega.nz"], match:u=>true}
+  ];
+
+  const fileTypes = {
+    mp4:{kind:"video",mime:"video/mp4",label:"Vídeo MP4",preview:true},
+    webm:{kind:"video",mime:"video/webm",label:"Vídeo WebM",preview:true},
+    mov:{kind:"video",mime:"video/quicktime",label:"Vídeo MOV",preview:true},
+    m4v:{kind:"video",mime:"video/mp4",label:"Vídeo M4V",preview:true},
+    ogv:{kind:"video",mime:"video/ogg",label:"Vídeo OGV",preview:true},
+    mkv:{kind:"video",mime:"video/x-matroska",label:"Vídeo MKV",preview:false},
+    avi:{kind:"video",mime:"video/x-msvideo",label:"Vídeo AVI",preview:false},
+    mp3:{kind:"audio",mime:"audio/mpeg",label:"Áudio MP3",preview:true},
+    m4a:{kind:"audio",mime:"audio/mp4",label:"Áudio M4A",preview:true},
+    aac:{kind:"audio",mime:"audio/aac",label:"Áudio AAC",preview:true},
+    wav:{kind:"audio",mime:"audio/wav",label:"Áudio WAV",preview:true},
+    flac:{kind:"audio",mime:"audio/flac",label:"Áudio FLAC",preview:true},
+    ogg:{kind:"audio",mime:"audio/ogg",label:"Áudio OGG",preview:true},
+    opus:{kind:"audio",mime:"audio/opus",label:"Áudio Opus",preview:true},
+    jpg:{kind:"image",mime:"image/jpeg",label:"Imagem JPG",preview:true},
+    jpeg:{kind:"image",mime:"image/jpeg",label:"Imagem JPEG",preview:true},
+    png:{kind:"image",mime:"image/png",label:"Imagem PNG",preview:true},
+    gif:{kind:"image",mime:"image/gif",label:"Imagem GIF",preview:true},
+    webp:{kind:"image",mime:"image/webp",label:"Imagem WebP",preview:true},
+    avif:{kind:"image",mime:"image/avif",label:"Imagem AVIF",preview:true},
+    svg:{kind:"image",mime:"image/svg+xml",label:"Imagem SVG",preview:true},
+    m3u8:{kind:"stream",mime:"application/vnd.apple.mpegurl",label:"Manifesto HLS",preview:false},
+    mpd:{kind:"stream",mime:"application/dash+xml",label:"Manifesto DASH",preview:false},
+    ts:{kind:"stream",mime:"video/mp2t",label:"Segmento de transmissão",preview:false}
+  };
+
+  function getYouTubeId(url){
+    if(url.hostname==="youtu.be") return url.pathname.split("/").filter(Boolean)[0]||null;
+    const v=url.searchParams.get("v");
+    if(v) return v;
+    const m=url.pathname.match(/\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{6,})/);
+    return m?m[1]:null;
+  }
+  function normalizeUrl(raw){
+    let value=raw.trim();
+    if(!value) throw new Error("Cole um endereço para começar.");
+    if(!/^https?:\/\//i.test(value)) value="https://"+value;
+    const url=new URL(value);
+    if(!["http:","https:"].includes(url.protocol)) throw new Error("Use um endereço iniciado por http:// ou https://.");
+    return url;
+  }
+  function sameHost(host, allowed){
+    return allowed.some(domain=>host===domain||host.endsWith("."+domain));
+  }
+  function detectPlatform(url){
+    for(const p of platforms){
+      if(sameHost(url.hostname.toLowerCase(),p.hosts)){
+        const id=p.match(url);
+        return {...p,id:id||null};
+      }
+    }
+    return null;
+  }
+  function getExtension(url){
+    const path=url.pathname.toLowerCase();
+    const match=path.match(/\.([a-z0-9]{2,5})$/);
+    return match?match[1]:null;
+  }
+  function clearResult(){
+    resultCard.replaceChildren();
+    resultWrap.classList.add("visible");
+  }
+  function el(tag, className, text){
+    const node=document.createElement(tag);
+    if(className) node.className=className;
+    if(text!==undefined) node.textContent=text;
+    return node;
+  }
+  function addNotice(parent, text, type=""){
+    parent.appendChild(el("div",`notice ${type}`.trim(),text));
+  }
+  function renderResult({title, url, description, status="Identificado", warning=false, icon="◈", previewUrl=null, previewType=null, download=false, platform=false, notice=null, official=false}){
+    clearResult();
+    resultStatus.textContent=status;
+    resultStatus.className=`status-pill${warning?" warning":""}`;
+    const top=el("div","result-top");
+    top.appendChild(el("div","result-icon",icon));
+    const meta=el("div","result-meta");
+    meta.appendChild(el("div","result-title",title));
+    meta.appendChild(el("p","result-url",url.href));
+    top.appendChild(meta);
+    resultCard.appendChild(top);
+    resultCard.appendChild(el("p","result-description",description));
+
+    if(previewUrl){
+      const preview=el("div","preview");
+      if(previewType==="video"||previewType==="audio"||previewType==="image"){
+        const media=el(previewType==="image"?"img":previewType);
+        media.src=previewUrl;
+        if(previewType==="video"){media.controls=true;media.playsInline=true;media.preload="metadata";}
+        if(previewType==="audio"){media.controls=true;media.preload="metadata";}
+        if(previewType==="image"){media.alt="Prévia do arquivo de imagem";media.loading="lazy";}
+        media.addEventListener("error",()=>{preview.replaceChildren(el("div","preview-empty","A origem não permitiu carregar a prévia neste navegador. O link original continua disponível."));});
+        preview.appendChild(media);
+      }else if(previewType==="embed"){
+        const frame=el("iframe");
+        frame.src=previewUrl;frame.title="Prévia oficial do conteúdo";
+        frame.loading="lazy";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.referrerPolicy="strict-origin-when-cross-origin";frame.allowFullscreen=true;
+        preview.appendChild(frame);
+      }
+      resultCard.appendChild(preview);
+    }
+
+    const actions=el("div","action-row");
+    if(download){
+      const a=el("a","action-btn primary","↓ Baixar arquivo original");
+      a.href=url.href;a.download=filenameFromUrl(url);a.target="_blank";a.rel="noopener noreferrer";
+      actions.appendChild(a);
+    }
+    const open=el("a","action-btn",official?"Abrir na plataforma ↗":"Abrir endereço ↗");
+    open.href=url.href;open.target="_blank";open.rel="noopener noreferrer";
+    actions.appendChild(open);
+    const copy=el("button","action-btn","Copiar URL");
+    copy.type="button";copy.addEventListener("click",async()=>{
+      try{await navigator.clipboard.writeText(url.href);copy.textContent="URL copiada ✓";}
+      catch{copy.textContent="Selecione e copie a URL acima";}
+    });
+    actions.appendChild(copy);
+    resultCard.appendChild(actions);
+    if(notice) addNotice(resultCard,notice,warning?"":"good");
+  }
+  function filenameFromUrl(url){
+    const part=url.pathname.split("/").filter(Boolean).pop()||"midia";
+    try{return decodeURIComponent(part).replace(/[\r\n"]/g,"_");}catch{return "midia";}
+  }
+  async function probeContentType(url){
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),4500);
+    try{
+      const response=await fetch(url.href,{method:"HEAD",mode:"cors",redirect:"follow",signal:controller.signal});
+      if(!response.ok) return null;
+      const type=(response.headers.get("content-type")||"").split(";")[0].trim().toLowerCase();
+      const size=response.headers.get("content-length");
+      if(type.startsWith("video/")) return {kind:"video",mime:type,label:"Arquivo de vídeo",preview:true,size};
+      if(type.startsWith("audio/")) return {kind:"audio",mime:type,label:"Arquivo de áudio",preview:true,size};
+      if(type.startsWith("image/")) return {kind:"image",mime:type,label:"Arquivo de imagem",preview:true,size};
+      if(type==="application/vnd.apple.mpegurl"||type==="application/x-mpegurl") return {kind:"stream",mime:type,label:"Manifesto HLS",preview:false,size};
+      if(type==="application/dash+xml") return {kind:"stream",mime:type,label:"Manifesto DASH",preview:false,size};
+      return null;
+    }catch{return null;}
+    finally{clearTimeout(timeout);}
+  }
+  function platformResult(url,p){
+    let previewUrl=null;
+    if(p.id&&p.embed) previewUrl=p.embed(p.id);
+    const description=previewUrl
+      ? `Plataforma identificada: ${p.name}. A prévia usa o player oficial. O download não é extraído desta página; use as opções disponibilizadas pela plataforma ou pelo responsável pelo conteúdo.`
+      : `Plataforma identificada: ${p.name}. O endereço foi reconhecido, mas esta versão não extrai arquivos de dentro do site. Se o conteúdo tiver uma opção oficial de download, use-a na própria plataforma.`;
+    renderResult({
+      title:`Conteúdo do ${p.name}`,url,description,status:"Plataforma reconhecida",warning:true,
+      icon:"↗",previewUrl,previewType:previewUrl?"embed":null,official:true,
+      notice:"O reconhecimento do endereço não garante que exista um arquivo baixável. Não contornamos login, DRM, paywall, controles de acesso ou restrições impostas pela plataforma."
+    });
+  }
+  async function analyze(raw){
+    button.disabled=true;button.textContent="Analisando…";
+    try{
+      const url=normalizeUrl(raw);
+      const platform=detectPlatform(url);
+      if(platform){platformResult(url,platform);return;}
+      const ext=getExtension(url);
+      let type=ext?fileTypes[ext]:null;
+      if(!type) type=await probeContentType(url);
+      if(type){
+        if(type.kind==="stream"){
+          renderResult({
+            title:type.label,url,
+            description:"O endereço parece apontar para um manifesto de transmissão, e não para um arquivo único. Esta versão identifica o tipo, mas não remonta segmentos nem converte transmissões em arquivos.",
+            status:"Transmissão identificada",warning:true,icon:"≋",official:false,
+            notice:"Para baixar, procure uma opção de exportação ou download oferecida pela origem. Não há extração de segmentos, DRM ou conteúdo protegido."
+          });
+          return;
+        }
+        const sizeText=type.size?` Tamanho informado pela origem: ${formatBytes(Number(type.size))}.`:"";
+        renderResult({
+          title:type.label,url,
+          description:`Arquivo direto identificado pelo endereço${sizeText} A prévia depende do suporte do navegador e das permissões do servidor.`,
+          status:"Arquivo direto",warning:false,icon:type.kind==="video"?"▶":type.kind==="audio"?"♫":"▧",
+          previewUrl:type.preview?url.href:null,previewType:type.preview?type.kind:null,download:true,
+          notice:"O botão abre o arquivo original para download. Alguns servidores externos ignoram o atributo de download; nesse caso, use o menu do navegador ou salve o arquivo pela própria página.",official:false
+        });
+        return;
+      }
+      renderResult({
+        title:"Página ou endereço não identificado como arquivo direto",url,
+        description:"O link foi validado, mas não foi possível confirmar um arquivo de áudio, vídeo ou imagem. Muitos sites entregam a mídia por scripts, players internos ou serviços que não permitem leitura direta pelo navegador.",
+        status:"Análise limitada",warning:true,icon:"⌕",official:false,
+        notice:"Tente colar o endereço direto do arquivo (por exemplo, terminando em .mp4, .mp3, .webm ou .jpg). Se o conteúdo estiver em uma plataforma, use o botão de download disponibilizado pelo próprio serviço."
+      });
+    }catch(error){
+      clearResult();resultStatus.textContent="Verifique o endereço";resultStatus.className="status-pill warning";
+      addNotice(resultCard,error.message||"Não foi possível analisar esse endereço.","error");
+    }finally{
+      button.disabled=false;button.innerHTML='Analisar mídia <span aria-hidden="true">↗</span>';
+    }
+  }
+  function formatBytes(bytes){
+    if(!Number.isFinite(bytes)||bytes<=0)return "";
+    const units=["B","KB","MB","GB"];let i=0,n=bytes;
+    while(n>=1024&&i<units.length-1){n/=1024;i++;}
+    return `${n.toFixed(i===0?0:1)} ${units[i]}`;
+  }
+  form.addEventListener("submit",event=>{event.preventDefault();analyze(input.value);});
+  pasteButton.addEventListener("click",async()=>{
+    try{input.value=await navigator.clipboard.readText();input.focus();}
+    catch{input.focus();input.placeholder="Use Ctrl+V para colar o endereço";}
+  });
+})();
+</script>
+</body>
+</html>

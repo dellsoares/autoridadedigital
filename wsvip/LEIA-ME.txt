@@ -1,0 +1,36 @@
+WS MEDIA DOWNLOADER — MVP 0.2
+Aplicação independente para Wendell Soares
+
+PUBLICAÇÃO
+A aplicação deve existir somente nesta rota:
+https://wendellsoares.jor.br/wsdownloader
+
+ESTRUTURA DE ARQUIVOS
+No diretório público do site, publicar:
+  /wsdownloader/index.html
+
+O servidor normalmente disponibiliza esse arquivo em:
+  /wsdownloader/
+e redireciona ou resolve a rota sem barra final conforme a configuração do servidor.
+
+ISOLAMENTO
+- Não adicionar links para a ferramenta no menu, homepage, rodapé, banners ou Central WS.
+- Não incorporar a aplicação em outras páginas.
+- Não adicionar a rota ao sitemap.
+- O HTML inclui meta robots noindex,nofollow,noarchive.
+- A página não tem links de navegação para outras áreas do site.
+- É uma página HTML independente, sem bibliotecas ou APIs externas obrigatórias.
+- A rota continua pública: noindex evita indexação solicitada aos buscadores, mas não é controle de acesso nem senha.
+
+O QUE ESTA VERSÃO FAZ
+- Reconhece URLs de plataformas populares.
+- Reconhece links diretos para arquivos de áudio, vídeo e imagem.
+- Exibe prévia quando o navegador e o servidor permitem.
+- Oferece acesso ao arquivo original quando a origem permite.
+- Não envia URLs a um servidor WS.
+
+LIMITES
+Uma URL de página de rede social não é necessariamente uma URL de arquivo. CORS, login, tokens, APIs oficiais, DRM e restrições da plataforma limitam o que pode ser acessado. A ferramenta não contorna essas proteções. HLS/DASH são identificados, mas não são remontados em arquivos.
+
+IMPORTANTE PARA O DEPLOY
+Se o site é publicado a partir do repositório GitHub e sincronizado automaticamente com a hospedagem, adicionar apenas a pasta /wsdownloader/ ao repositório, sem alterar os demais arquivos. O deploy existente deverá publicar essa pasta. Não sobrescrever a raiz do site nem substituir index.html principal.
