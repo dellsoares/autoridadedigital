@@ -50,3 +50,16 @@ ATUALIZAÇÃO FINAL
 - Prévia visual aprovada dos oito cards incorporada à proposta.
 - Pacote ZIP com as oito artes individuais incluído nos assets.
 - Quantidade do carrossel corrigida para oito cards em toda a proposta.
+
+
+GATILHOS DE ACESSO E TEASER
+- Primeiro acesso: aviso discreto perguntando se o visitante tem cerca de 30 minutos para avaliar a proposta com atenção.
+- Segundo acesso: mensagem de boas-vindas ao retorno, com atalho para conversar pelo WhatsApp.
+- Terceiro acesso: convite para assistir ao teaser em vídeo. Ao terminar, aparecem as opções para baixar o MP4 e conversar pelo WhatsApp.
+- O contador de acessos é salvo apenas no armazenamento local do navegador (localStorage); não envia dados para servidor nem registra identificação pessoal.
+- Uma atualização/recarregamento da mesma página não conta como nova visita. Para testar a sequência, abra a proposta em uma nova visita no mesmo navegador.
+- Para reiniciar o teste manualmente, remova no armazenamento local do navegador as chaves: wshub:limit-e-fogo:proposal-visits:v1 e wshub:limit-e-fogo:proposal-teaser-played:v1.
+
+NOVOS ARQUIVOS DE MÍDIA
+- assets/intro-limit.mp4: vídeo teaser apresentado no terceiro acesso.
+- assets/intro-limit-poster.webp: imagem de capa exibida antes da reprodução.

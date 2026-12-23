@@ -569,6 +569,29 @@ body{font-size:15px}
 @media print{#carrossel-limit .limit-carousel-download>a{display:none!important}}
 </style>
 
+
+<style id="limit-visit-gates-styles">
+.limit-gate-dialog{box-sizing:border-box;width:min(520px,calc(100% - 28px));max-width:520px;max-height:min(90dvh,760px);overflow:auto;position:relative;margin:auto;padding:clamp(22px,4vw,32px);border:1px solid rgba(240,196,109,.72);border-radius:15px;background:radial-gradient(ellipse at 100% 0%,rgba(35,83,126,.42),transparent 52%),linear-gradient(145deg,#071831 0%,#102f50 100%);color:#f7fafe;box-shadow:0 24px 80px rgba(0,0,0,.34)}
+.limit-gate-dialog::backdrop{background:rgba(3,12,25,.72);backdrop-filter:blur(5px)}
+.limit-gate-kicker{display:block;margin:0 42px 11px 0;color:#f0c46d;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.limit-gate-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid rgba(240,196,109,.48);border-radius:8px;background:rgba(255,255,255,.04);color:#f6d89e;font-size:23px;line-height:1;cursor:pointer}
+.limit-gate-dialog h2{margin:0 38px 11px 0;color:#fff;font-size:clamp(22px,3vw,29px);line-height:1.17;letter-spacing:-.025em}
+.limit-gate-dialog p{margin:0 0 20px;color:#e2eaf3;font-size:15px;line-height:1.65}
+.limit-gate-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.limit-gate-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid rgba(240,196,109,.48);border-radius:9px;background:rgba(255,255,255,.06);color:#fff;text-decoration:none;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.limit-gate-button.primary{border-color:#f0c46d;background:linear-gradient(110deg,#e7b974,#f5d6a2);color:#071831}
+.limit-gate-button:hover{filter:brightness(1.06)}
+.limit-gate-button:focus-visible,.limit-gate-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.limit-teaser-dialog{width:min(900px,calc(100% - 24px));max-width:900px;padding:clamp(17px,3vw,27px)}
+.limit-teaser-video{display:block;width:100%;max-height:65dvh;aspect-ratio:16/9;border:1px solid rgba(240,196,109,.45);border-radius:10px;background:#000;object-fit:contain}
+.limit-teaser-player[hidden],.limit-teaser-intro[hidden],.limit-teaser-complete[hidden],.limit-teaser-actions[hidden]{display:none!important}
+.limit-teaser-complete{margin:14px 0 0!important;color:#fff!important;font-weight:750}
+.limit-teaser-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+.limit-gate-note{display:block;margin-top:12px;color:#c7d5e4;font-size:11px;line-height:1.5}
+@media(max-width:560px){.limit-gate-dialog{padding:22px 18px}.limit-gate-actions,.limit-teaser-actions{flex-direction:column}.limit-gate-button{width:100%}.limit-teaser-dialog{padding:13px}.limit-teaser-video{max-height:54dvh}}
+@media(prefers-reduced-motion:reduce){.limit-gate-dialog,.limit-gate-button{scroll-behavior:auto;transition:none}}
+@media print{.limit-gate-dialog{display:none!important}}
+</style>
 </head>
 <body class="page-proposta apcef-proposal">
 <a class="skip-link" href="#conteudo">Ir para o conteúdo da proposta</a>
@@ -1039,6 +1062,51 @@ body{font-size:15px}
 <pre class="md-message-preview" id="md-message-preview"></pre>
 <a class="md-pay-button md-pay-gold" href="#" id="md-send" rel="noopener noreferrer" target="_blank">Abrir WhatsApp e enviar</a>
 </dialog>
+
+<dialog aria-labelledby="limit-first-title" class="limit-gate-dialog" id="limit-first-visit-dialog">
+  <button aria-label="Fechar aviso" class="limit-gate-close" data-limit-gate-close type="button">×</button>
+  <span class="limit-gate-kicker">Uma mensagem rápida · Limit é Fogo</span>
+  <h2 id="limit-first-title">Tem pelo menos 30 minutos?</h2>
+  <p>Se não, pode voltar depois. Mas é importante que avalie a proposta com atenção.</p>
+  <div class="limit-gate-actions">
+    <button class="limit-gate-button primary" data-limit-gate-close type="button">Entendi, vou avaliar com calma</button>
+  </div>
+  <small class="limit-gate-note">A proposta continua disponível para você consultar no seu tempo.</small>
+</dialog>
+<dialog aria-labelledby="limit-return-title" class="limit-gate-dialog" id="limit-return-visit-dialog">
+  <button aria-label="Fechar aviso" class="limit-gate-close" data-limit-gate-close type="button">×</button>
+  <span class="limit-gate-kicker">Que bom ter você de volta</span>
+  <h2 id="limit-return-title">Olha você aqui de novo!</h2>
+  <p>Ficou com alguma dúvida? Pode me contatar. Que bom saber do seu interesse em rever a proposta.</p>
+  <div class="limit-gate-actions">
+    <a class="limit-gate-button primary" href="https://wa.me/5531983073854?text=Ol%C3%A1!%20Voltei%20%C3%A0%20proposta%20da%20Limit%20%C3%A9%20Fogo%20e%20gostaria%20de%20conversar." rel="noopener noreferrer" target="_blank">Conversar pelo WhatsApp</a>
+    <button class="limit-gate-button" data-limit-gate-close type="button">Continuar avaliando</button>
+  </div>
+</dialog>
+<dialog aria-labelledby="limit-teaser-title" class="limit-gate-dialog limit-teaser-dialog" id="limit-teaser-dialog">
+  <button aria-label="Fechar teaser" class="limit-gate-close" data-limit-gate-close type="button">×</button>
+  <span class="limit-gate-kicker">Um presente para você · Limit é Fogo</span>
+  <div class="limit-teaser-intro" id="limit-teaser-intro">
+    <h2 id="limit-teaser-title">Ainda falta algo para decidir?</h2>
+    <p>Então que tal um teaser de brinde? Assista e depois vamos bater um papo.</p>
+    <div class="limit-gate-actions">
+      <button class="limit-gate-button primary" id="limit-teaser-play" type="button">Assistir ao teaser</button>
+      <button class="limit-gate-button" data-limit-gate-close type="button">Agora não</button>
+    </div>
+  </div>
+  <div class="limit-teaser-player" id="limit-teaser-player" hidden>
+    <video aria-label="Teaser de apresentação da Limit é Fogo" class="limit-teaser-video" controls playsinline preload="metadata" poster="assets/intro-limit-poster.webp" id="limit-teaser-video">
+      <source src="assets/intro-limit.mp4" type="video/mp4"/>
+      Seu navegador não conseguiu reproduzir o vídeo. Você pode tentar baixar o arquivo ao final da página.
+    </video>
+    <p class="limit-teaser-complete" id="limit-teaser-complete" hidden>Que bom que assistiu! Se quiser, baixe o teaser ou vamos conversar.</p>
+    <div class="limit-teaser-actions" id="limit-teaser-actions" hidden>
+      <a class="limit-gate-button primary" download="teaser-limit-e-fogo.mp4" href="assets/intro-limit.mp4">Baixar o teaser</a>
+      <a class="limit-gate-button" href="https://wa.me/5531983073854?text=Ol%C3%A1!%20Assisti%20ao%20teaser%20da%20Limit%20%C3%A9%20Fogo%20e%20gostaria%20de%20conversar%20sobre%20a%20proposta." rel="noopener noreferrer" target="_blank">Vamos conversar pelo WhatsApp</a>
+    </div>
+  </div>
+</dialog>
+
 <script id="limit-proposal-js">
 (() => {
   'use strict';
@@ -1210,5 +1278,110 @@ body{font-size:15px}
     demoLink.addEventListener('click',e=>{e.preventDefault();window.alert('A Home ainda não está disponível neste endereço.')});
   }
 })();
-</script></body>
+</script>
+
+<script id="limit-visit-gates-js">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const firstDialog = $('limit-first-visit-dialog');
+  const returnDialog = $('limit-return-visit-dialog');
+  const teaserDialog = $('limit-teaser-dialog');
+  const visitKey = 'wshub:limit-e-fogo:proposal-visits:v1';
+  const teaserPlayedKey = 'wshub:limit-e-fogo:proposal-teaser-played:v1';
+  let handledThisLoad = false;
+  let activeDialog = null;
+
+  const openDialog = dialog => {
+    if (!dialog || activeDialog) return;
+    activeDialog = dialog;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+  };
+  const closeDialog = dialog => {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+    if (activeDialog === dialog) activeDialog = null;
+  };
+
+  document.querySelectorAll('[data-limit-gate-close]').forEach(button => {
+    button.addEventListener('click', () => closeDialog(button.closest('dialog')));
+  });
+  [firstDialog, returnDialog, teaserDialog].forEach(dialog => {
+    dialog?.addEventListener('click', event => {
+      if (event.target === dialog) closeDialog(dialog);
+    });
+    dialog?.addEventListener('close', () => {
+      if (activeDialog === dialog) activeDialog = null;
+    });
+  });
+
+  const video = $('limit-teaser-video');
+  const intro = $('limit-teaser-intro');
+  const player = $('limit-teaser-player');
+  const complete = $('limit-teaser-complete');
+  const actions = $('limit-teaser-actions');
+  $('limit-teaser-play')?.addEventListener('click', () => {
+    if (!video || !intro || !player) return;
+    intro.hidden = true;
+    player.hidden = false;
+    complete.hidden = true;
+    actions.hidden = true;
+    try { video.currentTime = 0; } catch (e) {}
+    const playback = video.play();
+    if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+  });
+  video?.addEventListener('ended', () => {
+    complete.hidden = false;
+    actions.hidden = false;
+    try { localStorage.setItem(teaserPlayedKey, '1'); } catch (e) {}
+  });
+  video?.addEventListener('error', () => {
+    if (complete) { complete.textContent = 'Não foi possível reproduzir o vídeo neste navegador. Você ainda pode baixar o teaser ou conversar com a gente.'; complete.hidden = false; }
+    if (actions) actions.hidden = false;
+  });
+  teaserDialog?.addEventListener('close', () => {
+    if (video) { video.pause(); try { video.currentTime = 0; } catch (e) {} }
+    if (intro) intro.hidden = false;
+    if (player) player.hidden = true;
+    if (complete) complete.hidden = true;
+    if (actions) actions.hidden = true;
+  });
+
+  const registerVisit = () => {
+    if (handledThisLoad) return;
+    handledThisLoad = true;
+    let visit = 1;
+    try {
+      visit = Math.max(0, parseInt(localStorage.getItem(visitKey) || '0', 10) || 0) + 1;
+      localStorage.setItem(visitKey, String(visit));
+    } catch (e) { visit = 1; }
+
+    let target = null;
+    if (visit === 1) target = firstDialog;
+    else if (visit === 2) target = returnDialog;
+    else if (visit === 3) {
+      let alreadyPlayed = false;
+      try { alreadyPlayed = localStorage.getItem(teaserPlayedKey) === '1'; } catch (e) {}
+      if (!alreadyPlayed) target = teaserDialog;
+    }
+    if (target) window.setTimeout(() => openDialog(target), 850);
+  };
+
+  const nav = performance.getEntriesByType?.('navigation')?.[0];
+  if (nav?.type !== 'reload') {
+    if (document.readyState === 'complete') registerVisit();
+    else window.addEventListener('load', registerVisit, { once: true });
+  }
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      handledThisLoad = false;
+      registerVisit();
+    }
+  });
+})();
+</script>
+
+</body>
 </html>
