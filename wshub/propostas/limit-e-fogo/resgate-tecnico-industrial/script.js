@@ -16,7 +16,16 @@
     }));
   }
 
-  const revealItems = document.querySelectorAll('.reveal');
+  const revealItems = Array.from(document.querySelectorAll('.reveal'));
+  const motionVariants = ['up', 'left', 'scale', 'right', 'soft'];
+  revealItems.forEach((item, index) => {
+    if (!item.dataset.motion) {
+      if (item.classList.contains('hero-copy')) item.dataset.motion = 'left';
+      else if (item.classList.contains('hero-visual')) item.dataset.motion = 'scale';
+      else item.dataset.motion = motionVariants[(index * 3 + Math.floor(index / 4)) % motionVariants.length];
+    }
+    item.style.transitionDelay = `${(index % 3) * 65}ms`;
+  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {

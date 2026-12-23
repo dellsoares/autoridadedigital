@@ -57,3 +57,11 @@ O formulário não envia dados a um servidor nem armazena informações. Ele mon
 
 OBSERVAÇÃO TÉCNICA
 A página usa HTML, CSS e JavaScript puros, sem bibliotecas externas. As imagens são WebP. O formulário e os botões dependem do WhatsApp do usuário para concluir o contato.
+
+
+AJUSTES COMPLEMENTARES — VERSÃO ATUALIZADA
+1. Nos seis cards flipáveis, tipografia, entrelinhas e espaçamentos foram reduzidos no mobile para evitar sobreposição. O desktop foi preservado.
+2. O selo da seção Referência técnica foi reduzido mais 30% em relação ao tamanho da versão-base, mantendo o alinhamento e a posição.
+3. As animações de entrada agora alternam entre movimentos laterais, subida, escala e desfoque leve. O comportamento respeita a preferência por movimento reduzido.
+4. A logo do cabeçalho agora retorna à Home em ../home/.
+5. Foram incluídos no cabeçalho os acessos “← Home” e “← Proposta”. A proposta está em ../.

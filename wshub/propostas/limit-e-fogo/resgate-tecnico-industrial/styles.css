@@ -396,3 +396,76 @@ a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-w
   .manifesto-sub{margin-left:0}
 }
 
+
+
+/* AJUSTES FINAIS — NAVEGAÇÃO DE RETORNO, LEITURA MOBILE E MOVIMENTOS VARIADOS */
+.nav-return{display:inline-flex;align-items:center;gap:5px;color:#d8a0a4!important;font-size:11px!important;font-weight:800!important;white-space:nowrap;transition:color .2s,transform .2s}
+.nav-return:hover{color:#fff!important;transform:translateX(-2px)}
+.nav-return-proposal{color:#bcbcc3!important}
+@media(max-width:1000px){
+  .main-nav{gap:10px;font-size:11px}
+  .nav-return{font-size:10px!important}
+}
+@media(max-width:760px){
+  .main-nav .nav-return{padding:12px 5px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px!important}
+}
+
+/* Variação controlada de entradas: deslocamento, escala e desfoque leve. */
+.js .reveal{will-change:opacity,transform,filter}
+.js .reveal[data-motion="left"]{transform:translate3d(-28px,10px,0);filter:blur(3px)}
+.js .reveal[data-motion="right"]{transform:translate3d(28px,10px,0);filter:blur(3px)}
+.js .reveal[data-motion="scale"]{transform:scale(.94);filter:blur(2px)}
+.js .reveal[data-motion="soft"]{transform:translate3d(0,13px,0) scale(.985);filter:blur(1px)}
+.js .reveal[data-motion="up"]{transform:translate3d(0,24px,0)}
+.js .reveal.is-visible{opacity:1;transform:none;filter:none}
+.js .reveal[data-motion="left"],.js .reveal[data-motion="right"]{transition-duration:.82s}
+.js .reveal[data-motion="scale"]{transition-duration:.9s}
+.js .reveal[data-motion="soft"]{transition-duration:.68s}
+
+/* Os seis cards mantêm o desenho do desktop; no mobile, tipografia e entrelinhas
+   ficam mais compactas e o quadro ganha altura para não sobrepor conteúdo. */
+@media(max-width:760px){
+  .topic-card{aspect-ratio:auto;min-height:172px}
+  .topic-face{padding:11px 10px}
+  .topic-front strong{font-size:14px;line-height:1.13;letter-spacing:-.2px;overflow-wrap:anywhere}
+  .topic-front small{font-size:10px;line-height:1.2;margin-top:6px;letter-spacing:.6px}
+  .topic-number{font-size:10px;top:9px;left:10px}
+  .topic-symbol{width:clamp(68px,19vw,84px);height:auto;margin:0 auto 3px}
+  .topic-back{padding:12px 11px;justify-content:center}
+  .topic-back strong{font-size:14px;line-height:1.15;letter-spacing:-.2px;overflow-wrap:anywhere}
+  .topic-back>span{font-size:12px;line-height:1.38;margin-top:8px;overflow-wrap:anywhere}
+  .topic-back small{font-size:10px;line-height:1.2;margin-top:9px}
+}
+@media(max-width:390px){
+  .topic-card{min-height:178px}
+  .topic-face{padding:10px 9px}
+  .topic-front strong{font-size:13px}
+  .topic-front small{font-size:9.5px}
+  .topic-back strong{font-size:13px}
+  .topic-back>span{font-size:11px;line-height:1.36}
+  .topic-back small{font-size:9px}
+}
+
+/* O selo é reduzido mais 30% em relação à versão-base, sem alterar sua posição. */
+.standard-seal{width:min(100%,191px);max-height:191px}
+@media(max-width:760px){
+  .standard-seal{width:min(100%,152px);max-height:152px}
+}
+
+/* Atribuição de movimentos variados às entradas de cada seção. */
+@media(prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal[data-motion]{opacity:1;transform:none;filter:none;transition:none}
+  .js .reveal.is-visible{transform:none;filter:none}
+}
+
+
+/* Cabeçalho compacto em telas intermediárias: mantém os dois retornos acessíveis sem apertar a navegação. */
+@media(max-width:1000px){
+  .nav-wrap{position:relative}
+  .menu-toggle{display:block}
+  .main-nav{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 17px 18px;background:rgba(5,5,5,.985);border:1px solid rgba(255,255,255,.12);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 20px 55px rgba(0,0,0,.5)}
+  .main-nav.is-open{display:flex}
+  .main-nav>a:not(.nav-cta){padding:12px 5px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+  .main-nav>a:last-child{border-bottom:0}
+  .nav-cta{margin-top:12px;justify-content:center}
+}
