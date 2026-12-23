@@ -1,0 +1,17 @@
+Imagens utilizadas no protótipo NR-35 — Limit é Fogo
+
+Origem pública:
+https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/assets/
+
+Arquivos referenciados:
+- jonatas.webp
+- tecnicas-de-cordas.webp
+- preparacao-de-equipamentos.webp
+- acesso-e-retirada.webp
+- simulacao-pratica.webp
+- simulacao-noturna.webp
+- turma-em-formacao.webp
+- equipe-em-capacitacao.webp
+- instrucao-em-treinamento.webp
+
+As imagens são carregadas diretamente da origem para manter o ZIP leve. O avatar Dica Extra utiliza jonatas.webp dentro de uma ilustração SVG.

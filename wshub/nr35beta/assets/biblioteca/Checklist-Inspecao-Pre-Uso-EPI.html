@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist de inspeção pré-uso | Limit é Fogo</title>
+<style>
+:root{--red:#d71936;--dark:#111214;--paper:#f4f3f0;--line:#ddd;--ink:#202124;--muted:#666}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px/1.5 Arial,sans-serif;color:var(--ink)}.wrap{max-width:900px;margin:auto;padding:18px}
+header{background:var(--dark);color:#fff;padding:20px 24px;border-bottom:4px solid var(--red);border-radius:14px 14px 0 0}.brand{font-size:11px;letter-spacing:.15em;font-weight:900}.brand b{color:#ff5369}h1{font-size:30px;margin:12px 0 5px}header p{margin:0;color:#ccc}
+main{background:#fff;padding:22px;border-radius:0 0 14px 14px}.notice{background:#fff2f3;border-left:4px solid var(--red);padding:12px;margin-bottom:17px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.meta label{font-size:11px;font-weight:700}.meta input{display:block;width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;margin-top:5px}
+.group{margin:18px 0}.group h2{font-size:18px;border-left:4px solid var(--red);padding-left:10px}.item{display:grid;grid-template-columns:1fr 160px;gap:10px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}.item strong{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px}.item select{padding:9px;border:1px solid #ccc;border-radius:7px;background:#fff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}button{border:0;border-radius:8px;padding:11px 15px;font-weight:800;cursor:pointer}.primary{background:var(--red);color:#fff}.secondary{background:#eee}.status{padding:14px;border-radius:9px;background:#f2f2f2;font-weight:800}.status.fail{background:#fff0f1;color:#a10e23;border:1px solid #e9a0a9}.status.pass{background:#eef8f2;color:#17633d;border:1px solid #a7d5b8}
+footer{font-size:10px;color:#666;margin-top:20px}
+@media(max-width:620px){.wrap{padding:9px}.meta{grid-template-columns:1fr}.item{grid-template-columns:1fr}.item select{width:100%}main{padding:15px}}
+@media print{body{background:#fff}.wrap{padding:0;max-width:none}header,main{border-radius:0;box-shadow:none}.actions{display:none}.item{break-inside:avoid}.item select{border:0;font-weight:700}.status{border:1px solid #777}}
+</style></head><body><div class="wrap">
+<header><div class="brand">LIMIT <b>É FOGO</b> · SEGURANÇA DO TRABALHO</div><h1>Checklist de inspeção pré-uso de EPIs</h1><p>Verificação antes da atividade · versão para celular e impressão</p></header>
+<main>
+<div class="notice"><b>Como usar:</b> inspecione cada item, selecione a condição observada e registre a identificação do equipamento. Se houver defeito, degradação, deformação, dúvida sobre integridade ou histórico de queda, interrompa o uso, identifique e segregue o item. Não faça reparos improvisados.</div>
+<div class="meta">
+<label>Empresa / contrato<input placeholder="Identificação"></label><label>Local / atividade<input placeholder="Área ou tarefa"></label><label>Data / hora<input type="datetime-local"></label>
+<label>Trabalhador<input placeholder="Nome"></label><label>Inspecionado por<input placeholder="Nome / função"></label><label>Identificação do kit<input placeholder="CA / patrimônio / série"></label>
+</div>
+<div id="items"></div>
+<div class="actions"><button class="primary" id="evaluate">Avaliar checklist</button><button class="secondary" onclick="window.print()">Imprimir / salvar PDF</button><button class="secondary" id="reset">Limpar inspeção</button></div>
+<div class="status" id="status">Preencha todos os itens e selecione “Avaliar checklist”.</div>
+<div class="notice" style="margin-top:18px"><b>Critério de reprovação:</b> qualquer item não conforme exige retirada imediata de uso e segregação. Elementos do SPIQ com defeitos, degradação, deformações ou que sofreram impacto de queda devem ser inutilizados e descartados, exceto quando a restauração for expressamente prevista por norma técnica aplicável e pelas recomendações do fabricante. Não libere equipamento apenas porque “parece estar bom”.</div>
+<footer><b>Base normativa:</b> NR-35, itens 35.6.6 a 35.6.6.5 (inspeções do SPIQ e retirada de uso); NR-06 e manual do fabricante para cada EPI. Para acesso por cordas, observar também o Anexo I, item 4.3 e subitens. Capacete e demais EPIs devem ser avaliados conforme especificações próprias do fabricante e normas aplicáveis.</footer>
+</main></div>
+<script>
+const groups=[
+["Cinturão tipo paraquedista",[
+["Identificação e rastreabilidade","Etiqueta legível, modelo e identificação compatíveis com o registro e com a aplicação."],
+["Fitas e costuras","Sem cortes, fios rompidos, abrasão severa, queimaduras, rigidez, contaminação química ou costuras desfeitas."],
+["Fivelas e reguladores","Sem trincas, deformações, corrosão ou travamento; regulagem e fechamento funcionam."],
+["Argolas e pontos de engate","Sem trincas, deformação, corrosão, rebarbas ou folgas anormais; usar o ponto indicado para retenção de queda."],
+["Ajuste e tamanho","Cinturão adequado ao usuário, ajustado e compatível com o sistema e com a massa total autorizada."]
+]],
+["Talabarte e absorvedor",[
+["Fita / corda / componentes","Sem cortes, abrasão, queimaduras, contaminação, desgaste ou alteração de textura."],
+["Costuras e terminais","Costuras íntegras; terminais e olhais sem deformação ou dano."],
+["Absorvedor de energia","Não acionado, sem rasgos, abertura, indicador de queda ativado ou violação do invólucro."],
+["Identificação e limites","Etiqueta legível; comprimento, massa total, conectores e limitações conferidos no manual."]
+]],
+["Trava-quedas",[
+["Corpo e mecanismo","Sem trincas, deformações, corrosão, folgas ou danos; mecanismo atua conforme teste previsto pelo fabricante."],
+["Cabo, fita ou linha","Sem fios rompidos, cortes, abrasão, nós, emendas ou contaminação."],
+["Bloqueio / recolhimento","Bloqueio, retorno e indicador de queda funcionam conforme instrução do fabricante."],
+["Compatibilidade","Modelo compatível com a linha de vida, extensor, conector e cinturão; limites e orientação de instalação conferidos."]
+]],
+["Conectores",[
+["Estrutura e corpo","Sem trincas, deformações, corrosão, desgaste excessivo ou contaminação."],
+["Fecho e trava","Gatilho fecha totalmente; trava automática ou manual funciona e não fica aberta."],
+["Compatibilidade e carga","Formato, abertura, direção de carga e conexão compatíveis com os pontos e componentes do sistema."]
+]],
+["Capacete",[
+["Casco","Sem trincas, perfurações, deformações, fragilidade, exposição incompatível a calor, UV ou químicos."],
+["Suspensão e jugular","Carneira, suspensão, tiras, pontos de fixação e jugular íntegros e ajustáveis."],
+["Identificação e vida útil","Modelo, CA, data e vida útil conferidos conforme fabricante; não usar após impacto ou prazo/condição de retirada definidos."]
+]]
+];
+const root=document.getElementById('items');
+groups.forEach((g,gi)=>{const sec=document.createElement('section');sec.className='group';sec.innerHTML=`<h2>${g[0]}</h2>`;g[1].forEach((it,ii)=>{const id=`s${gi}_${ii}`;const row=document.createElement('div');row.className='item';row.innerHTML=`<div><strong>${it[0]}</strong><small>${it[1]}</small></div><select id="${id}" aria-label="${it[0]}"><option value="">Selecione</option><option value="ok">Conforme</option><option value="bad">Não conforme</option><option value="na">Não aplicável</option></select>`;sec.appendChild(row);});root.appendChild(sec);});
+document.getElementById('evaluate').addEventListener('click',()=>{const selects=[...document.querySelectorAll('.item select')];const missing=selects.filter(s=>!s.value);const bad=selects.filter(s=>s.value==='bad');const status=document.getElementById('status');if(missing.length){status.className='status fail';status.textContent=`INSPEÇÃO INCOMPLETA — ${missing.length} item(ns) sem avaliação. Não libere o equipamento.`;return;}if(bad.length){status.className='status fail';status.textContent=`REPROVADO — ${bad.length} item(ns) não conforme(s). Retire o(s) equipamento(s) de uso, identifique, segregue e siga o procedimento de avaliação/descarte.`;}else{status.className='status pass';status.textContent='ITENS AVALIADOS COMO CONFORMES — confira também a validade, o histórico de uso, o registro de inspeção, as condições da tarefa e as instruções do fabricante. Esta tela não substitui a liberação formal.';}});
+document.getElementById('reset').addEventListener('click',()=>{document.querySelectorAll('.item select').forEach(s=>s.value='');document.getElementById('status').className='status';document.getElementById('status').textContent='Preencha todos os itens e selecione “Avaliar checklist”.';});
+</script></body></html>
