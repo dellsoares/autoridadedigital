@@ -114,7 +114,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 })();
 </script>
 
-</head>
+<script src="/wshub/assets/avaliacao.js?v=1.5.3"></script></head>
 <body>
 <header><div class="wrap head"><a class="brand" href="/wshub/"><img src="/wshub/assets/logo-wendell-soares.png" alt="Símbolo oficial WS Hub"><span><strong>WS <span>Hub</span></strong><small>Conhecimento, tecnologia e propósito.</small></span></a><div class="ws-install-nav"><button type="button" class="button outline small" id="ws-install-open" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>Instalar WS Hub</button><a class="nav" href="/wshub/">Voltar ao WS Hub</a></div></div></header>
 <main class="wrap">
@@ -197,6 +197,12 @@ function card(course,active){
  if(course.subtitulo)left.append(node('p','muted',course.subtitulo));
  if(active)left.append(node('p','muted',(course.concluidas||0)+' de '+(course.totalAulas||0)+' aulas concluídas'+(course.certificadoId?' · Certificado emitido':'')));
  else left.append(node('p','muted','Investimento: '+coursePriceText(course)));
+ if(active&&course.online&&course.situacao==='concluida'){
+ const action=node('button','button alt',course.certificadoId?'Abrir certificado':course.feedbackConcluido?'Meu certificado':'Avaliar curso');
+ action.onclick=async()=>{action.disabled=true;try{const t=await call('/api/conta/formacoes/'+encodeURIComponent(course.slug)+'/acesso',{method:'POST'});await WSAvaliacao.show(course.slug,t.token)}catch(e){alert(e.message)}finally{action.disabled=false}};
+ left.append(action);
+ }
+ if(course.plano?.mode==='opcional'&&!course.certificadoId)left.append(node('p','muted','Certificado opcional · '+(course.plano.valor/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})));
  wrapper.append(left);
  const btn=node('button','button '+(active?'':'alt'),active?(course.situacao==='pendente'?'Aguardando aprovação':'Continuar meu curso'):(course.cortesia?'Ativar cortesia':course.cobranca==='pago'?'Comprar curso':'Inscrever-me'));
  if(active&&course.situacao!=='ativa'&&course.situacao!=='concluida')btn.disabled=true;

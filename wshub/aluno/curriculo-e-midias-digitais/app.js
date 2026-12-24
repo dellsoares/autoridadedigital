@@ -611,10 +611,9 @@ function certificate(){
   <div class="final-flag"><span class="star">★</span><div><strong>Conclusão registrada pelo WS Hub</strong><br>Participante: <strong>${esc(student.nome||'participante')}</strong></div></div>`;
 
   if(!state.feedbackConcluido){
-    html+=`<section class="finish-card"><span class="small-label">Avaliação final</span><h2>Como foi sua experiência?</h2><p>Responda às cinco perguntas para liberar a emissão do certificado.</p><form id="ws-curriculo-feedback" class="dp-feedback-form">${FEEDBACK.map(([q,opts],i)=>`<fieldset><legend>${i+1}. ${esc(q)}</legend>${opts.map(o=>`<label><input type="radio" name="f${i}" value="${esc(o)}" required> ${esc(o)}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>5. De 1 a 10, que nota você dá a esta formação?</legend><div class="dp-scores">${Array.from({length:10},(_,i)=>`<label><input type="radio" name="nota" value="${i+1}" required> ${i+1}</label>`).join('')}</div></fieldset><button type="submit" class="btn btn-gold">Enviar avaliação ao WS Hub</button></form><p role="alert" id="curriculo-feedback-error" class="feedback warning" hidden></p></section>`;
+    html+=`<section class="finish-card"><span class="small-label">Avaliação final</span><h2>Como foi sua experiência?</h2><form id="ws-curriculo-feedback" class="dp-feedback-form">${WSAvaliacao.form()}<button type="submit" class="btn btn-gold">Enviar avaliação ao WS Hub</button></form><p role="alert" id="curriculo-feedback-error" class="feedback warning" hidden></p></section>`;
   }else{
-    html+=`<section class="google-review-card"><span class="small-label">Convite opcional</span><h2>Quer deixar sua opinião no Google?</h2><p>Se a formação ajudou você, uma avaliação sincera no Perfil da Empresa no Google ajuda outras pessoas a conhecerem o trabalho.</p><div class="review-actions"><a class="btn btn-gold" href="${esc(reviewLink)}" target="_blank" rel="noopener noreferrer">Avaliar no Google ↗</a><button type="button" class="btn btn-ghost" data-action="skip-review">Ir para o certificado →</button></div></section>
-    <section class="finish-card" id="certificado-oficial"><h2>Seu certificado oficial</h2><p>Avaliação registrada. Gere ou reimprima o certificado oficial em PDF.</p><button type="button" class="btn btn-gold" data-action="print-cert">${state.certificadoEmitido?'Reimprimir certificado oficial (PDF)':'Gerar certificado oficial (PDF)'}</button><p role="alert" id="curriculo-cert-error" class="feedback warning" hidden></p></section>`;
+    html+=`${WSAvaliacao.invite()}${WSAvaliacao.offer(student.plano)||`<section class="finish-card" id="certificado-oficial"><h2>Seu certificado oficial</h2><p>Avaliação registrada. Gere ou reimprima o certificado oficial em PDF.</p><button type="button" class="btn btn-gold" data-action="print-cert">${state.certificadoEmitido?'Reimprimir certificado oficial (PDF)':'Gerar certificado oficial (PDF)'}</button><p role="alert" id="curriculo-cert-error" class="feedback warning" hidden></p></section>`}`;
   }
   main.innerHTML=html+planLab();
   showMajorFor(null);
@@ -630,12 +629,10 @@ async function emitOfficial(){
 
 async function submitFeedback(ev){
   ev.preventDefault();if(issueBusy)return;
-  const form=ev.target,answers=FEEDBACK.map((_,i)=>form.querySelector(`input[name="f${i}"]:checked`)?.value||'');
-  const score=Number(form.querySelector('input[name="nota"]:checked')?.value||0);
-  if(answers.some(x=>!x)||score<1||score>10){toast('Responda às cinco perguntas da avaliação.');return;}
+  const form=ev.target;if(!form.reportValidity())return;
   issueBusy=true;
   const b=form.querySelector('button[type="submit"]');if(b){b.disabled=true;b.textContent='Enviando avaliação…';}
-  try{await window.WSCurriculo.feedback(answers,score);toast('Avaliação registrada.');certificate();}
+  try{await WSAvaliacao.send(form,window.WSCurriculo);toast('Avaliação registrada.');certificate();}
   catch(err){const out=$('#curriculo-feedback-error');if(out){out.hidden=false;out.textContent=err.message||'Não foi possível registrar a avaliação.';}if(b){b.disabled=false;b.textContent='Tentar novamente';}}
   finally{issueBusy=false;}
 }

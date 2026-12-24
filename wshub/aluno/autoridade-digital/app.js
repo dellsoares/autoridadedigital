@@ -452,7 +452,7 @@ function showTemplate(obj,type){
  w.document.querySelector('#copy').onclick=()=>{w.navigator.clipboard?.writeText(txt).then(()=>toast('Texto copiado!')).catch(()=>{})};
  w.document.querySelector('#print').onclick=()=>w.print();
 }
-function render(){nav();document.querySelectorAll('.view').forEach(x=>x.hidden=true);if(window.WSHUB_LAB_UI?.isRoute(current)){const el=$('#view-experiencias');el.hidden=false;closeMajor(false);const root=$('#ws-major-aluno');if(root)root.hidden=true;window.WSHUB_LAB_UI.render(el,current,{navigate,render});updateMasterReview();return;}window.WSHUB_LAB_UI?.leave();const id=['rede','posicionamento','conteudo','gestao'].includes(current)?'module':({inicio:'home',biblioteca:'library',cronograma:'schedule',fontes:'sources'}[current]||current);let el=$('#view-'+id);if(!el){current='inicio';el=$('#view-home')}el.hidden=false;el.innerHTML=current==='inicio'?home():id==='module'?moduleView():id==='library'?library():id==='schedule'?sched():id==='final'?finalLab():sources();renderMajor();updateMasterReview();}
+function render(){nav();document.querySelectorAll('.view').forEach(x=>x.hidden=true);if(window.WSHUB_LAB_UI?.isRoute(current)){const el=$('#view-experiencias');el.hidden=false;closeMajor(false);const root=$('#ws-major-aluno');if(root)root.hidden=true;window.WSHUB_LAB_UI.render(el,current,{navigate,render});updateMasterReview();return;}window.WSHUB_LAB_UI?.leave();const id=['rede','posicionamento','conteudo','gestao'].includes(current)?'module':({inicio:'home',biblioteca:'library',cronograma:'schedule',fontes:'sources'}[current]||current);let el=$('#view-'+id);if(!el){current='inicio';el=$('#view-home')}el.hidden=false;el.innerHTML=current==='inicio'?home():id==='module'?moduleView():id==='library'?library():id==='schedule'?sched():id==='final'?finalLab()+(masterView?'':'<button type="button" id="ws-live153" class="btn btn-gold">Avaliar formação</button>'):sources();renderMajor();updateMasterReview();}
 function allCourseLessons(){return B.flatMap(b=>b.lessons.map((lesson,index)=>({b,lesson,index,key:`${b.id}:${index}`})));}
 function currentMajorContext(){
  const b=B.find(x=>x.id===current);
@@ -606,3 +606,5 @@ const welcomeObserver=new MutationObserver(welcomeAfterAccess);welcomeObserver.o
 setTimeout(welcomeAfterAccess,150);
 })();
 
+
+document.addEventListener('click',e=>{if(e.target.id==='ws-live153'){const slug='autoridade-digital';WSAvaliacao.show(slug,sessionStorage.getItem('wshub:curso:'+slug+':token')||localStorage.getItem('wshub:aluno:'+slug+':token'),true).catch(x=>alert(x.message))}});

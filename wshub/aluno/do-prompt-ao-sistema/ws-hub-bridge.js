@@ -40,12 +40,9 @@
    if(!student.aulasConcluidas?.some(x=>Number(x)===index))throw Error('A conclusão não apareceu no registro do aluno.');
    return d;
   },
-  async feedback(answers,score){
-   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Responda às quatro perguntas e escolha uma nota de 1 a 10.');
-   await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});
-   await refresh();if(!student.feedbackConcluido)throw Error('O WS Hub ainda não confirmou o envio do feedback.');
-  },
-  async emitirCertificado(){
+  clickReview(){return request(endpoint('review-click'),'POST',{})},
+ async feedback(respostas,comentario){const r=await request(endpoint('feedback-final'),'POST',{tipo:'experiencia-v1',respostas,comentario});await refresh();return r.review},
+ async emitirCertificado(){
    await refresh();
    if((student.aulasConcluidas||[]).length<TOTAL_AULAS)throw Error('Conclua todas as '+TOTAL_AULAS+' aulas para gerar o certificado.');
    if(!student.feedbackConcluido)throw Error('Responda à avaliação da formação.');

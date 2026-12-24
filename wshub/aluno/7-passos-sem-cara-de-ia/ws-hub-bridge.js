@@ -48,9 +48,10 @@
    if(!(student.aulasConcluidas||[]).some(x=>Number(x)===index))throw Error('A conclusão ainda não apareceu no registro da matrícula. Atualize e tente novamente.');
    window.WSHUB_REMOTE_COMPLETIONS=(student.aulasConcluidas||[]).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<7).map(i=>window.CURSO_DADOS.lessons[i]?.id).filter(Boolean);return d;
   },
-  async feedback(answers,score){
-   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Preencha as quatro respostas e escolha uma nota de 1 a 10.');
-   await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});await refresh();if(!student.feedbackConcluido)throw Error('O WS Hub ainda não confirmou a avaliação.');
+  clickReview(){return request(endpoint('review-click'),'POST',{})},
+  async feedback(respostas,comentario){
+   const r=await request(endpoint('feedback-final'),'POST',{tipo:'experiencia-v1',respostas,comentario});
+   await refresh();if(!student.feedbackConcluido)throw Error('Avaliação ainda não confirmada.');return r.review;
   },
   async emitirCertificado(){
    await refresh();if((student.aulasConcluidas||[]).length<7)throw Error('Conclua os sete passos antes de solicitar o certificado.');if(!student.feedbackConcluido)throw Error('Envie a avaliação final antes de emitir o certificado.');

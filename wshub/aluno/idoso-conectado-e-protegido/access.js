@@ -33,6 +33,7 @@
    if(!resp.ok){let data={};try{data=await resp.json()}catch(_){};throw Error(data.erro||'Acesso não confirmado. Entre novamente pelo portal do aluno.');}
    const obj=await resp.json();
    if(!obj||!obj.formacao||obj.formacao.slug!==slug)throw Error('Formação ainda não disponível para este acesso.');
+   window.wsIdosoOnline153=obj.formacao.inscricaoIndividual?.tipo==='online'&&obj.formacao.aulas?.length===10;
    document.documentElement.classList.remove('ws-course-locked');
    if(gate){gate.hidden=true;gate.setAttribute('aria-hidden','true')}
   }catch(err){fail(err.message||'Não foi possível confirmar o acesso. Tente entrar novamente pelo portal do aluno.');}

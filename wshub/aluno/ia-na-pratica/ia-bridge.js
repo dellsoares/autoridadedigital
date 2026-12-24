@@ -36,11 +36,8 @@ window.WSIA={slug,ready,
   if(!d.ok)throw Error('A conclusão não foi confirmada pelo WS Hub.');
   await refresh();return d;
  },
- async feedback(answers,score){
-  if(!Array.isArray(answers)||answers.length!==4||answers.some(a=>typeof a!=='string'||!a.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Preencha a avaliação final.');
-  await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});
-  await refresh();
- },
+ clickReview(){return request(endpoint('review-click'),'POST',{})},
+ async feedback(respostas,comentario){const r=await request(endpoint('feedback-final'),'POST',{tipo:'experiencia-v1',respostas,comentario});await refresh();return r.review},
  async emitirCertificado(){
   await refresh();
   if((student.aulasConcluidas||[]).length<7)throw Error('Conclua todas as sete missões para solicitar o certificado.');

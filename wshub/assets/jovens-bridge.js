@@ -44,25 +44,9 @@ const QUESTIONS=[
 ];
 function ensureFeedback(){
  if(modal)return modal;
- let fields='';QUESTIONS.forEach(([t,options],i)=>{fields+=`<fieldset class="ws-jovens-q"><legend>${i+1}. ${ESC(t)}</legend>`+options.map(o=>`<label><input type="radio" name="q${i}" value="${ESC(o)}" required> ${ESC(o)}</label>`).join('')+'</fieldset>'});
- fields+=`<fieldset class="ws-jovens-q"><legend>5. De 1 a 10, que nota você dá a esta formação?</legend><div class="ws-jovens-score">${Array.from({length:10},(_,i)=>`<label><input type="radio" name="nota" value="${i+1}" required> ${i+1}</label>`).join('')}</div></fieldset>`;
- modal=dialog('ws-jovens-feedback',`<img class="ws-jovens-logo" src="${avatar}" alt="Avatar da formação"><div class="ws-kicker">WS Hub · Jornada concluída</div><h2>Você completou sua jornada!</h2>
- <p>Agora é só tirar um minuto pra avaliar o que achou do curso e <strong>seu certificado será emitido.</strong></p><p class="ws-jovens-status">São cinco perguntas rápidas. Suas respostas serão utilizadas para aprimorar a formação. Não há cupom nem oferta comercial.</p>
- <form id="ws-jovens-feedback-form">${fields}<p class="ws-jovens-error" role="alert" hidden></p><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:19px"><button type="submit" class="ws-btn">Enviar avaliação e emitir certificado</button><button type="button" id="ws-jovens-later" class="button clear">Voltar às aulas</button></div></form>`);
- const f=modal.querySelector('form');
- modal.querySelector('#ws-jovens-later').addEventListener('click',()=>close(modal));
- f.addEventListener('submit',async ev=>{ev.preventDefault();if(submitBusy)return;
-   const values=QUESTIONS.map((_q,i)=>f.querySelector('input[name="q'+i+'"]:checked')?.value||'');
-   const score=Number(f.querySelector('input[name="nota"]:checked')?.value||0);
-   const err=f.querySelector('.ws-jovens-error');
-   if(values.some(v=>!v)||score<1||score>10){err.hidden=false;err.textContent='Responda às cinco perguntas.';return}
-   submitBusy=true;const btn=f.querySelector('button[type="submit"]');btn.disabled=true;err.hidden=true;
-   try{
-     await request(apiAction('feedback-final'),'POST',{respostas:values,nota:score});
-     await refresh();close(modal);openCertificateName();
-   }catch(e){err.hidden=false;err.textContent=e.message||'Erro ao registrar avaliação. Tente novamente.'}
-   finally{btn.disabled=false;submitBusy=false}
- });
+ modal=dialog('ws-jovens-feedback','<h2>Avaliação do curso</h2><button type="button">Abrir avaliação</button> <button type="button">Agora não</button>');
+ const [yes,no]=modal.querySelectorAll('button');no.onclick=()=>close(modal);
+ yes.onclick=async()=>{try{if(!window.WSAvaliacao)await new Promise((ok,bad)=>{const s=document.createElement('script');s.src='/wshub/assets/avaliacao.js?v=1.5.3';s.onload=ok;s.onerror=bad;document.head.append(s)});close(modal);await WSAvaliacao.show(slug,token);const d=document.querySelector('dialog[open]');d?.addEventListener('close',()=>refresh(),{once:true})}catch(e){alert(e.message)}};
  return modal;
 }
 async function ensureTemplate(){
@@ -72,7 +56,7 @@ async function ensureTemplate(){
 }
 const btn=document.createElement('button');btn.type='button';btn.className='ws-jovens-cta';btn.hidden=true;btn.textContent='Meu certificado';document.body.append(btn);
 let nameDialog=null,printing=false;
-function openCertificateName(){if(!student)return;if(!student.feedbackConcluido){open(ensureFeedback());return}
+function openCertificateName(){if(!student)return;if(!student.feedbackConcluido||student.plano?.pendente){open(ensureFeedback());return}
  if(nameDialog){const i=nameDialog.querySelector('#ws-cert-student');if(i)i.value=student.nome||'';open(nameDialog);return}
  nameDialog=dialog('ws-jovens-cert-nome',`<h2>🎓 Seu certificado</h2><p>Antes de emitir, confira o nome que consta na sua inscrição. O documento oficial utilizará os dados validados pelo WS Hub.</p><form id="ws-cert-name-form"><label for="ws-cert-student"><strong>Nome para o certificado</strong></label><input id="ws-cert-student" name="nome" type="text" autocomplete="name" required maxlength="120" value="${ESC(student.nome||'')}"><p class="small">Se o nome cadastrado estiver incorreto, solicite a atualização no portal antes de emitir.</p><p class="ws-jovens-error" id="ws-cert-error" role="alert" hidden></p><div class="button-row"><button class="ws-btn" type="submit">Abrir o modelo do certificado</button><button type="button" class="button clear" id="ws-cert-cancel">Voltar</button></div></form>`);
  nameDialog.querySelector('#ws-cert-cancel').addEventListener('click',()=>close(nameDialog));
