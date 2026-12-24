@@ -126,7 +126,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
     <div class="intro-prompt">
       <strong>Primeira vez?</strong>
       <p class="muted">Escolha logar com o Google. Rápido e seguro.</p>
-      <p class="muted">Sem spam, sem anúncios e sem envio de e-mails comerciais.</p>
+      <p class="muted">Sem anúncios. Você escolhe separadamente se deseja receber comunicados pelo WhatsApp.</p>
     </div>
     <div class="catalog-entry"><a class="catalog-link" href="/wshub/cursos/" aria-label="Acesse aqui todos os cursos do WS Hub">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><p>Conheça as formações disponíveis antes de se inscrever.</p></div>
   </div>
@@ -140,11 +140,24 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
       <div class="btns email-actions" role="group" aria-label="Acesso alternativo"><button class="button alt" id="show-email-login" type="button">Já tenho senha</button><button class="button outline" id="show-email-register" type="button">Cadastre-se com seus dados</button></div>
       <p class="fine alternative-note">Não precisa ter Gmail. Sem envio de e-mails. Sua senha alternativa será o primeiro nome (sem acentos) + os 4 últimos números do telefone. É uma senha simples e menos segura que o acesso pelo Google.</p>
  <form id="email-login-form" class="email-form" hidden><label for="email-login">E-mail</label><input id="email-login" type="email" autocomplete="username" required placeholder="seu@email.com"><label for="email-password">Senha</label><input id="email-password" type="password" autocomplete="current-password" required placeholder="Primeiro nome + 4 últimos dígitos"><button type="submit" class="button full">Entrar com e-mail</button></form>
- <form id="email-register-form" class="email-form" hidden><label for="reg-name">Nome completo</label><input id="reg-name" type="text" autocomplete="name" required placeholder="Nome e sobrenome"><label for="reg-email">E-mail</label><input id="reg-email" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="reg-phone">Celular com DDD</label><input id="reg-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999" minlength="10"><div class="checkboxline"><input type="checkbox" id="reg-consent" required><label for="reg-consent">Autorizo o uso dos meus dados para acesso ao WS Hub, matrículas, progresso e certificados.</label></div><button class="button full" type="submit">Cadastrar e mostrar acesso</button></form>
+ <form id="email-register-form" class="email-form" hidden><label for="reg-name">Nome completo</label><input id="reg-name" type="text" autocomplete="name" required placeholder="Nome e sobrenome"><label for="reg-email">E-mail</label><input id="reg-email" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="reg-phone">Celular com DDD</label><input id="reg-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999" minlength="10"><div class="checkboxline"><input type="checkbox" id="reg-consent" required><label for="reg-consent">Li e aceito o Aviso de Privacidade para uso dos dados necessários ao acesso, matrículas, progresso e certificados.</label></div><div class="checkboxline"><input type="checkbox" id="reg-whatsapp"><label for="reg-whatsapp">Quero receber novidades e comunicados do WS Hub pelo WhatsApp. (Opcional)</label></div><button class="button full" type="submit">Cadastrar e mostrar acesso</button></form>
  <div class="generated" id="generated-panel" hidden><strong>Seus dados de acesso</strong><p class="fine">Sua senha inicial é o primeiro nome (sem acentos) seguido dos quatro últimos dígitos do celular. Guarde-a com cuidado.</p><div class="copyline"><output id="generated-password"></output><button id="copy-generated" class="button alt small" type="button">Copiar</button></div><label class="checkboxline"><input id="saved-pass" type="checkbox">Confirmo que guardei a senha.</label><button class="button full" id="go-dashboard" type="button" disabled>Entrar no meu espaço</button></div>
     </div>
     <p id="auth-status" role="status" class="msg" aria-live="polite"></p>
   </div>
+</section>
+<section id="profile-completion" class="panel" hidden aria-labelledby="profile-completion-title" style="max-width:620px;margin:24px auto">
+ <span class="eyebrow">Primeiro acesso</span>
+ <h2 id="profile-completion-title">Só falta completar seu cadastro</h2>
+ <p class="muted">Sua conta foi reconhecida. Informe seu celular e confirme o aviso de privacidade para acessar seus cursos.</p>
+ <form id="profile-completion-form" class="email-form" novalidate>
+  <label for="profile-phone">Celular com DDD</label>
+  <input id="profile-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999" minlength="10">
+  <div class="checkboxline"><input type="checkbox" id="profile-privacy" required><label for="profile-privacy">Li e aceito o Aviso de Privacidade do WS Hub para o tratamento dos dados necessários à prestação do serviço.</label></div>
+  <div class="checkboxline"><input type="checkbox" id="profile-whatsapp"><label for="profile-whatsapp">Quero receber novidades e comunicados do WS Hub pelo WhatsApp. (Opcional)</label></div>
+  <p id="profile-status" class="msg" role="status" aria-live="polite"></p>
+  <button class="button full" id="profile-save" type="submit">Concluir cadastro e continuar</button>
+ </form>
 </section>
 <section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><p id="app-status" class="msg" role="status" aria-live="polite" tabindex="-1"></p><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><section id="ws-lab-access" hidden style="margin-top:24px" aria-labelledby="ws-lab-title"><div class="separator"></div><h2 id="ws-lab-title">Meu laboratório</h2><article class="course" style="border-color:#957b53"><div><span class="tag" id="ws-lab-status">WS HUB LAB</span><h3>Turbine seu site</h3><p class="muted" id="ws-lab-description"></p></div><a id="ws-lab-link" class="button outline" href="/wshub/lab/">Conhecer laboratório</a></article></section><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div></section>
 </main>
@@ -179,7 +192,7 @@ function checkoutLink(value){let url;try{url=new URL(value)}catch{}if(url?.proto
 function node(tag,cls,content){const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el}
 function moneyFromCents(value){const n=Number(value);return Number.isSafeInteger(n)&&n>=100?(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):''}
 function coursePriceText(course){if(course?.cobranca!=='pago')return 'Gratuito';const normal=moneyFromCents(course.precoCentavos),current=moneyFromCents(course.precoAtualCentavos||course.precoPromocionalCentavos||course.precoCentavos);if(!normal||!current)return 'Preço indisponível';return current!==normal?current+' · promoção (de '+normal+')':normal}
-function setAuthenticated(on){$('auth-view').hidden=on;$('dashboard').hidden=!on}
+function setAuthenticated(on){$('auth-view').hidden=on;$('dashboard').hidden=!on;if(!on)$('profile-completion').hidden=true}
 function coursePage(slug,experiencia){
  if(typeof experiencia==='string'&&experiencia.startsWith('/wshub/aluno/')&&!experiencia.includes('..')){try{const target=new URL(experiencia,location.origin);if(target.origin===location.origin&&target.pathname.startsWith('/wshub/aluno/'))return target.pathname+target.search+target.hash}catch(_){}}
  if(slug==='idoso-conectado-e-protegido')return '/wshub/aluno/idoso-conectado-e-protegido/?ref='+encodeURIComponent(slug);
@@ -248,6 +261,14 @@ async function refresh(){
  me.formacoes=(me.formacoes||[]).filter(c=>!retired.has(c.slug));
  me.disponiveis=(me.disponiveis||[]).filter(c=>!retired.has(c.slug));
  setAuthenticated(true);
+ if(me.perfil_pendente||me.perfil?.completo===false){
+  $('dashboard').hidden=true;$('profile-completion').hidden=false;
+  $('profile-phone').value=me.perfil?.telefone||'';
+  $('profile-privacy').checked=false;$('profile-whatsapp').checked=!!me.perfil?.whatsappComunicados;
+  info('profile-status','');
+  return;
+ }
+ $('profile-completion').hidden=true;
  const first=(me.aluno?.nome||'').split(/\s+/)[0];$('welcome').textContent=first?'Olá, '+first+'!':'Bem-vindo de volta!';
  $('profile-email').textContent=me.aluno?.email||'';
  const mine=$('my-courses'),available=$('open-courses');mine.replaceChildren();available.replaceChildren();
@@ -418,7 +439,7 @@ $('email-register-form').addEventListener('submit',async event=>{
  event.preventDefault();const button=event.submitter||$('email-register-form').querySelector('button[type=submit]');
  button.disabled=true;info('auth-status','');
  try{
-  const result=await call('/api/conta/cadastro-email',{method:'POST',auth:false,data:{nome:$('reg-name').value,email:$('reg-email').value,telefone:$('reg-phone').value,consentimento:$('reg-consent').checked}});
+  const result=await call('/api/conta/cadastro-email',{method:'POST',auth:false,data:{nome:$('reg-name').value,email:$('reg-email').value,telefone:$('reg-phone').value,consentimento:$('reg-consent').checked,whatsapp_comunicados:$('reg-whatsapp').checked}});
   pendingToken=result.token;
   $('generated-password').textContent=result.senha_gerada;
   $('generated-panel').hidden=false;$('email-register-form').hidden=true;
@@ -438,6 +459,13 @@ $('go-dashboard').addEventListener('click',async()=>{
  try{await refresh()}catch(err){info('auth-status',err.message)}
 });
 
+$('profile-completion-form').addEventListener('submit',async event=>{
+ event.preventDefault();const button=$('profile-save');button.disabled=true;info('profile-status','');
+ try{
+  await call('/api/conta/perfil',{method:'POST',data:{telefone:$('profile-phone').value,consentimento_privacidade:$('profile-privacy').checked,whatsapp_comunicados:$('profile-whatsapp').checked}});
+  await refresh();
+ }catch(err){info('profile-status',err.message)}finally{button.disabled=false}
+});
 $('exit').addEventListener('click',async()=>{try{await call('/api/conta/sair',{method:'POST'})}catch{}try{sessionStorage.removeItem(STORE);clearLegacy()}catch{}token='';me=null;setAuthenticated(false);info('auth-status','Sessão encerrada.');});
 async function handleGoogle(credential){info('auth-status','Confirmando sua conta Google...');try{
  const result=await call('/api/conta/google',{method:'POST',auth:false,data:{credential}});token=result.token;sessionStorage.setItem(STORE,token);await refresh();info('auth-status','');
