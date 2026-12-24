@@ -1,12 +1,12 @@
 # NR-35 | Trabalho em Altura — Limit é Fogo
 
-Protótipo estático demonstrativo de ambiente de aprendizagem, inspirado na arquitetura didática do curso Autoridade Digital e adaptado à identidade visual da Limit é Fogo.
+Protótipo estático demonstrativo de ambiente de aprendizagem, com trilha gamificada em cinco passos por aula, navegação livre e identidade visual da Limit é Fogo.
 
 ## Publicação no GitHub Pages
 
 1. Crie um repositório novo no GitHub.
 2. Extraia o conteúdo deste ZIP.
-3. Envie **o conteúdo da pasta** `NR35-Limit-Demo` para a raiz do repositório (o arquivo `index.html` deve ficar na raiz).
+3. Envie os arquivos e pastas extraídos para a raiz do repositório (o arquivo `index.html` deve ficar na raiz).
 4. Em **Settings → Pages**, selecione a branch principal e a pasta `/ (root)`.
 5. Salve e aguarde a publicação.
 
@@ -15,9 +15,15 @@ Não há instalação, build, dependências npm, banco de dados, login ou backen
 ## O que está incluído
 
 - 4 módulos e 16 aulas com conteúdo didático.
-- Navegação lateral responsiva.
+- Navegação lateral responsiva e mapa de módulos.
+- Cada uma das 16 aulas organizada em cinco passos: Entenda, Explore, Decida, Aplique e Confira.
+- Barra de etapas clicável: todos os passos e todas as aulas permanecem liberados desde o primeiro acesso.
+- Checkpoints com alternativas e feedback imediato em cada aula.
+- Missões de aplicação com checklist e campo de anotação salvo localmente.
+- Pontuação de aprendizagem (XP), progresso por aula e retomada do último ponto visitado.
+- Interface mobile-first, sem rolagem horizontal e com navegação em formato de web app.
 - Progresso salvo no navegador (`localStorage`).
-- Personagem **Dica Extra**, com ilustração vetorial e referência ao retrato de Jônatas.
+- Dicas de aplicação apresentadas por Jônatas, com avatares originais incluídos no pacote.
 - Fotografias de treinamento da Limit é Fogo.
 - Biblioteca técnica ampliada com calculadora ZLQ, modelos editáveis de APR e PT, checklist pré-uso de EPI (HTML e PDF), guia visual de fator de queda, fluxograma pós-queda, matriz de escolha de SPIQ (PDF e XLSX), simulado comentado interativo e em PDF, além do guia original de nós e ancoragens enviado pela Limit é Fogo.
 - Avaliação interativa com 8 questões e feedback.
@@ -29,7 +35,7 @@ Para manter o pacote leve, as fotografias são carregadas do diretório público
 
 `https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/assets/`
 
-O personagem **Dica Extra** combina a ilustração vetorial `assets/dica-extra.svg` com um recorte do retrato público `jonatas.webp`, aplicado pela interface para manter a referência facial de Jônatas junto ao uniforme vermelho/preto e ao capacete ilustrados. Se o endereço de origem das fotografias mudar, atualize `assetBase` em `js/app.js`, as imagens de fundo em `css/styles.css` e o endereço de imagem no SVG.
+Os avatares do Jônatas utilizados na abertura das aulas e nas dicas estão incluídos localmente em `assets/avatars/`. As fotografias de apoio continuam sendo carregadas do diretório público da proposta Limit é Fogo. Se o endereço de origem das fotografias mudar, atualize `assetBase` em `js/app.js` e as imagens de fundo em `css/styles.css`.
 
 ## Observação normativa e de uso
 
@@ -42,8 +48,7 @@ O conteúdo foi estruturado com base no texto consolidado da NR-35 disponibiliza
 - `index.html` — página inicial e estrutura da aplicação.
 - `css/styles.css` — identidade visual e responsividade.
 - `js/data.js` — módulos, aulas, biblioteca e avaliação.
-- `js/app.js` — navegação, progresso, biblioteca e interações.
-- `assets/dica-extra.svg` — personagem ilustrado.
+- `js/app.js` — navegação por etapas, progresso, checkpoints, pontuação, biblioteca e interações.
 - `assets/placeholder.svg` — imagem substituta para uso opcional.
 - `assets/biblioteca/` — ferramentas, modelos editáveis, guias e materiais complementares.
 
@@ -72,9 +77,10 @@ Referências de atualização: página oficial da NR-35 no MTE; Portaria MTE nº
 ## Versão beta para consulta livre
 
 Esta entrega está preparada para publicação em `/wshub/nr35beta/`.
-Todos os módulos e aulas ficam acessíveis desde o primeiro acesso. A navegação
-apresenta as etapas da trilha sem bloqueio sequencial; o progresso é opcional
-e armazenado localmente no navegador.
+As 16 aulas foram reorganizadas em cinco passos interativos por aula, com
+checkpoints, feedback imediato, missões de aplicação, checklist, anotações e
+pontuação XP. Todos os módulos, aulas e passos ficam acessíveis desde o primeiro
+acesso; nenhuma etapa bloqueia outra. O progresso é armazenado localmente no navegador.
 
 Os avatares do Jônatas foram otimizados e incluídos em `assets/avatars/`.
 A última seção do curso apresenta um modelo visual demonstrativo de certificado,
@@ -83,9 +89,8 @@ sem emissão, assinatura, carga horária ou validação.
 Consulte `INSTRUCOES-PUBLICACAO.txt` para publicar o pacote em um único upload.
 
 
-### Áudio de boas-vindas
+### Vídeo de abertura obrigatório
 
-A gravação fornecida do Jônatas foi convertida para MP3 mono otimizado e
-incluída em `assets/audio/jonatas-boas-vindas.mp3` (aprox. 20 segundos).
-O botão de reprodução fica na abertura do curso. A reprodução é iniciada
-somente por ação do visitante, com estados de tocar, pausar e ouvir novamente.
+O vídeo original de Jonatas está em `assets/video/jonatas-introducao.mp4` (2min27s, 960 × 720, H.264/AAC). O player local `intro-video.html` abre em um iframe dentro de um modal responsivo. A reprodução é iniciada pelo visitante; o acesso à plataforma é liberado ao terminar. A conclusão e a dispensa da Dica Extra são mantidas na sessão da aba, sem bloquear aulas ou materiais individualmente. A apresentação pode ser revista na página inicial. O áudio de boas-vindas separado foi removido.
+
+As marcas oficiais da Limit é Fogo e WS Lab estão em `assets/brand/`. O crédito do rodapé é “Criado por Wendell Soares”.
