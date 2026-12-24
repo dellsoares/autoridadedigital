@@ -1,8 +1,9 @@
-/* WS Hub · Pesquisa após conclusão (5 respostas, facultativa, uma vez por curso/aparelho).
+/* WS Hub · Pesquisa após conclusão (4 respostas, facultativa, uma vez por curso/aparelho).
    O cupom é assinado no Cloudflare e só aparece após confirmação do envio. */
-(()=>{'use strict';
+(async()=>{'use strict';
 if(window.__WSHUB_FEEDBACK_CURSO__)return;window.__WSHUB_FEEDBACK_CURSO__=true;
 const API='https://ws-hub-api.dell-soares.workers.dev';
+if(!window.WSAvaliacao)await new Promise((ok,bad)=>{const s=document.createElement('script');s.src='/wshub/assets/avaliacao.js?v=1.5.3';s.onload=ok;s.onerror=bad;document.head.append(s)});
 const css=document.createElement('link');css.rel='stylesheet';css.href='/wshub/assets/feedback-curso.css?v=1';document.head.append(css);
 const curso=()=>window.VOZ_ATIVA_CURSO?.slug|| (document.getElementById('progress-label')?'naboa':new URLSearchParams(location.search).get('ref')||'');
 const $=id=>document.getElementById(id);
@@ -17,26 +18,12 @@ const store=safeStorage();
 const dialog=document.createElement('dialog');dialog.className='ws-fb-dialog';dialog.id='ws-feedback-curso';
 dialog.setAttribute('aria-label','Feedback da formação');
 dialog.innerHTML=`<div class="ws-fb-card"><div class="ws-fb-head"><img src="/assets/major-h/major-h-avatar.webp" alt="Avatar circular do Major H"><div><small>WS Hub · Major H</small><h2>Sua opinião ajuda a melhorar</h2></div><button type="button" class="ws-fb-dismiss" aria-label="Recusar feedback e não perguntar novamente">×</button></div>
-<div class="ws-fb-body"><p class="ws-fb-lead">Parabéns por concluir sua formação! Você pode responder <strong>cinco perguntas rápidas</strong> (cerca de um minuto). Ao enviar, ganha o cupom <strong>SOARES</strong>, válido por 30 dias para solicitar desconto em qualquer proposta do WS Hub.</p>
-<form id="ws-feedback-form"><div class="ws-fb-fields"></div><fieldset class="ws-fb-q"><legend>5. De 1 a 10, que nota você dá a esta formação?</legend><div class="ws-fb-scores"></div></fieldset><p class="ws-fb-error" role="alert" hidden></p><div class="ws-fb-buttons"><button type="button" class="ws-fb-no">Agora não</button><button type="submit" class="ws-fb-send">Enviar feedback</button></div></form><div class="ws-fb-success" hidden><strong>Obrigado por contribuir!</strong><p>Seu feedback foi recebido. Seu cupom é <b>SOARES</b>, válido por 30 dias a partir de agora. Guarde-o para uma próxima proposta.</p><div class="ws-fb-code">SOARES</div><p class="ws-fb-expiry"></p><p>Para usar em outro aparelho, guarde o link do benefício. O código sozinho não comprova a validade.</p><button type="button" class="ws-fb-copy">Copiar cupom</button><button type="button" class="ws-fb-link">Copiar link do benefício</button><button type="button" class="ws-fb-finish">Concluir</button></div>
+<div class="ws-fb-body"><p class="ws-fb-lead">Parabéns por concluir sua formação! Você pode responder <strong>quatro perguntas rápidas</strong> (cerca de um minuto). Ao enviar, ganha o cupom <strong>SOARES</strong>, válido por 30 dias para solicitar desconto em qualquer proposta do WS Hub.</p>
+<form id="ws-feedback-form"><div class="ws-fb-fields"></div><p class="ws-fb-error" role="alert" hidden></p><div class="ws-fb-buttons"><button type="button" class="ws-fb-no">Agora não</button><button type="submit" class="ws-fb-send">Enviar feedback</button></div></form><div class="ws-fb-success" hidden><strong>Obrigado por contribuir!</strong><p>Seu feedback foi recebido. Seu cupom é <b>SOARES</b>, válido por 30 dias a partir de agora. Guarde-o para uma próxima proposta.</p><div class="ws-fb-code">SOARES</div><p class="ws-fb-expiry"></p><p>Para usar em outro aparelho, guarde o link do benefício. O código sozinho não comprova a validade.</p><button type="button" class="ws-fb-copy">Copiar cupom</button><button type="button" class="ws-fb-link">Copiar link do benefício</button><button type="button" class="ws-fb-finish">Concluir</button></div>
 <p class="ws-fb-privacy">Participação opcional. Não solicitamos nome, telefone nem dados pessoais nesta pesquisa.</p></div></div>`;
 document.body.append(dialog);
 const fields=dialog.querySelector('.ws-fb-fields');
-QUESTIONS.forEach(([title,answers],idx)=>{
- const fs=document.createElement('fieldset');fs.className='ws-fb-q';
- const leg=document.createElement('legend');leg.textContent=(idx+1)+'. '+title;fs.append(leg);
- const opts=document.createElement('div');opts.className='ws-fb-options';
- answers.forEach((answer,j)=>{
- const label=document.createElement('label'),input=document.createElement('input');
- input.type='radio';input.name='q'+idx;input.value=answer;input.required=j===0;
- label.append(input,document.createTextNode(answer));opts.append(label)
- });fs.append(opts);fields.append(fs);
-});
-for(let score=1;score<=10;score++){
- const label=document.createElement('label'),input=document.createElement('input');
- input.type='radio';input.name='nota';input.value=String(score);input.required=score===1;
- label.append(input,document.createTextNode(String(score)));dialog.querySelector('.ws-fb-scores').append(label);
-}
+fields.innerHTML=WSAvaliacao.form();
 const form=$('ws-feedback-form'),error=dialog.querySelector('.ws-fb-error');
 let generatedVoucher='';
 let shown=false,submitBusy=false;
@@ -57,17 +44,18 @@ dialog.querySelector('.ws-fb-link').addEventListener('click',()=>{
 function courseToken(slug){try{return sessionStorage.getItem('wshub:curso:'+slug+':token')||''}catch{return ''}}
 form.addEventListener('submit',async e=>{
  e.preventDefault();if(submitBusy)return;
- const slug=curso(),ans=QUESTIONS.map((_,idx)=>form.querySelector('input[name="q'+idx+'"]:checked')?.value),nota=Number(form.querySelector('input[name="nota"]:checked')?.value);
- if(!slug||ans.some(x=>!x)||!Number.isInteger(nota)||nota<1||nota>10){error.hidden=false;error.textContent='Responda as cinco perguntas para enviar.';return}
+ const slug=curso(),ans=[0,1,2,3].map(i=>Number(form.elements['q'+i].value)),comentario=form.elements.comentario.value.trim();if(!slug||!form.reportValidity())return;
  const token=courseToken(slug);if(!token && slug!=='naboa'){error.hidden=false;error.textContent='Sua sessão expirou. Entre novamente na área do aluno.';return}
  submitBusy=true;const btn=dialog.querySelector('.ws-fb-send');btn.disabled=true;btn.textContent='Enviando…';error.hidden=true;
  try{
-   const body={slug,respostas:ans,nota};if(slug==='naboa'&&!token)body.codigo='VOLUNTARIADO';
+   const body={slug,respostas:ans,comentario,tipo:'experiencia-v1'};if(slug==='naboa'&&!token)body.codigo='VOLUNTARIADO';
    const res=await fetch(API+'/api/publico/feedback',{method:'POST',mode:'cors',cache:'no-store',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
    const out=await res.json().catch(()=>({}));if(!res.ok||!out.cupom?.token)throw Error(out.erro||'Não foi possível registrar.');
    store.setItem('wshub:feedback:v1:'+slug,'enviado');
    store.setItem('wshub:cupom:soares:v1',JSON.stringify({codigo:'SOARES',token:out.cupom.token,expiraEm:out.cupom.expiraEm}));
    generatedVoucher=out.cupom.token;
+   WSAvaliacao.set(out.review,comentario,{clickReview:()=>fetch(API+'/api/publico/feedback/clique',{method:'POST',headers:{Authorization:'Bearer '+generatedVoucher}})});
+   dialog.querySelector('.ws-fb-success').insertAdjacentHTML('beforeend',out.review?'<hr><p>O cupom já é seu pela pesquisa interna. Publicar no Google é opcional e não altera o benefício.</p>'+WSAvaliacao.invite():'');
    const date=new Date(out.cupom.expiraEm);
    dialog.querySelector('.ws-fb-expiry').textContent='Validade: até '+date.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+' (horário do seu aparelho).';
    form.hidden=true;dialog.querySelector('.ws-fb-lead').hidden=true;dialog.querySelector('.ws-fb-success').hidden=false;

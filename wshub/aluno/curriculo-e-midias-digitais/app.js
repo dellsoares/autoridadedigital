@@ -606,6 +606,7 @@ function certificate(){
     return;
   }
   const state=window.WSCurriculo.status,student=state.student||{};
+  if(state.masterPreview){main.innerHTML='<header class="resource-head"><span class="kicker">WS Hub · Prévia administrativa</span><h1>Revisão Master da formação</h1><p>Modo de revisão: conteúdo liberado para consulta. Esta prévia não registra avaliação, não altera matrícula real e não emite certificado.</p></header><section class="finish-card"><h2>Ambiente Master</h2><p>Use a navegação do curso para revisar as missões e os materiais.</p></section>';showMajorFor(null);return;}
   let html=`<header class="resource-head"><span class="kicker">CONCLUSÃO · WS HUB</span><h1>Você concluiu a jornada!</h1><p>Seu progresso de ${TOTAL}/${TOTAL} missões foi confirmado no WS Hub.</p></header>
   <div class="completion-bars">${GROUPS.map(g=>`<article><strong>${groupCount(g)}/${groupTotal(g)}</strong><span>${esc(g.name)}</span></article>`).join('')}<article><strong>${totalXP()} XP</strong><span>Pontos acumulados</span></article><article><strong>7/7</strong><span>Missões concluídas</span></article></div>
   <div class="final-flag"><span class="star">★</span><div><strong>Conclusão registrada pelo WS Hub</strong><br>Participante: <strong>${esc(student.nome||'participante')}</strong></div></div>`;

@@ -10,16 +10,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=final-20261224">
   <script src="js/data.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/app.js?v=final-20261224" defer></script>
 </head>
-<body>
+<body class="intro-pending">
   <a class="skip-link" href="#main">Pular para o conteúdo</a>
-  <div class="app-shell">
+  <div class="app-shell" id="courseShell" inert>
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#inicio" aria-label="Limit é Fogo — início">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <img class="limit-brand-logo" src="assets/brand/limit-e-fogo.webp" alt="Logo oficial Limit é Fogo">
         <span class="brand-name"><strong>LIMIT <b>É FOGO</b></strong><small>FORMAÇÃO E SEGURANÇA</small></span>
       </a>
       <div class="sidebar-course">
@@ -39,6 +39,7 @@
         <button class="nav-link" data-view="referencias"><span class="nav-icon">↗</span> Normas e referências</button>
         <button class="nav-link" data-view="certificado"><span class="nav-icon">▧</span> Modelo de certificado</button>
       </nav>
+      
       <div class="sidebar-foot">
         <span class="status-dot"></span> Protótipo demonstrativo
         <small>Conteúdo de apoio. Não certifica capacitação.</small>
@@ -52,7 +53,7 @@
           <div><span class="crumb">LIMIT É FOGO <i>/</i> FORMAÇÃO</span><strong id="topTitle">NR-35 · Trabalho em altura</strong></div>
         </div>
         <div class="topbar-right">
-          <span class="demo-pill"><i></i> AMBIENTE DEMONSTRATIVO</span>
+          <span class="demo-pill"><i></i><span id="topProgress">0/16 aulas</span><b id="topPoints">0 XP</b></span>
           <button class="top-library" data-view="biblioteca">Biblioteca <span>↗</span></button>
         </div>
       </header>
@@ -65,12 +66,12 @@
         <section class="view" id="view-referencias"></section>
         <section class="view" id="view-certificado"></section>
       </main>
-      <footer class="footer"><span>LIMIT É FOGO · PREPARAÇÃO QUE SE TREINA</span><span>NR-35 · Material demonstrativo de apoio à aprendizagem</span></footer>
+      <footer class="footer"><div class="footer-limit"><img src="assets/brand/limit-e-fogo.webp" alt="Limit é Fogo"><div><strong>Limit é Fogo</strong><span>NR-35 · Ambiente demonstrativo de aprendizagem</span></div></div><a class="footer-credit" href="https://wendellsoares.jor.br/" target="_blank" rel="noopener"><span>Criado por Wendell Soares</span><img src="assets/brand/ws-lab.webp" alt="WS Lab · Up no aprendizado"></a></footer>
     </div>
   </div>
   <div class="mobile-scrim" id="mobileScrim"></div>
-  <button class="dica-fab" id="dicaFab" aria-label="Abrir Dica Extra"><span>✦</span> Dica Extra</button>
-  <aside class="dica-panel" id="dicaPanel" aria-label="Dica Extra" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <aside class="dica-panel" id="dicaPanel" aria-label="Dica Extra de Jonatas" hidden>
     <div class="dica-panel-head">
       <div class="mascot-small"><img class="jonatas-avatar jonatas-face-avatar" src="assets/avatars/jonatas-rosto.webp" alt="Jônatas, da Limit é Fogo"></div>
       <div><small>LIMIT É FOGO · DICA EXTRA</small><strong>Uma pausa para pensar.</strong></div>
@@ -78,6 +79,13 @@
     </div>
     <div class="dica-panel-body"><p id="globalDica">Segurança não começa no equipamento. Começa na decisão de planejar antes de subir.</p><span>Uma analogia rápida para fixar o conteúdo. Todas as etapas estão liberadas para consulta.</span></div>
   </aside>
-  <audio id="welcomeAudio" preload="metadata" src="assets/audio/jonatas-boas-vindas.mp3" aria-label="Mensagem de boas-vindas do Jônatas"></audio>
+  <section class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-modal">
+      <header class="intro-header"><img src="assets/brand/limit-e-fogo.webp" alt="Limit é Fogo"><div><span>LIMIT É FOGO · NR-35</span><h1 id="introTitle">Bem-vindo ao treinamento</h1><p>Assista à apresentação do instrutor Jonatas para acessar a plataforma.</p></div></header>
+      <iframe id="introFrame" class="intro-frame" title="Vídeo de apresentação do instrutor Jonatas" src="intro-video.html?v=20261224" allow="autoplay" referrerpolicy="same-origin"></iframe>
+      <div class="intro-bottom"><span id="introStatus" role="status" aria-live="polite">Apresentação obrigatória · 2 min 27 s</span><button id="introContinue" type="button" disabled>Acessar plataforma</button></div>
+      <noscript><p>Ative o JavaScript para assistir à apresentação e acessar o curso.</p></noscript>
+    </div>
+  </section>
 </body>
 </html>

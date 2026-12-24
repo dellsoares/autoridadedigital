@@ -6,7 +6,7 @@ const STORAGE='wshub:politica:aluno:v39';const MASTER_STORAGE='wshub:politica:ma
 st.reviews=st.reviews||{};st.viral=st.viral||{idx:0,answers:{},shown:{}};
 st.subpages=st.subpages||{};st.maxSubpages=st.maxSubpages||{};st.maxScreens=st.maxScreens||{};
 st.majorSeen=st.majorSeen||{};st.majorAnnounced=!!st.majorAnnounced;
-let current='inicio',previewMinutes=0,majorOpen=false,majorActiveKey='',majorSelectedKey='',majorHistoryOpen=false,majorMode='dica',majorDraftText='',toastTimeout;
+let current='inicio',previewMinutes=0,masterPreview=false,masterPreviewMode='student',majorOpen=false,majorActiveKey='',majorSelectedKey='',majorHistoryOpen=false,majorMode='dica',majorDraftText='',toastTimeout;
 const tokenForDraft=(()=>{try{return sessionStorage.getItem('wshub:curso:autoridade-digital:token')||localStorage.getItem('wshub:aluno:autoridade-digital:token')||''}catch(_){return ''}})();
 const draftHash=(v)=>{let h=2166136261;for(const c of String(v)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 const draftOwner=tokenForDraft?draftHash(tokenForDraft):((window.parent!==window||window.opener)?'master-preview':'local-preview');
@@ -17,6 +17,7 @@ let clockState={durationMs:1200000,remainingMs:1200000,running:false,deadline:nu
 try{clockState={...clockState,...JSON.parse(localStorage.getItem('wshub:politica:master-clock:v1')||'{}')}}catch(_){}
 let clockTickHandle=null;
 // A revisão livre MASTER nunca desbloqueia atividades da simulação do aluno.
+const PREVIEW_STUDENT_STORAGE='wshub:politica:master-student-preview:v1';
 const PROFILE_FIELDS=['started','unlocked','visited','answered','screens','subpages','maxSubpages','maxScreens','micro','viral','notes','checklist','editorial','reviews','tab','caseReveal','majorSeen','majorAnnounced','welcomeSeen','labNotices'];
 function emptyProfile(){return {started:false,unlocked:0,visited:{},answered:{},screens:{},subpages:{},maxSubpages:{},maxScreens:{},micro:{},viral:{idx:0,answers:{},shown:{}},notes:{},checklist:{},editorial:{},reviews:{},tab:'modelos',caseReveal:false,majorSeen:{},majorAnnounced:false,welcomeSeen:false,labNotices:{}}}
 function profileSnapshot(){const v={};for(const k of PROFILE_FIELDS){if(st[k]!==undefined)v[k]=JSON.parse(JSON.stringify(st[k]))}return v}
@@ -24,8 +25,9 @@ function restoreProfile(p){const v={...emptyProfile(),...(p||{})};for(const k of
 st.masterProgress=st.masterProgress||profileSnapshot();
 st.studentProgress=st.studentProgress||emptyProfile();
 restoreProfile(st.studentProgress);
-const save=()=>{st[masterView?'masterProgress':'studentProgress']=profileSnapshot();try{localStorage.setItem(STORAGE,JSON.stringify(st))}catch(_){}};
-function switchMode(){save();masterView=!masterView;restoreProfile(st[masterView?'masterProgress':'studentProgress']);current='inicio';majorOpen=false;reviewOpen=false;save();window.location.hash='#inicio';render();window.scrollTo(0,0);}
+const loadPreviewStudent=()=>{try{return {...emptyProfile(),...(JSON.parse(localStorage.getItem(PREVIEW_STUDENT_STORAGE)||'{}')||{})}}catch(_){return emptyProfile()}};
+const save=()=>{const snap=profileSnapshot();try{if(masterPreview&&!masterView){localStorage.setItem(PREVIEW_STUDENT_STORAGE,JSON.stringify(snap));return;}st[masterView?'masterProgress':'studentProgress']=snap;localStorage.setItem(STORAGE,JSON.stringify(st))}catch(_){}};
+function switchMode(){save();masterView=!masterView;restoreProfile(masterPreview?(masterView?st.masterProgress:loadPreviewStudent()):st[masterView?'masterProgress':'studentProgress']);current='inicio';majorOpen=false;reviewOpen=false;save();window.location.hash='#inicio';render();window.scrollTo(0,0);}
 
 function saveMasterNotes(){try{localStorage.setItem(MASTER_STORAGE,JSON.stringify(masterNotes))}catch(_){}}
 function masterReviewKey(){const b=B.find(x=>x.id===current);return b?`${b.id}:etapa-${Number(st.screens[b.id]||0)+1}:tela-${Number(st.subpages[microKey(b,Number(st.screens[b.id]||0))]||0)+1}`:current==='biblioteca'?`biblioteca:${st.tab||'modelos'}`:current;}
@@ -508,20 +510,23 @@ function saveClock(){try{localStorage.setItem('wshub:politica:master-clock:v1',J
 function clockRemaining(){return clockState.running&&clockState.deadline?Math.max(0,clockState.deadline-Date.now()):Math.max(0,clockState.remainingMs||0)}
 function fmtClock(ms){const sec=Math.ceil(ms/1000),m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
 function updateClock(){const display=$('#master-clock-display');if(!display)return;const left=clockRemaining();display.textContent=fmtClock(left);if(clockState.running&&left<=0){clockState.running=false;clockState.deadline=null;clockState.remainingMs=0;saveClock();toast('Tempo da atividade encerrado.');} }
-function setMasterPreview(active){
+function setMasterPreview(active,mode='review'){
  if(!active)return;
- masterView=true;window.WSHUB_MASTER_PREVIEW=true;
+ masterPreview=true;masterPreviewMode=mode==='student'?'student':'review';masterView=masterPreviewMode==='review';window.WSHUB_MASTER_PREVIEW=true;window.WSHUB_MASTER_PREVIEW_MODE=masterPreviewMode;
+ restoreProfile(masterView?st.masterProgress:loadPreviewStudent());
  document.documentElement.classList.remove('ws-course-locked');
  const gate=$('#ws-course-access');if(gate){gate.hidden=true;gate.setAttribute('aria-hidden','true');}
- const root=$('#master-clock-root');if(root)root.hidden=false;
+ const root=$('#master-clock-root');if(root)root.hidden=!masterView;
  render();
 }
 window.addEventListener('message',ev=>{
  const baseOrigin=(()=>{try{return new URL(document.baseURI).origin}catch(_){return location.origin}})();
  const fromMasterFrame=window.parent!==window&&ev.source===window.parent&&ev.origin===baseOrigin;
  const fromTrustedOpener=!!window.opener&&ev.source===window.opener&&ev.origin===location.origin;
- if((fromMasterFrame||fromTrustedOpener)&&ev.data&&ev.data.type==='WSHUB_MASTER_PREVIEW'&&ev.data.enabled===true&&(!ev.data.slug||ev.data.slug==='autoridade-digital'))setMasterPreview(true);
+ if((fromMasterFrame||fromTrustedOpener)&&ev.data&&ev.data.type==='WSHUB_MASTER_PREVIEW'&&ev.data.enabled===true&&(!ev.data.slug||ev.data.slug==='autoridade-digital'))setMasterPreview(true,ev.data.mode||'review');
 });
+window.addEventListener('wshub:master-preview',ev=>{if(ev.detail?.slug==='autoridade-digital')setMasterPreview(true,ev.detail.mode||'review')});
+if(window.WSHUB_MASTER_PREVIEW===true)setMasterPreview(true,window.WSHUB_MASTER_PREVIEW_MODE||'review');
 try{
  const masterHost=window.parent!==window?window.parent:window.opener;
  if(masterHost)masterHost.postMessage({type:'WSHUB_COURSE_READY',slug:'autoridade-digital'},window.parent!==window?'*':location.origin);

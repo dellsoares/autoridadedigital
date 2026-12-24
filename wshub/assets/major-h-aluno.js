@@ -71,7 +71,7 @@ sync();
 // A pesquisa aguarda a conclusão efetiva; não é exibida no início do curso.
 if(!document.querySelector('script[data-wshub-feedback]')){
  const script=document.createElement('script');
- script.src='/wshub/assets/feedback-curso.js?v=1';
+ script.src='/wshub/assets/feedback-curso.js?v=1.5.3';
  script.defer=true;
  script.dataset.wshubFeedback='true';
  document.body.append(script);

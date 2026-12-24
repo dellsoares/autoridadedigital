@@ -581,6 +581,7 @@ function renderFinal(){
     showMajorFor(null);return;
   }
   const st=window.WSDPS.status,student=st.student||{};
+  if(st.masterPreview){main.innerHTML='<header class="resource-head"><span class="kicker">WS Hub · Prévia administrativa</span><h1>Revisão Master da formação</h1><p>Conteúdo liberado para consulta. Esta prévia não registra avaliação, não altera matrícula real e não emite certificado.</p></header><section class="finish-card"><h2>Ambiente Master</h2><p>Use a navegação do curso para revisar as aulas, atividades e materiais.</p></section>';showMajorFor(null);return;}
   let content=`<header class="resource-head"><span class="kicker">CONCLUSÃO · WS HUB</span><h1>Você chegou até aqui!</h1><p>Responda à avaliação rápida para liberar seu certificado oficial.</p></header>
   <div class="completion-bars">${GROUPS.map(g=>`<article><strong>${countGroup(g.id)}/${totalGroup(g.id)}</strong><span>${esc(g.name)}</span></article>`).join('')}</div>
   <div class="final-flag"><span class="star">★</span><div><strong>Jornada concluída (${TOTAL}/${TOTAL} aulas).</strong><br>Base pronta · Assistente validado · Sistema no ar</div></div>`;

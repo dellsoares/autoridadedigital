@@ -11,11 +11,11 @@
  const baseOrigin=(()=>{try{return new URL(document.baseURI).origin}catch(_){return location.origin}})();
  link?.addEventListener('click',()=>{try{sessionStorage.setItem('wshub:retorno:autoridade-digital','1')}catch(_){}});
  function fail(message){if(masterGranted)return;if(title)title.textContent='Acesso necessário';if(msg)msg.textContent=message||'Informe o código da sua formação para continuar.';}
- function unlockMaster(){
-  if(masterGranted)return;masterGranted=true;window.WSHUB_MASTER_PREVIEW=true;
+ function unlockMaster(mode='review'){
+  if(masterGranted)return;masterGranted=true;window.WSHUB_MASTER_PREVIEW=true;window.WSHUB_MASTER_PREVIEW_MODE=mode==='student'?'student':'review';
   document.documentElement.classList.remove('ws-course-locked');
   if(gate){gate.hidden=true;gate.setAttribute('aria-hidden','true')}
-  window.dispatchEvent(new CustomEvent('wshub:master-preview',{detail:{slug}}));
+  window.dispatchEvent(new CustomEvent('wshub:master-preview',{detail:{slug,mode:window.WSHUB_MASTER_PREVIEW_MODE}}));
  }
  window.addEventListener('message',ev=>{
   const fromSandboxedMaster=window.parent!==window&&ev.source===window.parent&&ev.origin===baseOrigin;
@@ -32,6 +32,7 @@
    if(!resp.ok){let data={};try{data=await resp.json()}catch(_){};throw Error(data.erro||'Acesso não confirmado. Entre novamente pelo portal do aluno.');}
    const obj=await resp.json();
    if(!obj||!obj.formacao||obj.formacao.slug!==slug)throw Error('Formação ainda não disponível para este acesso.');
+   if(obj.formacao.masterPreview===true){unlockMaster(obj.formacao.masterPreviewMode);return}
    document.documentElement.classList.remove('ws-course-locked');
    if(gate){gate.hidden=true;gate.setAttribute('aria-hidden','true')}
   }catch(err){fail(err.message||'Não foi possível confirmar o acesso. Tente entrar novamente pelo portal do aluno.');}

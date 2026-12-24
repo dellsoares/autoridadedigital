@@ -114,7 +114,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 })();
 </script>
 
-</head>
+<script src="/wshub/assets/avaliacao.js?v=1.5.3"></script></head>
 <body>
 <header><div class="wrap head"><a class="brand" href="/wshub/"><img src="/wshub/assets/logo-wendell-soares.png" alt="Símbolo oficial WS Hub"><span><strong>WS <span>Hub</span></strong><small>Conhecimento, tecnologia e propósito.</small></span></a><div class="ws-install-nav"><button type="button" class="button outline small" id="ws-install-open" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>Instalar WS Hub</button><a class="nav" href="/wshub/">Voltar ao WS Hub</a></div></div></header>
 <main class="wrap">
@@ -197,11 +197,51 @@ function card(course,active){
  if(course.subtitulo)left.append(node('p','muted',course.subtitulo));
  if(active)left.append(node('p','muted',(course.concluidas||0)+' de '+(course.totalAulas||0)+' aulas concluídas'+(course.certificadoId?' · Certificado emitido':'')));
  else left.append(node('p','muted','Investimento: '+coursePriceText(course)));
+ if(active&&course.online&&course.situacao==='concluida'){
+ const action=node('button','button alt',course.certificadoId?'Abrir certificado':course.feedbackConcluido?'Meu certificado':'Avaliar curso');
+ action.onclick=async()=>{action.disabled=true;try{const t=await call('/api/conta/formacoes/'+encodeURIComponent(course.slug)+'/acesso',{method:'POST'});await WSAvaliacao.show(course.slug,t.token)}catch(e){alert(e.message)}finally{action.disabled=false}};
+ left.append(action);
+ }
+ if(course.plano?.mode==='opcional'&&!course.certificadoId)left.append(node('p','muted','Certificado opcional · '+(course.plano.valor/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})));
  wrapper.append(left);
  const btn=node('button','button '+(active?'':'alt'),active?(course.situacao==='pendente'?'Aguardando aprovação':'Continuar meu curso'):(course.cortesia?'Ativar cortesia':course.cobranca==='pago'?'Comprar curso':'Inscrever-me'));
  if(active&&course.situacao!=='ativa'&&course.situacao!=='concluida')btn.disabled=true;
  btn.addEventListener('click',()=>active?openCourse(course):openEnrollment(course));wrapper.append(btn);return wrapper;
 }
+const requestMaster155=data=>call('/api/conta/master',{method:'POST',data});
+async function openMaster155(c,mode='review'){
+ if(!c)return;
+ try{
+  const selectedMode=mode==='student'?'student':'review';
+  const r=await requestMaster155({op:'abrir',slug:c.slug,mode:selectedMode});
+  const prefix='wshub:curso:'+c.slug+':';
+  sessionStorage.setItem(prefix+'token',r.token);
+  sessionStorage.setItem(prefix+'master-mode',selectedMode);
+  sessionStorage.setItem(prefix+'master-preview','1');
+  if(c.slug==='naboa')sessionStorage.setItem('wshub:curso:naboa:preview','1');
+  sessionStorage.setItem(prefix+'tipo','individual');
+  location.assign(coursePage(c.slug,c.experiencia));
+ }catch(e){appMessage(e.message)}
+}
+function renderMaster155(){
+ $('master155')?.remove();if(!me?.master)return;
+ const area=node('section','panel');area.id='master155';
+ const title=node('h2','','Acesso master'),hint=node('p','muted','Escolha como deseja percorrer a formação. A prévia não altera matrículas, progresso oficial ou certificados.');
+ const select=node('select');select.setAttribute('aria-label','Curso para revisar');select.style.cssText='width:100%;max-width:100%;padding:12px;color:#fff;background:#102e4d;border:1px solid #345674;border-radius:8px';
+ for(const c of me.cursosMaster){const opt=node('option','',c.titulo+' · '+c.status);opt.value=c.slug;select.append(opt)}
+ const mode=node('select');mode.setAttribute('aria-label','Modo de acesso Master');mode.style.cssText=select.style.cssText;
+ const studentMode=node('option','','Modo aluno · começar do início');studentMode.value='student';
+ const reviewMode=node('option','','Modo revisão · tudo liberado');reviewMode.value='review';reviewMode.selected=true;mode.append(studentMode,reviewMode);
+ const open=node('button','button','Abrir curso');const buttons=node('div','btns');buttons.style.marginTop='12px';buttons.append(open);
+ const note=node('p','muted','Modo aluno: progresso de teste separado do aluno real. Modo revisão: todas as etapas liberadas. Nenhum dos dois emite certificado.');
+ area.append(title,hint,select,mode,buttons,note);
+ const heading=$('my-courses').previousElementSibling;
+ (heading?.matches('h2,h3')?heading:$('my-courses')).before(area);
+ open.disabled=!select.value;
+ open.onclick=()=>openMaster155(me.cursosMaster.find(x=>x.slug===select.value),mode.value);
+}
+
+
 async function refresh(){
  me=await call('/api/conta/eu');
  const retired=new Set(['jovens','curriculo-e-midias-digitais-para-jovens']);
@@ -213,6 +253,7 @@ async function refresh(){
  const mine=$('my-courses'),available=$('open-courses');mine.replaceChildren();available.replaceChildren();
  if(!me.formacoes?.length)mine.append(node('p','muted','Você ainda não possui matrículas. Escolha uma formação abaixo.'));
  else me.formacoes.forEach(x=>mine.append(card(x,true)));
+ renderMaster155();
  const labCourse=me.formacoes.find(c=>c.slug==='do-prompt-ao-site');
  const labUnlocked=labCourse?.situacao==='concluida';
  $('ws-lab-access').hidden=!labCourse;
@@ -243,7 +284,9 @@ async function refresh(){
        (requested==='do-prompt-ao-sistema'&&/do prompt ao sistema/i.test(course.titulo||''));
      const enrolled=(me.formacoes||[]).find(match);
      const open=(me.disponiveis||[]).find(match);
-     if(enrolled&&['ativa','concluida'].includes(enrolled.situacao))openCourse(enrolled);
+     const masterTarget=me.master&&me.cursosMaster?.find(match);
+     if(masterTarget)await openMaster155(masterTarget);
+     else if(enrolled&&['ativa','concluida'].includes(enrolled.situacao))openCourse(enrolled);
      else if(enrolled)info('app-status','Você já está matriculado nesta formação. Confira o estado da matrícula em Minhas formações.');
      else if(open)openEnrollment(open);
      else info('app-status','Esta formação não está com inscrições abertas para sua conta. Confira as formações disponíveis abaixo.');
@@ -278,6 +321,8 @@ async function openCourse(course){
  appMessage('Confirmando seu acesso...');
  try{
   const result=await call('/api/conta/formacoes/'+encodeURIComponent(course.slug)+'/acesso',{method:'POST'});
+  sessionStorage.removeItem('wshub:curso:'+course.slug+':master-preview');sessionStorage.removeItem('wshub:curso:'+course.slug+':master-mode');
+  if(course.slug==='naboa')sessionStorage.removeItem('wshub:curso:naboa:preview');
   sessionStorage.setItem('wshub:curso:'+course.slug+':token',result.token);
   sessionStorage.setItem('wshub:curso:'+course.slug+':tipo','individual');
   // Compatibilidade com os cursos individuais existentes.
