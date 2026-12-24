@@ -536,8 +536,9 @@ function showIntroOnce(){
  if(typeof modal.showModal==='function')modal.showModal();else modal.setAttribute('open','');
  $('intro-start').focus();
 }
+let preview155=false;
 function openTraining({showIntro=false}={}){
- if(localStorage.getItem('wshub_naboa_access')!=='1'){showGate();return}
+ if(!preview155&&localStorage.getItem('wshub_naboa_access')!=='1'){showGate();return}
  course=INLINE_COURSE;notes=getStored('notes',{});progress=getStored('progress',{});calendar=getStored('calendar',[]);
  $('gate').hidden=true;initCourse();window.scrollTo({top:0,behavior:'instant'});
  if(showIntro)showIntroOnce();
@@ -548,12 +549,19 @@ async function login(code){
  }
  localStorage.setItem('wshub_naboa_access','1');openTraining({showIntro:true});
 }
-function initWelcome(){
+async function initWelcome(){
  const closeDialog=el=>{if(el.open && typeof el.close==='function')el.close();else el.removeAttribute('open')};
  $('intro-start').addEventListener('click',()=>closeDialog($('welcome-intro')));
  $('course-guide-open').addEventListener('click',()=>{const el=$('course-guide');if(typeof el.showModal==='function')el.showModal();else el.setAttribute('open','')});
  for(const id of ['course-guide-close','course-guide-ok']){$(id).addEventListener('click',()=>closeDialog($('course-guide')))}
- if(localStorage.getItem('wshub_naboa_access')==='1')openTraining({showIntro:true});else showGate();
+ try{
+  const key=sessionStorage.getItem('wshub:curso:naboa:token');
+  if(key&&sessionStorage.getItem('wshub:curso:naboa:preview')==='1'){
+   const res=await fetch('https://ws-hub-api.dell-soares.workers.dev/api/publico/inscricoes/naboa/aluno',{headers:{Authorization:'Bearer '+key},cache:'no-store'});
+   if(res.ok&&(await res.json()).aluno?.master===true){preview155=true;window.__WSHUB_FEEDBACK_CURSO__=true}
+  }
+ }catch{}
+ if(preview155||localStorage.getItem('wshub_naboa_access')==='1')openTraining({showIntro:true});else showGate();
 }
 /* Major H didático: mensagens programadas, sem IA paga e sem interrupções automáticas. */
 const majorPerModule={
@@ -577,7 +585,7 @@ function renderMajorLesson(l){
   const p=document.createElement('p');p.textContent='Parabéns por este percurso! Experimente aplicar uma melhoria por vez e volte às aulas e à biblioteca sempre que precisar. Seu acesso continua disponível.';
   panel.append(head,p);slot.append(panel);}
 }
-function install(){a11yInit();$('gate-form').addEventListener('submit',e=>{e.preventDefault();login($('access-code').value.trim())});$('save-notes').onclick=()=>saveCurrent(true);const autosave=()=>{clearTimeout(draftTimers.note);draftTimers.note=setTimeout(()=>saveCurrent(false),1600)};$('personal-notes').addEventListener('input',autosave);$('activity-slot').addEventListener('input',autosave);$('complete-lesson').onclick=()=>{const l=getLesson();progress[l.id]=!progress[l.id];setStored('progress',progress);renderNav();renderLesson(false)};$('prev-lesson').onclick=()=>{if(index>0)goTo(course.lessons[index-1].id)};$('next-lesson').onclick=()=>{if(index<course.lessons.length-1)goTo(course.lessons[index+1].id)};$('tip-toggle').onclick=()=>{const b=$('tip-body');b.hidden=!b.hidden;$('tip-toggle').setAttribute('aria-expanded',String(!b.hidden))};$('export-notes').onclick=exportNotes;document.addEventListener('click',e=>{const btn=e.target.closest('[data-copy]');if(btn){const t=decodeURIComponent(btn.dataset.copy);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>pop('Prompt copiado')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}const jump=e.target.closest('[data-jump]');if(jump)goTo(jump.dataset.jump)});$('logout').onclick=()=>{localStorage.removeItem('wshub_naboa_access');stopSpeech();window.location.reload()};window.addEventListener('beforeunload',()=>{if(course){takeCurrentNotes();setStored('notes',notes)}});
+function install(){a11yInit();$('gate-form').addEventListener('submit',e=>{e.preventDefault();login($('access-code').value.trim())});$('save-notes').onclick=()=>saveCurrent(true);const autosave=()=>{clearTimeout(draftTimers.note);draftTimers.note=setTimeout(()=>saveCurrent(false),1600)};$('personal-notes').addEventListener('input',autosave);$('activity-slot').addEventListener('input',autosave);$('complete-lesson').onclick=()=>{const l=getLesson();progress[l.id]=!progress[l.id];setStored('progress',progress);renderNav();renderLesson(false)};$('prev-lesson').onclick=()=>{if(index>0)goTo(course.lessons[index-1].id)};$('next-lesson').onclick=()=>{if(index<course.lessons.length-1)goTo(course.lessons[index+1].id)};$('tip-toggle').onclick=()=>{const b=$('tip-body');b.hidden=!b.hidden;$('tip-toggle').setAttribute('aria-expanded',String(!b.hidden))};$('export-notes').onclick=exportNotes;document.addEventListener('click',e=>{const btn=e.target.closest('[data-copy]');if(btn){const t=decodeURIComponent(btn.dataset.copy);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(t).then(()=>pop('Prompt copiado')).catch(()=>fallbackCopy(t));else fallbackCopy(t)}const jump=e.target.closest('[data-jump]');if(jump)goTo(jump.dataset.jump)});$('logout').onclick=()=>{if(preview155){sessionStorage.removeItem('wshub:curso:naboa:preview');sessionStorage.removeItem('wshub:curso:naboa:token');location.assign('/wshub/aluno/');return}localStorage.removeItem('wshub_naboa_access');stopSpeech();window.location.reload()};window.addEventListener('beforeunload',()=>{if(course){takeCurrentNotes();setStored('notes',notes)}});
 initWelcome()}
 function fallbackCopy(t){const el=document.createElement('textarea');el.value=t;document.body.appendChild(el);el.select();document.execCommand('copy');el.remove();pop('Prompt copiado')}
 install();

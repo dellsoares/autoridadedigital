@@ -208,6 +208,52 @@ function card(course,active){
  if(active&&course.situacao!=='ativa'&&course.situacao!=='concluida')btn.disabled=true;
  btn.addEventListener('click',()=>active?openCourse(course):openEnrollment(course));wrapper.append(btn);return wrapper;
 }
+async function manualList155(host,slug,request155,after){
+ host.textContent='Consultando matrículas…';
+ try{
+  const result=await request155({slug,op:'listar'});
+  host.replaceChildren();
+  for(const [title,rows,op] of [['Matrículas manuais',result.ativos,'excluir'],['Lixeira',result.lixeira,'restaurar']]){
+   const head=document.createElement('h3');head.textContent=title+' ('+rows.length+')';host.append(head);
+   for(const item of rows){
+    const row=document.createElement('div'),label=document.createElement('span'),b=document.createElement('button');
+    row.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid #345674;overflow-wrap:anywhere';
+    label.textContent=[item.nome,item.email,item.certificado?'Certificado emitido':''].filter(Boolean).join(' · ');
+    b.type='button';b.className='button outline';b.textContent=op==='excluir'?'Excluir matrícula':'Restaurar matrícula';
+    b.onclick=async()=>{
+     if(!confirm((op==='excluir'?'Retirar o acesso e mover para a lixeira? O certificado já emitido continua válido.':'Restaurar a matrícula e o estado de acesso anterior?')+'\n'+label.textContent+'\nCurso: '+slug))return;
+     b.disabled=true;
+     try{await request155({slug,op,id:item.id,confirmar:true});await after()}catch(e){alert(e.message);b.disabled=false}
+    };row.append(label,b);host.append(row);
+   }
+  }
+ }catch(e){host.textContent=e.message}
+}
+const requestMaster155=data=>call('/api/conta/master',{method:'POST',data});
+async function openMaster155(c){
+ try{
+  const r=await requestMaster155({op:'abrir',slug:c.slug});
+  sessionStorage.setItem('wshub:curso:'+c.slug+':token',r.token);if(c.slug==='naboa')sessionStorage.setItem('wshub:curso:naboa:preview','1');
+  sessionStorage.setItem('wshub:curso:'+c.slug+':tipo','individual');
+  location.assign(coursePage(c.slug,c.experiencia));
+ }catch(e){appMessage(e.message)}
+}
+function renderMaster155(){
+ $('master155')?.remove();if(!me?.master)return;
+ const area=node('section','panel');area.id='master155';
+ const title=node('h2','','Acesso master'),hint=node('p','muted','Prévia dos cursos sem matrícula, cobrança ou registro de conclusão. A gestão das matrículas altera o portal real.');
+ const select=node('select');select.setAttribute('aria-label','Curso para administrar');select.style.cssText='width:100%;max-width:100%;padding:12px;color:#fff;background:#102e4d;border:1px solid #345674;border-radius:8px';
+ for(const c of me.cursosMaster){const opt=node('option','',c.titulo+' · '+c.status);opt.value=c.slug;select.append(opt)}
+ const open=node('button','button','Abrir como master'),list=node('button','button outline','Alunos e lixeira'),box=node('div'),buttons=node('div','btns');
+ buttons.style.marginTop='12px';buttons.append(open,list);area.append(title,hint,select,buttons,box);
+ const heading=$('my-courses').previousElementSibling;
+ (heading?.matches('h2,h3')?heading:$('my-courses')).before(area);
+ open.disabled=list.disabled=!select.value;
+ open.onclick=()=>openMaster155(me.cursosMaster.find(x=>x.slug===select.value));
+ select.onchange=()=>box.replaceChildren();
+ list.onclick=()=>{const host=node('div'),slug=select.value;box.replaceChildren(host);manualList155(host,slug,requestMaster155,async()=>{await refresh();const s=$('master155')?.querySelector('select');if(s){s.value=slug;$('master155').querySelectorAll('button')[1].click()}})};
+}
+
 async function refresh(){
  me=await call('/api/conta/eu');
  const retired=new Set(['jovens','curriculo-e-midias-digitais-para-jovens']);
@@ -219,6 +265,7 @@ async function refresh(){
  const mine=$('my-courses'),available=$('open-courses');mine.replaceChildren();available.replaceChildren();
  if(!me.formacoes?.length)mine.append(node('p','muted','Você ainda não possui matrículas. Escolha uma formação abaixo.'));
  else me.formacoes.forEach(x=>mine.append(card(x,true)));
+ renderMaster155();
  const labCourse=me.formacoes.find(c=>c.slug==='do-prompt-ao-site');
  const labUnlocked=labCourse?.situacao==='concluida';
  $('ws-lab-access').hidden=!labCourse;
@@ -249,7 +296,9 @@ async function refresh(){
        (requested==='do-prompt-ao-sistema'&&/do prompt ao sistema/i.test(course.titulo||''));
      const enrolled=(me.formacoes||[]).find(match);
      const open=(me.disponiveis||[]).find(match);
-     if(enrolled&&['ativa','concluida'].includes(enrolled.situacao))openCourse(enrolled);
+     const masterTarget=me.master&&me.cursosMaster?.find(match);
+     if(masterTarget)await openMaster155(masterTarget);
+     else if(enrolled&&['ativa','concluida'].includes(enrolled.situacao))openCourse(enrolled);
      else if(enrolled)info('app-status','Você já está matriculado nesta formação. Confira o estado da matrícula em Minhas formações.');
      else if(open)openEnrollment(open);
      else info('app-status','Esta formação não está com inscrições abertas para sua conta. Confira as formações disponíveis abaixo.');
