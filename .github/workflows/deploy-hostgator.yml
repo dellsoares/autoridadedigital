@@ -39,6 +39,8 @@ jobs:
 
       - name: Aplicar ajustes finais de SEO
         run: python scripts/seo-pos-build.py
+      - name: Gerar busca global WS
+        run: python scripts/build-ws-search.py
 
       - name: Conferir pacote gerado
         shell: bash

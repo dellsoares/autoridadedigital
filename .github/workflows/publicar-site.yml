@@ -23,6 +23,8 @@ jobs:
       - run: pip install -r scripts/blog-requirements.txt
       - run: python scripts/build-blog.py
       - run: python scripts/build-open-graph.py
+      - name: Gerar busca global WS
+        run: python scripts/build-ws-search.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
