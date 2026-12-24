@@ -787,13 +787,15 @@ function renderFinal(){
     return;
   }
   const st=window.WSDP.status,student=st.student||{};
+  if(st.masterPreview){main.innerHTML='<header class="resource-head"><span class="kicker">WS Hub · Prévia administrativa</span><h1>Revisão Master da formação</h1><p>Conteúdo liberado para consulta. Esta prévia não registra avaliação, não altera matrícula real e não emite certificado.</p></header><section class="finish-card"><h2>Ambiente Master</h2><p>Use a navegação do curso para revisar as aulas, atividades e materiais.</p></section>';showMajorFor(null);return;}
   let content=`<header class="resource-head"><span class="kicker">CONCLUSÃO · WS HUB</span><h1>Você chegou até aqui!</h1><p>Responda à avaliação rápida para liberar seu certificado oficial.</p></header>
   <div class="completion-bars">${GROUPS.map(g=>`<article><strong>${countGroup(g.id)}/${totalGroup(g.id)}</strong><span>${esc(g.name)}</span></article>`).join('')}</div>
   <div class="final-flag"><span class="star">★</span><div><strong>Jornada concluída (${TOTAL}/${TOTAL} aulas).</strong><br>${S.published?'Meu primeiro site · Meu site no ar · Meu site evoluiu':'Meu primeiro site · publicação a retomar · Meu site evoluiu'}</div></div>`;
   if(!st.feedbackConcluido){
-    content+=`<section class="finish-card"><span class="small-label">Antes do certificado</span><h2>Como foi sua experiência?</h2><form id="dp-feedback-form" class="dp-feedback-form">${WSAvaliacao.form()}<button class="btn btn-gold" type="submit">Enviar avaliação ao WS Hub</button></form><p role="alert" id="dp-feedback-error" class="feedback warning" hidden></p></section>`;
+    content+=`<section class="finish-card"><span class="small-label">Antes do certificado</span><h2>Como foi sua experiência?</h2><form id="dp-feedback-form" class="dp-feedback-form">${COURSE_FEEDBACK.map(([q,opts],i)=>`<fieldset><legend>${i+1}. ${esc(q)}</legend>${opts.map(opt=>`<label><input type="radio" name="f${i}" value="${esc(opt)}" required> ${esc(opt)}</label>`).join('')}</fieldset>`).join('')}<fieldset><legend>5. De 1 a 10, que nota você dá para esta formação?</legend><div class="dp-scores">${Array.from({length:10},(_,i)=>`<label><input type="radio" name="nota" value="${i+1}" required> ${i+1}</label>`).join('')}</div></fieldset><button class="btn btn-gold" type="submit">Enviar avaliação ao WS Hub</button></form><p role="alert" id="dp-feedback-error" class="feedback warning" hidden></p></section>`;
   }else{
-    content+=`${WSAvaliacao.invite()}${WSAvaliacao.offer(student.plano)||`<section class="finish-card" id="certificado-oficial"><h2>Seu certificado oficial</h2><p>Feedback registrado. Emita agora o certificado de <strong>${esc(student.nome||'participante')}</strong>.</p><button type="button" class="btn btn-gold" data-action="print-cert">${st.certificadoEmitido?'Reimprimir certificado oficial (PDF)':'Gerar certificado oficial (PDF)'}</button><p role="alert" id="dp-cert-error" class="feedback warning" hidden></p></section>`}`;
+    content+=`<section class="google-review-card"><span class="small-label">Convite opcional</span><h2>Quer deixar sua opinião no Google?</h2><p>Se o curso ajudou você, uma avaliação sincera no Perfil da Empresa no Google ajuda outras pessoas a encontrarem novas formações gratuitas.</p><div class="review-actions"><a class="btn btn-gold" href="${esc(reviewLink)}" target="_blank" rel="noopener noreferrer">Avaliar no Google ↗</a><button type="button" class="btn btn-ghost" data-action="skip-review">Ir para o certificado →</button></div></section>
+    <section class="finish-card" id="certificado-oficial"><h2>Seu certificado oficial</h2><p>Feedback registrado. Emita agora o certificado de <strong>${esc(student.nome||'participante')}</strong>.</p><button type="button" class="btn btn-gold" data-action="print-cert">${st.certificadoEmitido?'Reimprimir certificado oficial (PDF)':'Gerar certificado oficial (PDF)'}</button><p role="alert" id="dp-cert-error" class="feedback warning" hidden></p></section>`;
   }
   main.innerHTML=content;
   showMajorFor(null);
@@ -802,10 +804,11 @@ function renderFinal(){
 
 async function sendFeedback(e){
   e.preventDefault();if(feedbackBusy)return;
-  const form=e.target;if(!form.reportValidity())return;
+  const form=e.target,answers=COURSE_FEEDBACK.map((_,i)=>form.querySelector('input[name="f'+i+'"]:checked')?.value),score=Number(form.querySelector('input[name="nota"]:checked')?.value||0);
+  if(answers.some(x=>!x)||!Number.isInteger(score)||score<1||score>10){notify('Responda às cinco perguntas.');return;}
   feedbackBusy=true;
   const button=form.querySelector('[type="submit"]');button.disabled=true;button.textContent='Enviando avaliação…';
-  try{await WSAvaliacao.send(form,window.WSDP);notify('Avaliação recebida no WS Hub.');renderFinal();}
+  try{await window.WSDP.feedback(answers,score);notify('Avaliação recebida no WS Hub.');renderFinal();}
   catch(err){const out=$('#dp-feedback-error');if(out){out.hidden=false;out.textContent=err.message||'Não foi possível enviar.';}button.disabled=false;button.textContent='Tentar novamente';}
   finally{feedbackBusy=false;}
 }

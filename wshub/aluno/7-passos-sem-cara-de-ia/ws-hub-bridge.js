@@ -16,12 +16,16 @@
   if(!response.ok)throw Error(data.erro||'O WS Hub não aceitou a solicitação ('+response.status+').');
   return data;
  }
- async function refresh(){const d=await request(endpoint('aluno'));if(!d.aluno)throw Error('Não foi possível localizar sua matrícula.');student=d.aluno;return student}
+ async function refresh(){if(student?.master===true)return student;const d=await request(endpoint('aluno'));if(!d.aluno)throw Error('Não foi possível localizar sua matrícula.');student=d.aluno;return student}
  const ready=(async()=>{
   if(!slug||!/^7-passos-sem-cara-de-ia$/.test(slug)||(ref&&ref!==slug)||!token){location.replace(login);return {ok:false}}
   const [c,s]=await Promise.all([request('/api/publico/formacoes/'+encodeURIComponent(slug)),request(endpoint('aluno'))]);
   course=c.formacao;student=s.aluno;
   if(!course||!student)throw Error('Formação ou matrícula não localizada.');
+  const masterPreview=student.master===true;
+  const masterPreviewMode=masterPreview?(student.masterPreviewMode==='student'?'student':'review'):null;
+  window.WSHUB_MASTER_PREVIEW=masterPreview;window.WSHUB_MASTER_PREVIEW_MODE=masterPreviewMode;
+  if(masterPreview)window.dispatchEvent(new CustomEvent('wshub:master-preview',{detail:{slug,mode:masterPreviewMode}}));
   if(course.inscricaoIndividual?.tipo!=='online')throw Error('A formação ainda não está configurada como curso online no WS Hub.');
   if(!Array.isArray(course.aulas)||course.aulas.length!==7)throw Error('A estrutura de aulas do WS Hub está incompleta.');
   const lessons=course.aulas.map((a,i)=>{try{const item=JSON.parse(a.conteudo);if(!item.id)item.id=String(i+1).padStart(2,'0');return item}catch(_){throw Error('O conteúdo privado do passo '+(i+1)+' não pôde ser carregado.')}});
@@ -29,8 +33,8 @@
   const indexes=Array.isArray(student.aulasConcluidas)?student.aulasConcluidas.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<lessons.length):[];
   window.WSHUB_REMOTE_COMPLETIONS=[...new Set(indexes)].map(i=>lessons[i]?.id).filter(Boolean);
   let suffix='student';try{const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));suffix=[...new Uint8Array(hash)].slice(0,10).map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){suffix=token.slice(-16)}
-  window.WSHUB_STORAGE_KEY='wshub:'+slug+':student:'+suffix+':progress:v1';
-  return {ok:true,student,course};
+  window.WSHUB_STORAGE_KEY='wshub:'+slug+':'+(masterPreview?'master:'+masterPreviewMode:'student')+':'+suffix+':progress:v1';
+  return {ok:true,student,course,masterPreview,masterPreviewMode};
  })().catch(error=>{
   console.error('WS Hub course bridge:',error);
   const host=document.getElementById('conteudo');
@@ -39,21 +43,23 @@
  });
  window.WSHUB_COURSE_READY=ready;
  window.WSHUB7={slug,ready,
-  get status(){return {student,course,feedbackConcluido:!!student?.feedbackConcluido,certificadoEmitido:!!student?.certificadoEmitido,podeEmitir:!!student?.podeEmitir,completed:Array.isArray(student?.aulasConcluidas)?student.aulasConcluidas.map(Number):[]}},
+  get status(){return {student,course,masterPreview:student?.master===true,masterPreviewMode:student?.masterPreviewMode||null,feedbackConcluido:!!student?.feedbackConcluido,certificadoEmitido:!!student?.certificadoEmitido,podeEmitir:!!student?.podeEmitir,completed:Array.isArray(student?.aulasConcluidas)?student.aulasConcluidas.map(Number):[]}},
   async refresh(){return refresh()},
   async saveModule(index){
    if(!Number.isInteger(index)||index<0||index>=7)throw Error('Passo inválido.');
    if((student?.aulasConcluidas||[]).some(x=>Number(x)===index))return {ok:true,jaConcluida:true};
+   if(student?.master===true){student.aulasConcluidas=[...(student.aulasConcluidas||[]),index].map(Number).sort((a,b)=>a-b);window.WSHUB_REMOTE_COMPLETIONS=student.aulasConcluidas.map(i=>window.CURSO_DADOS.lessons[i]?.id).filter(Boolean);return {ok:true,preview:true};}
    const d=await request(endpoint('progresso'),'POST',{indice:index});if(d.ok!==true)throw Error('A conclusão não foi confirmada pelo WS Hub.');await refresh();
    if(!(student.aulasConcluidas||[]).some(x=>Number(x)===index))throw Error('A conclusão ainda não apareceu no registro da matrícula. Atualize e tente novamente.');
    window.WSHUB_REMOTE_COMPLETIONS=(student.aulasConcluidas||[]).map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<7).map(i=>window.CURSO_DADOS.lessons[i]?.id).filter(Boolean);return d;
   },
-  clickReview(){return request(endpoint('review-click'),'POST',{})},
-  async feedback(respostas,comentario){
-   const r=await request(endpoint('feedback-final'),'POST',{tipo:'experiencia-v1',respostas,comentario});
-   await refresh();if(!student.feedbackConcluido)throw Error('Avaliação ainda não confirmada.');return r.review;
+  async feedback(answers,score){
+   if(student?.master===true)throw Error('A prévia Master não registra avaliação oficial.');
+   if(!Array.isArray(answers)||answers.length!==4||answers.some(x=>typeof x!=='string'||!x.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Preencha as quatro respostas e escolha uma nota de 1 a 10.');
+   await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});await refresh();if(!student.feedbackConcluido)throw Error('O WS Hub ainda não confirmou a avaliação.');
   },
   async emitirCertificado(){
+   if(student?.master===true)throw Error('A prévia Master não emite certificado oficial.');
    await refresh();if((student.aulasConcluidas||[]).length<7)throw Error('Conclua os sete passos antes de solicitar o certificado.');if(!student.feedbackConcluido)throw Error('Envie a avaliação final antes de emitir o certificado.');
    const d=await request(endpoint('certificado'),'POST',{});if(!d.certificado)throw Error('O WS Hub não devolveu os dados do certificado.');let tpl=window.WSHubCertTemplate;
    if(!tpl){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='/wshub/assets/certificado-template.js?v=3';s.onload=resolve;s.onerror=()=>reject(Error('Modelo oficial de certificado indisponível.'));document.head.append(s)});tpl=window.WSHubCertTemplate}

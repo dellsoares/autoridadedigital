@@ -18,27 +18,35 @@ async function request(path,method='GET',body){
  if(!r.ok)throw Error(d.erro||'O WS Hub não conseguiu concluir a solicitação ('+r.status+').');
  return d;
 }
-async function refresh(){const d=await request(endpoint('aluno'));student=d.aluno;if(!student)throw Error('Não foi possível localizar sua inscrição.');return student}
+async function refresh(){if(student?.master===true)return student;const d=await request(endpoint('aluno'));student=d.aluno;if(!student)throw Error('Não foi possível localizar sua inscrição.');return student}
 const ready=(async()=>{
  const [c,s]=await Promise.all([request('/api/publico/formacoes/'+encodeURIComponent(slug)),request(endpoint('aluno'))]);
  course=c.formacao;student=s.aluno;
+ const masterPreview=student?.master===true,masterPreviewMode=masterPreview?(student.masterPreviewMode==='student'?'student':'review'):null;
+ if(masterPreview){student.podeEmitir=false;window.__WSHUB_MASTER_PREVIEW__={slug,mode:masterPreviewMode};window.dispatchEvent(new CustomEvent('wshub:master-preview',{detail:window.__WSHUB_MASTER_PREVIEW__}));window.WSHUB_STORAGE_KEY='wshub:'+slug+':master:'+masterPreviewMode+':progress:v1';}
  if(!course||course.experiencia!=='jovens'||course.inscricaoIndividual?.tipo!=='online')throw Error('A formação IA na Prática ainda não está vinculada como curso online no WS Hub.');
  if(Number.isFinite(Number(student?.totalAulas))&&student?.totalAulas!=null&&Number(student.totalAulas)!==7)throw Error('A formação precisa ter sete aulas cadastradas no WS Hub.');
  if(!student)throw Error('Inscrição individual não localizada.');
- return {student,course};
+ return {student,course,masterPreview:student?.master===true,masterPreviewMode:student?.masterPreviewMode||null};
 })();
 window.WSIA={slug,ready,
- get status(){return {student,course,completeCount:Array.isArray(student?.aulasConcluidas)?student.aulasConcluidas.length:0,feedbackConcluido:!!student?.feedbackConcluido,certificadoEmitido:!!student?.certificadoEmitido,podeEmitir:!!student?.podeEmitir}},
+ get status(){return {student,course,masterPreview:student?.master===true,masterPreviewMode:student?.masterPreviewMode||null,completeCount:Array.isArray(student?.aulasConcluidas)?student.aulasConcluidas.length:0,feedbackConcluido:!!student?.feedbackConcluido,certificadoEmitido:!!student?.certificadoEmitido,podeEmitir:!!student?.podeEmitir}},
  async refresh(){return refresh()},
  async saveModule(index){
   if(!Number.isInteger(index)||index<0||index>6)throw Error('Índice da missão inválido.');
+  if(student?.master===true){const done=new Set((student.aulasConcluidas||[]).map(Number));done.add(index);student.aulasConcluidas=[...done].sort((a,b)=>a-b);return {ok:true,preview:true};}
   const d=await request(endpoint('progresso'),'POST',{indice:index});
   if(!d.ok)throw Error('A conclusão não foi confirmada pelo WS Hub.');
   await refresh();return d;
  },
- clickReview(){return request(endpoint('review-click'),'POST',{})},
- async feedback(respostas,comentario){const r=await request(endpoint('feedback-final'),'POST',{tipo:'experiencia-v1',respostas,comentario});await refresh();return r.review},
+ async feedback(answers,score){
+  if(student?.master===true)throw Error('A prévia Master não registra avaliação oficial.');
+  if(!Array.isArray(answers)||answers.length!==4||answers.some(a=>typeof a!=='string'||!a.trim())||!Number.isInteger(score)||score<1||score>10)throw Error('Preencha a avaliação final.');
+  await request(endpoint('feedback-final'),'POST',{respostas:answers,nota:score});
+  await refresh();
+ },
  async emitirCertificado(){
+  if(student?.master===true)throw Error('A prévia Master não emite certificado oficial.');
   await refresh();
   if((student.aulasConcluidas||[]).length<7)throw Error('Conclua todas as sete missões para solicitar o certificado.');
   if(!student.feedbackConcluido)throw Error('Responda à avaliação do curso antes de emitir o certificado.');
