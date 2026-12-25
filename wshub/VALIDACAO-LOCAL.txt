@@ -1,7 +1,0 @@
-WS Hub / Central WS v1.5.22
-
-Node --check worker/works.js: APROVADO
-Node --check JavaScript inline admin/index.html: APROVADO
-php -l admin/rascunhos.php: APROVADO
-
-Não executado localmente: consultas no Cloudflare D1 real, autenticação OAuth e verificação dos registros da aluna Lílian. Exigem publicação no Worker e homologação no ambiente conectado.

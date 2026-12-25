@@ -1,4 +1,0 @@
-3debabc6a547fa978c1c68b0895a4772e8f86f2f22bff9160b8cf89c4f54efda  admin/index.html
-aa0f9ba8634daf0283e333b7b105060eec89295a14017e27c9d099ba8c701eb3  admin/rascunhos.php
-f75e5f9b40e5d728c212406d9a80f7f4ab6d4a9b3cb27c80c398d2bbd082e0d9  worker/works.js
-1607fcac786d1c13d2991f89bf57d8f5ee7dde817f62e0ec496dd11de0b13496  LEIA-PRIMEIRO.md
