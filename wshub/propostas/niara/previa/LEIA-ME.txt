@@ -1,0 +1,55 @@
+ODONTO CACHOEIRA — DEMONSTRAÇÃO DE LANDING PAGE (VERSÃO 02)
+
+ARQUIVOS
+- index.html: página principal da demonstração
+- faq.html: página independente de perguntas frequentes, com respostas agrupadas por assunto
+- styles.css: identidade visual, tipografia ampliada, responsividade, menus e lightbox
+- script.js: menu mobile, formulário de solicitação via WhatsApp e galeria ampliada
+- assets/: logotipo e fotografias fornecidas para o projeto
+- robots.txt: bloqueio de rastreamento durante a apresentação
+
+COMO VISUALIZAR
+Abra index.html em um navegador. A página FAQ pode ser acessada pelo menu ou pelo rodapé. Para publicar em hospedagem estática, envie todos os arquivos e a pasta assets mantendo a estrutura.
+
+NOVIDADES DA VERSÃO 02
+- Textos e fontes maiores para melhorar a leitura.
+- Botões com cantos suavemente arredondados, sem setas ou ícones decorativos.
+- Menu de especialidades com sete categorias que apontam para seções da página principal.
+- Organização dos onze itens de atendimento divulgados pela clínica em sete grupos temáticos.
+- Fotografia da Dra. Niara mantida no topo; fotografia real da estrutura usada na seção inferior para evitar repetição.
+- Galeria com ampliação em lightbox, navegação entre fotos e fechamento por tecla Esc.
+- Página independente FAQ com perguntas organizadas por tema.
+- Formulário demonstrativo que prepara a solicitação e abre o WhatsApp da clínica.
+- Bloco demonstrativo sobre possível evolução para agenda online integrada.
+
+IMPORTANTE
+Esta versão permanece marcada com noindex, nofollow e noarchive para evitar indexação durante a apresentação comercial. Não remover até aprovação e publicação oficial.
+
+O formulário não consulta disponibilidade nem confirma horário. Ele prepara uma mensagem e abre o WhatsApp informado pela clínica.
+
+As especialidades e procedimentos foram organizados com base em uma publicação da clínica no Instagram de junho de 2022 e em dados preliminares. A oferta atual, os profissionais responsáveis, os registros e a estrutura para cada procedimento precisam ser confirmados antes da publicação definitiva. As respostas do FAQ são informativas e não substituem avaliação odontológica.
+
+VALIDAÇÕES ANTES DA PUBLICAÇÃO
+- Nome completo, CRO, formação e especializações da profissional responsável;
+- Tratamentos efetivamente oferecidos e profissionais habilitados;
+- Endereço completo, horários e dados de contato;
+- Convênios, formas de pagamento e regras de agendamento;
+- Revisão profissional e jurídica dos textos de publicidade odontológica;
+- Política de privacidade e tratamento dos dados enviados pelo formulário;
+- Remover noindex, revisar robots.txt, criar sitemap e configurar Search Console apenas após aprovação.
+
+
+NOVIDADES DA VERSÃO 03
+- Nova fotografia enviada para a seção “Quem cuida de você”; a foto do topo foi preservada.
+- Cartão com a frase “Seu sorriso, nosso cuidado” com cantos suavemente arredondados.
+- Botões com cantos levemente arredondados e sem setas decorativas.
+- Animações suaves de entrada no hero e revelação progressiva dos elementos durante a rolagem.
+- Respeito à preferência do navegador por movimento reduzido.
+
+
+Atualização de identidade visual:
+- O logotipo horizontal enviado pela clínica é utilizado no cabeçalho e no rodapé.
+- As marcas gráficas do dente, nas versões branca e verde, são aplicadas como sequência sutil em fotografias e áreas de destaque, seguindo a referência visual do Instagram.
+- Menções textuais a Odonto Cachoeira e Dra. Niara aparecem em negrito no conteúdo das páginas.
+
+ATUALIZAÇÃO: box flutuante removido do hero inicial. Nova landing page temática em endodontia/index.html. Mantidos noindex e validação profissional.

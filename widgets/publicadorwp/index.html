@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071831">
+  <title>Publicador Google Docs para WordPress | Wendell Soares</title>
+  <meta name="description" content="Publicador Google Docs para WordPress: gere os arquivos gratuitos para publicar conteúdo com blocos nativos, imagens e SEO, sem plugin pago.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="author" content="Wendell Soares">
+  <link rel="canonical" href="https://wendellsoares.jor.br/widgets/publicadorwp/">
+  
+  
+  
+  
+  
+  
+  
+  <link rel="icon" href="/assets/simbolo-astronauta-512.webp" type="image/webp">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/shared/global.css">
+  <link rel="stylesheet" href="publicador.css">
+  <script src="/shared/global.js" defer></script>
+  <script src="/privacy.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://wendellsoares.jor.br/widgets/publicadorwp/#app","name":"Gerador de publicador Google Docs para WordPress","url":"https://wendellsoares.jor.br/widgets/publicadorwp/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"creator":{"@type":"Person","name":"Wendell Soares","url":"https://wendellsoares.jor.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://wendellsoares.jor.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://wendellsoares.jor.br/blog/"},{"@type":"ListItem","position":3,"name":"Publicador Google Docs para WordPress","item":"https://wendellsoares.jor.br/widgets/publicadorwp/"}]},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Esta ferramenta envia meus dados para algum servidor?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Tudo é gerado no seu navegador. Os dados que você digita não saem desta página, e a senha de aplicação do WordPress nunca é pedida aqui: ela é configurada só no seu Google Apps Script."}}, {"@type": "Question", "name": "Preciso saber programar para usar?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você preenche o formulário, baixa os arquivos e cola cada um no lugar indicado. O guia gerado explica todos os passos de instalação."}}, {"@type": "Question", "name": "Funciona com qualquer tema do WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona com temas que usam o editor de blocos. O publicador envia o conteúdo como blocos nativos, e o tema aplica o layout do blog, como em um post escrito manualmente."}}, {"@type": "Question", "name": "Posso usar com Yoast SEO ou sem plugin de SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha o plugin no formulário. Para Rank Math e Yoast, o gerador cria um mini plugin que libera os campos de SEO na REST API. Sem plugin de SEO, a descrição vai no resumo do post."}}]}]}</script>
+  <!-- WS OPEN GRAPH -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Wendell Soares">
+  <meta property="og:title" content="Seu próprio publicador WordPress, sem plugin pago.">
+  <meta property="og:description" content="Configure uma integração entre Google Docs e WordPress com um guia prático.">
+  <meta property="og:url" content="https://wendellsoares.jor.br/widgets/publicadorwp/">
+  <meta property="og:image" content="https://wendellsoares.jor.br/assets/og/widgets.jpg">
+  <meta property="og:image:alt" content="Painéis digitais de análise, ferramentas e indicadores">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Seu próprio publicador WordPress, sem plugin pago.">
+  <meta name="twitter:description" content="Configure uma integração entre Google Docs e WordPress com um guia prático.">
+  <meta name="twitter:image" content="https://wendellsoares.jor.br/assets/og/widgets.jpg">
+  <meta name="twitter:image:alt" content="Painéis digitais de análise, ferramentas e indicadores">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:type" content="image/jpeg">
+</head>
+<body class="widget-page">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="header" id="topo">
+  <a aria-label="Wendell Soares, página inicial" class="logo-lockup" href="/#topo">
+    <span aria-hidden="true" class="logo-animated"><img alt="Símbolo astronauta Wendell Soares" height="58" src="/assets/seo-images/7c3cc1e9991d279d41.webp" width="58"/></span>
+    <span class="brand-name"><strong>Wendell Soares</strong><small>AUTORIDADE DIGITAL</small></span>
+  </a>
+  <nav aria-label="Navegação principal" class="desktop-nav">
+    <a href="/#inicio" aria-current="page">Início</a>
+    <a href="/sobre/">Sobre</a>
+    <a href="/#servicos">Soluções</a>
+    <div class="nav-dropdown">
+      <a href="/#cases" aria-haspopup="true">Cases <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Cases">
+        <span class="nav-submenu-heading">Explorar cases</span>
+        <a href="/musicos/">Músicos</a>
+        <a href="/beleza/">Beleza</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/blog/" aria-haspopup="true">Blog <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Categorias do Blog">
+        <span class="nav-submenu-heading">Explorar categorias</span>
+        <a href="/autoridade-digital/">Autoridade digital</a>
+        <a href="/experiencia-e-dados/">Experiência e dados</a>
+        <a href="/fora-de-orbita/">Fora de órbita</a>
+        <a href="/ia-na-pratica/">IA na prática</a>
+        <a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+        <a href="/mergulho-profundo/">Mergulho profundo</a>
+        <a href="/pitacos-digitais/">Pitacos digitais</a>
+        <a href="/radar-de-novidades/">Radar de novidades</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a aria-current="page" href="/widgets/">Widgets <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Widgets">
+        <span class="nav-submenu-heading">Explorar widgets</span>
+        <a href="/widgets/publicadorwp/" aria-current="page">Publicador WP</a>
+        <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+<a href="/treinamentos/">Treinamentos <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+<div class="nav-submenu" aria-label="Treinamentos">
+<span class="nav-submenu-heading">Formação e aprendizagem</span>
+<a href="/treinamentos/">Palestras e treinamentos</a>
+<a href="/wshub/aluno/">Portal do aluno</a>
+</div>
+</div>
+    <a href="/faq/">FAQ</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn-gold header-contact" href="/#contato">Fale comigo<span aria-hidden="true">↗</span></a>
+    <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span></button>
+  </div>
+</header>
+
+<nav aria-label="Menu para celular" class="mobile-menu" hidden id="mobile-menu">
+  <a href="/#inicio" aria-current="page">Início <span>01</span></a>
+  <a href="/sobre/">Sobre <span>02</span></a>
+  <a href="/#servicos">Soluções <span>03</span></a>
+  <div class="mobile-nav-group">
+    <a href="/#cases">Cases <span>04</span></a>
+    <button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cases <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-cases-submenu">
+      <a href="/musicos/">Músicos</a>
+      <a href="/beleza/">Beleza</a>
+    </div>
+  </div>
+  <div class="mobile-nav-group">
+    <a href="/blog/">Blog <span>05</span></a>
+    <button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Categorias do Blog <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-blog-submenu">
+      <a href="/autoridade-digital/">Autoridade digital</a>
+      <a href="/experiencia-e-dados/">Experiência e dados</a>
+      <a href="/fora-de-orbita/">Fora de órbita</a>
+      <a href="/ia-na-pratica/">IA na prática</a>
+      <a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+      <a href="/mergulho-profundo/">Mergulho profundo</a>
+      <a href="/pitacos-digitais/">Pitacos digitais</a>
+      <a href="/radar-de-novidades/">Radar de novidades</a>
+    </div>
+  </div>
+  <div class="mobile-nav-group">
+    <a aria-current="page" href="/widgets/">Widgets <span>06</span></a>
+    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-widgets-submenu">
+      <a href="/widgets/publicadorwp/" aria-current="page">Publicador WP</a>
+      <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+    </div>
+  </div>
+  <div class="mobile-nav-group">
+<a href="/treinamentos/">Treinamentos <span>07</span></a>
+<button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar treinamentos <span aria-hidden="true">⌄</span></button>
+<div class="mobile-submenu" hidden id="mobile-cursos-submenu">
+<a href="/treinamentos/">Palestras e treinamentos</a>
+<a href="/wshub/aluno/">Portal do aluno</a>
+</div>
+</div>
+  <a href="/faq/">FAQ <span>08</span></a>
+  <a href="/#contato">Contato <span>09</span></a>
+</nav>
+
+<main id="conteudo" class="pw">
+  <section class="pw-hero"><div class="container">
+    <span class="pw-kicker">FERRAMENTA GRATUITA · WS / PUBLICADOR</span>
+    <h1>Do Google Docs para o WordPress, <em>sem plugin pago.</em></h1>
+    <p class="pw-lead">Preencha os dados do seu site e baixe um publicador pronto: você escreve no Google Docs, revisa em um painel privado e envia o post ao WordPress com blocos nativos, imagens na Mídia e SEO preenchido. Tudo é gerado aqui, no seu navegador.</p>
+    <div class="pw-chips"><span><b>3</b> arquivos para colar</span><span><b>100%</b> no seu navegador</span><span><b>0</b> dados enviados</span><span><b>Blocos</b> nativos do Gutenberg</span></div>
+    <div class="pw-hero-emblem" aria-hidden="true"><img alt="" height="210" loading="eager" src="/assets/seo-images/7950a89890f051ffbc.webp" width="210"/></div>
+  </div></section>
+
+  <section class="pw-sec"><div class="container">
+    <div class="pw-how">
+      <article class="pw-card"><span class="n">01</span><h3>Preencha</h3><p>Informe site, categorias, plugin de SEO, CTAs e o estilo do FAQ. Cada campo tem uma explicação do porquê dele existir.</p></article>
+      <article class="pw-card"><span class="n">02</span><h3>Baixe</h3><p>Clique em gerar e baixe os arquivos em .txt (ou tudo em um ZIP). Se preferir, copie o conteúdo de cada um com um clique.</p></article>
+      <article class="pw-card"><span class="n">03</span><h3>Cole no Apps Script</h3><p>O guia gerado mostra onde colar cada arquivo, como criar a senha de aplicação e como implantar o painel privado.</p><a class="pw-btn gold pw-tutorial" href="https://drive.google.com/file/d/1uHRJhaKWDUR-15IZRgl4eg0dT9P2Lsxt/view?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="Passo a passo para criar o app (abre em nova aba)">Passo a passo para criar o app <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </div></section>
+
+  <section class="pw-sec" id="gerador"><div class="container">
+    <h2 class="pw-h2">Monte seu publicador <em>Google Docs para WordPress.</em></h2>
+    <p class="pw-sub">Seis blocos de preenchimento. Os campos com exemplo já funcionam, basta trocar pelos seus dados.</p>
+    <form class="pw-form" id="pw-form" novalidate>
+
+      <fieldset class="pw-fs"><legend><span>1</span>Seu site</legend>
+        <p class="pw-why"><b>Por que isso?</b> O publicador precisa saber para qual WordPress enviar o post. O endereço é usado na REST API (<code>/wp-json/</code>) e para montar os links do painel.</p>
+        <label for="site">Endereço do site</label><input id="site" type="url" placeholder="https://www.seusite.com.br" autocomplete="off">
+        <p class="pw-hint">Use <code>https://</code>, sem barra no final e sem <code>/wp-admin</code>.</p>
+        <div class="pw-two">
+          <div><label for="blogName">Nome do blog</label><input id="blogName" type="text" placeholder="Meu Blog"></div>
+          <div><label for="timezone">Fuso horário</label><select id="timezone"><option value="America/Sao_Paulo">Brasília (America/Sao_Paulo)</option><option value="America/Manaus">Manaus (America/Manaus)</option><option value="America/Fortaleza">Nordeste (America/Fortaleza)</option><option value="America/Rio_Branco">Acre (America/Rio_Branco)</option><option value="Europe/Lisbon">Lisboa (Europe/Lisbon)</option><option value="America/New_York">Nova York (America/New_York)</option></select></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pw-fs"><legend><span>2</span>Categorias</legend>
+        <p class="pw-why"><b>Por que isso?</b> O painel mostra uma lista de categorias e envia o <b>slug</b> ao WordPress. O slug precisa ser idêntico ao do site. Veja em <b>Posts → Categorias</b>, coluna “Slug”.</p>
+        <label for="categories">Uma categoria por linha: Nome | slug</label>
+        <textarea id="categories" placeholder="Dicas práticas | dicas-praticas&#10;Notícias | noticias&#10;Passo a passo | passo-a-passo"></textarea>
+        <p class="pw-hint">Se você escrever só o nome, eu gero o slug, mas confira no WordPress.</p>
+      </fieldset>
+
+      <fieldset class="pw-fs"><legend><span>3</span>Plugin de SEO</legend>
+        <p class="pw-why"><b>Por que isso?</b> Rank Math e Yoast guardam título SEO, descrição e palavra-chave como campos do post, mas não os liberam para escrita pela API. O gerador cria um <b>mini plugin</b> que libera só esses campos. O resumo do post (excerpt) sempre recebe a mesma descrição.</p>
+        <div class="pw-radio" role="radiogroup" aria-label="Plugin de SEO">
+          <label><input type="radio" name="seo" value="rankmath" checked><span>Rank Math<small>Preenche título SEO, descrição e palavra-chave.</small></span></label>
+          <label><input type="radio" name="seo" value="yoast"><span>Yoast SEO<small>Preenche título SEO, descrição e palavra-chave. Teste primeiro em rascunho.</small></span></label>
+          <label><input type="radio" name="seo" value="none"><span>Nenhum<small>A descrição será gravada apenas no resumo do post.</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="pw-fs"><legend><span>4</span>CTAs do artigo (opcional)</legend>
+        <p class="pw-why"><b>Por que isso?</b> CTA é uma imagem de chamada para ação inserida no fim do artigo (antes de “Fontes”, se houver). O painel pode <b>alternar automaticamente</b> entre elas ou deixar você escolher. As imagens precisam estar na <b>Biblioteca de Mídia</b> do WordPress.</p>
+        <label for="ctas">Uma por linha: Nome | URL da imagem | link opcional</label>
+        <textarea id="ctas" placeholder="Consulta | https://www.seusite.com.br/wp-content/uploads/2026/03/cta-consulta.png&#10;Ebook | https://www.seusite.com.br/wp-content/uploads/2026/04/cta-ebook.webp | https://www.seusite.com.br/ebook/"></textarea>
+        <p class="pw-hint">Para achar a URL: Mídia → Biblioteca → clique na imagem → “URL do arquivo”. Deixe em branco se não usa CTA.</p>
+        <label class="pw-check"><input type="checkbox" id="ctaCaption" checked> Exibir legenda sob o CTA (igual ao título da mídia)</label>
+      </fieldset>
+
+      <fieldset class="pw-fs"><legend><span>5</span>Estilo do FAQ</legend>
+        <p class="pw-why"><b>Por que isso?</b> As perguntas frequentes entram no artigo como bloco de FAQ. O <b>acordeão personalizado</b> permite escolher cores e exige usuário Administrador. O bloco <b>Detalhes</b> é nativo do WordPress (6.3 ou superior), sem CSS nem JavaScript.</p>
+        <div class="pw-radio" role="radiogroup" aria-label="Estilo do FAQ">
+          <label><input type="radio" name="faq" value="acordeao" checked><span>Acordeão personalizado<small>Cores próprias, abre e fecha com animação.</small></span></label>
+          <label><input type="radio" name="faq" value="detalhes"><span>Bloco Detalhes do WordPress<small>Mais simples e compatível com qualquer perfil de usuário.</small></span></label>
+        </div>
+        <div id="faqStyle">
+          <div class="pw-colors">
+            <div><label for="cab">Cor da pergunta</label><input id="cab" type="color" value="#12304f"></div>
+            <div><label for="resp">Cor da resposta</label><input id="resp" type="color" value="#0b2038"></div>
+            <div><label for="txt">Cor do texto</label><input id="txt" type="color" value="#ffffff"></div>
+            <div><label for="link">Cor dos links</label><input id="link" type="color" value="#f7c65b"></div>
+          </div>
+          <label for="prefix">Prefixo das classes CSS</label><input id="prefix" type="text" maxlength="10" value="ws" placeholder="ws">
+          <p class="pw-hint">De 2 a 10 letras minúsculas. Evita conflito de estilos com o seu tema.</p>
+          <div class="pw-prev" id="prev"><div id="prevQ"><span>Como fica a pergunta?</span><span>+</span></div><p id="prevA">Assim aparece a resposta dentro do artigo.</p></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="pw-fs"><legend><span>6</span>Conferir e gerar</legend>
+        <p class="pw-why"><b>Pronto.</b> Ao clicar em gerar, eu valido os campos e monto os arquivos. Nada é enviado para fora desta página.</p>
+        <div class="pw-actions"><button type="button" class="pw-btn gold" id="gen">Gerar meu publicador</button><button type="button" class="pw-btn line" id="fill">Preencher com exemplo</button></div>
+        <div class="pw-msg" id="msg" role="status" aria-live="polite"></div>
+      </fieldset>
+    </form>
+
+    <div class="pw-out" id="out">
+      <h2 class="pw-h2">Seus arquivos <em>estão prontos.</em></h2>
+      <p class="pw-sub">Abra cada aba, copie ou baixe o arquivo e cole no lugar indicado.</p>
+      <div class="pw-actions"><button type="button" class="pw-btn gold" id="zip">Baixar tudo (.zip)</button></div>
+      <div class="pw-tabs" id="tabs" role="tablist"></div>
+      <p class="pw-where" id="where"></p>
+      <textarea class="pw-code" id="code" readonly spellcheck="false"></textarea>
+      <div class="pw-actions" style="margin-top:10px"><button type="button" class="pw-btn line small" id="copy">Copiar conteúdo</button><button type="button" class="pw-btn line small" id="dl">Baixar este arquivo (.txt)</button><span class="pw-hint" id="copied"></span></div>
+
+      <h3 class="pw-h2" style="margin-top:34px;font-size:22px">Instalação em 4 passos</h3>
+      <ol class="pw-steps">
+        <li><b>WordPress:</b> instale o mini plugin de SEO (se escolheu um) e crie uma <b>senha de aplicativo</b> no perfil do Administrador.</li>
+        <li><b>Apps Script:</b> crie o projeto, cole <b>Code.txt</b> em Code.gs, <b>Index.txt</b> em um arquivo HTML chamado <b>Index</b> e <b>appsscript.txt</b> no manifesto.</li>
+        <li><b>Propriedades do script:</b> salve <b>WP_USER</b> e <b>WP_APP_PASSWORD</b>. A senha nunca vai no código.</li>
+        <li><b>Implantar:</b> App da Web · Executar como <b>Eu</b> · Acesso <b>Somente eu</b>. Salve o URL <b>/exec</b> e faça o primeiro teste como rascunho.</li>
+      </ol>
+      <p class="pw-hint">O passo a passo completo e personalizado está no arquivo <b>LEIA-PRIMEIRO.txt</b>.</p>
+    </div>
+  </div></section>
+
+  <section class="pw-sec"><div class="container">
+    <h2 class="pw-h2">Dúvidas <em>rápidas.</em></h2>
+    <div class="pw-faqs"><details class="pw-faq"><summary>Esta ferramenta envia meus dados para algum servidor?<span aria-hidden="true">+</span></summary><p>Não. Tudo é gerado no seu navegador. Os dados que você digita não saem desta página, e a senha de aplicação do WordPress nunca é pedida aqui: ela é configurada só no seu Google Apps Script.</p></details><details class="pw-faq"><summary>Preciso saber programar para usar?<span aria-hidden="true">+</span></summary><p>Não. Você preenche o formulário, baixa os arquivos e cola cada um no lugar indicado. O guia gerado explica todos os passos de instalação.</p></details><details class="pw-faq"><summary>Funciona com qualquer tema do WordPress?<span aria-hidden="true">+</span></summary><p>Funciona com temas que usam o editor de blocos. O publicador envia o conteúdo como blocos nativos, e o tema aplica o layout do blog, como em um post escrito manualmente.</p></details><details class="pw-faq"><summary>Posso usar com Yoast SEO ou sem plugin de SEO?<span aria-hidden="true">+</span></summary><p>Sim. Escolha o plugin no formulário. Para Rank Math e Yoast, o gerador cria um mini plugin que libera os campos de SEO na REST API. Sem plugin de SEO, a descrição vai no resumo do post.</p></details></div>
+    <div class="pw-credit"><img alt="Símbolo astronauta de Wendell Soares" height="44" loading="lazy" src="/assets/seo-images/a35a85a255c0de713c.webp" width="44"/><span>Ferramenta criada por <a href="https://wendellsoares.jor.br/">Wendell Soares</a></span></div>
+  </div></section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-identity">
+        <a class="footer-logo" href="/#topo">
+          <img alt="Símbolo astronauta Wendell Soares" height="58" src="/assets/seo-images/7c3cc1e9991d279d41.webp" width="58"/>
+          <span>WENDELL<br/><b>SOARES</b></span>
+        </a>
+        <p>Autoridade digital para pessoas.<br/>Clareza para algoritmos.</p>
+      </div>
+      <div class="footer-motto">Uma boa ideia não precisa ocupar o universo.<br/><em>Precisa encontrar sua órbita.</em></div>
+    </div>
+
+    <nav aria-labelledby="footer-map-title" class="footer-map">
+      <div class="footer-map-heading">
+        <div>
+          <span class="footer-map-kicker">WS / MAPA DE NAVEGAÇÃO</span>
+          <h2 id="footer-map-title">Encontre sua <em>órbita.</em></h2>
+          <p>Abra uma rota e descubra os caminhos do site.</p>
+        </div>
+        <div aria-hidden="true" class="footer-map-constellation">
+          <span class="footer-map-planet"></span>
+          <i></i><b></b><small></small>
+        </div>
+      </div>
+
+      <div class="footer-map-grid">
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">◎</span>
+            <span class="footer-map-copy"><small>ÓRBITA 01</small><strong>Explorar</strong><span>As áreas principais do site</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/#inicio">Início <span>↗</span></a>
+            <a href="/sobre/">Sobre <span>↗</span></a>
+            <a href="/#servicos">Soluções <span>↗</span></a>
+            <a href="/#cases">Cases <span>↗</span></a>
+            <a href="/widgets/">Widgets <span>↗</span></a>
+            <a href="/#contato">Contato <span>↗</span></a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">✧</span>
+            <span class="footer-map-copy"><small>ÓRBITA 02</small><strong>Projetos</strong><span>Serviços e frentes de atuação</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/musicos/">Músicos <span>↗</span></a>
+            <a href="/beleza/">Beleza <span>↗</span></a>
+            <a href="/treinamentos/">Treinamentos <span>↗</span></a>
+            <a href="/wikidata/">Wikidata para empresas <span>↗</span></a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">⌘</span>
+            <span class="footer-map-copy"><small>ÓRBITA 03</small><strong>Conhecimento</strong><span>Blog, categorias e perguntas</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/blog/">Blog completo <span>↗</span></a>
+            <a href="/faq/">Perguntas frequentes <span>↗</span></a>
+            <a href="/autoridade-digital/">Autoridade digital <span>↗</span></a>
+            <a href="/experiencia-e-dados/">Experiência e dados <span>↗</span></a>
+            <a href="/fora-de-orbita/">Fora de órbita <span>↗</span></a>
+            <a href="/ia-na-pratica/">IA na prática <span>↗</span></a>
+            <a href="/manual-de-sobrevivencia/">Manual de sobrevivência <span>↗</span></a>
+            <a href="/mergulho-profundo/">Mergulho profundo <span>↗</span></a>
+            <a href="/pitacos-digitais/">Pitacos digitais <span>↗</span></a>
+            <a href="/radar-de-novidades/">Radar de novidades <span>↗</span></a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">✦</span>
+            <span class="footer-map-copy"><small>ÓRBITA 04</small><strong>Leituras em destaque</strong><span>Ideias para ampliar repertório</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/blog/seo-em-2027/">SEO em 2027: o que muda? <span>↗</span></a>
+            <a href="/blog/dicas-para-autoridade-digital/">Autoridade digital: 27 dicas <span>↗</span></a>
+            <a href="/blog/politica-online/">Campanha política online <span>↗</span></a>
+            <a href="/blog/wikidata-para-empresas/">Wikidata para empresas <span>↗</span></a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">↗</span>
+            <span class="footer-map-copy"><small>ÓRBITA 05</small><strong>Ferramentas</strong><span>Experiências e recursos digitais</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="https://dellsoares.github.io/marcaoverview/" target="_blank" rel="noopener noreferrer">Checklist de autoridade <span>↗</span></a>
+            <a href="https://dellsoares.github.io/ias/" target="_blank" rel="noopener noreferrer">Termômetro de maturidade em IA <span>↗</span></a>
+            <a href="https://dellsoares.github.io/pauta/" target="_blank" rel="noopener noreferrer">Estúdio de pautas <span>↗</span></a>
+            <a href="https://scanner-ws.dell-soares.workers.dev/" target="_blank" rel="noopener noreferrer">Scanner WS <span>↗</span></a>
+          </div>
+        </details>
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">✦</span>
+<span class="footer-map-copy"><small>ÓRBITA 06</small><strong>WS Hub</strong><span>Formações e acesso do aluno</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="/wshub/">Conhecer o WS Hub <span>↗</span></a>
+<a href="/wshub/aluno/">Portal do aluno <span>↗</span></a>
+</div>
+</details>
+      </div>
+    </nav>
+
+    <div class="footer-bottom">
+      <span class="footer-credit">Site criado por Wendell Soares · © 2026 Todos os direitos reservados</span>
+      <a href="/#topo">Voltar ao topo ↑</a>
+      <button aria-label="Abrir aviso de privacidade e cookies" class="footer-privacy" id="privacy-reopen" type="button">Privacidade e cookies</button>
+    </div>
+  </div>
+</footer>
+<script src="publicador-parte-1.js" defer></script>
+<script src="publicador-parte-2.js" defer></script>
+<script src="publicador-parte-3.js" defer></script>
+<script src="/shared/ws-search.js?v=1.0.0" defer data-ws-search></script>
+</body>
+</html>

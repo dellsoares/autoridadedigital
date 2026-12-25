@@ -1,0 +1,268 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://maikondouglasneuropsi.com.br/#maikon",
+      "name": "Maikon Douglas Gonçalves Silva",
+      "jobTitle": "Psicólogo",
+      "identifier": "CRP 04/60657",
+      "url": "https://maikondouglasneuropsi.com.br/",
+      "workLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Maria Rosa Leal, 271, Bairro Mirante da Serra",
+          "addressLocality": "Arcos",
+          "addressRegion": "MG",
+          "addressCountry": "BR"
+        }
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://maikondouglasneuropsi.com.br/psicologo-lgbt/#pagina",
+      "url": "https://maikondouglasneuropsi.com.br/psicologo-lgbt/",
+      "name": "Psicólogo para pessoas LGBTQIA+ | Maikon Douglas · Arcos/MG",
+      "description": "Atendimento psicológico à população LGBTQIAPN+: saúde mental, relações e qualidade de vida. Conheça Maikon Douglas, CRP 04/60657, em Arcos/MG.",
+      "inLanguage": "pt-BR",
+      "about": {
+        "@id": "https://maikondouglasneuropsi.com.br/#maikon"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://maikondouglasneuropsi.com.br/assets/maikon-diversidade.webp"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://maikondouglasneuropsi.com.br/psicologo-lgbt/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Preciso ter um diagnóstico para iniciar a terapia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. É possível procurar acompanhamento por dúvidas, dificuldades cotidianas ou desejo de compreender melhor suas experiências."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais assuntos posso trabalhar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Relacionamentos, carreira, ansiedade, luto, autoestima, hábitos e outros temas podem ser discutidos conforme sua necessidade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como são definidos os objetivos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Profissional e paciente constroem objetivos individualizados, respeitando a demanda e o contexto de vida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quanto tempo dura o acompanhamento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não há prazo único. A duração e a frequência dependem da demanda e são discutidas com o profissional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a primeira sessão?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É um momento de escuta, apresentação da demanda e esclarecimento sobre o processo, sigilo e condições de atendimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso buscar ajuda para dependência de jogos ou substâncias?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim, essas questões podem motivar a busca por orientação profissional. Consulte as possibilidades de atendimento e encaminhamento adequado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que significa psicólogo para pessoas LGBTQIA+?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É uma forma de comunicar uma postura profissional de respeito à diversidade sexual e de gênero; não representa título de especialidade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O psicólogo precisa pertencer à comunidade LGBTQIA+?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Formação, experiência, ética e compreensão das necessidades individuais são critérios relevantes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso falar sobre minha sexualidade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Você pode procurar acompanhamento por qualquer questão da vida. O que deseja compartilhar é uma decisão pessoal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso procurar terapia por ansiedade ou dificuldades profissionais?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. A demanda não precisa estar relacionada à orientação sexual ou à identidade de gênero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Orientação sexual e identidade de gênero são transtornos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A diversidade sexual e de gênero não é, por si só, um transtorno mental."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A terapia pode ajudar a refletir sobre se assumir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pode apoiar reflexões sobre expectativas, segurança e vínculos, sem impor a decisão de compartilhar sua identidade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O atendimento é sigiloso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O sigilo é dever profissional, com exceções éticas e legais que devem ser esclarecidas no atendimento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que é TCC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Terapia Cognitivo-Comportamental considera relações entre pensamentos, emoções, comportamentos e circunstâncias, conforme a demanda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A terapia online é possível?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A modalidade online pode ser utilizada quando apropriada, com atenção às condições técnicas, éticas e de privacidade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Preciso compartilhar detalhes pessoais pelo WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. O primeiro contato pode se limitar a dúvidas sobre disponibilidade, modalidade e condições."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como verificar o registro profissional?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Consulte o Cadastro Nacional de Profissionais de Psicologia e confirme as credenciais. O CRP informado é 04/60657."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual a diferença entre psicoterapia e avaliação neuropsicológica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A psicoterapia acompanha questões emocionais e comportamentais; a avaliação neuropsicológica investiga funções cognitivas e outros aspectos relevantes à demanda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quando procurar um neuropsicólogo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dificuldades persistentes de atenção, memória ou organização podem justificar uma conversa com um profissional para entender a necessidade de avaliação."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a investigação de TDAH em adultos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A investigação considera histórico, manifestações em diferentes contextos e instrumentos adequados, sem depender de um único teste."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a investigação de autismo em adultos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A avaliação considera histórico de desenvolvimento, necessidades e características individuais, com encaminhamentos quando pertinentes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ser LGBTQIA+ indica necessidade de avaliação neuropsicológica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A indicação depende da demanda apresentada; identidade e orientação sexual não são critérios diagnósticos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A avaliação pode ser feita online?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A modalidade depende do objetivo, dos instrumentos adequados e das condições técnicas. Confirme com o profissional o que é oferecido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Onde fica o endereço informado em Arcos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rua Maria Rosa Leal, 271, Bairro Mirante da Serra, Arcos/MG. Confirme as modalidades e a disponibilidade antes de se deslocar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moro em Lagoa da Prata, Japaraíba ou Iguatama. Posso solicitar informações?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Você pode consultar disponibilidade e modalidades pelo canal profissional. O endereço de referência informado fica em Arcos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "E se eu morar em Formiga ou Piumhi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "É possível solicitar orientações sobre as modalidades e a necessidade de deslocamento. Não há indicação de consultório nessas cidades."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Moro em Divinópolis, Bom Despacho, Moema ou Santo Antônio do Monte. Como proceder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre em contato para confirmar as possibilidades de atendimento, considerando a localização de referência em Arcos e a modalidade oferecida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qual faixa etária é atendida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O público previsto neste projeto é adulto, a partir dos 18 anos. Confirme as condições específicas com o profissional."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+WS HUB — CURRÍCULO E MÍDIAS DIGITAIS PARA JOVENS · V3.1
+
+Publicar a pasta curriculo-e-midias-digitais/ em /wshub/aluno/.
+Cadastrar ou vincular a formação no WS Hub com slug curriculo-e-midias-digitais, experiencia = jovens, inscricaoIndividual.tipo = online, sete aulas e carga horária de 2 horas. A página de entrada do aluno deve encaminhar à pasta nova com ?ref=curriculo-e-midias-digitais e usar o mesmo slug nas chaves de token. Não excluir a pasta antiga ou registros até homologar ou migrar inscrições antigas.
+
+A ponte curriculo-bridge.js foi adaptada diretamente da ia-bridge.js fornecida. A API oficial continua como fonte de verdade. Acesso MASTER depende do portal/API, não de bypass local.
+
+Os 7 WebP quadrados (768 x 768) são derivados das artes aprovadas; cinco foram recortados de uma prancha e redimensionados. Os 5 infográficos foram redesenhados em 1280 x 720. Os recursos compartilhados (logo, avatar, bonequinhos, modelo de certificado) conservam caminhos absolutos.
+
+Validar em ambiente real: cadastro, login, MASTER, progressos, avaliação e certificado. Não foram alterados o portal, a API ou dados de alunos.

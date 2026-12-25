@@ -1,0 +1,152 @@
+WS HUB — AUTORIDADE DIGITAL NA COMUNICAÇÃO POLÍTICA
+INVENTÁRIO DO CONTEÚDO DO CURSO · VERSÃO 4.2.0
+
+A adaptação visual não substitui nem reduz o conteúdo pedagógico. O inventário abaixo registra a estrutura que permanece no pacote.
+
+ESTRUTURA PRINCIPAL
+• Formação presencial de 2 dias, 15 horas.
+• 4 blocos de formação e 19 aulas/etapas principais.
+• 31 itens no cronograma geral.
+• 4 checkpoints de aprendizagem.
+• Laboratório final de contingência de 2 horas.
+
+BLOCO 1 — A política mudou de endereço (DIA 01 · MANHÃ; 09h — 13h; 5 aulas)
+  1.1 Do protocolo à informação que o cidadão entende
+  1.2 Viralizou. E agora: responder, avaliar ou não ampliar?
+  1.3 SIGLA na prática: inventário das ações do mandato
+  1.4 A IA é o fogão, não o cozinheiro
+  1.5 Pode, não pode ou depende?
+
+BLOCO 2 — A diferença entre o que se diz e o que se percebe (DIA 01 · TARDE; 14h — 18h; 5 aulas)
+  2.1 Identidade, imagem e percepção
+  2.2 Uma causa principal, sem uma atuação de uma nota só
+  2.3 Escuta pública: sair da própria bolha
+  2.4 Quando alguém procura o nome do político
+  2.5 E-E-A-T e Wikidata: o que realmente significam
+
+BLOCO 3 — Uma publicação precisa merecer existir (DIA 02 · MANHÃ; 09h — 13h; 5 aulas)
+  3.1 O filtro editorial de cinco perguntas
+  3.2 Da agenda à pauta que interessa ao cidadão
+  3.3 Títulos que abrem portas, não armadilhas
+  3.4 Uma notícia, quatro formatos
+  3.5 Laboratório: pauta, revisão e comparação
+
+BLOCO 4 — Gestão, confiança e prontidão (DIA 02 · TARDE; 14h — 15h; 4 aulas)
+  4.1 Quem decide, quem produz, quem valida
+  4.2 Ferramentas são escolhas, não troféus
+  4.3 Dados pessoais: não é porque tenho que posso usar
+  4.4 Crise: primeiro diagnosticar, depois responder
+
+ACERVO E RECURSOS
+• Materiais/modelos: 6
+  - Ficha de presença digital
+  - Mapa de posicionamento
+  - Briefing de pauta pública
+  - Matriz de contingência
+  - Checklist Wikidata
+  - Plano de 30 dias
+• Prompts aplicáveis: 33
+  - Do documento à pauta útil
+  - Verificação crítica antes da publicação
+  - Quatro formatos, mesma verdade
+  - Triagem de informação sensível
+  - Da ata para uma explicação pública
+  - Separar fato, alegação e interpretação
+  - Reescrever para linguagem cidadã
+  - Checklist de acessibilidade de conteúdo
+  - Matriz de finalidade de dados
+  - Plano de verificação de uma fala viral
+  - Comparar publicações sem vaidade
+  - Plano de perguntas para escuta voluntária
+  - Roteiro de vídeo com fonte e contexto
+  - Revisão do plano de contingência
+  - Fogão, não cozinheiro: pauta com verificação
+  - Identidade pública: organizar evidências
+  - Busca pública: inventário de fontes fornecidas
+  - Wikidata: triagem sem criar perfil promocional
+  - Filtro editorial de cinco perguntas
+  - Da reunião à pauta com atribuições corretas
+  - Três títulos honestos para a mesma informação
+  - Uma pauta, quatro formatos verificáveis
+  - Revisão de texto e risco de imprecisão
+  - Fluxo de aprovação com responsáveis e fontes
+  - Escolha de tecnologia por problema real
+  - Antes de usar um mailing: perguntas de conformidade
+  - Contingência: separar fato e versões
+  - Escuta exploratória: organizar percepções sem extrapolar
+  - Análise de publicações sem métrica de vaidade
+  - Apresentar ao parlamentar uma proposta aplicável, sem confronto
+  - Indicação parlamentar → card e legenda para Instagram
+  - Quando o vereador vira assunto: triagem responsável
+  - Arquivos públicos do SIGLA → inventário auditável
+• Ferramentas: 12
+  - Busca Google
+  - Google Search Console
+  - Google Trends
+  - Google Alerts
+  - Looker Studio
+  - Meta Business Suite
+  - mLabs
+  - WhatsApp Business
+  - Trello
+  - Canva
+  - Wikidata
+  - WS Hub · modelos de decisão
+• Cuidados editoriais e operacionais: 10
+  - Não confunda solicitação com execução
+  - Não transforme alegação em fato
+  - Não faça uma curtida virar prova
+  - Não apague a origem de uma informação
+  - Não delegue verdade à IA
+  - Não reutilize contatos sem avaliação
+  - Não chame escuta rápida de pesquisa eleitoral
+  - Não trate Wikidata como atalho
+  - Não publique sem fluxo de aprovação
+  - Não reaja a uma crise sem apuração
+• Etapas do roteiro Wikidata: 8
+• Publicações reais para análise: 8
+  - Matheus Pacheco · livro, patrimônio e pertencimento
+  - Alex Brito · Consciência Negra e uma história local
+  - Dia da Consciência Negra · arte de Alex Brito
+  - Dia da Consciência Negra · arte de Lílian França
+  - Natal · contagem regressiva para a programação
+  - Requerimento 394/26 · pontos de ônibus
+  - Representação 118/26 · segurança em Piedade de Santa Rita
+  - Indicação 187/26 · encaminhamento
+• Categorias do guia de comunicação: 8
+  - Nota de repúdio político
+  - Publicação para explicar uma acusação envolvendo um político
+  - Publicação de luto
+  - Publicação de demanda atendida
+  - Publicação de fiscalização
+  - Publicação cruzada com outro político
+  - Conteúdo pago em jornal sobre o político
+  - Publicação de denúncia política
+• Referências técnicas: 8
+  - Google Search Central · Conteúdo útil e E-E-A-T
+  - Wikidata · Critérios de notoriedade
+  - Wikidata · Conflito de interesses
+  - ANPD · Materiais sobre proteção de dados
+  - TSE · Resolução nº 23.610/2019 compilada
+  - TSE · Resolução nº 23.755/2026
+  - ANPD · Guia para tratamento pelo poder público
+  - Wikidata · Divulgação de edição remunerada
+
+LABORATÓRIO FINAL
+• Caso real documentado de Ouro Preto, com as manifestações das duas partes, links de cobertura, imagens e transcrições de apoio.
+• Matriz de contingência editável em quatro camadas: o que sabemos; qual é o risco; decisão; aprendizado.
+• Ficha individual com seis campos: identificação e fontes; fatos comprovados; alegações e lacunas; prioridades e riscos; decisão e comunicação; comparação e aprendizado.
+• Cinco cenários fictícios opcionais para treinamento, identificados como simulações.
+• O laboratório não depende de um segundo caso ou de material externo adicional para ser executado.
+
+ARQUIVOS COMPLEMENTARES
+• 18 imagens de casos em assets/casos/.
+• 5 ilustrações de apoio em assets/visuais/.
+• Logo WS Hub em assets/.
+• PDF, planilha XLSX e quiz HTML em assets/downloads/.
+• Major H permanece como guia contextual local; não foi conectada IA externa.
+
+AJUSTES DE CONSISTÊNCIA AUTORIZADOS
+• O item do Dia 2 passou a ser identificado como “Análise construtiva de posts — 8 publicações reais”.
+• A descrição da Matriz de contingência foi atualizada para indicar sua aplicação ao caso real que já integra o laboratório.
+• O roteiro interno do laboratório foi alinhado ao cronograma geral, adotado como fonte oficial dos horários.

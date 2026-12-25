@@ -1,0 +1,37 @@
+WS HUB — IDOSO CONECTADO E PROTEGIDO · V1.0.2
+
+Pasta de publicação: /wshub/aluno/idoso-conectado-e-protegido/
+Slug: idoso-conectado-e-protegido
+
+Este curso é acessado pelo Portal do Aluno do WS Hub. Não possui cadastro, senha ou login independente. O portal mantém a autenticação padrão existente (Google/Gmail e a opção alternativa já disponível). O access.js desta pasta conserva o contrato de validação do curso-modelo; o Portal do Aluno, o Worker e o login não foram modificados.
+
+CONTEÚDO
+- 3 módulos · 10 aulas.
+- Quatro etapas por aula: apresentação, explicação, prática e teste.
+- O participante pode avançar após responder e conferir o teste, mesmo que erre alguma resposta; pode revisar quando quiser.
+- Progresso e anotações ficam salvos no navegador utilizado.
+
+ÁUDIOS
+- 01-boas-vindas.mp3: abertura com ilustração do Wendell apontando.
+- 02-cuidados-e-golpes.mp3: aula 4.
+- 03-direitos-da-pessoa-idosa.mp3: aula 9.
+
+IMAGEM
+- assets/capa-curso.webp é a capa da formação e aparece no espaço de imagem da abertura e no card do catálogo (o catálogo recebe uma atualização incluída no pacote).
+- A capa e as telas educativas são imagens simuladas para fins didáticos.
+- A imagem do Wendell na mensagem de boas-vindas é separada da capa e do logo WS Hub.
+
+CONCLUSÃO
+- Sem certificado.
+- Feedback opcional ao concluir as 10 aulas, enviado pelo endpoint já existente do WS Hub, sem solicitar dados pessoais.
+- Sem pedido de avaliação no Google.
+- Guia PDF aprovado em assets/downloads/; botão de download na página Guia rápido e na tela final.
+
+PAINEL DE FORMAÇÕES
+Mantenha a situação como aberta para receber inscrições. O painel continua responsável pela comercialização; as aulas e a capa não são cadastradas nele.
+
+PUBLICAÇÃO
+Extraia o pacote na raiz do repositório GitHub, mesclando a pasta wshub. Não substitua a pasta wshub/aluno/ nem arquivos do Portal do Aluno. O ZIP também inclui uma versão atualizada de wshub/cursos/index.html para exibir a capa do curso no card. Não altere o slug nem os nomes das pastas/arquivos.
+
+IMPORTANTE
+O conteúdo é introdutório e educativo. Serviços, regras e direitos podem mudar; o guia e as aulas orientam a consulta a canais oficiais. A validação final de acesso deve ser feita no domínio, pelo Portal do Aluno, com matrícula/autorização ativa para este slug.

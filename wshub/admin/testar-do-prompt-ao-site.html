@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#06162b">
+<title>Modo master de testes · Do Prompt ao Site · WS Hub</title>
+<link rel="icon" href="/wshub/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#06162b;--panel:#0c2744;--edge:#375f7e;--gold:#f4c365;--muted:#bfdaeb;--ink:#f6f9ff}*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;background:var(--gold);color:#092034;border:1px solid var(--gold);padding:10px 16px;border-radius:9px;font-weight:800}
+button:disabled{opacity:.5;cursor:wait}button.subtle{background:#173a57;border-color:#517c9b;color:var(--ink)}input,select{background:#071c32;border:1px solid #547795;color:var(--ink);border-radius:8px;padding:10px;max-width:100%}
+a{color:#8be2ed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#login-pane{max-width:580px;margin:clamp(35px,7vh,80px) auto;padding:0 20px}
+.panel{border:1px solid var(--edge);border-radius:16px;background:var(--panel);padding:25px}
+.brand{letter-spacing:.02em;font-size:22px;font-weight:900}.brand b{color:var(--gold)}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:12px 0}p{color:var(--muted)}label{display:block;margin:13px 0 8px;font-weight:700}.authrow{display:flex;gap:10px;flex-wrap:wrap}.authrow input{flex:1;min-width:170px}
+.note{font-size:13px;color:var(--muted)}.error{color:#ffcebc;min-height:20px}
+#workspace{height:100dvh;display:flex;flex-direction:column;min-height:0}
+.toolbar{padding:12px 18px;background:#081c32;border-bottom:1px solid var(--edge);display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.barhead{margin-right:auto;min-width:180px}.barhead strong{display:block}.barhead small{color:var(--gold);font-weight:800;letter-spacing:.025em}
+.toolbar label{display:flex;align-items:center;gap:7px;margin:0;font-size:13px}.toolbar select{max-width:250px;min-height:41px}
+#preview{width:100%;border:0;display:block;flex:1;min-height:0;background:var(--bg)}
+#workspace-status{font-size:12px;color:var(--muted);max-width:220px}.mini-link{font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:740px){.toolbar{padding:10px}.barhead{width:100%;margin:0}.toolbar label{flex:1}.toolbar select{width:100%;max-width:none}.mini-link{display:none}}
+</style>
+</head>
+<body>
+<section id="login-pane" aria-labelledby="page-title">
+  <div class="panel">
+    <div class="brand">WS <b>Hub</b> · Administração</div>
+    <h1 id="page-title">Modo master de testes</h1>
+    <p>Prévia administrativa de <strong>Do Prompt ao Site</strong>. Permite abrir qualquer uma das 14 aulas e qualquer momento sem completar os exercícios.</p>
+    <p class="note">Acesso protegido pela autenticação administrativa já existente. Não cria outra conta e não gera certificados, matrículas ou conclusões reais.</p>
+    <form id="login-form">
+      <label for="admin-password">Senha administrativa do WS Hub</label>
+      <div class="authrow"><input type="password" id="admin-password" autocomplete="current-password" required><button type="submit" id="login-submit">Entrar no teste</button></div>
+    </form>
+    <p id="login-msg" class="error" role="status" aria-live="polite"></p>
+    <p class="note"><a href="/wshub/admin/">Voltar ao painel administrativo</a></p>
+  </div>
+</section>
+<section id="workspace" hidden>
+  <div class="toolbar">
+    <div class="barhead"><strong>Do Prompt ao Site</strong><small>MODO MASTER · SIMULAÇÃO, SEM REGISTROS</small></div>
+    <label for="lesson-choice">Aula <select id="lesson-choice" aria-label="Selecionar aula para teste"></select></label>
+    <label for="moment-choice">Momento <select id="moment-choice" aria-label="Selecionar momento da aula"><option value="0">1 · Entenda</option><option value="1">2 · Descubra</option><option value="2">3 · Pratique</option><option value="3">4 · Use o prompt</option><option value="4">5 · Confira</option></select></label>
+    <button id="open-lesson" type="button">Abrir tela</button>
+    <button id="home" class="subtle" type="button">Início</button>
+    <span id="workspace-status" role="status" aria-live="polite"></span>
+    <a class="mini-link" href="/wshub/admin/">Painel</a>
+  </div>
+  <div id="screen-toolbar" hidden style="background:#092139;padding:8px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-bottom:1px solid #375f7e">
+    <label for="screen-choice" style="display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:#bfdaeb">Tela deste momento
+      <select id="screen-choice" aria-label="Ir diretamente para uma tela da etapa"></select>
+    </label>
+    <span class="note">Troque de tela sem concluir exercícios. Prévia sem registro.</span>
+  </div>
+  <iframe id="preview" title="Prévia master do curso Do Prompt ao Site" referrerpolicy="same-origin"></iframe>
+</section>
+<script>
+(()=>{'use strict';
+const API='https://ws-hub-api.dell-soares.workers.dev';
+const COURSE='/wshub/aluno/do-prompt-ao-site/';
+const $=id=>document.getElementById(id);
+let adminToken='',loaded=false;
+function msg(value){$('login-msg').textContent=value||''}
+function workspaceMsg(value){$('workspace-status').textContent=value||''}
+async function api(path,method='GET',payload){
+ const r=await fetch(API+path,{method,cache:'no-store',headers:{Accept:'application/json',Authorization:'Bearer '+adminToken,...(payload===undefined?{}:{'Content-Type':'application/json'})},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(d.erro||'Não foi possível validar o acesso administrativo.');
+ return d;
+}
+// A senha só vai para a API oficial. Nunca é embutida no curso, no link ou no ZIP.
+async function adminLogin(password){const r=await fetch(API+'/api/admin/login',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({senha:password})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.token)throw new Error(d.erro||'Senha administrativa não confirmada.');adminToken=d.token;await api('/api/admin/dados');}
+// O preview simula as 14 aulas apenas em um registro local com ID exclusivo.
+// Nenhuma chamada de conclusão, feedback ou certificado é enviada para a API.
+const LESSON_IDS=['1.1','1.2','1.3','1.4','1.5','2.1','2.2','2.3','2.4','2.5','3.1','3.2','3.3','3.4'];
+const STUDENT_ID='ws-hub-preview-master-do-prompt-ao-site';
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function previewShim(){
+ const fake={id:STUDENT_ID,nome:'Prévia administrativa',email:'preview-master@local.invalid',aulasConcluidas:Array.from({length:14},(_,i)=>i),feedbackConcluido:false,certificadoEmitido:false,podeEmitir:false};
+ const yes=Object.fromEntries(LESSON_IDS.map(id=>[id,true]));
+ const full=Object.fromEntries(LESSON_IDS.map(id=>[id,4]));
+ const notes=Object.fromEntries(LESSON_IDS.map(id=>[id,'Prévia administrativa: etapa simulada, sem registro.']));
+ const state={completed:yes,maxStep:full,discovery:yes,practical:notes,promptDone:yes,welcomeSeen:true,current:0,step:0,notes:{},checkpoints:{},answers:{}};
+ // String embutida apenas no iframe; não carrega a sessão administrativa.
+ return `(()=>{'use strict';window.WS_MASTER_PREVIEW=true;try{history.replaceState=()=>{}}catch(_){}const s=${JSON.stringify(state)};const st=${JSON.stringify(fake)};const k=${JSON.stringify('wshub:do-prompt-ao-site:aluno:v2:'+hash(STUDENT_ID))};try{localStorage.setItem(k,JSON.stringify(s))}catch(_){};window.WSDP={slug:'do-prompt-ao-site',ready:Promise.resolve({student:st,course:{aulas:Array(14).fill({}),inscricaoIndividual:{tipo:'online'}}}),get status(){return {student:st,feedbackConcluido:false,certificadoEmitido:false,podeEmitir:false}},refresh:async()=>st,saveModule:async()=>{throw Error('Prévia: progresso real desativado.')},feedback:async()=>{throw Error('Modo de testes: o feedback não é enviado ao WS Hub.')},emitirCertificado:async()=>{throw Error('Modo de testes: não é possível emitir certificado oficial.')}}})();`;
+}
+async function loadCourse(){
+ workspaceMsg('Carregando o curso…');
+ const r=await fetch(COURSE+'index.html',{cache:'no-store'});
+ if(!r.ok)throw Error('Não encontrei o curso publicado em '+COURSE);
+ const html=await r.text();
+ if(!html.includes('ws-hub-bridge.js')||!html.includes('app.js'))throw Error('A estrutura do curso mudou. Precisa atualizar o modo de testes antes de usar.');
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ const base=doc.createElement('base');base.href=new URL(COURSE,location.origin).href;doc.head.prepend(base);
+ for(const script of [...doc.querySelectorAll('script[src]')]){
+  if((script.getAttribute('src')||'').split('?')[0].endsWith('ws-hub-bridge.js'))script.remove();
+ }
+ const script=doc.createElement('script');script.textContent=previewShim();
+ const appScript=[...doc.querySelectorAll('script[src]')].find(el=>(el.getAttribute('src')||'').split('?')[0].split('/').pop()==='app.js');
+ if(!appScript)throw Error('O aplicativo do curso não foi encontrado.');
+ appScript.before(script);
+ const appResponse=await fetch(COURSE+'app.js',{cache:'no-store'});
+ if(!appResponse.ok)throw Error('Não foi possível carregar a lógica atual do curso.');
+ let appSource=await appResponse.text();
+ const originalGuard="const ready=[true,!!S.discovery[l.id],String(S.practical[l.id]||'').trim().length>=12,!!S.promptDone[l.id]][S.step];";
+ if(!appSource.includes(originalGuard))throw Error('A lógica de avanço do curso mudou. Atualize esta prévia antes de usá-la.');
+ appSource=appSource.replace(originalGuard,"const ready=window.WS_MASTER_PREVIEW?true:[true,!!S.discovery[l.id],String(S.practical[l.id]||'').trim().length>=12,!!S.promptDone[l.id]][S.step];");
+ appSource=appSource.replace("function welcome(){","function welcome(){if(window.WS_MASTER_PREVIEW)return;");
+ // O blob modificado existe SOMENTE nesta prévia; o app.js publicado aos alunos não é alterado.
+ const appBlob=URL.createObjectURL(new Blob([appSource],{type:'text/javascript'}));
+ appScript.src=appBlob;
+ const frame=$('preview');
+ frame.addEventListener('load',()=>{
+  try{
+   const d=frame.contentDocument;
+   const lessons=frame.contentWindow.DP_DADOS?.lessons||[];
+   if(!lessons.length)throw Error('As aulas não foram carregadas na prévia.');
+   $('lesson-choice').replaceChildren(...lessons.map((l,i)=>new Option(l.id+' · '+l.title,String(i))));
+   workspaceMsg('Pronto · 14 aulas livres para teste');
+   loaded=true;requestAnimationFrame(()=>requestAnimationFrame(refreshScreens));
+  }catch(e){workspaceMsg(e.message||'Não foi possível iniciar a prévia.');}
+ },{once:true});
+ frame.srcdoc='<!doctype html>\n'+doc.documentElement.outerHTML;
+}
+function refreshScreens(){
+ try{const pager=$('preview').contentWindow.DP_APP_PAGINACAO;
+  const state=pager?.status;
+  const screens=Math.max(0,Number(state?.pages)||0);
+  $('screen-toolbar').hidden=!screens;
+  const sel=$('screen-choice');sel.replaceChildren(...Array.from({length:screens},(_,i)=>new Option('Tela '+(i+1)+' de '+screens,String(i))));
+  if(screens)sel.value=String(Math.max(0,(Number(state.current)||1)-1));
+ }catch(_){$('screen-toolbar').hidden=true}
+}
+function go(index,step){
+ if(!loaded)return workspaceMsg('A prévia ainda não está pronta.');
+ try{
+  const doc=$('preview').contentDocument;
+  const target=doc.querySelector('[data-open-lesson="'+index+'"]');
+  if(!target)throw Error('A aula selecionada não apareceu no menu.');
+  target.click();
+  for(let n=0;n<step;n++){
+   const next=doc.querySelector('button[data-action="next-step"]');
+   if(!next)throw Error('Não foi possível avançar para o momento '+(n+2)+'.');
+   next.disabled=false;next.click();
+  }
+  workspaceMsg('Aula '+(index+1)+' · momento '+(step+1)+' de 5');requestAnimationFrame(()=>requestAnimationFrame(refreshScreens));
+ }catch(e){workspaceMsg(e.message||'Falha ao abrir etapa.');}
+}
+$('login-form').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('login-submit');b.disabled=true;msg('Validando autorização…');
+ try{
+  await adminLogin($('admin-password').value);$('admin-password').value='';
+  $('login-pane').hidden=true;$('workspace').hidden=false;
+  await loadCourse();
+ }catch(e){msg(e.message||'Falha na autenticação.');$('workspace').hidden=true;$('login-pane').hidden=false;}
+ finally{b.disabled=false}
+});
+$('open-lesson').addEventListener('click',()=>go(Number($('lesson-choice').value),Number($('moment-choice').value)));
+$('screen-choice').addEventListener('change',()=>{const p=$('preview').contentWindow.DP_APP_PAGINACAO;if(p?.irPara)p.irPara(Number($('screen-choice').value))});
+$('home').addEventListener('click',()=>{if(!loaded)return;const d=$('preview').contentDocument;const home=d.querySelector('[data-route="home"]');if(home)home.click();workspaceMsg('Apresentação do curso');requestAnimationFrame(()=>requestAnimationFrame(refreshScreens));});
+// Reaproveita uma sessão administrativa ativa da MESMA aba, quando existente.
+try{const existing=sessionStorage.getItem('wshub-admin-token-session-v1');if(existing){adminToken=existing;api('/api/admin/dados').then(()=>{$('login-pane').hidden=true;$('workspace').hidden=false;return loadCourse()}).catch(()=>{adminToken='';msg('Faça login administrativo para abrir a prévia.');})}}catch(_){/* sem storage */}
+})();
+</script>
+</body>
+</html>

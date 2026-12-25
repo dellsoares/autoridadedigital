@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://maikondouglasneuropsi.com.br/#maikon",
+      "name": "Maikon Douglas Gonçalves Silva",
+      "jobTitle": "Psicólogo",
+      "identifier": "CRP 04/60657",
+      "url": "https://maikondouglasneuropsi.com.br/",
+      "workLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Rua Maria Rosa Leal, 271, Bairro Mirante da Serra",
+          "addressLocality": "Arcos",
+          "addressRegion": "MG",
+          "addressCountry": "BR"
+        }
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://maikondouglasneuropsi.com.br/#pagina",
+      "url": "https://maikondouglasneuropsi.com.br/",
+      "name": "Maikon Douglas | Neuropsicologia em Arcos/MG",
+      "inLanguage": "pt-BR",
+      "about": {
+        "@id": "https://maikondouglasneuropsi.com.br/#maikon"
+      }
+    }
+  ]
+}

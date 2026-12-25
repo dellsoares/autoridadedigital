@@ -1,0 +1,11 @@
+SUBSTITUIÇÃO SEGURA DO CURSO
+
+1. Faça download/backup da pasta atual /wshub/aluno/autoridade-digital/.
+2. Extraia o pacote final.
+3. Copie a pasta completa wshub/aluno/autoridade-digital para /wshub/aluno/, substituindo a pasta anterior somente depois do backup.
+4. Não envie apenas index.html: mantenha app.js, access.js, CSS, dados.js, analogias.js e toda a pasta assets.
+5. Atualize os arquivos do painel administrativo e o Worker conforme INSTRUCOES-PUBLICACAO.txt na raiz.
+6. Teste o MASTER, o Major H, as analogias, o contador e a janela de acesso antes de divulgar o link aos participantes.
+
+RESTAURO
+Se houver qualquer problema, restaure a pasta de backup e os arquivos administrativos/Worker anteriores.

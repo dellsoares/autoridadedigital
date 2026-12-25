@@ -1,0 +1,44 @@
+PROMO1 — LANDING PAGE PARA PEQUENOS NEGÓCIOS
+
+Página adaptada ao mesmo padrão visual e de movimento da PROMO2, com foco em:
+- Barbearias
+- Salões de beleza
+- Estética
+- Lava-jatos
+- PMEs e profissionais autônomos, incluindo profissionais liberais, depiladoras e cozinheiras
+
+Oferta:
+- De R$ 1.500 por R$ 900
+- Até 4x de R$ 225 no cartão, sem acréscimo
+- R$ 810 no PIX (10% de desconto)
+- Promocional para os 5 primeiros
+- Prazo de entrega: até 7 dias úteis
+
+Inclui:
+- Página completa e personalizada
+- Domínio dedicado
+- Cartão de visita digital
+- Estratégia de posicionamento digital
+
+Interações preservadas:
+- Comparativo em HTML com painéis entrando de lados opostos e VS pulsando.
+- Cinco cards clicáveis que viram; somente um fica aberto por vez.
+- Animações de entrada durante a rolagem.
+- Ícone flutuante amarelo do WhatsApp, que some durante a rolagem e retorna quando ela para.
+- Todos os CTAs abrem o WhatsApp (31) 98307-3854 com a mensagem:
+  "Vim pela proposta do site para meu negócio, podemos conversar?"
+
+Imagem:
+- O hero utiliza o retrato já existente no site em /assets/wendell-recortado-1084.webp.
+- A arte fornecida foi preparada como imagem de compartilhamento social.
+
+PUBLICAÇÃO:
+Envie/substitua a pasta "promo1" na raiz do repositório dellsoares/autoridadedigital, branch main.
+A página ficará em:
+https://wendellsoares.jor.br/promo1/
+
+
+ATUALIZAÇÃO V2:
+- Hero da PROMO1 recebeu um painel visual atrás do retrato.
+- Foram adicionados 3 cases com imagens: alcapone.site, unhasdasimone.site e jennifer.site.
+- A seção 'O que você recebe' foi mantida abaixo dos cases.

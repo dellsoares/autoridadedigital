@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#07152c" name="theme-color"/>
+<title>Blog de estratégia digital, SEO e IA | Wendell Soares</title>
+<meta content="Blog de estratégia digital: artigos sobre SEO, GEO, autoridade digital, inteligência artificial, dados e tendências." name="description"/>
+<link href="https://wendellsoares.jor.br/blog/" rel="canonical"/>
+
+
+
+
+
+
+
+
+<link href="../assets/simbolo-astronauta.webp" rel="icon" type="image/webp"/>
+<link href="../styles.css" rel="stylesheet"/>
+<link href="blog.css" rel="stylesheet"/>
+<link href="/shared/global.css" rel="stylesheet"/>
+<link href="/shared/major-h-context.css?v=3" rel="stylesheet"/>
+<script defer="" src="blog.js"></script>
+<script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Blog",
+    "name":"Blog Wendell Soares",
+    "url":"https://wendellsoares.jor.br/blog/",
+    "description":"Análises, tutoriais e ideias sobre autoridade digital, inteligência artificial, SEO, dados e tendências do universo online.",
+    "inLanguage":"pt-BR",
+    "author":{"@type":"Person","name":"Wendell Soares","url":"https://wendellsoares.jor.br/"},
+    "publisher":{"@type":"Person","name":"Wendell Soares","url":"https://wendellsoares.jor.br/"}
+  }
+  </script>
+<script defer="" src="/shared/global.js"></script>
+<script defer="" src="/shared/major-h-context.js?v=3"></script>
+<script defer="" src="/privacy.js"></script>
+<style id="ws-blog-final-adjustments">
+    /* Escala tipografica do hero: mesmos valores e breakpoints da home. */
+    .ws-blog-page .ws-blog-hero-copy h1 {
+      font-size: clamp(43px, 4vw, 64px) !important;
+      line-height: 1.13 !important;
+      letter-spacing: -.062em;
+    }
+    @media (max-width: 1350px) {
+      .ws-blog-page .ws-blog-hero-copy h1 { font-size: clamp(40px, 4vw, 57px) !important; }
+    }
+    @media (max-width: 700px) {
+      .ws-blog-page .ws-blog-hero-copy h1 { font-size: clamp(38px, 9vw, 56px) !important; line-height: 1.1 !important; }
+    }
+    @media (max-width: 390px) {
+      .ws-blog-page .ws-blog-hero-copy h1 { font-size: 37px !important; }
+    }
+
+    /* Mais presenca para a imagem original do hero, sem modificar o arquivo da imagem. */
+    @media (min-width: 901px) {
+      .ws-blog-page .ws-blog-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+      .ws-blog-page .ws-blog-orbit-visual {
+        width: 100%; max-width: 560px; min-width: 0;
+        height: clamp(370px, 38vw, 540px); min-height: 370px;
+        justify-self: center;
+      }
+      .ws-blog-page .ws-blog-orbit-core {
+        width: clamp(260px, 30vw, 420px) !important;
+        height: auto !important; aspect-ratio: 1 / 1;
+        max-width: 84%; max-height: none; padding: 0;
+      }
+      .ws-blog-page .ws-blog-orbit-core .ws-blog-orbit-logo {
+        display: block; width: 100% !important; height: 100% !important;
+        max-width: none !important; max-height: none !important;
+        aspect-ratio: 1 / 1; object-fit: contain;
+      }
+      .ws-blog-page .ws-blog-orbit-ring.ring-one { width: 88%; height: 56%; }
+      .ws-blog-page .ws-blog-orbit-ring.ring-two { width: 99%; height: 70%; }
+      .ws-blog-page .ws-blog-orbit-ring.ring-three { width: 100%; height: 88%; }
+    }
+
+    /* Faixa: medidas, cores, inclinacao e ritmo da home. */
+    .ws-blog-page .ws-blog-ticker.ticker-diagonal {
+      display: block; width: auto; position: relative; z-index: 9;
+      overflow: hidden; margin: 10px 0 -8px; padding: 20px 0 18px;
+      height: auto; min-height: 0; border: 0; border-radius: 0;
+      transform: skewY(-2deg); background: #f7f8fb; color: #0b2050;
+      box-shadow: 0 10px 40px #021b3852;
+      font-size: clamp(14px, 1.42vw, 19px); font-weight: 800;
+      line-height: normal; letter-spacing: .17em;
+    }
+    .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track {
+      display: flex; align-items: center; width: max-content; max-width: none;
+      gap: 36px; padding: 0; margin: 0;
+      transform: skewY(0deg); animation: wsBlogHomeMarquee 64s linear infinite;
+    }
+    .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track span {
+      display: block; flex: 0 0 auto; padding: 0; margin: 0;
+      white-space: nowrap; color: inherit; font-size: inherit;
+      font-weight: 900; line-height: inherit; letter-spacing: inherit;
+    }
+    @keyframes wsBlogHomeMarquee { to { transform: translateX(-50%); } }
+    @media (max-width: 700px) {
+      .ws-blog-page .ws-blog-ticker.ticker-diagonal {
+        font-size: 14px; margin: 4px 0 -6px; padding: 15px 0; transform: skewY(-1.6deg);
+      }
+      .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track { animation-duration: 42s; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track { animation: none; }
+    }
+
+    /* Botoes sem setas decorativas; mantem rotulos, links e controles. */
+    .ws-blog-page .btn { justify-content: center; gap: 0; }
+  </style>
+<link href="/blog/artigo.css" rel="stylesheet"/>
+  <!-- WS OPEN GRAPH -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Wendell Soares">
+  <meta property="og:title" content="Conhecimento para quem não quer ficar fora de órbita.">
+  <meta property="og:description" content="Artigos sobre estratégia digital, SEO, GEO, inteligência artificial e tecnologia.">
+  <meta property="og:url" content="https://wendellsoares.jor.br/blog/">
+  <meta property="og:image" content="https://wendellsoares.jor.br/assets/og/blog.jpg">
+  <meta property="og:image:alt" content="Conteúdos e temas editoriais conectados em um ambiente digital">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conhecimento para quem não quer ficar fora de órbita.">
+  <meta name="twitter:description" content="Artigos sobre estratégia digital, SEO, GEO, inteligência artificial e tecnologia.">
+  <meta name="twitter:image" content="https://wendellsoares.jor.br/assets/og/blog.jpg">
+  <meta name="twitter:image:alt" content="Conteúdos e temas editoriais conectados em um ambiente digital">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:type" content="image/jpeg">
+</head>
+<body class="ws-blog-page">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="header" id="topo">
+<a aria-label="Wendell Soares, página inicial" class="logo-lockup" href="/#topo">
+<span aria-hidden="true" class="logo-animated"><img alt="" height="58" role="presentation" src="/assets/seo-images/2eb7c4b4ac8871ab8e.webp" width="58"/></span>
+<span class="brand-name"><strong>Wendell Soares</strong><small>AUTORIDADE DIGITAL</small></span>
+</a>
+<nav aria-label="Navegação principal" class="desktop-nav">
+<a href="/#inicio">Início</a>
+<a href="/#sobre">Sobre</a>
+<a href="/#servicos">Soluções</a>
+<div class="nav-dropdown">
+<a aria-haspopup="true" href="/#cases">Cases </a>
+<div aria-label="Cases" class="nav-submenu">
+<span class="nav-submenu-heading">Explorar cases</span>
+<a href="/musicos/">Músicos</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a aria-current="page" aria-haspopup="true" href="/blog/">Blog </a>
+<div aria-label="Categorias do Blog" class="nav-submenu">
+<span class="nav-submenu-heading">Explorar categorias</span>
+<a href="/autoridade-digital/">Autoridade digital</a>
+<a href="/experiencia-e-dados/">Experiência e dados</a>
+<a href="/fora-de-orbita/">Fora de órbita</a>
+<a href="/ia-na-pratica/">IA na prática</a>
+<a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+<a href="/mergulho-profundo/">Mergulho profundo</a>
+<a href="/pitacos-digitais/">Pitacos digitais</a>
+<a href="/radar-de-novidades/">Radar de novidades</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="/#widgets">Widgets </a>
+<div aria-label="Widgets" class="nav-submenu">
+<span class="nav-submenu-heading">Explorar widgets</span>
+<a href="/widgets/publicadorwp/">Publicador WP</a>
+<a href="https://dellsoares.github.io/scanner-ws/" rel="noopener noreferrer" target="_blank">Scanner WS</a>
+</div>
+</div>
+<div class="nav-dropdown">
+<a href="/treinamentos/">Treinamentos </a>
+<div aria-label="Treinamentos" class="nav-submenu">
+<span class="nav-submenu-heading">Formação e aprendizagem</span>
+<a href="/treinamentos/">Palestras e treinamentos</a>
+<a href="/wshub/aluno/">Portal do aluno</a>
+</div>
+</div>
+<a href="/faq/">FAQ</a>
+</nav>
+<div class="header-actions">
+<a class="btn btn-gold header-contact" href="/#contato">Fale comigo</a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span></button>
+</div>
+</header>
+<nav aria-label="Menu para celular" class="mobile-menu" hidden="" id="mobile-menu">
+<a href="/#inicio">Início <span>01</span></a>
+<a href="/#sobre">Sobre <span>02</span></a>
+<a href="/#servicos">Soluções <span>03</span></a>
+<div class="mobile-nav-group">
+<a href="/#cases">Cases <span>04</span></a>
+<button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle="" type="button">Explorar cases </button>
+<div class="mobile-submenu" hidden="" id="mobile-cases-submenu">
+<a href="/musicos/">Músicos</a>
+</div>
+</div>
+<div class="mobile-nav-group">
+<a aria-current="page" href="/blog/">Blog <span>05</span></a>
+<button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle="" type="button">Categorias do Blog </button>
+<div class="mobile-submenu" hidden="" id="mobile-blog-submenu">
+<a href="/autoridade-digital/">Autoridade digital</a>
+<a href="/experiencia-e-dados/">Experiência e dados</a>
+<a href="/fora-de-orbita/">Fora de órbita</a>
+<a href="/ia-na-pratica/">IA na prática</a>
+<a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+<a href="/mergulho-profundo/">Mergulho profundo</a>
+<a href="/pitacos-digitais/">Pitacos digitais</a>
+<a href="/radar-de-novidades/">Radar de novidades</a>
+</div>
+</div>
+<div class="mobile-nav-group">
+<a href="/#widgets">Widgets <span>06</span></a>
+<button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle="" type="button">Explorar widgets </button>
+<div class="mobile-submenu" hidden="" id="mobile-widgets-submenu">
+<a href="/widgets/publicadorwp/">Publicador WP</a>
+<a href="https://dellsoares.github.io/scanner-ws/" rel="noopener noreferrer" target="_blank">Scanner WS</a>
+</div>
+</div>
+<div class="mobile-nav-group">
+<a href="/treinamentos/">Treinamentos <span>07</span></a>
+<button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle="" type="button">Explorar treinamentos </button>
+<div class="mobile-submenu" hidden="" id="mobile-cursos-submenu">
+<a href="/treinamentos/">Palestras e treinamentos</a>
+<a href="/wshub/aluno/">Portal do aluno</a>
+</div>
+</div>
+<a href="/faq/">FAQ <span>08</span></a>
+<a href="/#contato">Contato <span>09</span></a>
+</nav>
+<main class="ws-blog-main" id="conteudo">
+<section class="ws-blog-hero galaxy">
+<div aria-hidden="true" class="ws-blog-cosmic-planet"></div>
+<div aria-hidden="true" class="ws-blog-cosmic-stars"></div>
+<div class="container ws-blog-hero-grid">
+<div class="ws-blog-hero-copy ws-blog-reveal">
+<p class="kicker">ESTRATÉGIA · CONTEÚDO · INTELIGÊNCIA ARTIFICIAL</p>
+<p class="ws-blog-index">06 / ARQUIVO EDITORIAL</p>
+<h1>Ideias que ampliam <em>o alcance.</em></h1>
+<p class="ws-blog-lead">Um espaço para explorar o universo digital, compreender mudanças e encontrar caminhos para ir além.</p>
+<div class="blog-ai-question ws-blog-reveal">
+<div class="mh-context blog-ai-context" data-major-h-context="">
+<button aria-controls="mh-context-blog-ai-performance" aria-expanded="false" aria-label="Major H explica se conteúdo feito com inteligência artificial performa" class="mh-context-trigger" data-major-h-context-trigger="" title="Major H explica" type="button">
+<img alt="" decoding="async" height="36" loading="lazy" src="/assets/seo-images/fd15c37f24d2e9d830.webp" width="36"/><span aria-hidden="true" class="mh-context-trigger-mark">?</span>
+</button>
+<section aria-labelledby="mh-context-blog-ai-performance-title" aria-modal="false" class="mh-context-panel" hidden="" id="mh-context-blog-ai-performance" role="dialog">
+<div class="mh-context-panel-head">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/40641478b395aeb0cb.webp" width="44"/>
+<div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-blog-ai-performance-title">Conteúdo feito com IA performa?</h3></div>
+<button aria-label="Fechar explicação" class="mh-context-close" data-major-h-context-close="" type="button">×</button>
+</div>
+<div class="mh-context-panel-copy">
+<p><strong>Pode performar, sim.</strong> O uso de IA, por si só, não dá bônus de posicionamento nem torna o conteúdo uma infração. O resultado depende de entregar informação útil, original, confiável e alinhada à intenção de busca.</p>
+<p class="mh-context-summary">A ferramenta não define o resultado. O valor que o conteúdo entrega, sim.</p>
+</div>
+<div class="mh-context-panel-footer"><button data-major-h-open-chat="" type="button">Quero conversar sobre conteúdo </button></div>
+</section>
+</div>
+</div>
+<a class="btn btn-gold ws-blog-hero-cta" href="#categorias">Escolha sua frequência </a>
+</div>
+<div aria-hidden="true" class="ws-blog-orbit-visual ws-blog-reveal">
+<div class="ws-blog-orbit-ring ring-one"></div>
+<div class="ws-blog-orbit-ring ring-two"></div>
+<div class="ws-blog-orbit-ring ring-three"></div>
+<span class="ws-blog-orbit-dot dot-one"></span><span class="ws-blog-orbit-dot dot-two"></span><span class="ws-blog-orbit-dot dot-three"></span>
+<div class="ws-blog-orbit-core"><img alt="" class="ws-blog-orbit-logo" decoding="async" height="1254" src="/assets/seo-images/af97ea93726c94ff57.webp" width="1254"/></div>
+<span class="ws-blog-orbit-caption">08 FREQUÊNCIAS / CONHECIMENTO EM MOVIMENTO</span>
+</div>
+</div>
+<div class="container ws-blog-hero-foot"><span>CLAREZA PARA PESSOAS</span><i>✳</i><span>CONTEXTO PARA ALGORITMOS</span></div>
+</section>
+<div aria-hidden="true" class="ws-blog-ticker ticker ticker-diagonal"><div class="ws-blog-ticker-track ticker-track">
+<span>AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧ AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧</span><span>AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧ AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧</span>
+</div></div>
+<section aria-labelledby="ws-blog-categories-title" class="container ws-blog-categories" id="categorias">
+<div class="ws-blog-section-head ws-blog-reveal">
+<div class="blog-ai-heading-block">
+<p class="ws-blog-index">01 / MAPA DE CONTEÚDO</p>
+<div class="blog-ai-heading-row">
+<h2 id="ws-blog-categories-title">Estratégia digital: cada assunto tem <em>sua órbita.</em></h2>
+<div class="mh-context blog-ai-context" data-major-h-context="">
+<button aria-controls="mh-context-blog-ai-quality" aria-expanded="false" aria-label="Major H explica o que o Google avalia em um conteúdo" class="mh-context-trigger" data-major-h-context-trigger="" title="Major H explica" type="button">
+<img alt="" decoding="async" height="36" loading="lazy" src="/assets/seo-images/fd15c37f24d2e9d830.webp" width="36"/><span aria-hidden="true" class="mh-context-trigger-mark">?</span>
+</button>
+<section aria-labelledby="mh-context-blog-ai-quality-title" aria-modal="false" class="mh-context-panel" hidden="" id="mh-context-blog-ai-quality" role="dialog">
+<div class="mh-context-panel-head">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/40641478b395aeb0cb.webp" width="44"/>
+<div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-blog-ai-quality-title">O que o Google avalia?</h3></div>
+<button aria-label="Fechar explicação" class="mh-context-close" data-major-h-context-close="" type="button">×</button>
+</div>
+<div class="mh-context-panel-copy">
+<p>O foco está na contribuição: informação original, análise, experiência demonstrável, fontes adequadas e uma resposta que ajude de verdade. O risco aparece quando muitas páginas são produzidas principalmente para manipular rankings e sem valor adicional - independentemente de terem sido feitas por IA ou por pessoas.</p>
+<p class="mh-context-summary">Mais páginas não significam mais relevância. O diferencial é acrescentar algo útil.</p>
+<p><a class="blog-ai-source" href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" rel="noopener noreferrer" target="_blank">Consultar orientação oficial do Google</a></p>
+</div>
+<div class="mh-context-panel-footer"><button data-major-h-open-chat="" type="button">Quero conversar sobre SEO </button></div>
+</section>
+</div>
+</div>
+</div>
+<p>Oito caminhos para aprender, questionar, experimentar e acompanhar o que está mudando. Escolha uma frequência e comece por ela.</p>
+</div>
+<div class="ws-blog-category-grid">
+<a aria-label="Explorar a categoria Autoridade digital" class="ws-blog-category-card ws-blog-reveal" href="../autoridade-digital/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Autoridade digital" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/1-autoridade-digital_1_11zon.webp" srcset="/assets/seo-images/6d997cd75714eea9de.webp 660w, /blog/assets/capas/1-autoridade-digital_1_11zon.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 01</span>
+</div>
+<div class="ws-blog-card-meta"><span>01 / POSICIONAMENTO</span></div>
+<h3>Autoridade digital</h3>
+<p>Estratégias, tutoriais e referências para construir uma presença forte e ser reconhecido por pessoas e mecanismos de busca.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria Experiência e dados" class="ws-blog-category-card ws-blog-reveal" href="../experiencia-e-dados/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Experiência e dados" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/2-experiencia-e-dados_2.webp" srcset="/assets/seo-images/a7ae63b3294edbbda1.webp 660w, /blog/assets/capas/2-experiencia-e-dados_2.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 02</span>
+</div>
+<div class="ws-blog-card-meta"><span>02 / EVIDÊNCIAS</span></div>
+<h3>Experiência e dados</h3>
+<p>Números, resultados e estudos de caso que mostram o que funciona, por que funciona e o impacto das decisões.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria Fora de órbita" class="ws-blog-category-card ws-blog-reveal" href="../fora-de-orbita/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Fora de órbita" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/3-fora-de-orbita_3.webp" srcset="/assets/seo-images/2d3bc1afba1b6fbb7a.webp 660w, /blog/assets/capas/3-fora-de-orbita_3.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 03</span>
+</div>
+<div class="ws-blog-card-meta"><span>03 / DESVIOS CRIATIVOS</span></div>
+<h3>Fora de órbita</h3>
+<p>Cultura, comportamento, curiosidades e ideias que escapam do roteiro habitual do universo digital.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria IA na prática" class="ws-blog-category-card ws-blog-reveal" href="../ia-na-pratica/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria IA na prática" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/4-ia-na-pratica_4.webp" srcset="/assets/seo-images/160512075665cca729.webp 660w, /blog/assets/capas/4-ia-na-pratica_4.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 04</span>
+</div>
+<div class="ws-blog-card-meta"><span>04 / APLICAÇÃO</span></div>
+<h3>IA na prática</h3>
+<p>Ferramentas, recursos e processos de inteligência artificial explicados passo a passo, sem complicação.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria Manual de sobrevivência" class="ws-blog-category-card ws-blog-reveal" href="../manual-de-sobrevivencia/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Manual de sobrevivência" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/5-manual-de-sobrevivencia_5.webp" srcset="/assets/seo-images/851f4a1e82afb66a31.webp 660w, /blog/assets/capas/5-manual-de-sobrevivencia_5.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 05</span>
+</div>
+<div class="ws-blog-card-meta"><span>05 / GUIAS ÚTEIS</span></div>
+<h3>Manual de sobrevivência</h3>
+<p>Guias diretos para resolver problemas, escolher ferramentas e lidar melhor com IA e tecnologia no dia a dia.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria Mergulho profundo" class="ws-blog-category-card ws-blog-reveal" href="../mergulho-profundo/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Mergulho profundo" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/6-mergulho-profundo_6_11zon.webp" srcset="/assets/seo-images/5202d216f05efaae58.webp 660w, /blog/assets/capas/6-mergulho-profundo_6_11zon.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 06</span>
+</div>
+<div class="ws-blog-card-meta"><span>06 / ANÁLISE</span></div>
+<h3>Mergulho profundo</h3>
+<p>Análises densas, contexto e reflexão para compreender assuntos importantes além da superfície.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria Pitacos digitais" class="ws-blog-category-card ws-blog-reveal" href="../pitacos-digitais/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Pitacos digitais" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/7-pitacos-digitais_7_11zon.webp" srcset="/assets/seo-images/d6ccc2b024fd67a511.webp 660w, /blog/assets/capas/7-pitacos-digitais_7_11zon.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 07</span>
+</div>
+<div class="ws-blog-card-meta"><span>07 / CENÁRIOS</span></div>
+<h3>Pitacos digitais</h3>
+<p>Tendências, previsões e leituras de cenário sobre os próximos movimentos do mundo online.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+<a aria-label="Explorar a categoria Radar de novidades" class="ws-blog-category-card ws-blog-reveal" href="../radar-de-novidades/">
+<div class="ws-blog-cover">
+<img alt="Capa editorial da categoria Radar de novidades" decoding="async" height="1402" loading="lazy" sizes="(max-width: 700px) 88vw, 330px" src="assets/capas/8-radas-de-novidades_8_11zon.webp" srcset="/assets/seo-images/5fc4897d2c62d756d1.webp 660w, /blog/assets/capas/8-radas-de-novidades_8_11zon.webp 1122w" width="1122"/>
+<span class="ws-blog-cover-code">CAPA / 08</span>
+</div>
+<div class="ws-blog-card-meta"><span>08 / ATUALIZAÇÕES</span></div>
+<h3>Radar de novidades</h3>
+<p>Notícias e atualizações que merecem atenção no universo digital, da tecnologia à comunicação.</p>
+<span class="ws-blog-card-link">Explorar categoria </span>
+</a>
+</div>
+<aside aria-label="Dica do Major H sobre produção de conteúdo com inteligência artificial" class="blog-ai-note ws-blog-reveal">
+<div class="blog-ai-note-copy">
+<span>02 / PROCESSO EDITORIAL</span>
+<h3>IA acelera a produção. <em>O diferencial ainda é seu.</em></h3>
+<p>Experiência, revisão e exemplos próprios transformam um rascunho em conteúdo confiável.</p>
+</div>
+<div class="blog-ai-note-action">
+<div class="mh-context blog-ai-context" data-major-h-context="">
+<button aria-controls="mh-context-blog-ai-human" aria-expanded="false" aria-label="Major H explica o papel humano na produção de conteúdo com IA" class="mh-context-trigger" data-major-h-context-trigger="" title="Major H explica" type="button">
+<img alt="" decoding="async" height="36" loading="lazy" src="/assets/seo-images/fd15c37f24d2e9d830.webp" width="36"/><span aria-hidden="true" class="mh-context-trigger-mark">?</span>
+</button>
+<section aria-labelledby="mh-context-blog-ai-human-title" aria-modal="false" class="mh-context-panel" hidden="" id="mh-context-blog-ai-human" role="dialog">
+<div class="mh-context-panel-head">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/40641478b395aeb0cb.webp" width="44"/>
+<div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-blog-ai-human-title">Qual é o papel humano?</h3></div>
+<button aria-label="Fechar explicação" class="mh-context-close" data-major-h-context-close="" type="button">×</button>
+</div>
+<div class="mh-context-panel-copy">
+<p>Use IA para organizar pautas, estruturar ideias e acelerar rascunhos. Antes de publicar, confira fatos, datas, números e fontes; acrescente exemplos, vivências e análises que vêm do seu conhecimento. Não trate a resposta do modelo como fonte nem publique o texto sem revisão. Se o uso de automação for relevante para o leitor, dê contexto sobre o processo.</p>
+<p class="mh-context-summary">IA ajuda a produzir. A revisão e a experiência humana dão consistência e confiança.</p>
+</div>
+<div class="mh-context-panel-footer"><button data-major-h-open-chat="" type="button">Quero conversar sobre meu processo </button></div>
+</section>
+</div>
+</div>
+</aside>
+</section>
+<section class="ws-blog-closing galaxy ws-blog-reveal">
+<div aria-hidden="true" class="ws-blog-closing-orbit"></div>
+<p class="ws-blog-index">02 / PRÓXIMA ÓRBITA</p>
+<h2>Uma boa ideia não precisa ocupar o universo. <em>Precisa encontrar sua órbita.</em></h2>
+<div class="blog-ai-measure">
+<div class="mh-context blog-ai-context" data-major-h-context="">
+<button aria-controls="mh-context-blog-ai-measure" aria-expanded="false" aria-label="Major H explica como medir o desempenho de um conteúdo" class="mh-context-trigger" data-major-h-context-trigger="" title="Major H explica" type="button">
+<img alt="" decoding="async" height="36" loading="lazy" src="/assets/seo-images/fd15c37f24d2e9d830.webp" width="36"/><span aria-hidden="true" class="mh-context-trigger-mark">?</span>
+</button>
+<section aria-labelledby="mh-context-blog-ai-measure-title" aria-modal="false" class="mh-context-panel" hidden="" id="mh-context-blog-ai-measure" role="dialog">
+<div class="mh-context-panel-head">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/40641478b395aeb0cb.webp" width="44"/>
+<div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-blog-ai-measure-title">Como medir o desempenho?</h3></div>
+<button aria-label="Fechar explicação" class="mh-context-close" data-major-h-context-close="" type="button">×</button>
+</div>
+<div class="mh-context-panel-copy">
+<p>No Google Search Console, acompanhe se a página foi indexada, quais consultas geram impressões e cliques, a taxa de cliques (CTR) e a posição média. Depois combine esses dados com os registros de contatos, orçamentos, inscrições ou vendas que você já utiliza.</p>
+<p class="mh-context-summary">Meça visibilidade e resultado de negócio. Não avalie um conteúdo apenas pelo volume produzido ou pelo primeiro dia.</p>
+</div>
+<div class="mh-context-panel-footer"><button data-major-h-open-chat="" type="button">Quero conversar sobre resultados </button></div>
+</section>
+</div>
+</div>
+<a class="underlink" href="../#inicio">Voltar ao site principal</a>
+</section>
+<section class="ap-latest section" data-ws-blog-generated="listing" id="ultimos-artigos"><div class="container"><p class="ap-kicker">ARQUIVO EM MOVIMENTO</p><h2>Últimas publicações.</h2><div class="ap-post-grid"><article class="ap-post-card"><a href="/blog/obsolescencia-programada-no-seo/"><img alt="Obsolescência programada no SEO" decoding="async" height="675" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/c0a6bfd3bae079dd8848.webp" srcset="/assets/posts-optimized/c0a6bfd3bae079dd8848-480w.webp 480w, /assets/posts-optimized/c0a6bfd3bae079dd8848-800w.webp 800w, /assets/posts-optimized/c0a6bfd3bae079dd8848.webp 1200w" width="1200"/><div><small>Pitacos digitais · 24/12/2026</small><h3>Obsolescência programada no SEO: como evitar conteúdo descartável</h3><p>Entenda como a obsolescência programada no SEO prejudica o ciclo de vida de páginas e aprenda a construir conteúdo evergreen SEO duradouro.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/regulamentacao-da-ia-no-brasil/"><img alt="O que você precisa saber sobre a regulamentação da IA no Brasil" decoding="async" height="810" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/f4da6e9478d63e2be3fb.webp" srcset="/assets/posts-optimized/f4da6e9478d63e2be3fb-480w.webp 480w, /assets/posts-optimized/f4da6e9478d63e2be3fb-800w.webp 800w, /assets/posts-optimized/f4da6e9478d63e2be3fb.webp 1440w" width="1440"/><div><small>Radar de novidades · 21/12/2026</small><h3>O que você precisa saber sobre a regulamentação da IA no Brasil</h3><p>Entenda a regulamentação da IA no Brasil, o adiamento da votação para 2027 e os possíveis impactos para empresas, profissionais e criadores de conteúdo.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/seo-e-geo-sua-marca-no-palco/"><img alt="SEO e GEO sua marca no palco" decoding="async" height="900" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/ebdc49dc5739192138a3.webp" srcset="/assets/posts-optimized/ebdc49dc5739192138a3-480w.webp 480w, /assets/posts-optimized/ebdc49dc5739192138a3-800w.webp 800w, /assets/posts-optimized/ebdc49dc5739192138a3.webp 1600w" width="1600"/><div><small>Fora de órbita · 29/11/2026</small><h3>SEO e GEO: sua marca está no palco ou tocando para uma plateia vazia</h3><p>Entenda o que é SEO e GEO com analogias musicais, exemplos simples e dicas práticas para sua marca ser encontrada e ganhar autoridade digital.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/meu-site-nao-aparece-no-google/"><img alt="Tela de busca com resultado ausente e uma lista de verificações de indexação e SEO" decoding="async" height="900" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/5ea427ae1da78deb8285.webp" srcset="/assets/posts-optimized/5ea427ae1da78deb8285-480w.webp 480w, /assets/posts-optimized/5ea427ae1da78deb8285-800w.webp 800w, /assets/posts-optimized/5ea427ae1da78deb8285.webp 1600w" width="1600"/><div><small>Manual de sobrevivência · 29/11/2026</small><h3>Meu site não aparece no Google: 10 motivos e o que fazer</h3><p>Seu site não aparece no Google? Veja 10 possíveis causas, como diagnosticar indexação, conteúdo e problemas técnicos e o que corrigir primeiro.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/como-publicar-do-google-docs-no-wordpress/"><img alt="Google docs no Wordpress passo a passo" decoding="async" height="900" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/38e95be403bdac9d6f4d.webp" srcset="/assets/posts-optimized/38e95be403bdac9d6f4d-480w.webp 480w, /assets/posts-optimized/38e95be403bdac9d6f4d-800w.webp 800w, /assets/posts-optimized/38e95be403bdac9d6f4d.webp 1600w" width="1600"/><div><small>Manual de sobrevivência · 29/11/2026</small><h3>Como publicar do Google Docs no WordPress sem plugin pago: passo a passo</h3><p>Inserir o Google Docs no Wordpress e publicar direto pelo Drive é simples. Veja como fazer num tutorial ilustrado passo a passo.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/como-aparecer-nas-respostas-do-chatgpt/"><img alt="Representação de perguntas, fontes e páginas que podem contribuir para respostas de inteligência artificial" decoding="async" height="900" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/e7ecda5d2dfc1e67bfda.webp" srcset="/assets/posts-optimized/e7ecda5d2dfc1e67bfda-480w.webp 480w, /assets/posts-optimized/e7ecda5d2dfc1e67bfda-800w.webp 800w, /assets/posts-optimized/e7ecda5d2dfc1e67bfda.webp 1600w" width="1600"/><div><small>IA na prática · 28/11/2026</small><h3>Como aparecer nas respostas do ChatGPT e outras IAs</h3><p>Descubra como melhorar a presença da sua marca nas respostas do ChatGPT e de outras IAs com SEO, conteúdo confiável e referências legítimas.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/10-erros-ao-usar-a-ia/"><img alt="10 erros ao usar ia ecomo corrigir" decoding="async" height="900" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/26076ff3a29c08722533.webp" srcset="/assets/posts-optimized/26076ff3a29c08722533-480w.webp 480w, /assets/posts-optimized/26076ff3a29c08722533-800w.webp 800w, /assets/posts-optimized/26076ff3a29c08722533.webp 1600w" width="1600"/><div><small>IA na prática · 23/11/2026</small><h3>10 erros ao usar a IA e como corrigi-los: da imagem ao site</h3><p>Evite os 10 principais erros ao usar Inteligência Artificial. Veja como melhorar seus prompts na criação de imagens, textos e desenvolvimento de sites.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/ferramentas-de-ia-compartilhadas-riscos-cuidados/"><img alt=" ferramentas de IA compartilhadas" decoding="async" height="1200" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/f9ff0d3ec9ddd3960c88.webp" srcset="/assets/posts-optimized/f9ff0d3ec9ddd3960c88-480w.webp 480w, /assets/posts-optimized/f9ff0d3ec9ddd3960c88-800w.webp 800w, /assets/posts-optimized/f9ff0d3ec9ddd3960c88.webp 1600w" width="1600"/><div><small>Experiência e dados · 21/11/2026</small><h3>Ferramentas de IA compartilhadas: riscos e cuidados</h3><p>Entenda os riscos das ferramentas de IA compartilhadas, conheça casos reais de exposição de dados e saiba como proteger sua privacidade.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/seo-em-2027/"><img alt="imagem ilustrativa do seo em 2027" decoding="async" height="572" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/27bfe7f0679156c2068a.webp" srcset="/assets/posts-optimized/27bfe7f0679156c2068a-480w.webp 480w, /assets/posts-optimized/27bfe7f0679156c2068a-800w.webp 800w, /assets/posts-optimized/27bfe7f0679156c2068a.webp 1024w" width="1024"/><div><small>Autoridade digital · 16/11/2026</small><h3>SEO em 2027: O que muda? O mapa completo para quem busca autoridade e performance</h3><p>SEO em 2027: entenda o impacto da IA nas buscas, as novas jornadas de descoberta e como fortalecer a autoridade digital da sua marca.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/politica-online/"><img alt="redes neurais representando política online" decoding="async" height="572" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/e3e994c8f31e884441ab.webp" srcset="/assets/posts-optimized/e3e994c8f31e884441ab-480w.webp 480w, /assets/posts-optimized/e3e994c8f31e884441ab-800w.webp 800w, /assets/posts-optimized/e3e994c8f31e884441ab.webp 1024w" width="1024"/><div><small>Radar de novidades · 16/11/2026</small><h3>Campanha política online: o novo mapa de autoridade digital para políticos e candidatos</h3><p>Política online mudou: veja dados, regras e estratégias de site próprio, SEO e presença digital para políticos, candidatos e mandatos.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/dicas-para-autoridade-digital/"><img alt="imagem ilustrando conteúdo sobre 27 dicas para autoridade digital menos óbvias" decoding="async" height="572" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/041ae16998ad743a0754.webp" srcset="/assets/posts-optimized/041ae16998ad743a0754-480w.webp 480w, /assets/posts-optimized/041ae16998ad743a0754-800w.webp 800w, /assets/posts-optimized/041ae16998ad743a0754.webp 1024w" width="1024"/><div><small>Manual de sobrevivência · 16/11/2026</small><h3>27 Dicas para autoridade digital: estratégias usuais sem mágica ou milagre</h3><p>Conheça 27 dicas práticas para fortalecer sua autoridade digital, organizar sua presença online e construir reconhecimento sem fórmulas milagrosas.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/wikidata-para-empresas/"><img alt="redes neurais representando a wikidata para empresas" decoding="async" height="572" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/9d73c88ad23407a9a65f.webp" srcset="/assets/posts-optimized/9d73c88ad23407a9a65f-480w.webp 480w, /assets/posts-optimized/9d73c88ad23407a9a65f-800w.webp 800w, /assets/posts-optimized/9d73c88ad23407a9a65f.webp 1024w" width="1024"/><div><small>Mergulho profundo · 12/11/2026</small><h3>Wikidata para empresas: Guia completo para criar sua entidade</h3><p>Wikidata para empresas: veja quem pode cadastrar, o passo a passo, os 7 erros que derrubam o item e como fortalecer sua marca no Google e nas IAs.</p><span>Ler artigo ↗</span></div></a></article><article class="ap-post-card"><a href="/blog/site-ou-landing-page/"><img alt="imagem ilustrativa sobre escolha entre site ou landing page" decoding="async" height="1086" loading="lazy" sizes="(max-width: 600px) 92vw, (max-width: 900px) 45vw, 390px" src="/assets/posts-optimized/7376334c0a0645fc9ab1.webp" srcset="/assets/posts-optimized/7376334c0a0645fc9ab1-480w.webp 480w, /assets/posts-optimized/7376334c0a0645fc9ab1-800w.webp 800w, /assets/posts-optimized/7376334c0a0645fc9ab1.webp 1448w" width="1448"/><div><small>Experiência e dados · 07/11/2026</small><h3>Site ou landing page: qual escolher para o seu negócio? Dicas</h3><p>Descubra a diferença entre site e landing page e entenda qual é a melhor opção para a estratégia digital do seu negócio. Leia o artigo e tire suas dúvidas!</p><span>Ler artigo ↗</span></div></a></article></div></div></section></main>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ItemList",
+  "name":"Categorias do Blog Wendell Soares",
+  "itemListElement":[
+    {"@type": "ListItem", "position": 1, "name": "Autoridade digital", "url": "https://wendellsoares.jor.br/autoridade-digital/"}, {"@type": "ListItem", "position": 2, "name": "Experiência e dados", "url": "https://wendellsoares.jor.br/experiencia-e-dados/"}, {"@type": "ListItem", "position": 3, "name": "Fora de órbita", "url": "https://wendellsoares.jor.br/fora-de-orbita/"}, {"@type": "ListItem", "position": 4, "name": "IA na prática", "url": "https://wendellsoares.jor.br/ia-na-pratica/"}, {"@type": "ListItem", "position": 5, "name": "Manual de sobrevivência", "url": "https://wendellsoares.jor.br/manual-de-sobrevivencia/"}, {"@type": "ListItem", "position": 6, "name": "Mergulho profundo", "url": "https://wendellsoares.jor.br/mergulho-profundo/"}, {"@type": "ListItem", "position": 7, "name": "Pitacos digitais", "url": "https://wendellsoares.jor.br/pitacos-digitais/"}, {"@type": "ListItem", "position": 8, "name": "Radar de novidades", "url": "https://wendellsoares.jor.br/radar-de-novidades/"}
+  ]
+}
+</script>
+<footer class="footer">
+<div class="container">
+<div class="footer-main">
+<div class="footer-identity">
+<a class="footer-logo" href="/#topo">
+<img alt="" height="58" role="presentation" src="/assets/seo-images/2eb7c4b4ac8871ab8e.webp" width="58"/>
+<span>WENDELL<br/><b>SOARES</b></span>
+</a>
+<p>Autoridade digital para pessoas.<br/>Clareza para algoritmos.</p>
+</div>
+<div class="footer-motto">Uma boa ideia não precisa ocupar o universo.<br/><em>Precisa encontrar sua órbita.</em></div>
+</div>
+<nav aria-labelledby="footer-map-title" class="footer-map">
+<div class="footer-map-heading">
+<div>
+<span class="footer-map-kicker">WS / MAPA DE NAVEGAÇÃO</span>
+<h2 id="footer-map-title">Encontre sua <em>órbita.</em></h2>
+<p>Abra uma rota e descubra os caminhos do site.</p>
+</div>
+<div aria-hidden="true" class="footer-map-constellation">
+<span class="footer-map-planet"></span>
+<i></i><b></b><small></small>
+</div>
+</div>
+<div class="footer-map-grid">
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">◎</span>
+<span class="footer-map-copy"><small>ÓRBITA 01</small><strong>Explorar</strong><span>As áreas principais do site</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="/#inicio">Início </a>
+<a href="/#sobre">Sobre </a>
+<a href="/#servicos">Soluções </a>
+<a href="/#cases">Cases </a>
+<a href="/#widgets">Widgets </a>
+<a href="/#contato">Contato </a>
+</div>
+</details>
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">✧</span>
+<span class="footer-map-copy"><small>ÓRBITA 02</small><strong>Projetos</strong><span>Serviços e frentes de atuação</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="/musicos/">Músicos </a>
+<a href="/corporativo/">Corporativo </a>
+<a href="/wikidata/">Wikidata para empresas </a>
+</div>
+</details>
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">⌘</span>
+<span class="footer-map-copy"><small>ÓRBITA 03</small><strong>Conhecimento</strong><span>Blog, categorias e perguntas</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="/blog/">Blog completo </a>
+<a href="/faq/">Perguntas frequentes </a>
+<a href="/autoridade-digital/">Autoridade digital </a>
+<a href="/experiencia-e-dados/">Experiência e dados </a>
+<a href="/fora-de-orbita/">Fora de órbita </a>
+<a href="/ia-na-pratica/">IA na prática </a>
+<a href="/manual-de-sobrevivencia/">Manual de sobrevivência </a>
+<a href="/mergulho-profundo/">Mergulho profundo </a>
+<a href="/pitacos-digitais/">Pitacos digitais </a>
+<a href="/radar-de-novidades/">Radar de novidades </a>
+</div>
+</details>
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">✦</span>
+<span class="footer-map-copy"><small>ÓRBITA 04</small><strong>Leituras em destaque</strong><span>Ideias para ampliar repertório</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="/blog/seo-em-2027/">SEO em 2027: o que muda? </a>
+<a href="/blog/dicas-para-autoridade-digital/">Autoridade digital: 27 dicas </a>
+<a href="/blog/politica-online/">Campanha política online </a>
+<a href="/blog/wikidata-para-empresas/">Wikidata para empresas </a>
+</div>
+</details>
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">↗</span>
+<span class="footer-map-copy"><small>ÓRBITA 05</small><strong>Ferramentas</strong><span>Experiências e recursos digitais</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="https://dellsoares.github.io/marcaoverview/" rel="noopener noreferrer" target="_blank">Checklist de autoridade </a>
+<a href="https://dellsoares.github.io/ias/" rel="noopener noreferrer" target="_blank">Termômetro de maturidade em IA </a>
+<a href="https://dellsoares.github.io/pauta/" rel="noopener noreferrer" target="_blank">Estúdio de pautas </a>
+<a href="https://scanner-ws.dell-soares.workers.dev/" rel="noopener noreferrer" target="_blank">Scanner WS </a>
+</div>
+</details>
+<details class="footer-map-node">
+<summary>
+<span aria-hidden="true" class="footer-map-symbol">✦</span>
+<span class="footer-map-copy"><small>ÓRBITA 06</small><strong>WS Hub</strong><span>Formações e acesso do aluno</span></span>
+<span aria-hidden="true" class="footer-map-indicator">+</span>
+</summary>
+<div class="footer-map-links">
+<a href="/wshub/">Conhecer o WS Hub </a>
+<a href="/wshub/aluno/">Portal do aluno </a>
+</div>
+</details>
+</div>
+</nav>
+<div class="footer-bottom">
+<span class="footer-credit">Site criado por Wendell Soares · © 2026 Todos os direitos reservados</span>
+<a href="/#topo">Voltar ao topo</a>
+<button aria-label="Abrir aviso de privacidade e cookies" class="footer-privacy" id="privacy-reopen" type="button">Privacidade e cookies</button>
+</div>
+</div>
+</footer>
+<section aria-label="Aviso de privacidade e cookies" class="privacy-notice" hidden="" id="privacy-notice">
+<div class="privacy-notice-title"><span aria-hidden="true">✦</span><strong>Privacidade e cookies</strong></div>
+<p>Usamos apenas armazenamento local para lembrar sua rota e suas preferências. Sem cookies de publicidade. O formulário de contato envia os dados pelo serviço de processamento configurado.</p>
+<div class="privacy-actions">
+<button aria-controls="privacy-details" aria-expanded="false" class="privacy-more" id="privacy-more" type="button">Detalhes</button>
+<button class="privacy-ack" id="privacy-ack" type="button">Entendi</button>
+</div>
+<p class="privacy-details" hidden="" id="privacy-details">Ao enviar o formulário, você compartilha nome, e-mail (se informado), objetivo e mensagem. As informações são processadas pelo serviço de formulário configurado e encaminhadas ao e-mail indicado. Para dúvidas ou solicitações relacionadas aos seus dados: <!--email_off--><a href="mailto:dell.soares@gmail.com">dell.soares@gmail.com</a><!--/email_off-->. Você pode reabrir este aviso pelo rodapé.</p>
+</section>
+<script src="/shared/ws-search.js?v=1.0.0" defer data-ws-search></script>
+</body>
+</html>

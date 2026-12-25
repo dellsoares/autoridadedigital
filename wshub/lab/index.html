@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06162b"><meta name="robots" content="index,follow">
+<title>WS Hub Lab · Turbine seu site</title>
+<meta name="description" content="Experimente recursos, personalize e evolua seu site com inteligência artificial, sem editar código manualmente.">
+<style>
+:root{color-scheme:dark;--bg:#06162b;--panel:#0e2b49;--panel2:#102f50;--edge:#385e80;--gold:#f4c365;--ink:#f6f9ff;--muted:#b4d0e5;--cyan:#77e1f0;--good:#93e8be;--radius:16px;--font:system-ui,-apple-system,'Segoe UI',Arial,sans-serif}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 85% 0,#16466f99,transparent 58%),var(--bg);color:var(--ink);font:16px/1.55 var(--font)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button{cursor:pointer}a{color:var(--cyan)}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}.wrap{max-width:1100px;margin:auto;padding-inline:22px}header{border-bottom:1px solid #405a7490;background:#071728e0}.head{min-height:86px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none}.brand img{width:48px;height:48px;object-fit:contain}.brand strong{font-size:23px;line-height:1.05;display:block}.brand strong span,.eyebrow{color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:11px}.nav{color:var(--gold);font-size:13px;font-weight:750;text-decoration:none}main{padding-block:36px 52px}.eyebrow{font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.1em}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.045em;margin:10px 0 14px}h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.025em}h3{font-size:19px;line-height:1.25}p{margin-top:9px}.muted,.meta{color:var(--muted)}.meta{font-size:13px}.hero{display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:26px;margin-bottom:26px}.hero p{max-width:660px;font-size:17px}.gold{color:var(--gold)}.journey{border:1px solid var(--edge);border-radius:var(--radius);background:#081e36;padding:16px}.journey div{display:flex;align-items:center;gap:11px;padding:9px 10px;font-size:14px;color:var(--muted)}.journey div.active{background:#193953;border-radius:9px;color:var(--gold);font-weight:800}.journey .num{width:24px;color:var(--gold);font-weight:800}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px;flex-wrap:wrap}.filters{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#0d2740;border:1px solid var(--edge);border-radius:999px;color:var(--muted);padding:7px 13px;font-size:13px;font-weight:650}.chip.active{color:#071c31;background:var(--gold);border-color:var(--gold)}.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:12px;background:linear-gradient(145deg,#123451,#0b243d);border:1px solid var(--edge);color:var(--ink);border-radius:16px;padding:20px;min-height:235px;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:var(--gold)}.tile .ico{width:43px;height:43px;background:#21435e;border-radius:12px;display:grid;place-items:center;color:var(--gold)}.ico svg,.mini-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tile h3{font-size:21px}.tile p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}.tile .end{margin-top:auto;width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.tile .launch{color:var(--gold);font-weight:800}.progressnote{color:var(--good);font-size:12px}.back{background:none;border:0;color:var(--gold);padding:0 0 10px;font-weight:700}.labhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.labhead h1{font-size:clamp(29px,4.5vw,44px)}.mini-icon{display:grid;place-items:center;width:52px;height:52px;background:#183c5a;border-radius:13px;color:var(--gold);flex:none}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:19px 0 14px}.step{background:transparent;color:var(--muted);border:0;border-top:4px solid var(--edge);text-align:left;padding:8px 2px;font-size:13px;font-weight:650;min-height:42px}.step.current{border-color:var(--gold);color:var(--gold)}.step.past{border-color:#b79554;color:var(--ink)}.stage{background:#0c2744;border:1px solid var(--edge);border-radius:var(--radius);padding:clamp(16px,3vw,27px)}.split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}.split.equal{grid-template-columns:1fr 1fr}.section-title{margin-bottom:14px}.subhead{font-weight:800;color:var(--gold);font-size:13px;letter-spacing:.04em;text-transform:uppercase}.field{display:block;margin:13px 0}.field span{display:block;font-size:14px;font-weight:700;margin-bottom:5px}.field small{display:block;font-size:12px;color:var(--muted);margin-top:5px}input:not([type=checkbox]):not([type=color]),select,textarea{width:100%;background:#071d35;border:1px solid var(--edge);border-radius:9px;color:var(--ink);padding:10px 12px;min-height:44px}textarea{resize:vertical;min-height:75px}input[type=color]{background:#071d35;border:1px solid var(--edge);border-radius:8px;width:100%;height:44px;padding:5px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--gold);flex:none}.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:15px}.button{min-height:45px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border:1px solid var(--gold);background:var(--gold);color:#071c31;border-radius:9px;text-decoration:none;font-weight:800;text-align:center}.button.alt{background:#163956;color:var(--ink);border-color:var(--edge)}.button.outline{background:none;color:var(--gold);border-color:#947c54}.button.small{min-height:38px;font-size:13px;padding:8px 11px}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:17px;flex-wrap:wrap}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.note{padding:13px 15px;border-left:3px solid var(--gold);background:#ffffff08;border-radius:8px;margin:14px 0;color:var(--muted);font-size:14px}.note strong{color:var(--ink)}.previewwrap{position:sticky;top:15px}.preview-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.preview-label span{font-size:12px;color:var(--muted)}.preview{border:1px solid #69839b;border-radius:13px;overflow:hidden;min-height:290px;background:#f7f9fc;color:#10263d;color-scheme:light}.chrome{background:#e2e9ef;padding:9px 13px;display:flex;gap:5px;align-items:center;border-bottom:1px solid #cbd6e0}.chrome i{width:7px;height:7px;background:#8da0b2;border-radius:50%}.chrome span{font-size:11px;color:#51667a;margin-left:9px}.demo{padding:20px;position:relative;min-height:260px}.demo h3{font-size:23px;letter-spacing:-.03em}.demo p{font-size:14px;color:#486176}.demo button{color:#fff;border:0;background:#164b71;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700}.demo .demo-input{background:white!important;border:1px solid #c4d2de!important;color:#10263d!important;padding:8px!important;min-height:38px!important}.mocknav{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;color:#1c415f;margin-bottom:20px}.mocknav small{font-weight:500;color:#60778b}.mocksite{height:140px;background:linear-gradient(125deg,#e0ecf3,#f8fbff);border-radius:11px;padding:16px}.mocksite h3{font-size:20px}.wa{position:absolute;bottom:15px;z-index:2;display:flex;align-items:center;gap:7px;color:white;border:0;font-weight:750;box-shadow:0 5px 15px #0003;min-height:45px}.wa svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.pulse{animation:pulse 2s infinite}@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #21966b55}55%{box-shadow:0 0 0 10px #21966b00}}.wa-message{margin-top:9px;border-radius:9px;background:#d9f3e6;padding:9px;font-size:12px;overflow-wrap:anywhere}.scrollbox{height:225px;overflow-y:auto;border:1px solid #c2d3df;border-radius:10px;scroll-behavior:smooth;position:relative}.scrollhero{padding:20px;background:#dbe9f2;min-height:185px}.scrollhero button{margin-top:12px}.reveal{margin:14px;padding:14px;border-radius:9px;background:#e7eff5;transition:opacity var(--speed,.65s),transform var(--speed,.65s)}.reveal.wait{opacity:0;transform:translateY(22px)}.reveal.wait.left{transform:translateX(-24px)}.reveal.wait.fade{transform:none}.gallery{display:grid;gap:8px;margin-top:14px}.gallery button{padding:0;overflow:hidden;background:#e1e9f0;aspect-ratio:1.3;display:block;min-width:0;position:relative}.gallery img{width:100%;height:100%;object-fit:cover;display:block}.gallery button:hover img{transform:scale(1.035)}.gallery button img{transition:transform .2s}.quiz-options{display:grid;gap:7px;margin:12px 0}.quiz-options button{text-align:left;background:#e7eff6;color:#14324c;border:1px solid #c3d4e3}.quiz-options button.selected{background:#184c75;color:#fff}.result{margin-top:11px;padding:12px;background:#e0f2e9;border-radius:9px;font-size:14px;color:#165738;overflow-wrap:anywhere}.calculator-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.calculator-grid label{font-size:12px;font-weight:700;display:block}.calc-result{font-size:26px;font-weight:850;letter-spacing:-.04em}.og-card{border:1px solid #d1dbdf;background:#fff;border-radius:9px;overflow:hidden;margin-top:12px}.og-art{aspect-ratio:1.91;background:linear-gradient(130deg,#0e2b49,#2f678c);color:#fff;display:grid;place-items:center;text-align:center;padding:15px;font-size:23px;font-weight:850;overflow:hidden}.og-art img{width:100%;height:100%;object-fit:cover}.og-text{padding:12px;overflow-wrap:anywhere}.og-text strong{display:block;line-height:1.2}.og-text p{font-size:12px;line-height:1.3}.promptbox{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 var(--font);max-height:320px;overflow:auto;background:#071b30;padding:16px;border-radius:10px;border:1px solid var(--edge);color:var(--ink);margin:13px 0}.ai-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ai-links a{font-size:13px}.flowline{padding:12px 0;border-bottom:1px solid #385e8060}.flowline:last-child{border-bottom:0}.flowline strong{color:var(--gold)}.flowline p{font-size:14px;color:var(--muted);margin-top:4px}.status{min-height:22px;color:var(--good);font-size:13px;margin-top:10px}.file-list{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin-top:8px}.checklist{display:grid;gap:2px;margin-top:12px}.complete{border:1px solid #499c78;background:#173e38;border-radius:12px;padding:15px;margin-top:14px;color:#c4f4d8}.footer{border-top:1px solid #35516b80;padding:20px 0;font-size:12px;color:var(--muted)}dialog{color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:15px;width:min(94vw,700px);padding:15px}dialog::backdrop{background:#000c}dialog img{width:100%;max-height:65vh;object-fit:contain;display:block;border-radius:8px}.dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.hide-mobile{display:inline}@media(max-width:800px){.hero,.split,.split.equal{grid-template-columns:1fr}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.previewwrap{position:static}.hero{gap:15px}.journey{padding:8px}.journey div{padding:6px 10px}}@media(max-width:520px){.wrap{padding-inline:15px}.head{min-height:74px}.brand img{width:38px;height:38px}.brand strong{font-size:20px}.brand small{font-size:10px}.nav{font-size:12px}.catalog{grid-template-columns:1fr}.tile{min-height:0;padding:17px;gap:8px}.tile .end{margin-top:8px}.tile h3{font-size:20px}.steps{gap:4px}.step{font-size:11px}.labhead .mini-icon{display:none}.stage{padding:15px}.actions .button{flex:1}.button{white-space:normal}.demo{padding:14px}.hero p{font-size:16px}.calculator-grid{grid-template-columns:1fr 1fr}.hide-mobile{display:none}main{padding-top:22px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal.wait{opacity:1;transform:none!important}}
+
+.access-panel,.achievement-panel{background:#0c2744;border:1px solid var(--edge);border-radius:16px;padding:clamp(15px,3vw,24px);margin:20px 0}.access-panel{border-left:4px solid var(--gold)}.access-panel p{margin:4px 0 12px}.achievement-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.achievement-count{font-size:30px;font-weight:850;color:var(--gold);white-space:nowrap}.achievement-track{background:#385e80;border-radius:20px;height:8px;overflow:hidden;margin:10px 0 18px}.achievement-track>div{height:100%;background:var(--gold);width:0;transition:width .2s}.milestones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.milestone{padding:9px 5px;border:1px solid #385e80;border-radius:10px;text-align:center;color:var(--muted);font-size:12px}.milestone strong{display:block;font-size:12px}.milestone .medal{font-size:23px;display:block;color:#8197a8}.milestone.earned{border-color:var(--gold);color:var(--gold)}.milestone.earned .medal{color:var(--gold)}.catalog{display:block}.cat-group{margin:22px 0}.cat-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}.cat-head h3{margin:0;color:var(--cat)}.cat-head .meta{text-align:right}.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tile{min-height:175px;width:100%;padding:16px;gap:8px}.tile h3{font-size:18px;margin:0}.tile .ico{color:var(--cat);width:36px;height:36px}.tile.planned{border-style:dashed;background:#0a2138;cursor:default;opacity:.85}.tile.planned:hover{transform:none;border-color:var(--edge)}.tile .end{font-size:12px}.tile.earned{border-color:var(--cat)}.locked-preview{padding:13px;margin-top:12px;border:1px solid #957b53;border-radius:10px;color:var(--muted)}.locked-preview strong{color:var(--gold)}@media(max-width:760px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:440px){.cat-grid{grid-template-columns:1fr}.tile{min-height:0}.cat-head{align-items:flex-start}.achievement-count{font-size:24px}}
+
+/* Expansão 01 · demonstrações isoladas, sem alterar os seis laboratórios anteriores */
+.lab-sample,.sample-theme,.sample-pop-area{padding:20px;border-radius:12px;min-height:230px}.lab-sample hr{border:0;border-top:1px solid currentColor;opacity:.3;margin:16px 0}.lab-sample h3,.sample-immersive h3,.sample-theme h3{color:inherit;font-size:clamp(21px,3vw,30px);line-height:1.2;margin:14px 0}.sample-action{min-height:44px;border:1px solid transparent;background:#f4c365;color:#10243a;border-radius:8px;padding:10px 15px;font-weight:750}.sample-swatches{display:flex;gap:8px;flex-wrap:wrap}.sample-swatches span{padding:8px 12px;border:1px solid currentColor;border-radius:6px;font-size:12px}.sample-phone{max-width:300px;margin:auto;border:5px solid #23384b;border-radius:20px;overflow:hidden;background:#f4f7fb;color:#112b45;min-height:265px}.sample-menu{display:flex;align-items:center;justify-content:space-between;padding:12px;gap:8px}.sample-menu button,.sample-link{min-height:44px;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;padding:6px 12px}.sample-link{display:block;width:100%;text-align:left;border:0;border-radius:0}.sample-phone-body{padding:16px}.sample-phone-body h3{color:#112b45}.sample-phone-body p{color:#38546f}.sample-immersive{padding:28px 16px;border-radius:12px;color:white}.sample-immersive-copy{background:#07182de8;border-radius:10px;padding:20px;color:#fff}.sample-immersive-copy span{font-size:11px;letter-spacing:.09em}.sample-popup{background:#0e2b49;color:#f6f9ff;border:1px solid #f4c365;border-radius:14px;padding:28px;width:min(90vw,400px);max-width:400px}.sample-popup::backdrop{background:#0009}.sample-popup #pop-demo-close{float:right;background:transparent;border:1px solid #9bb3c9;color:#fff;border-radius:6px;font-size:20px;min-width:44px;min-height:44px}.sample-comparison{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;background:#29435c}.sample-compare-base,.sample-compare-overlay{position:absolute;inset:0}.sample-compare-base img,.sample-compare-overlay img{width:100%;height:100%;object-fit:cover}.sample-compare-overlay img{filter:grayscale(1)}.sample-before,.sample-after{position:absolute;top:10px;background:#07182de8;color:#fff;border-radius:5px;padding:5px 8px;max-width:45%;overflow-wrap:anywhere;font-size:12px}.sample-before{left:10px}.sample-after{right:10px}.sample-compare-line{position:absolute;top:0;bottom:0;width:3px;background:#fff;pointer-events:none}.sample-comparison.vertical .sample-compare-line{left:0;right:0;bottom:auto;width:auto;height:3px}.sample-comparison.vertical .sample-after{top:auto;bottom:10px}.sample-theme{background:#eff4fa;color:#10243a;border:1px solid #a8bdcf}.sample-theme.is-dark{background:#071b31;color:#f2f6ff;border-color:#416786}.sample-theme-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.sample-theme-head button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:8px;min-height:44px}.sample-theme-card{border:1px solid currentColor;padding:14px;border-radius:8px;margin:12px 0}.sample-theme-card a{color:inherit;text-decoration:underline}.sample-theme p{color:inherit}.sample-theme #sample-theme-state{font-size:12px}.sample-comparison + label input{width:100%;min-height:44px}
+/* Expansão 02 */
+.sample-paper{background:#f1f6fb;color:#142c43}.lab-demo-form{display:grid;gap:10px}.lab-demo-form label,.sample-paper label{display:grid;gap:4px;font-size:14px;font-weight:650}.lab-demo-form input,.lab-demo-form textarea,.sample-paper select{width:100%;padding:10px;color:#142c43;background:#fff;border:1px solid #8ba1b4;border-radius:7px}.sample-slots{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sample-slots button{background:#fff;color:#183b52;border:1px solid #8ba1b4;border-radius:6px;padding:8px}.sample-slots button[aria-pressed=true]{background:#183b52;color:white}.sample-cta-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}.sample-cta-compare .lab-sample{min-height:180px;padding:14px}.sample-search-query{padding:8px;border:1px solid #adbcca;border-radius:16px;background:#fff}.sample-serp{background:#fff;padding:13px;border-radius:10px;overflow-wrap:anywhere}.sample-serp strong{display:block;color:#174aaf;font-size:19px}.sample-serp p{font-size:14px;margin:5px 0}.contrast-focus{padding:10px;border-radius:6px}.contrast-focus:focus-visible{outline:3px double currentColor;outline-offset:4px}.demo-no-focus:focus-visible{outline:none}.lab-metric{display:grid;gap:5px;padding:12px;border:1px solid var(--edge);border-radius:8px;margin-top:10px}.lab-metric strong{font-size:25px;color:var(--gold)}.sample-bars{display:grid;gap:10px;margin:15px 0}.sample-bars>div{display:grid;grid-template-columns:minmax(55px,1fr) 2fr auto;gap:8px;align-items:center;font-size:12px;overflow-wrap:anywhere}.sample-bar-track{background:#d8e1ea;border-radius:4px;height:17px;overflow:hidden}.sample-bar-track div{height:100%;border-radius:4px}.sample-data{width:100%;border-collapse:collapse;margin-top:8px}.sample-data th,.sample-data td{text-align:left;padding:5px;border-bottom:1px solid #aabccc}.sample-paper svg{width:100%;max-height:220px}.sample-paper details summary{cursor:pointer;font-weight:650}
+
+/* Expansão 05C */
+.lab-output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:290px;overflow:auto;background:#06162b;color:#d9edf9;border:1px solid #385e80;border-radius:8px;padding:12px;font:12px/1.55 ui-monospace,monospace;text-align:left}.lab-demo-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.lab-demo-actions button,.lab-demo-actions a{min-height:44px}.lab-img-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.lab-img-compare img{width:100%;max-height:190px;object-fit:contain;background:#14283c;border-radius:8px}.lab-meter{height:12px;background:#c6d7e4;border-radius:8px;overflow:hidden;margin:5px 0 12px}.lab-meter span{display:block;height:100%;background:#126e78}.lab-demo-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}.lab-demo-form .sample-action{width:auto}.lab-sample .sample-action:disabled{opacity:.5}@media(max-width:430px){.lab-img-compare{grid-template-columns:1fr}}
+
+/* Etapa 05D */
+.lab-memory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.lab-memory-grid button{border:1px solid #77a6cc;border-radius:10px;min-height:72px;padding:8px;font-weight:800;overflow-wrap:anywhere}.lab-memory-grid button:disabled{opacity:.85}.lab-qr{display:grid;justify-items:center;gap:12px;text-align:center}.lab-qr svg{display:block;width:100%;height:auto}.lab-qr a{overflow-wrap:anywhere;max-width:100%}.lab-phone{max-width:280px;margin:0 auto 15px;border:5px solid #385e80;border-radius:24px;overflow:hidden;background:#071728}.lab-phone-bar{padding:10px;font-size:12px;text-align:center}.lab-phone .lab-sample{border-radius:0;min-height:240px}.lab-app-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid currentColor;border-radius:15px}.lab-app-icon svg{width:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+  <!-- WS OPEN GRAPH -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="WS Hub">
+  <meta property="og:title" content="WS Hub Lab · Turbine seu site">
+  <meta property="og:description" content="Experimente recursos, personalize e evolua seu site com inteligência artificial, sem editar código manualmente.">
+  <meta property="og:url" content="https://wendellsoares.jor.br/wshub/lab/">
+  <meta property="og:image" content="https://wendellsoares.jor.br/assets/og/wshub.jpg">
+  <meta property="og:image:alt" content="Plataforma de aprendizagem digital com cursos e recursos conectados">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WS Hub Lab · Turbine seu site">
+  <meta name="twitter:description" content="Experimente recursos, personalize e evolua seu site com inteligência artificial, sem editar código manualmente.">
+  <meta name="twitter:image" content="https://wendellsoares.jor.br/assets/og/wshub.jpg">
+  <meta name="twitter:image:alt" content="Plataforma de aprendizagem digital com cursos e recursos conectados">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:type" content="image/jpeg">
+</head>
+<body><header><div class="wrap head"><a class="brand" href="https://wendellsoares.jor.br/wshub/" aria-label="WS Hub, página principal"><img src="https://wendellsoares.jor.br/wshub/assets/logo-wendell-soares.png" alt="" onerror="this.hidden=true"><span><strong>WS <span>Hub</span> Lab</strong><small>Conhecimento, tecnologia e propósito.</small></span></a><a class="nav" href="https://wendellsoares.jor.br/wshub/aluno/">Portal do aluno ↗</a></div></header>
+<main class="wrap" id="main"><section id="home"><div class="hero"><div><span class="eyebrow" id="hero-kicker">WS Hub Lab · Experimente novas possibilidades</span><h1 id="hero-title">Descubra o que a inteligência artificial pode fazer pelo <span class="gold">seu projeto.</span></h1><p class="muted" id="hero-description">Explore experiências interativas, descubra novas funcionalidades e veja como transformar ideias em soluções digitais.</p></div><div class="journey" id="lab-journey" aria-label="Jornada de aprendizagem" hidden><div><span class="num">01</span> Do prompt ao site</div><div class="active"><span class="num">02</span> WS Hub Lab · Turbine seu site</div><div><span class="num">03</span> Do prompt ao sistema</div></div></div><div id="access-panel" class="access-panel" role="status">Verificando seu acesso…</div><section class="achievement-panel" aria-labelledby="achievement-title" hidden><div class="achievement-head"><div><span class="eyebrow">Edição 01 · 30 conquistas</span><h2 id="achievement-title">Minha evolução</h2><p class="meta" id="achievement-summary"></p></div><div id="achievement-count" class="achievement-count">0/30</div></div><div class="achievement-track"><div id="achievement-bar"></div></div><div id="milestones" class="milestones"></div><p class="meta">Conquistas por aplicação prática autodeclarada. Não substituem o certificado do curso. Conquistas sincronizadas com sua conta. Configurações e rascunhos permanecem neste navegador.</p></section><div class="toolbar"><div><h2 id="catalog-heading">Explore os laboratórios</h2><p class="meta" id="catalog-progress"></p></div><div class="filters" id="filters" aria-label="Filtrar laboratórios"></div></div><div class="catalog" id="catalog"></div><div class="note"><strong>Gratuito primeiro.</strong> Use a IA que você já tem acesso. O modo Turbo é opcional: se sua ferramenta possui acesso autorizado aos arquivos ou repositório, ela pode aplicar mudanças diretamente. GitHub não é obrigatório.</div></section><section id="lab" hidden></section></main>
+<footer class="footer"><div class="wrap">WS Hub Lab · Ambiente de aprendizagem · <a href="https://wendellsoares.jor.br/wshub/">WS Hub</a></div></footer><dialog id="gallery-dialog"><div class="dialoghead"><strong id="gallery-title">Prévia ampliada</strong><button class="button alt small" id="close-gallery" aria-label="Fechar imagem">Fechar ×</button></div><img id="gallery-big" alt="Imagem ampliada"><div class="btnrow"><button class="button alt small" id="gallery-prev">← Anterior</button><button class="button alt small" id="gallery-next">Próxima →</button></div></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={whatsapp:'<path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-4.8A8 8 0 1 1 20 11.5Z"/><path d="M8.5 7.5c0 4 4 8 7.5 8l1-2-3-1-1 1c-2-1-3-2-4-4l1-1-1-2Z"/>',motion:'<path d="M3 12h5m-3-3 3 3-3 3m6-9h10v12H11z"/><path d="M14 10h4m-4 4h4"/>',gallery:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-5 4 4 3-3 6 5"/>',quiz:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 8 1 1 2-2m2 1h3m-8 5 1 1 2-2m2 1h3m-8 5h8"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8v3H8zm0 6h1m3 0h1m3 0h1m-9 4h1m3 0h1m3 0h1"/>',share:'<circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4m-6 8 6 4"/>'};
+Object.assign(icons,{"identity": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8\" cy=\"9\" r=\"1\"/><circle cx=\"14\" cy=\"7\" r=\"1\"/><circle cx=\"17\" cy=\"13\" r=\"1\"/><path d=\"M12 21v-4\"/>", "mobile": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\"/><path d=\"M9 7h6m-6 4h6m-6 4h6\"/>", "immersive": "<path d=\"m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5\"/>", "popup": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 8h18m-7 3 3 3m0-3-3 3\"/>", "compare": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16m-3-8-3 0m9 0h3\"/>", "theme": "<path d=\"M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z\"/>"});
+Object.assign(icons,{"lead": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8m-8 4h8m-8 4h5\"/>", "schedule": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2\"/>", "conversion": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "seo": "<circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/>", "a11y": "<circle cx=\"12\" cy=\"4\" r=\"2\"/><path d=\"M4 8h16m-8 0v7m0-3-5 9m5-9 5 9\"/>", "charts": "<path d=\"M3 3v18h18M7 17v-5m5 5V7m5 10v-8\"/>"});
+Object.assign(icons,{"sitemap": "<rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M12 8v5M5 17v-4h14v4\"/><rect x=\"2\" y=\"17\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"16\" y=\"17\" width=\"6\" height=\"5\" rx=\"1\"/>", "schema": "<path d=\"M9 3H6v7l-3 2 3 2v7h3m6-18h3v7l3 2-3 2v7h-3\"/><path d=\"M10 12h4\"/>", "image": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m3 17 5-5 4 4 4-6 5 6\"/>", "speed": "<path d=\"M4 19a9 9 0 1 1 16 0Z\"/><path d=\"m12 15 5-6M5 15h2m10 0h2\"/>", "privacy": "<path d=\"M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Z\"/><path d=\"m8 12 3 3 5-6\"/>", "backup": "<path d=\"M4 8a8 8 0 1 1 1 10M4 3v5h5m3-1v5l4 2\"/>"});
+Object.assign(icons,{"game": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"5\"/><path d=\"M7 10v4m-2-2h4m6 0h.1m3 2h.1\"/>", "qr": "<path d=\"M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h-3zm4 4h3v3h-3zm0-4h3m-7 7h3\"/>", "geo": "<path d=\"M12 3v3m0 12v3M3 12h3m12 0h3M7 7l2 2m6 6 2 2M7 17l2-2m6-6 2-2\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/>", "languages": "<path d=\"M3 5h12M9 3v2m-4 4c2 5 5 7 9 9M13 5c-1 5-5 10-10 13m12 3 4-10 4 10m-6-4h4\"/>", "memory": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 3v7h8V3M8 21v-7h8v7\"/>", "pwa": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"3\"/><path d=\"M9 6h6m-5 12h4m-2-9v6m-3-3 3 3 3-3\"/>"});
+const icon=id=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg>`;
+const field=(key,label,type,value,opts,help)=>({key,label,type,value,opts,help});
+/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase, http://www.d-project.com/
+MIT License. Adapted for Node by qrcode-terminal; bundled here for browser use.
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+const LabQRCode=(()=>{const mods={"QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function load(id){id=id.replace(/^\.\//,'');if(cache[id])return cache[id].exports;const m={exports:{}};cache[id]=m;mods[id](m,m.exports,load);return m.exports}return load('index')})();
+const labs=[{"id":"whatsapp","cat":"Funcionalidades","title":"WhatsApp que facilita o contato","desc":"Botão flutuante com mensagem personalizada, posição e estilo definidos por você.","time":"7 min","why":"Reduza o número de cliques entre o interesse e o contato. Ideal para serviços, portfólios e páginas comerciais.","avoid":"Não cubra o menu inferior, os avisos de cookies ou outros botões no celular. Evite animações que disputem atenção com o conteúdo.","fields":[{"key":"phone","label":"WhatsApp com DDI e DDD","type":"tel","value":"","opts":"","help":"Ex.: 5562999999999. Sem espaços, + ou símbolos."},{"key":"message","label":"Mensagem inicial","type":"textarea","value":"Olá! Vim pelo site e gostaria de mais informações."},{"key":"position","label":"Posição","type":"select","value":"direita","opts":["direita","esquerda"]},{"key":"style","label":"Estilo","type":"select","value":"expandido","opts":["expandido","circular"]},{"key":"label","label":"Texto do botão","type":"text","value":"Fale conosco"},{"key":"color","label":"Cor","type":"color","value":"#128c7e"},{"key":"pulse","label":"Animação pulsante discreta","type":"checkbox","value":false}],"checks":[]},{"id":"motion","cat":"Design","title":"Animações que valorizam seu site","desc":"Revele seções durante a rolagem com movimento leve, sem prejudicar a leitura.","time":"8 min","why":"Direcione o olhar para informações importantes e crie transições suaves entre seções. Use em cards de serviços, benefícios ou portfólio.","avoid":"Não anime tudo. Evite esconder conteúdo essencial e respeite quem prefere movimentos reduzidos.","fields":[{"key":"effect","label":"Efeito","type":"select","value":"subir","opts":["subir","deslizar da esquerda","aparecer"]},{"key":"duration","label":"Duração","type":"select","value":"600 ms","opts":["300 ms","600 ms","900 ms"]},{"key":"target","label":"Onde aplicar","type":"select","value":"cards de serviços e benefícios","opts":["cards de serviços e benefícios","seções de portfólio","títulos secundários"]},{"key":"once","label":"Animar apenas na primeira aparição","type":"checkbox","value":true}],"checks":[]},{"id":"gallery","cat":"Design","title":"Galeria de imagens com ampliação","desc":"Transforme fotos em uma vitrine com miniaturas, zoom e navegação entre imagens.","time":"9 min","why":"Permita que visitantes explorem detalhes de imóveis, produtos, projetos ou trabalhos sem sair da página.","avoid":"Não carregue fotos gigantes como miniaturas. Não abra janelas que prendam a navegação ou dificultem o fechamento no celular.","fields":[{"key":"heading","label":"Título da galeria","type":"text","value":"Conheça nossos projetos"},{"key":"columns","label":"Colunas no desktop","type":"select","value":"3","opts":["2","3","4"]},{"key":"mobile","label":"Colunas no celular","type":"select","value":"2","opts":["1","2"]},{"key":"corners","label":"Cantos","type":"select","value":"12px","opts":["0px","8px","12px","20px"]},{"key":"captions","label":"Exibir legendas","type":"checkbox","value":true}],"checks":[]},{"id":"quiz","cat":"Interatividade","title":"Quiz que orienta seu visitante","desc":"Crie uma pergunta com respostas e encaminhamento personalizado conforme a escolha.","time":"10 min","why":"Ajude o visitante a escolher um serviço, identificar uma necessidade ou encontrar a próxima ação. Comece com uma pergunta simples e respostas úteis.","avoid":"Não prometa diagnóstico, resultado garantido ou coleta de dados sem informar a finalidade. Esta versão é um quiz local, sem banco de dados.","fields":[{"key":"question","label":"Pergunta","type":"text","value":"Qual é seu principal objetivo com o site?"},{"key":"a","label":"Opção A","type":"text","value":"Atrair mais clientes"},{"key":"ra","label":"Orientação A","type":"textarea","value":"Comece por um CTA claro e uma página de serviço."},{"key":"b","label":"Opção B","type":"text","value":"Apresentar meu trabalho"},{"key":"rb","label":"Orientação B","type":"textarea","value":"Priorize uma galeria de projetos e depoimentos reais."},{"key":"c","label":"Opção C","type":"text","value":"Melhorar a visibilidade","opts":""},{"key":"rc","label":"Orientação C","type":"textarea","value":"Revise SEO, conteúdo e indexação."},{"key":"cta","label":"Texto do CTA final","type":"text","value":"Saiba mais"},{"key":"url","label":"Destino do CTA (URL ou âncora)","type":"text","value":"#contato","opts":"","help":"Use um endereço existente no seu projeto."}],"checks":[]},{"id":"calc","cat":"Interatividade","title":"Simulador de orçamento","desc":"Deixe o visitante estimar um valor com quantidade, preço unitário e taxa fixa.","time":"10 min","why":"Ofereça uma referência de custo antes do contato. Útil para serviços por unidade, metragem ou quantidade, quando a regra de preço é simples.","avoid":"Não apresente estimativa como orçamento vinculante. Use valores reais aprovados e informe que o preço final depende das condições do serviço.","fields":[{"key":"heading","label":"Título","type":"text","value":"Simule seu orçamento"},{"key":"unit","label":"Nome da unidade","type":"text","value":"m²"},{"key":"rate","label":"Valor por unidade (R$)","type":"number","value":45},{"key":"fixed","label":"Taxa fixa (R$)","type":"number","value":80},{"key":"initial","label":"Quantidade inicial","type":"number","value":10},{"key":"disclaimer","label":"Aviso abaixo do resultado","type":"textarea","value":"Estimativa ilustrativa. O valor final depende da avaliação do serviço."}],"checks":[]},{"id":"share","cat":"Visibilidade","title":"Prévia profissional no WhatsApp","desc":"Personalize a aparência do link compartilhado: imagem, título e descrição.","time":"8 min","why":"Um link compartilhado pode mostrar uma prévia com identidade própria. Ajude a pessoa a entender o conteúdo antes de abrir o site.","avoid":"A aparência varia por aplicativo e versões. O cache da plataforma pode manter uma imagem antiga; a demonstração não garante como o WhatsApp exibirá o link.","fields":[{"key":"url","label":"URL pública da página","type":"url","value":"https://exemplo.com.br/"},{"key":"title","label":"Título da prévia","type":"text","value":"Meu site — conheça nossos serviços"},{"key":"description","label":"Descrição","type":"textarea","value":"Soluções personalizadas para transformar suas ideias em resultados."},{"key":"art","label":"Texto ilustrativo da imagem","type":"text","value":"Sua marca em destaque","opts":"","help":"Usado apenas nesta simulação; a imagem real precisa ser fornecida."},{"key":"color","label":"Cor da imagem ilustrativa","type":"color","value":"#16466f"}],"checks":[]},{"id":"identity","title":"Crie uma identidade visual consistente","desc":"Experimente uma paleta, tipografia e estilo de botões antes de aplicar ao site inteiro.","time":"10 min","why":"Uma identidade consistente ajuda o visitante a reconhecer sua marca. Defina uma cor principal, uma cor de destaque e uma tipografia legível; teste em elementos reais antes de atualizar seu projeto.","avoid":"Não troque apenas a cor do fundo. Confira estados de foco, links, botões, contraste e legibilidade. Não substitua sua logo nem crie outra marca sem necessidade.","fields":[{"key":"primary","label":"Cor principal","type":"color","value":"#0e2b49"},{"key":"accent","label":"Cor de destaque","type":"color","value":"#f4c365"},{"key":"font","label":"Tipografia","type":"select","value":"Sistema","opts":["Sistema","Arial","Georgia"]},{"key":"radius","label":"Estilo dos cantos","type":"select","value":"suave","opts":["reto","suave","arredondado"]},{"key":"brand","label":"Nome da marca","type":"text","value":"Meu projeto"}],"checks":[]},{"id":"mobile","title":"Crie um menu mobile que realmente funciona","desc":"Teste um menu compacto, com abertura, fechamento e navegação simulada.","time":"12 min","why":"Em uma tela pequena, a navegação deve continuar fácil sem ocupar a primeira dobra. Experimente o comportamento do menu antes de pedir a implementação.","avoid":"Não transforme o menu em uma imagem. Preserve links existentes, acesso por teclado, foco visível e fechamento por Escape. Não deixe links escondidos quando o JavaScript falhar.","fields":[{"key":"brand","label":"Nome no cabeçalho","type":"text","value":"Meu site"},{"key":"items","label":"Itens do menu (um por linha)","type":"textarea","value":"Início\nServiços\nSobre\nContato"},{"key":"align","label":"Alinhamento","type":"select","value":"direita","opts":["direita","esquerda"]},{"key":"color","label":"Cor do menu","type":"color","value":"#0e2b49"},{"key":"close","label":"Fechar ao selecionar link","type":"checkbox","value":true}],"checks":[]},{"id":"immersive","title":"Dê profundidade ao seu site sem poluição","desc":"Combine degradê, luz e textura discreta em uma seção de destaque.","time":"9 min","why":"Profundidade visual pode destacar a proposta de valor sem adicionar imagens pesadas. Use uma composição simples e preserve a hierarquia do texto.","avoid":"Evite luz atrás de textos sem contraste, excesso de brilho, animações contínuas pesadas e filtros que tornam a leitura difícil.","fields":[{"key":"base","label":"Cor de fundo","type":"color","value":"#07182d"},{"key":"light","label":"Cor de iluminação","type":"color","value":"#285b86"},{"key":"accent","label":"Cor do botão","type":"color","value":"#f4c365"},{"key":"direction","label":"Direção do degradê","type":"select","value":"diagonal","opts":["diagonal","vertical","radial"]},{"key":"glow","label":"Intensidade da luz","type":"select","value":"moderada","opts":["sutil","moderada","forte"]},{"key":"title","label":"Título da seção","type":"text","value":"Ideias que ganham forma"}],"checks":[]},{"id":"popup","title":"Crie um pop-up estratégico, sem incomodar","desc":"Simule uma oferta ou orientação acionada por clique ou por tempo.","time":"11 min","why":"Um pop-up pode apresentar uma informação importante no momento certo. Use uma mensagem útil, uma ação clara e uma saída fácil.","avoid":"Não bloqueie o conteúdo repetidamente, não force a inscrição e não disfarce publicidade. Evite abertura automática em páginas sensíveis; não use falsa urgência.","fields":[{"key":"title","label":"Título","type":"text","value":"Quer receber uma orientação?"},{"key":"message","label":"Mensagem","type":"textarea","value":"Conheça a melhor solução para seu projeto."},{"key":"cta","label":"Texto do botão","type":"text","value":"Saiba mais"},{"key":"trigger","label":"Quando abrir","type":"select","value":"clique","opts":["clique","após 10 segundos"]},{"key":"once","label":"Mostrar apenas uma vez por sessão","type":"checkbox","value":true}],"checks":[]},{"id":"compare","title":"Mostre resultados com um antes e depois","desc":"Arraste um controle para comparar duas versões de uma mesma imagem.","time":"10 min","why":"Uma comparação visual permite demonstrar mudanças em projetos, reformas, design ou edição de imagens. Use fotos equivalentes e identificação clara.","avoid":"Não use imagens de ângulos incompatíveis nem simule resultados que não aconteceram. Tenha autorização de uso das imagens e forneça descrição textual.","fields":[{"key":"before","label":"Rótulo inicial","type":"text","value":"Antes"},{"key":"after","label":"Rótulo final","type":"text","value":"Depois"},{"key":"start","label":"Posição inicial (%)","type":"number","value":50},{"key":"orientation","label":"Direção","type":"select","value":"horizontal","opts":["horizontal","vertical"]},{"key":"title","label":"Título","type":"text","value":"Veja a transformação"}],"checks":[]},{"id":"theme","title":"Adicione um tema claro e escuro","desc":"Alterne entre duas aparências e planeje a preferência visual do visitante.","time":"11 min","why":"Permitir a escolha do tema melhora o conforto visual. A identidade permanece reconhecível enquanto as superfícies e o texto se adaptam.","avoid":"Não inverta imagens, logotipos ou todas as cores automaticamente. Teste contraste em ambos os temas, inclusive formulários, links e foco.","fields":[{"key":"default","label":"Tema inicial","type":"select","value":"sistema","opts":["sistema","claro","escuro"]},{"key":"accent","label":"Cor de destaque","type":"color","value":"#bd851d"},{"key":"remember","label":"Salvar preferência no navegador","type":"checkbox","value":true},{"key":"label","label":"Texto do controle","type":"text","value":"Alternar tema"}],"checks":[]},{"id":"lead","title":"Capte contatos com um formulário funcional","desc":"Configure os campos e experimente a validação de um formulário de contato.","time":"14 min","why":"Solicite apenas os dados necessários para responder a um contato. Um formulário precisa de um destino real para que as mensagens não se percam.","avoid":"Não confunda uma mensagem de sucesso visual com entrega real. Não exponha chaves de API nem solicite dados sensíveis.","fields":[{"key":"heading","label":"Título","type":"text","value":"Solicite seu orçamento"},{"key":"channel","label":"Destino das mensagens","type":"select","value":"Serviço de formulários","opts":["Serviço de formulários","Backend existente","WhatsApp (sem envio automático)"]},{"key":"phone","label":"Pedir telefone","type":"checkbox","value":true},{"key":"message","label":"Pedir mensagem","type":"checkbox","value":true},{"key":"label","label":"Texto do botão","type":"text","value":"Enviar solicitação"},{"key":"color","label":"Cor do botão","type":"color","value":"#126e78"}],"checks":[]},{"id":"schedule","title":"Conecte seu site a uma agenda online","desc":"Experimente a seleção de serviço e horário em uma agenda demonstrativa.","time":"12 min","why":"Encaminhe o visitante para um agendamento real sem depender de longas conversas. Use uma agenda que controle a disponibilidade.","avoid":"Não trate horários ilustrativos como vagas reais. Nunca confirme uma reserva sem resposta do serviço de agendamento.","fields":[{"key":"service","label":"Serviço","type":"text","value":"Consulta inicial"},{"key":"duration","label":"Duração em minutos","type":"select","value":"30","opts":["15","30","45","60"]},{"key":"provider","label":"Modelo de integração","type":"select","value":"Link de agendamento","opts":["Link de agendamento","Incorporação autorizada","Agenda existente"]},{"key":"url","label":"URL pública da agenda","type":"text","value":""},{"key":"label","label":"Texto do botão","type":"text","value":"Agendar atendimento"}],"checks":[]},{"id":"conversion","title":"Crie chamadas para ação que orientam o visitante","desc":"Compare uma chamada genérica com uma proposta de ação específica.","time":"10 min","why":"Uma chamada clara reduz dúvidas sobre o próximo passo. Conecte a promessa da página ao destino e explique o que acontece após o clique.","avoid":"Não prometa resultados garantidos, não use urgência falsa e não adicione vários botões concorrentes sem motivo.","fields":[{"key":"headline","label":"Benefício principal","type":"text","value":"Encontre a solução ideal para seu projeto"},{"key":"label","label":"Ação principal","type":"text","value":"Solicitar orçamento"},{"key":"support","label":"O que acontece depois?","type":"text","value":"Nossa equipe responde com as opções disponíveis."},{"key":"target","label":"Destino","type":"select","value":"Formulário","opts":["Formulário","WhatsApp","Agendamento","Página de serviço"]},{"key":"color","label":"Cor do botão","type":"color","value":"#126e78"}],"checks":[]},{"id":"seo","title":"Prepare uma página para ser encontrada no Google","desc":"Personalize uma prévia de título, endereço e descrição de pesquisa.","time":"14 min","why":"Títulos e descrições ajudam a comunicar o propósito de cada página. Use termos que correspondam ao conteúdo e às necessidades reais de quem pesquisa.","avoid":"Não repita palavras-chave artificialmente, não duplique títulos e não prometa posição no Google. A prévia pode ser reescrita pelo buscador.","fields":[{"key":"query","label":"Pesquisa que você quer atender","type":"text","value":"design de sites em Goiânia"},{"key":"title","label":"Título da página","type":"text","value":"Criação de sites em Goiânia | Meu Projeto"},{"key":"description","label":"Descrição","type":"textarea","value":"Conheça soluções de criação de sites responsivos para negócios locais. Solicite uma proposta personalizada."},{"key":"url","label":"URL pública da página","type":"text","value":"https://exemplo.com.br/criacao-de-sites/"},{"key":"heading","label":"Título H1 visível","type":"text","value":"Criação de sites para negócios em Goiânia"}],"checks":[]},{"id":"a11y","title":"Melhore contraste e navegação por teclado","desc":"Teste a legibilidade de uma combinação de cores com cálculo de contraste.","time":"12 min","why":"Um site acessível facilita a leitura e a navegação para mais pessoas. O contraste é mensurável, mas não é o único critério de acessibilidade.","avoid":"Não declare conformidade completa apenas por passar em um teste de contraste. Não remova indicadores de foco.","fields":[{"key":"bg","label":"Cor de fundo","type":"color","value":"#f6f9ff"},{"key":"fg","label":"Cor do texto","type":"color","value":"#0e2b49"},{"key":"size","label":"Tipo de texto","type":"select","value":"Normal","opts":["Normal","Grande (24 px ou 18,66 px em negrito)"]},{"key":"copy","label":"Texto de exemplo","type":"text","value":"Conheça nossos serviços"},{"key":"focus","label":"Mostrar indicador de foco","type":"checkbox","value":true}],"checks":[]},{"id":"charts","title":"Transforme números em um painel interativo","desc":"Personalize um gráfico e experimente a leitura dos dados.","time":"12 min","why":"Gráficos ajudam a interpretar diferenças e tendências. Comece com dados simples e uma representação que não distorça os valores.","avoid":"Não confunda dados ilustrativos com números reais. Use escala coerente, rótulos claros e uma alternativa textual.","fields":[{"key":"title","label":"Título do gráfico","type":"text","value":"Contatos recebidos"},{"key":"labels","label":"Rótulos separados por vírgulas","type":"text","value":"Janeiro,Fevereiro,Março,Abril"},{"key":"values","label":"Valores separados por vírgulas","type":"text","value":"12,24,19,32"},{"key":"type","label":"Visualização","type":"select","value":"Barras","opts":["Barras","Linha"]},{"key":"color","label":"Cor dos dados","type":"color","value":"#126e78"},{"key":"unit","label":"Unidade","type":"text","value":"contatos"}],"checks":[]},{"id":"sitemap","title":"Organize as páginas que os buscadores devem descobrir","desc":"Gere um mapa de URLs e experimente regras de rastreamento.","time":"13 min","why":"Sitemaps ajudam buscadores a descobrir URLs canônicas públicas. O robots.txt orienta rastreamento, não é uma proteção de acesso.","avoid":"Não bloqueie páginas que deseja indexar. Não inclua páginas privadas, duplicadas ou redirecionadas. Não prometa indexação.","fields":[{"key":"base","label":"Endereço público do site","type":"text","value":"https://exemplo.com.br"},{"key":"paths","label":"Caminhos públicos, um por linha","type":"textarea","value":"/\n/servicos/\n/contato/"},{"key":"private","label":"Caminho a evitar no rastreamento (opcional)","type":"text","value":""},{"key":"robots","label":"Preparar robots.txt","type":"checkbox","value":true}],"checks":[]},{"id":"schema","title":"Dê contexto aos buscadores com dados estruturados","desc":"Monte uma prévia de dados estruturados para seu projeto.","time":"13 min","why":"Dados estruturados descrevem entidades e relações de forma explícita. Escolha um tipo que corresponda ao conteúdo real.","avoid":"Não invente avaliações, preços, endereços ou dados de identificação. Validação sintática não garante resultados enriquecidos.","fields":[{"key":"kind","label":"Tipo de entidade","type":"select","value":"Organization","opts":["Organization","Person","WebSite"]},{"key":"name","label":"Nome público","type":"text","value":"Meu Projeto"},{"key":"url","label":"URL oficial","type":"text","value":"https://exemplo.com.br/"},{"key":"description","label":"Descrição real","type":"textarea","value":"Projeto digital que apresenta serviços e informações."}],"checks":[]},{"id":"image","title":"Reduza o peso das imagens sem perder qualidade","desc":"Converta uma imagem local para WebP e compare o tamanho real.","time":"12 min","why":"Imagens adequadas ao tamanho de exibição reduzem transferências desnecessárias. WebP pode economizar espaço, mas compare a qualidade.","avoid":"Não aumente imagens pequenas nem comprima tanto que o texto ou detalhes fiquem ilegíveis. Preserve os originais.","fields":[{"key":"width","label":"Largura máxima em pixels","type":"select","value":"1200","opts":["480","768","1200","1600","1920"]},{"key":"quality","label":"Qualidade WebP (1 a 100)","type":"number","value":82},{"key":"lazy","label":"Aplicar carregamento tardio abaixo da dobra","type":"checkbox","value":true}],"checks":[]},{"id":"speed","title":"Monte um plano para acelerar seu site","desc":"Compare um orçamento de transferência antes e depois de otimizações.","time":"14 min","why":"Um orçamento de recursos ajuda a decidir onde reduzir peso antes de medir o efeito real. Use medições para identificar os gargalos.","avoid":"O peso total não determina sozinho o LCP ou a nota do PageSpeed. Não apresente estimativas como resultados reais.","fields":[{"key":"images","label":"Imagens (KB)","type":"number","value":1500},{"key":"scripts","label":"JavaScript (KB)","type":"number","value":450},{"key":"styles","label":"CSS e outros (KB)","type":"number","value":250},{"key":"cutImages","label":"Redução estimada das imagens (%)","type":"number","value":50},{"key":"cutScripts","label":"Redução estimada de JS (%)","type":"number","value":30},{"key":"cutStyles","label":"Redução estimada de CSS e outros (%)","type":"number","value":20}],"checks":[]},{"id":"privacy","title":"Revise a privacidade do seu site","desc":"Experimente preferências de uso de recursos opcionais em uma simulação local.","time":"12 min","why":"Identifique quais dados e serviços são necessários, quais são opcionais e como informar o visitante de forma clara.","avoid":"Não afirme que um banner, sozinho, garante conformidade com a LGPD. Não carregue rastreadores opcionais antes de uma escolha quando o consentimento for a base aplicável.","fields":[{"key":"analytics","label":"Meu site usa analytics opcional","type":"checkbox","value":true},{"key":"marketing","label":"Meu site usa publicidade ou remarketing","type":"checkbox","value":true},{"key":"external","label":"Meu site incorpora conteúdo externo opcional","type":"checkbox","value":false},{"key":"policy","label":"Caminho da política de privacidade","type":"text","value":"/privacidade/"}],"checks":[]},{"id":"backup","title":"Proteja seu projeto antes de publicar","desc":"Crie versões de exemplo e experimente restaurar uma cópia.","time":"10 min","why":"Uma cópia de segurança antes de alterar arquivos torna possível recuperar uma versão funcional. Preserve versões fora do ambiente publicado.","avoid":"Não sobrescreva a produção sem testar uma restauração. Não inclua credenciais em repositórios públicos ou arquivos enviados à IA.","fields":[{"key":"hosting","label":"Ambiente de publicação","type":"select","value":"GitHub Pages","opts":["GitHub Pages","Cloudflare Pages","Hospedagem com painel/FTP","Outro"]},{"key":"label","label":"Nome da próxima versão","type":"text","value":"Versão com melhorias"},{"key":"include","label":"Incluir instruções de recuperação","type":"checkbox","value":true}],"checks":[]},{"id":"game","title":"Crie um minijogo para envolver seu visitante","desc":"Experimente um jogo de memória com três pares e configure as mensagens e o tema.","time":"14 min","why":"Um jogo curto pode apresentar conceitos, serviços ou temas de forma ativa. Escolha um objetivo claro e ofereça uma alternativa textual acessível.","avoid":"Não obrigue o visitante a jogar para acessar informações essenciais. Evite coleta de dados, contagem regressiva obrigatória e premiações enganosas.","fields":[{"key":"heading","label":"Título do jogo","type":"text","value":"Jogo da memória digital"},{"key":"pairs","label":"Três palavras ou temas (separados por vírgula)","type":"text","value":"Ideia, Site, IA"},{"key":"win","label":"Mensagem de conclusão","type":"text","value":"Parabéns! Você encontrou todos os pares."},{"key":"color","label":"Cor das cartas","type":"color","value":"#16466f"}],"checks":[]},{"id":"qr","title":"Conecte materiais físicos ao seu site com QR Code","desc":"Gere um QR Code real no navegador, teste a leitura e planeje sua aplicação.","time":"9 min","why":"Um QR Code facilita o acesso a um endereço em cartões, cartazes, embalagens e apresentações. Use um destino público, estável e fácil de conferir.","avoid":"Não use QR Codes sem indicar o destino. Preserve margem branca, contraste e tamanho suficiente; teste a impressão em mais de um aparelho.","fields":[{"key":"url","label":"Endereço público (HTTPS)","type":"text","value":"https://wendellsoares.jor.br/wshub/"},{"key":"label","label":"Texto de apoio","type":"text","value":"Aponte a câmera para acessar"},{"key":"size","label":"Tamanho visual","type":"select","value":"240","opts":["180","240","300"]}],"checks":[]},{"id":"geo","title":"Organize conteúdo para respostas de mecanismos de IA","desc":"Compare uma apresentação genérica com uma resposta clara, verificável e contextualizada.","time":"13 min","why":"Informações explícitas, fontes identificáveis e conteúdo acessível ajudam pessoas e sistemas a interpretar uma página. Isso não garante citações, indexação ou posições em respostas de IA.","avoid":"Não invente números, fontes, avaliações, autoria ou credenciais. Não confunda organização editorial com garantia de aparecer nas respostas de uma IA.","fields":[{"key":"question","label":"Pergunta que o público faz","type":"text","value":"O que este serviço oferece?"},{"key":"answer","label":"Resposta direta e factual","type":"textarea","value":"Descreva o serviço, a quem se destina e suas condições."},{"key":"context","label":"Contexto ou limitações","type":"textarea","value":"Informe a área de atendimento e o que não está incluído."},{"key":"source","label":"Fonte verificável (URL, documento ou referência)","type":"text","value":""},{"key":"author","label":"Responsável pela informação","type":"text","value":"Equipe responsável pelo site"}],"checks":[]},{"id":"languages","title":"Ofereça seu site em mais de um idioma","desc":"Experimente a alternância entre português e outro idioma sem perder o contexto.","time":"14 min","why":"Uma interface multilíngue precisa traduzir conteúdo e navegação de forma consistente. Para páginas públicas, endereços próprios por idioma podem facilitar acesso e descoberta.","avoid":"Não publique traduções automáticas sem revisão. Evite redirecionar visitantes à força ou usar bandeiras como única indicação de idioma.","fields":[{"key":"language","label":"Segundo idioma","type":"select","value":"English","opts":["English","Español"]},{"key":"heading","label":"Título em português","type":"text","value":"Conheça nossos serviços"},{"key":"translated","label":"Título traduzido (revisado)","type":"text","value":"Discover our services"},{"key":"cta","label":"Ação em português","type":"text","value":"Fale conosco"},{"key":"translatedCta","label":"Ação traduzida (revisada)","type":"text","value":"Contact us"}],"checks":[]},{"id":"memory","title":"Faça seu site lembrar preferências do visitante","desc":"Salve e recupere uma preferência simples no navegador e experimente apagá-la.","time":"12 min","why":"Preferências locais podem tornar a próxima visita mais conveniente. O armazenamento no navegador não equivale a uma conta, banco de dados ou sincronização entre dispositivos.","avoid":"Não armazene senhas, tokens, informações sensíveis ou dados de terceiros neste recurso. Ofereça controle para limpar as preferências.","fields":[{"key":"label","label":"Nome da preferência","type":"text","value":"Modo de leitura"},{"key":"first","label":"Opção 1","type":"text","value":"Confortável"},{"key":"second","label":"Opção 2","type":"text","value":"Compacto"},{"key":"default","label":"Opção padrão","type":"select","value":"1","opts":["1","2"]}],"checks":[]},{"id":"pwa","title":"Prepare seu site para funcionar como um aplicativo","desc":"Simule a instalação, o modo sem conexão e a atualização de um aplicativo web.","time":"16 min","why":"Uma aplicação web progressiva pode oferecer acesso pela tela inicial e recursos offline planejados. A instalação depende do navegador, do ambiente e dos requisitos aplicáveis.","avoid":"Não coloque páginas privadas ou dados sensíveis no cache indiscriminadamente. Não prometa funcionamento offline integral nem instalação automática em todos os dispositivos.","fields":[{"key":"name","label":"Nome do aplicativo","type":"text","value":"Meu projeto"},{"key":"short","label":"Nome curto","type":"text","value":"Meu projeto"},{"key":"color","label":"Cor do aplicativo","type":"color","value":"#06162b"},{"key":"offline","label":"Experiência offline","type":"select","value":"Página de aviso","opts":["Página de aviso","Conteúdo público essencial"]},{"key":"update","label":"Atualização","type":"select","value":"Avisar o usuário","opts":["Avisar o usuário","Atualizar ao reabrir"]}],"checks":[]}];
+const groups=[{"cat": "Design", "master": "Design Master", "color": "#F4C365", "items": [{"id": "motion", "title": "Site em movimento", "desc": "Animações profissionais durante a rolagem."}, {"id": "identity", "title": "Identidade própria", "desc": "Paleta, fontes e identidade visual."}, {"id": "mobile", "title": "Mobile Expert", "desc": "Menu responsivo e experiência mobile-first."}, {"id": "immersive", "title": "Design imersivo", "desc": "Degradês, iluminação e profundidade."}, {"id": "gallery", "title": "Galeria premium", "desc": "Galerias com ampliação de imagens."}]}, {"cat": "Interatividade", "master": "Interaction Master", "color": "#77E1F0", "items": [{"id": "quiz", "title": "Quiz Creator", "desc": "Quiz com resultados personalizados."}, {"id": "calc", "title": "Calculadora inteligente", "desc": "Simulador de preços ou medidas."}, {"id": "popup", "title": "Pop-up estratégico", "desc": "Janelas acionadas por comportamento."}, {"id": "compare", "title": "Antes e depois", "desc": "Comparador interativo de imagens."}, {"id": "game", "title": "Game Creator", "desc": "Minijogo integrado ao site."}]}, {"cat": "Comunicação", "master": "Connection Master", "color": "#6DDEA7", "items": [{"id": "whatsapp", "title": "WhatsApp inteligente", "desc": "Botão com mensagem personalizada."}, {"id": "lead", "title": "Lead Creator", "desc": "Formulário funcional de captação."}, {"id": "qr", "title": "Conexão instantânea", "desc": "QR Codes para experiências digitais."}, {"id": "schedule", "title": "Agenda conectada", "desc": "Integração com agendamento."}, {"id": "conversion", "title": "Conversão estratégica", "desc": "Chamadas para ação e percursos de conversão."}]}, {"cat": "Visibilidade", "master": "Visibility Master", "color": "#B5A5FF", "items": [{"id": "share", "title": "Primeira impressão", "desc": "Prévia personalizada nas redes sociais."}, {"id": "seo", "title": "Encontre-me no Google", "desc": "Títulos, descrições e conteúdo."}, {"id": "sitemap", "title": "Mapa digital", "desc": "Sitemap, robots.txt e indexação."}, {"id": "schema", "title": "Dados inteligentes", "desc": "Dados estruturados e validação."}, {"id": "geo", "title": "Preparado para IA", "desc": "Conteúdo organizado para buscas generativas."}]}, {"cat": "Qualidade", "master": "Performance Master", "color": "#FFAD76", "items": [{"id": "image", "title": "Imagem otimizada", "desc": "Compressão e dimensionamento de imagens."}, {"id": "speed", "title": "Velocidade máxima", "desc": "Diagnóstico e melhoria com PageSpeed."}, {"id": "a11y", "title": "Site para todos", "desc": "Contraste e acessibilidade."}, {"id": "privacy", "title": "Privacidade digital", "desc": "Proteção de dados e permissões."}, {"id": "backup", "title": "Controle total", "desc": "Backup, versionamento e recuperação."}]}, {"cat": "Funcionalidades", "master": "Digital Builder", "color": "#F28DAF", "items": [{"id": "languages", "title": "Sem fronteiras", "desc": "Alternância de idiomas."}, {"id": "theme", "title": "Interface adaptável", "desc": "Temas claro e escuro."}, {"id": "charts", "title": "Dados em movimento", "desc": "Gráficos e painéis interativos."}, {"id": "memory", "title": "Memória digital", "desc": "Preferências salvas no navegador."}, {"id": "pwa", "title": "Meu primeiro aplicativo", "desc": "Aplicação web instalável."}]}];
+for(const g of groups)for(const item of g.items){const l=labs.find(x=>x.id===item.id);if(l)l.cat=g.cat;}
+let storageKey='',saved={},access='checking',account=null,current=null,stage=0,filter='Todos',fileNames=[],previewCleanup=()=>{},galleryIndex=0,ogImage='',quizChoice=null;const stages=['Experimente','Personalize','Aplique com IA','Teste e publique'];
+function store(){if(access!=='granted'||!storageKey)return;try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}}
+function state(l){if(!saved[l.id]||typeof saved[l.id]!=='object')saved[l.id]={};const x=saved[l.id];x.config={...Object.fromEntries(l.fields.map(f=>[f.key,f.value])),...x.config};x.checks=Array.isArray(x.checks)&&x.checks.length===l.checks.length?x.checks:Array(l.checks.length).fill(false);return x}
+function config(){return state(current).config}function done(l){return l.checks.length>0&&state(l).checks.every(Boolean)}function earned(l){return access==='granted'&&Boolean(remoteAwards[l.id])}
+function count(){return labs.filter(earned).length}
+function catalog(){const cats=['Todos',...groups.map(g=>g.cat)];$('#filters').innerHTML=cats.map(c=>`<button class="chip ${c===filter?'active':''}" aria-pressed="${c===filter}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');const n=count();$('#catalog-progress').textContent=`${labs.length} laboratórios disponíveis${labs.length<30?` · ${30-labs.length} em desenvolvimento`:" · Edição 01 completa"}`;$('#achievement-summary').textContent=access==='granted'?`${n} conquistas registradas na sua conta.`:'Conclua Do prompt ao site para começar a conquistar.';$('#achievement-count').textContent=`${n}/30`;$('#achievement-bar').style.width=`${n/30*100}%`;$('#milestones').innerHTML=[[1,'Explorador'],[5,'Inovador'],[10,'Criador Digital'],[15,'Especialista'],[20,'Visionário'],[30,'WS Hub Master · E1']].map(([t,name])=>`<div class="milestone ${n>=t?'earned':''}"><span class="medal" aria-hidden="true">${n>=t?'◆':'◇'}</span><strong>${name}</strong>${t} conquista${t===1?'':'s'}</div>`).join('');$('#catalog').innerHTML=groups.filter(g=>filter==='Todos'||g.cat===filter).map(g=>{const total=g.items.filter(i=>{const l=labs.find(x=>x.id===i.id);return l&&earned(l)}).length;return `<section class="cat-group" style="--cat:${g.color}"><div class="cat-head"><h3>${g.cat}</h3><span class="meta">${access==='granted'?`${g.master} · ${total}/5${total===5?' ✓':''}`:'5 experiências'}</span></div><div class="cat-grid">${g.items.map(i=>{const l=labs.find(x=>x.id===i.id);const got=l&&earned(l);return l?`<button class="tile ${got?'earned':''}" data-lab="${l.id}"><span class="ico">${icon(l.id)}</span><h3>${i.title}</h3><p>${i.desc}</p><span class="end"><span class="${got?'progressnote':'meta'}">${got?'✓ Conquistada':'Disponível'}</span><span class="launch">${access==='granted'?'Abrir':'Demonstrar'} →</span></span></button>`:`<article class="tile planned"><span class="ico" aria-hidden="true">◇</span><h3>${i.title}</h3><p>${i.desc}</p><span class="end"><span class="meta">Em breve</span></span></article>`}).join('')}</div></section>`}).join('')}
+function accessPanel(){const granted=access==='granted';$('#hero-kicker').textContent=granted?'WS Hub Lab · Turbine seu site':'WS Hub Lab · Experimente novas possibilidades';$('#hero-title').innerHTML=granted?'Seu primeiro site foi <span class="gold">apenas o começo.</span>':'Descubra o que a inteligência artificial pode fazer pelo <span class="gold">seu projeto.</span>';$('#hero-description').textContent=granted?'Aprimore seu projeto, experimente novas funcionalidades e desbloqueie suas conquistas digitais.':'Explore experiências interativas, descubra novas funcionalidades e veja como transformar ideias em soluções digitais.';$('#lab-journey').hidden=!granted;$('.achievement-panel').hidden=!granted;$('#catalog-heading').textContent=granted?'Escolha sua próxima conquista':'Explore os laboratórios';const p=$('#access-panel');if(access==='granted'){p.innerHTML='<strong>Acesso liberado</strong><p>Experimente, personalize, aplique com IA e valide no seu site. Sem ordem obrigatória.</p>';return}if(access==='checking'){p.textContent='Verificando seu acesso…';return}p.innerHTML=`<strong>${access==='unavailable'?'Não foi possível verificar seu acesso':access==='locked'?'Seu laboratório será liberado após a conclusão':'Experimente gratuitamente, sem cadastro'}</strong><p>As demonstrações são públicas. As etapas de aplicação e as conquistas ficam disponíveis aos concluintes de Do prompt ao site.</p><div class="btnrow"><a class="button" href="/wshub/aluno/">${access==='locked'?'Meu curso':'Entrar no Portal do aluno'}</a><a class="button outline" href="/wshub/aluno/?curso=do-prompt-ao-site">Conheça a formação</a>${access==='unavailable'?'<button id="retry-access" class="button outline">Tentar novamente</button>':''}</div>`;$('#retry-access')?.addEventListener('click',verifyAccess)}
+
+const LAB_API='https://ws-hub-api.dell-soares.workers.dev';let labToken='',remoteAwards={},promptCache='',promptSeq=0,awardBusy=new Set();
+async function labCall(path,body){const r=await fetch(LAB_API+path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:{Authorization:'Bearer '+labToken,...(body===undefined?{}:{'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){const e=Error(d.erro||'Não foi possível consultar o WS Hub.');e.status=r.status;throw e;}return d;}
+function mergeAwards(d){remoteAwards=d||{};for(const l of labs){const x=state(l);if(remoteAwards[l.id]){x.earned=remoteAwards[l.id];x.checks=Array(l.checks.length).fill(true);}else delete x.earned;}store();}
+function authFailure(e){if(e.status!==401&&e.status!==403)return false;access=e.status===401?'visitor':'locked';saved={};remoteAwards={};labToken='';storageKey='';labs.forEach(l=>l.checks=[]);accessPanel();route();return true;}
+async function verifyAccess(){access='checking';saved={};remoteAwards={};storageKey='';labToken='';labs.forEach(l=>l.checks=[]);accessPanel();try{labToken=sessionStorage.getItem('wshub:conta:token')||''}catch{}if(!labToken){access='visitor';accessPanel();route();return}try{const r=await fetch(LAB_API+'/api/conta/eu',{cache:'no-store',headers:{Authorization:'Bearer '+labToken}});if(r.status===401||r.status===403){access='visitor';return}if(!r.ok)throw Error('API');const me=await r.json();const course=(me.formacoes||[]).find(c=>c.slug==='do-prompt-ao-site');if(!course||course.situacao!=='concluida'){access='locked';return}const id=String(me.aluno?.id||me.aluno?.email||'');if(!id)throw Error('Conta sem identificação');const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id.trim().toLowerCase()));storageKey='wshub:lab:edition1:'+Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};if(typeof saved!=='object'||Array.isArray(saved))saved={}}catch{}const data=await labCall('/api/lab/estado');for(const l of labs){if(!Array.isArray(data.checklists?.[l.id])||data.checklists[l.id].length===0)throw Error('Catálogo privado incompleto');l.checks=data.checklists[l.id];}const previous=labs.filter(l=>saved[l.id]?.earned&&!data.conquistas?.[l.id]).map(l=>({id:l.id,checks:l.checks.map(()=>true)}));if(previous.length){const migrated=await labCall('/api/lab/conquistas',{itens:previous});data.conquistas=migrated.conquistas;}access='granted';mergeAwards(data.conquistas);}catch(e){access=e.status===401?'visitor':e.status===403?'locked':'unavailable'}finally{accessPanel();route()}}
+function awardUI(l,message){if(current!==l||stage!==3)return;const box=$('#complete');if(!box)return;box.hidden=!done(l);if(!done(l))return;const has=!!remoteAwards[l.id];$('#award-title').textContent=has?'Conquista desbloqueada!':'Conquista em validação';$('#award-status').textContent=has?'Reconhecimento sincronizado com sua conta.':message||'Registrando na sua conta…';$('#award-retry').hidden=has||awardBusy.has(l.id);}
+async function syncAward(l){if(access!=='granted'||!done(l)||awardBusy.has(l.id)||remoteAwards[l.id]){awardUI(l);return}awardBusy.add(l.id);awardUI(l);try{const d=await labCall('/api/lab/conquistas',{itens:[{id:l.id,checks:state(l).checks.slice()}]});mergeAwards(d.conquistas);awardBusy.delete(l.id);awardUI(l);}catch(e){awardBusy.delete(l.id);if(!authFailure(e))awardUI(l,'Ainda não sincronizado. Tente novamente.');}}
+function showHome(){previewCleanup();current=null;$('#home').hidden=false;$('#lab').hidden=true;catalog();window.scrollTo(0,0)}
+function openLab(id){const l=labs.find(x=>x.id===id);if(!l){showHome();return}previewCleanup();current=l;stage=0;fileNames=[];ogImage='';quizChoice=null;$('#home').hidden=true;$('#lab').hidden=false;render();window.scrollTo(0,0)}
+function go(n){if(n<0||n>3)return;if(access!=='granted'&&n>0)return;previewCleanup();stage=n;render();window.scrollTo(0,0);$('#stage-title')?.focus({preventScroll:true})}
+function fields(){return current.fields.map(f=>{const v=config()[f.key];let c='';if(f.type==='checkbox')return `<label class="check"><input type="checkbox" data-key="${f.key}" ${v?'checked':''}>${esc(f.label)}</label>`;if(f.type==='select')c=`<select data-key="${f.key}">${f.opts.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`;else if(f.type==='textarea')c=`<textarea data-key="${f.key}" rows="2">${esc(v)}</textarea>`;else c=`<input type="${f.type}" data-key="${f.key}" value="${esc(v)}" ${f.type==='number'?'min="0" step="0.01"':''} ${f.type==='tel'?'inputmode="numeric"':''}>`;return `<label class="field"><span>${esc(f.label)}</span>${c}${f.help?`<small>${esc(f.help)}</small>`:''}</label>`}).join('')}
+function frame(){return `<div class="previewwrap"><div class="preview-label"><strong>Prévia funcional</strong><span>Exemplo, não seu site real</span></div><div class="preview"><div class="chrome"><i></i><i></i><i></i><span>Ambiente de demonstração</span></div><div class="demo" id="demo"></div></div><div class="note" id="preview-note"></div></div>`}
+const galleryNames=['Arquitetura','Paisagem','Interior','Detalhe'];const art=[['#173d55','#d6a96c','#8fbaae'],['#507c95','#e1b784','#243f49'],['#725644','#e4d6bd','#a8aa83'],['#23434b','#b7b98c','#dfb47c']];function photo(i){const [a,b,c]=art[i];const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450"><rect width="600" height="450" fill="${a}"/><circle cx="470" cy="105" r="66" fill="${b}"/><path d="M0 350L150 130 290 350 420 210 600 375V450H0Z" fill="${c}"/><path d="M0 390L210 240 350 370 600 265V450H0Z" fill="${b}" opacity=".85"/><rect x="60" y="310" width="100" height="100" rx="4" fill="${a}" opacity=".7"/></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function showGallery(i){galleryIndex=(i+galleryNames.length)%galleryNames.length;$('#gallery-title').textContent=`${galleryNames[galleryIndex]} · ${galleryIndex+1}/${galleryNames.length}`;$('#gallery-big').src=photo(galleryIndex);$('#gallery-big').alt=galleryNames[galleryIndex]+' — imagem ilustrativa';if(!$('#gallery-dialog').open)$('#gallery-dialog').showModal()}
+const money=x=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(x);const num=x=>Math.max(0,Number.isFinite(Number(x))?Number(x):0);
+
+function safeColor(v,f='#0e2b49'){return /^#[0-9a-f]{6}$/i.test(v)?v:f}
+function contrastInk(h){const a=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]>.179?'#101010':'#ffffff'}
+function renderNewPreview(el,note,s){
+ const e=esc, c=safeColor;
+ switch(current.id){
+ case 'identity':{const a=c(s.primary),b=c(s.accent,'#f4c365'),r={reto:'0px',suave:'10px',arredondado:'24px'}[s.radius]||'10px',font={Sistema:'system-ui',Arial:'Arial',Georgia:'Georgia'}[s.font]||'system-ui';el.innerHTML=`<div class="lab-sample" style="background:${a};color:${contrastInk(a)};font-family:${font};border-radius:${r}"><strong>${e(s.brand)}</strong><hr><h3>Uma marca, uma experiência.</h3><p>O mesmo padrão visual em toda a página.</p><button class="sample-action" style="background:${b};color:${contrastInk(b)};border-radius:${r}" id="identity-action">Conheça nosso trabalho</button><p id="identity-result" aria-live="polite"></p><div class="sample-swatches"><span style="background:${a};color:${contrastInk(a)}">${a}</span><span style="background:${b};color:${contrastInk(b)}">${b}</span></div></div>`;$('#identity-action').onclick=()=>$('#identity-result').textContent='CTA de demonstração acionado.';note.textContent='Compare as cores, a tipografia e os cantos. O exemplo seleciona texto claro ou escuro para melhorar o contraste.';return true}
+ case 'mobile':{const a=c(s.color),items=String(s.items).split(/\n/).map(t=>t.trim()).filter(Boolean).slice(0,8);el.innerHTML=`<div class="sample-phone"><div class="sample-menu" style="background:${a};color:${contrastInk(a)};flex-direction:${s.align==='esquerda'?'row-reverse':'row'}"><strong>${e(s.brand)}</strong><button id="sample-menu-toggle" aria-expanded="false" aria-controls="sample-menu-links" aria-label="Abrir menu">☰</button></div><nav id="sample-menu-links" hidden style="background:${a};color:${contrastInk(a)}">${items.map(t=>`<button class="sample-link" type="button">${e(t)}</button>`).join('')}</nav><div class="sample-phone-body"><h3 id="sample-page-title">Página inicial</h3><p>Abra o menu e navegue pelas seções simuladas.</p></div></div>`;const t=$('#sample-menu-toggle'),m=$('#sample-menu-links');const show=v=>{m.hidden=!v;t.setAttribute('aria-expanded',String(v));t.setAttribute('aria-label',v?'Fechar menu':'Abrir menu');t.textContent=v?'×':'☰'};t.onclick=()=>show(m.hidden);m.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#sample-page-title').textContent=b.textContent;if(s.close){show(false);t.focus()}});el.onkeydown=ev=>{if(ev.key==='Escape'&&!m.hidden){show(false);t.focus()}};previewCleanup=()=>{el.onkeydown=null};note.textContent='Prévia em formato de celular. Experimente abrir, selecionar e fechar com Escape.';return true}
+ case 'immersive':{const a=c(s.base),b=c(s.light),d=c(s.accent),g={sutil:'22',moderada:'55',forte:'99'}[s.glow]||'55',gradient=s.direction==='radial'?`radial-gradient(ellipse at top right,${b},${a} 75%)`:`linear-gradient(${s.direction==='vertical'?'180':'135'}deg,${b},${a})`;el.innerHTML=`<div class="sample-immersive" style="background:${gradient};box-shadow:inset 0 0 60px ${b}${g}"><div class="sample-immersive-copy"><span>SEÇÃO DE DESTAQUE</span><h3>${e(s.title)}</h3><p>Design com profundidade e informação em primeiro plano.</p><button id="immersive-action" class="sample-action" style="background:${d};color:${contrastInk(d)}">Explore</button><p id="immersive-result" aria-live="polite"></p></div></div>`;$('#immersive-action').onclick=()=>$('#immersive-result').textContent='Destaque acionado.';note.textContent='O painel escuro por trás do texto protege a leitura; compare as direções e intensidades de iluminação.';return true}
+ case 'popup':{el.innerHTML=`<div class="sample-pop-area"><h3>Página de demonstração</h3><p>Uma informação complementar, sem impedir a navegação.</p><button id="pop-demo-start" class="sample-action">${s.trigger==='clique'?'Abrir pop-up':'Simular visita (10 s)'}</button><p id="pop-demo-status" aria-live="polite"></p><dialog id="sample-popup" class="sample-popup" aria-labelledby="sample-popup-title"><button id="pop-demo-close" type="button" aria-label="Fechar pop-up">×</button><h3 id="sample-popup-title">${e(s.title)}</h3><p>${e(s.message)}</p><button id="pop-demo-cta" class="sample-action">${e(s.cta)}</button></dialog></div>`;const d=$('#sample-popup'),b=$('#pop-demo-start'),status=$('#pop-demo-status');let timer,shown=false;const open=()=>{if(s.once&&shown){status.textContent='Já exibido nesta simulação de sessão.';return}shown=true;status.textContent='';d.showModal();$('#pop-demo-close').focus()};b.onclick=()=>{clearTimeout(timer);if(s.trigger==='clique')open();else{if(s.once&&shown){status.textContent='Já exibido nesta simulação de sessão.';return}status.textContent='Aguardando 10 segundos…';timer=setTimeout(open,10000)}};$('#pop-demo-close').onclick=()=>d.close();$('#pop-demo-cta').onclick=()=>{d.close();status.textContent='Ação simulada; nenhum contato enviado.'};d.addEventListener('close',()=>b.focus());previewCleanup=()=>{clearTimeout(timer);if(d.open)d.close()};note.textContent='Teste o fechamento e a ação. A limitação por sessão é simulada nesta prévia.';return true}
+ case 'compare':{let v=Math.min(100,Math.max(0,Number(s.start)||0));const vertical=s.orientation==='vertical';el.innerHTML=`<h3>${e(s.title)}</h3><div class="sample-comparison ${vertical?'vertical':''}" id="sample-comparison"><div class="sample-compare-base"><img src="${photo(0)}" alt="Paisagem ilustrativa com tratamento de cor"></div><div class="sample-compare-overlay" id="sample-compare-overlay"><img src="${photo(0)}" alt="Mesma paisagem ilustrativa em tons de cinza"></div><span class="sample-before">${e(s.before)}</span><span class="sample-after">${e(s.after)}</span><div class="sample-compare-line" id="sample-compare-line"></div></div><label class="field"><span>Posição da comparação: <output id="sample-range-value">${v}%</output></span><input id="sample-compare-range" type="range" min="0" max="100" value="${v}"></label>`;const update=()=>{const p=Number($('#sample-compare-range').value);$('#sample-compare-overlay').style.clipPath=vertical?`inset(0 0 ${100-p}% 0)`:`inset(0 ${100-p}% 0 0)`;const line=$('#sample-compare-line');line.style[vertical?'top':'left']=p+'%';$('#sample-range-value').textContent=p+'%'};$('#sample-compare-range').oninput=update;update();note.textContent='Exemplo ilustrativo: a mesma imagem com tratamento de cor. Arraste o controle ou use as setas do teclado.';return true}
+ case 'theme':{const a=c(s.accent,'#bd851d');let dark=s.default==='escuro'||(s.default==='sistema'&&matchMedia('(prefers-color-scheme: dark)').matches);el.innerHTML=`<div class="sample-theme" id="sample-theme"><div class="sample-theme-head"><strong>Meu site</strong><button id="sample-theme-toggle" aria-pressed="${dark}" type="button">${e(s.label)}</button></div><h3>Uma interface, duas aparências.</h3><p>O mesmo conteúdo em temas diferentes.</p><div class="sample-theme-card">Cartão de conteúdo<br><a href="#" id="sample-theme-link">Link de demonstração</a></div><button id="sample-theme-cta" class="sample-action" style="background:${a};color:${contrastInk(a)}">Conheça mais</button><p id="sample-theme-state" aria-live="polite"></p></div>`;const update=()=>{const box=$('#sample-theme');box.classList.toggle('is-dark',dark);$('#sample-theme-toggle').setAttribute('aria-pressed',String(dark));$('#sample-theme-state').textContent=`Tema ${dark?'escuro':'claro'} · ${s.remember?'preferência a salvar no site real':'sem salvar preferência'}`};$('#sample-theme-toggle').onclick=()=>{dark=!dark;update()};$('#sample-theme-link').onclick=ev=>ev.preventDefault();$('#sample-theme-cta').onclick=()=>$('#sample-theme-state').textContent='CTA acionado no tema '+(dark?'escuro':'claro')+'.';update();note.textContent='A alternância é real na demonstração. A persistência da escolha será implementada no seu próprio site pela IA.';return true}
+ case 'lead':{const a=c(s.color);el.innerHTML=`<div class="lab-sample sample-paper"><h3>${e(s.heading)}</h3><form id="lead-demo" class="lab-demo-form"><label>Nome<input required autocomplete="off" placeholder="Nome de teste"></label><label>E-mail<input type="email" required autocomplete="off" placeholder="teste@example.com"></label>${s.phone?'<label>Telefone (opcional)<input type="tel" autocomplete="off"></label>':''}${s.message?'<label>Mensagem<textarea required rows="2" placeholder="Mensagem de teste"></textarea></label>':''}<button class="sample-action" style="background:${a};color:${contrastInk(a)}">${e(s.label)}</button><p id="lead-feedback" role="status"></p></form></div>`;el.querySelector('form').onsubmit=ev=>{ev.preventDefault();$('#lead-feedback').textContent='Validação local concluída. Nenhum dado foi enviado.'};note.textContent='Use dados fictícios. Este exemplo valida os campos localmente, mas não envia contatos.';return true}
+ case 'schedule':{el.innerHTML=`<div class="lab-sample sample-paper"><h3>${e(s.service)}</h3><p>${e(s.duration)} minutos · agenda ilustrativa</p><label>Dia de demonstração<select id="sample-day"><option>Segunda-feira</option><option>Terça-feira</option></select></label><div class="sample-slots" id="sample-slots"></div><button class="sample-action" id="schedule-action" disabled>${e(s.label)}</button><p id="schedule-feedback" role="status"></p></div>`;let slot='';const draw=()=>{slot='';$('#schedule-action').disabled=true;$('#schedule-feedback').textContent='';$('#sample-slots').innerHTML=($('#sample-day').selectedIndex===0?['09:00','10:30','14:00']:['08:30','13:00','16:30']).map(x=>`<button type="button" data-slot="${x}" aria-pressed="false">${x}</button>`).join('');$('#sample-slots').querySelectorAll('button').forEach(b=>b.onclick=()=>{slot=b.dataset.slot;$('#sample-slots').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#schedule-action').disabled=false;$('#schedule-feedback').textContent=''})};$('#sample-day').onchange=draw;$('#schedule-action').onclick=()=>{$('#schedule-feedback').textContent=`Seleção simulada: ${$('#sample-day').value}, ${slot}. Nenhuma reserva realizada.`};draw();note.textContent='Os horários são fictícios. O site real deverá consultar o serviço de agenda.';return true}
+ case 'conversion':{const a=c(s.color);el.innerHTML=`<div class="sample-cta-compare"><div class="lab-sample sample-paper"><small>ANTES</small><h3>Bem-vindo ao nosso site</h3><button class="sample-action" id="cta-before" style="background:#d8dde3;color:#253449">Clique aqui</button></div><div class="lab-sample sample-paper"><small>DEPOIS</small><h3>${e(s.headline)}</h3><button class="sample-action" id="cta-after" style="background:${a};color:${contrastInk(a)}">${e(s.label)}</button><p>${e(s.support)}</p></div></div><p id="cta-feedback" role="status"></p>`;$('#cta-before').onclick=()=>{$('#cta-feedback').textContent='A ação genérica não informa o próximo passo.'};$('#cta-after').onclick=()=>{$('#cta-feedback').textContent=`Destino planejado: ${s.target}. Nenhum link real foi aberto.`};note.textContent='Compare a clareza das duas chamadas. O exemplo não mede conversões reais.';return true}
+ case 'seo':{let domain='';try{const u=new URL(s.url);domain=['http:','https:'].includes(u.protocol)?u.hostname+u.pathname:'URL inválida'}catch{domain='URL inválida'};el.innerHTML=`<div class="lab-sample sample-paper"><small>SIMULAÇÃO DE RESULTADO DE BUSCA</small><p class="sample-search-query">${e(s.query)}</p><div class="sample-serp"><small>${e(domain)}</small><strong>${e(s.title)}</strong><p>${e(s.description)}</p></div><p><small>Título: ${String(s.title).length} caracteres · Descrição: ${String(s.description).length} caracteres</small></p><hr><small>TÍTULO VISÍVEL NA PÁGINA</small><h3>${e(s.heading)}</h3></div>`;note.textContent='Prévia ilustrativa, sem consulta ao Google. O buscador pode exibir títulos e descrições diferentes.';return true}
+ case 'a11y':{const bg=c(s.bg,'#ffffff'),fg=c(s.fg,'#000000');const lum=h=>{const a=h.slice(1).match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]};const x=lum(bg),y=lum(fg),ratio=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),large=s.size!=='Normal',min=large?3:4.5;el.innerHTML=`<div class="lab-sample" style="background:${bg};color:${fg}"><p style="font-size:${large?'24px':'16px'}">${e(s.copy)}</p><button id="focus-sample" class="contrast-focus ${s.focus?'':'demo-no-focus'}" style="background:${bg};color:${fg};border:1px solid currentColor">Teste com Tab</button><p id="focus-feedback" role="status"></p></div><div class="lab-metric"><strong>${ratio.toFixed(2)}:1</strong><span>${ratio>=min?'Atende':'Não atende'} ao contraste mínimo de ${min}:1 para o texto escolhido.</span></div>`;$('#focus-sample').onfocus=()=>{$('#focus-feedback').textContent=s.focus?'Indicador de foco visível.':'Exemplo de foco sem indicador: evite no site real.'};note.textContent='Cálculo de contraste WCAG para duas cores sólidas. Não é uma auditoria completa de acessibilidade.';return true}
+ case 'charts':{const labels=String(s.labels).split(',').map(x=>x.trim()).filter(Boolean).slice(0,12),raw=String(s.values).split(',').map(x=>x.trim()),vals=raw.map(Number),a=c(s.color);if(!labels.length||raw.length!==labels.length||raw.some(x=>!x)||vals.some(x=>!Number.isFinite(x)||x<0)){el.innerHTML='<p>Informe até 12 rótulos e a mesma quantidade de valores numéricos não negativos.</p>';note.textContent='Os dados precisam corresponder antes de gerar o gráfico.';return true}const max=Math.max(1,...vals),xs=vals.map((v,i)=>25+i*250/Math.max(1,vals.length-1)),ys=vals.map(v=>125-v/max*105);const visual=s.type==='Linha'?`<svg viewBox="0 0 300 140" role="img" aria-label="Gráfico de linha; valores na tabela abaixo"><path d="M25 20V125H275" stroke="#8a9caf" fill="none"/><polyline points="${xs.map((x,i)=>`${x},${ys[i]}`).join(' ')}" fill="none" stroke="${a}" stroke-width="3"/>${xs.map((x,i)=>`<circle cx="${x}" cy="${ys[i]}" r="4" fill="${a}"/>`).join('')}</svg>`:`<div class="sample-bars">${vals.map((v,i)=>`<div><span>${e(labels[i])}</span><div class="sample-bar-track"><div style="width:${v/max*100}%;background:${a}"></div></div><strong>${e(v)}</strong></div>`).join('')}</div>`;el.innerHTML=`<div class="lab-sample sample-paper"><h3>${e(s.title)}</h3><p>${e(s.unit)}</p>${visual}<details><summary>Ver dados do gráfico</summary><table class="sample-data"><thead><tr><th>Período</th><th>${e(s.unit)}</th></tr></thead><tbody>${labels.map((l,i)=>`<tr><td>${e(l)}</td><td>${e(vals[i])}</td></tr>`).join('')}</tbody></table></details></div>`;note.textContent='Dados de exemplo. Substitua por informações verificadas antes de publicar.';return true}
+ case 'sitemap':{
+  let base;try{base=new URL(s.base);if(!['http:','https:'].includes(base.protocol)||base.username||base.password)throw Error()}catch{el.textContent='Informe uma URL pública HTTP ou HTTPS válida.';note.textContent='Nenhum arquivo gerado.';return true}
+  const urls=[...new Set(String(s.paths).split(/\n/).map(p=>p.trim()).filter(Boolean).map(p=>{try{const u=new URL(p,base);return u.origin===base.origin&&!u.hash&&!u.username&&!u.password?u.href:null}catch{return null}}).filter(Boolean))];
+  const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+e(u)+'</loc></url>').join('\n')+'\n</urlset>';const dis=String(s.private).trim();const robots='User-agent: *\n'+(dis.startsWith('/')&&!/[\r\n]/.test(dis)?'Disallow: '+dis+'\n':'Disallow:\n')+'Sitemap: '+base.origin+'/sitemap.xml';
+  el.innerHTML=`<h3>${urls.length} URLs candidatas</h3><p>Confira o mapa gerado a partir dos caminhos informados.</p><pre class="lab-output">${e(xml)}</pre>${s.robots?`<h4>robots.txt</h4><pre class="lab-output">${e(robots)}</pre>`:''}<div class="lab-demo-actions"><button id="lab-copy-xml" class="sample-action">Copiar exemplo XML</button></div><p id="lab-copy-result" role="status"></p>`;$('#lab-copy-xml').onclick=async()=>{try{await navigator.clipboard.writeText(xml);$('#lab-copy-result').textContent='Exemplo copiado.'}catch{$('#lab-copy-result').textContent='Selecione o texto acima para copiar.'}};note.textContent='Exemplo local: não verifica HTTP 200, canonicalização nem indexação. A IA deverá conferir as páginas reais.';return true;
+ }
+ case 'schema':{
+  const kind=['Organization','Person','WebSite'].includes(s.kind)?s.kind:'Organization';let valid=false;try{const u=new URL(s.url);valid=['https:','http:'].includes(u.protocol)&&!u.username&&!u.password}catch{}const obj={'@context':'https://schema.org','@type':kind,name:String(s.name),url:String(s.url),description:String(s.description)};const out=JSON.stringify(obj,null,2);el.innerHTML=`<div class="lab-sample sample-paper"><small>ENTIDADE DESCRITA</small><h3>${e(s.name)}</h3><p>${e(kind)} · ${e(s.url)}</p><p>${e(s.description)}</p><strong>${valid?'Formato de URL reconhecido':'Revise a URL pública'}</strong></div><pre class="lab-output">${e(out)}</pre><a class="button alt small" href="https://validator.schema.org/" target="_blank" rel="noopener noreferrer">Abrir validador Schema.org ↗</a>`;note.textContent='Prévia JSON-LD gerada localmente. Não é uma validação semântica nem garantia de rich results.';return true;
+ }
+ case 'image':{
+  el.innerHTML=`<div class="lab-sample"><h3>Experimente com uma imagem sua</h3><p>O processamento ocorre neste navegador; nada é enviado.</p><label class="field"><span>Escolher JPG, PNG ou WebP (até 15 MB)</span><input id="lab-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="lab-image-status" role="status">Selecione uma imagem para comparar.</p><div id="lab-image-result" hidden><div class="lab-img-compare"><div><strong>Original</strong><img id="lab-img-original" alt="Imagem original"><small id="lab-img-size1"></small></div><div><strong>WebP</strong><img id="lab-img-webp" alt="Imagem convertida"><small id="lab-img-size2"></small></div></div><a id="lab-img-download" class="button alt small" download="imagem-otimizada.webp">Baixar WebP de teste</a></div></div>`;let urls=[],active=true;const clear=()=>{urls.forEach(u=>URL.revokeObjectURL(u));urls=[]};previewCleanup=()=>{active=false;clear()};const fileInput=$('#lab-image-file');fileInput.onchange=async()=>{clear();$('#lab-image-result').hidden=true;const f=fileInput.files[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024){$('#lab-image-status').textContent='Use JPG, PNG ou WebP de até 15 MB.';return}try{const orig=URL.createObjectURL(f);urls.push(orig);const img=new Image();img.src=orig;await img.decode();if(!active)return;const w=Math.min(img.naturalWidth,Math.max(1,Math.min(1920,Number(s.width)||1200))),h=Math.max(1,Math.round(img.naturalHeight*w/img.naturalWidth));if(w*h>16000000)throw Error('Dimensões excessivas.');const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',Math.min(100,Math.max(1,Number(s.quality)||82))/100));if(!active)return;if(!blob||blob.type!=='image/webp')throw Error('WebP não suportado.');const webp=URL.createObjectURL(blob);urls.push(webp);$('#lab-img-original').src=orig;$('#lab-img-webp').src=webp;$('#lab-img-size1').textContent=`${img.naturalWidth} × ${img.naturalHeight} · ${(f.size/1024).toFixed(1)} KB`;$('#lab-img-size2').textContent=`${w} × ${h} · ${(blob.size/1024).toFixed(1)} KB`;$('#lab-img-download').href=webp;$('#lab-image-result').hidden=false;const diff=100*(1-blob.size/f.size);$('#lab-image-status').textContent=diff>=0?`Redução real do arquivo: ${diff.toFixed(1)}%.`:`O WebP ficou ${(-diff).toFixed(1)}% maior; teste outro ajuste.`}catch(err){if(active)$('#lab-image-status').textContent='Não foi possível converter esta imagem. '+err.message}};note.textContent='Conversão real em navegador compatível. A imagem é apenas uma amostra e não substitui a análise do site inteiro.';return true;
+ }
+ case 'speed':{
+  const rows=[['Imagens',s.images,s.cutImages],['JavaScript',s.scripts,s.cutScripts],['CSS e outros',s.styles,s.cutStyles]].map(([k,v,p])=>[k,Math.max(0,Number(v)||0),Math.min(100,Math.max(0,Number(p)||0))]);const before=rows.reduce((a,r)=>a+r[1],0),after=rows.reduce((a,r)=>a+r[1]*(1-r[2]/100),0);const fmt=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:1});el.innerHTML=`<div class="lab-sample sample-paper"><small>ESTIMATIVA · NÃO É MEDIÇÃO</small><h3>Orçamento de transferência</h3><div class="lab-demo-line"><strong>Antes: ${fmt(before)} KB</strong><strong>Depois: ${fmt(after)} KB</strong></div><div class="lab-meter"><span style="width:${before?100*after/before:0}%"></span></div><p>${before?fmt(100*(1-after/before)):0}% de redução estimada</p>${rows.map(([k,v,p])=>`<div class="lab-demo-line"><span>${k}</span><strong>${fmt(v)} → ${fmt(v*(1-p/100))} KB</strong></div>`).join('')}<a class="button alt small" href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">Medir meu site no PageSpeed ↗</a></div>`;note.textContent='Os dados são hipóteses ajustáveis, não uma previsão de nota ou de Core Web Vitals.';return true;
+ }
+ case 'privacy':{
+  const options=[['analytics','Medição de audiência'],['marketing','Publicidade personalizada'],['external','Conteúdo externo']].filter(([k])=>s[k]);el.innerHTML=`<div class="lab-sample sample-paper"><h3>Suas preferências</h3><p>Recursos essenciais ficam ativos. Escolha os opcionais.</p><div class="lab-demo-form">${options.map(([k,t])=>`<label><span><input type="checkbox" data-pref="${k}"> ${t}</span></label>`).join('')||'<p>Nenhum recurso opcional selecionado no cenário.</p>'}</div><div class="lab-demo-actions"><button class="sample-action" id="pref-all">Aceitar opcionais</button><button class="sample-action" id="pref-none">Recusar opcionais</button><button class="sample-action" id="pref-save">Salvar escolhas</button></div><p id="pref-result" role="status">Nenhum recurso opcional autorizado.</p><small>Política prevista: ${e(s.policy)}</small></div>`;const inputs=[...el.querySelectorAll('[data-pref]')];const apply=()=>{$('#pref-result').textContent=inputs.some(x=>x.checked)?'Simulação: autorizados '+inputs.filter(x=>x.checked).map(x=>x.parentElement.textContent.trim()).join(', ')+'.':'Simulação: nenhum recurso opcional autorizado.'};$('#pref-all').onclick=()=>{inputs.forEach(x=>x.checked=true);apply()};$('#pref-none').onclick=()=>{inputs.forEach(x=>x.checked=false);apply()};$('#pref-save').onclick=apply;note.textContent='Simulação sem cookies, rastreamento ou envio de dados. As exigências reais dependem do tratamento e da base legal.';return true;
+ }
+ case 'backup':{
+  let published='Versão original',previous=null;el.innerHTML=`<div class="lab-sample sample-paper"><small>AMBIENTE SIMULADO · ${e(s.hosting)}</small><h3>Controle de versões</h3><p id="lab-version">Versão publicada: Versão original</p><p id="lab-snapshot">Nenhum backup criado.</p><div class="lab-demo-actions"><button class="sample-action" id="lab-save-version">Criar cópia</button><button class="sample-action" id="lab-deploy-version" disabled>Publicar teste</button><button class="sample-action" id="lab-restore-version" disabled>Restaurar cópia</button></div><p id="lab-version-status" role="status">Crie a cópia antes de publicar.</p></div>`;const refresh=()=>{$('#lab-version').textContent='Versão publicada: '+published;$('#lab-snapshot').textContent=previous?'Cópia preservada: '+previous:'Nenhum backup criado.';$('#lab-deploy-version').disabled=!previous;$('#lab-restore-version').disabled=!previous||previous===published};$('#lab-save-version').onclick=()=>{previous=published;refresh();$('#lab-version-status').textContent='Cópia simulada criada.'};$('#lab-deploy-version').onclick=()=>{published=String(s.label).trim()||'Nova versão';refresh();$('#lab-version-status').textContent='Nova versão de exemplo publicada.'};$('#lab-restore-version').onclick=()=>{published=previous;refresh();$('#lab-version-status').textContent='Versão anterior recuperada na simulação.'};note.textContent='Nenhum arquivo real é alterado, publicado ou restaurado. Faça backups reais no ambiente que você utiliza.';return true;
+ }
+
+ case 'game':{
+  let words=String(s.pairs).split(',').map(x=>x.trim().slice(0,30)).filter(Boolean).slice(0,3);if(words.length!==3||new Set(words).size!==3)words=['Ideia','Site','IA'];let deck=[...words,...words],open=[],matched=new Set(),attempts=0,timer=null;for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  el.innerHTML=`<h3>${e(s.heading)}</h3><p>Encontre os três pares.</p><div class="lab-memory-grid">${deck.map((_,i)=>`<button type="button" data-card="${i}" aria-label="Carta ${i+1} fechada" style="background:${c(s.color)};color:${contrastInk(c(s.color))}">?</button>`).join('')}</div><p id="game-status" role="status">0 tentativas</p><button class="button alt small" id="game-reset">Reiniciar jogo</button>`;
+  const paint=()=>{el.querySelectorAll('[data-card]').forEach(b=>{const i=Number(b.dataset.card),visible=open.includes(i)||matched.has(i);b.textContent=visible?deck[i]:'?';b.disabled=matched.has(i)||open.includes(i);b.setAttribute('aria-label',visible?`Carta ${i+1}: ${deck[i]}${matched.has(i)?', par encontrado':''}`:`Carta ${i+1} fechada`)});$('#game-status').textContent=matched.size===6?`${s.win} · ${attempts} tentativas`:`${attempts} tentativas · ${matched.size/2}/3 pares`};el.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.card);if(open.length===2||open.includes(i)||matched.has(i))return;open.push(i);if(open.length===2){attempts++;if(deck[open[0]]===deck[open[1]]){open.forEach(j=>matched.add(j));open=[]}else timer=setTimeout(()=>{open=[];paint()},850)}paint()});$('#game-reset').onclick=()=>renderPreview();previewCleanup=()=>{if(timer)clearTimeout(timer)};note.textContent='Jogo real nesta demonstração; nenhuma informação pessoal é coletada.';return true;
+ }
+ case 'qr':{
+  let url;try{url=new URL(s.url);if(url.protocol!=='https:'||url.username||url.password||url.href.length>500)throw Error()}catch{el.textContent='Informe um endereço HTTPS válido, público, com até 500 caracteres e sem credenciais.';note.textContent='O código só será gerado para um endereço válido.';return true}try{const qr=new LabQRCode(-1,0);qr.addData(url.href);qr.make();const n=qr.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg>`;const size=[180,240,300].includes(Number(s.size))?Number(s.size):240;el.innerHTML=`<div class="lab-qr"><strong>${e(s.label)}</strong><div style="width:${size}px;max-width:100%" role="img" aria-label="QR Code para ${e(url.href)}">${svg}</div><a href="${e(url.href)}" target="_blank" rel="noopener noreferrer">${e(url.href)}</a><button id="qr-download" class="button alt small">Baixar QR Code SVG</button></div>`;$('#qr-download').onclick=()=>{const u=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));const a=document.createElement('a');a.href=u;a.download='ws-hub-qr.svg';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};note.textContent='Código QR gerado localmente. Leia com a câmera de outro aparelho e confirme o endereço.'}catch{el.textContent='Não foi possível gerar este QR Code. Reduza o endereço.';note.textContent='Nenhum dado foi enviado a um serviço externo.'}return true;
+ }
+ case 'geo':{
+  el.innerHTML=`<div class="lab-sample sample-paper"><small>ANTES · EXEMPLO GENÉRICO</small><h3>Temos as melhores soluções!</h3><p>Conheça nossa empresa e nossos diferenciais.</p><hr><small>DEPOIS · INFORMAÇÃO ORGANIZADA</small><h3>${e(s.question)}</h3><p>${e(s.answer)}</p><details><summary>Contexto e limites</summary><p>${e(s.context)}</p></details><details><summary>Fonte e responsável</summary><p>${e(s.source||'Fonte ainda não informada — valide antes de publicar.')}</p><p>${e(s.author)}</p></details></div><p class="meta">Checklist editorial: ${s.answer.trim()?'✓ Resposta direta':'Resposta pendente'} · ${s.source.trim()?'✓ Referência informada (não verificada)':'Fonte pendente'} · ${s.author.trim()?'✓ Responsável informado':'Autoria pendente'}</p>`;note.textContent='Comparação editorial, não uma simulação de ranking ou previsão de citações.';return true;
+ }
+ case 'languages':{
+  let alt=false;el.innerHTML=`<div class="lab-sample sample-paper" id="lang-sample" lang="pt-BR"><div class="btnrow"><button class="button alt small" id="lang-pt" aria-pressed="true">Português</button><button class="button alt small" id="lang-alt" aria-pressed="false">${e(s.language)}</button></div><h3 id="lang-title"></h3><p id="lang-desc"></p><button class="button small" id="lang-cta"></button><p id="lang-status" role="status"></p></div>`;const paint=()=>{const en=s.language==='English';$('#lang-sample').lang=alt?(en?'en':'es'):'pt-BR';$('#lang-pt').setAttribute('aria-pressed',String(!alt));$('#lang-alt').setAttribute('aria-pressed',String(alt));$('#lang-title').textContent=alt?s.translated:s.heading;$('#lang-desc').textContent=alt?(en?'Choose the language you prefer.':'Elige el idioma que prefieras.'):'Escolha o idioma que prefere.';$('#lang-cta').textContent=alt?s.translatedCta:s.cta;$('#lang-status').textContent=''};$('#lang-pt').onclick=()=>{alt=false;paint()};$('#lang-alt').onclick=()=>{alt=true;paint()};$('#lang-cta').onclick=()=>{$('#lang-status').textContent=alt?(s.language==='English'?'Demo action.':'Acción de prueba.'):'Ação demonstrativa.'};paint();note.textContent='A tradução do título e do botão vem dos campos de personalização. Revise o texto ao mudar o idioma.';return true;
+ }
+ case 'memory':{
+  const key='wshub:lab:demo:memory:v1',def=s.default==='2'?'2':'1';let val=def,available=true;try{const v=localStorage.getItem(key);if(['1','2'].includes(v))val=v}catch{available=false}el.innerHTML=`<div class="lab-sample sample-paper"><h3>${e(s.label)}</h3><label>Preferência<select id="memory-choice"><option value="1">${e(s.first)}</option><option value="2">${e(s.second)}</option></select></label><div class="btnrow"><button class="button small" id="memory-save">Salvar</button><button class="button alt small" id="memory-reload">Simular reabertura</button><button class="button alt small" id="memory-clear">Limpar</button></div><p id="memory-status" role="status"></p></div>`;$('#memory-choice').value=val;$('#memory-status').textContent=available?'Preferência da demonstração, separada das conquistas.':'Armazenamento indisponível neste navegador.';$('#memory-save').onclick=()=>{val=$('#memory-choice').value;try{localStorage.setItem(key,val);$('#memory-status').textContent='Preferência salva neste navegador.'}catch{$('#memory-status').textContent='Não foi possível salvar; escolha mantida somente na tela.'}};$('#memory-reload').onclick=()=>renderPreview();$('#memory-clear').onclick=()=>{try{localStorage.removeItem(key);$('#memory-status').textContent='Preferência removida.'}catch{$('#memory-status').textContent='Armazenamento indisponível.'}$('#memory-choice').value=def};note.textContent='Somente a opção 1 ou 2 é armazenada localmente; nenhum dado pessoal é enviado.';return true;
+ }
+ case 'pwa':{
+  let installed=false,online=true,updated=false;el.innerHTML=`<div class="lab-phone"><div class="lab-phone-bar" id="pwa-bar">Navegador · simulação</div><div class="lab-sample" style="background:${c(s.color)};color:${contrastInk(c(s.color))}"><small>APLICATIVO WEB · DEMONSTRAÇÃO</small><h3>${e(s.name)}</h3><div class="lab-app-icon" aria-hidden="true">${icon('pwa')}</div><p id="pwa-state" role="status"></p></div></div><div class="btnrow"><button class="button small" id="pwa-install">Simular instalação</button><button class="button alt small" id="pwa-offline">Simular sem internet</button><button class="button alt small" id="pwa-update">Simular atualização</button></div>`;const paint=()=>{$('#pwa-bar').textContent=installed?`${s.short} · aplicativo simulado`:'Navegador · simulação';$('#pwa-state').textContent=(online?'Conexão disponível':s.offline==='Página de aviso'?'Sem conexão — tente novamente quando voltar à internet.':'Sem conexão — conteúdo público essencial simulado.')+' · '+(updated?'Versão 2':'Versão 1');$('#pwa-install').textContent=installed?'Simular desinstalação':'Simular instalação';$('#pwa-offline').textContent=online?'Simular sem internet':'Simular conexão restaurada';$('#pwa-update').disabled=!online;$('#pwa-update').textContent=s.update==='Avisar o usuário'?'Simular aviso e atualização':'Simular reabertura e atualização'};$('#pwa-install').onclick=()=>{installed=!installed;paint()};$('#pwa-offline').onclick=()=>{online=!online;paint()};$('#pwa-update').onclick=()=>{updated=true;paint()};paint();note.textContent='Simulação educativa. Nenhum aplicativo é instalado e nenhum service worker ou cache é criado pelo exemplo.';return true;
+ }
+ default:return false;
+ }
+}
+
+function renderPreview(){previewCleanup();previewCleanup=()=>{};const el=$('#demo');if(!el||!current)return;const s=config();const note=$('#preview-note');const e=esc;let html='';if(renderNewPreview(el,note,s))return;switch(current.id){case'whatsapp':{html=`<div class="mocknav">Meu negócio <small>Início · Serviços</small></div><div class="mocksite"><h3>Transformamos ideias em resultados.</h3><p>Conheça nossos serviços e fale com nossa equipe.</p></div><div id="wa-message" class="wa-message" hidden></div><button id="wa" class="wa ${s.pulse?'pulse':''}" style="${s.position==='esquerda'?'left':'right'}:15px;background:${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#128c7e'};border-radius:${s.style==='circular'?'50%':'30px'};padding:${s.style==='circular'?'11px':'11px 15px'}" aria-label="Simular contato por WhatsApp">${icon('whatsapp')}${s.style==='expandido'?e(s.label):''}</button>`;note.textContent='Clique no botão para conferir a mensagem simulada. Nenhuma conversa real é aberta.';el.innerHTML=html;$('#wa').onclick=()=>{$('#wa-message').hidden=false;$('#wa-message').textContent=`Destino: ${s.phone||'número ainda não informado'} · ${s.message}`};break}
+case'motion':{html=`<div class="scrollbox" id="scrollbox"><div class="scrollhero"><h3>Experiência em movimento</h3><p>Role esta janela para revelar as seções.</p><button id="scroll-next">Ver serviços ↓</button></div>${['Soluções personalizadas','Resultados que importam','Conheça nossos projetos','Entre em contato'].map(t=>`<div class="reveal wait ${s.effect==='deslizar da esquerda'?'left':s.effect==='aparecer'?'fade':''}" style="--speed:${parseInt(s.duration)||600}ms"><strong>${t}</strong><p>Uma seção do seu site em destaque.</p></div>`).join('')}</div><button id="restart-motion" style="margin-top:10px">Reiniciar demonstração</button>`;note.textContent='Role dentro da janela. Altere o efeito e a duração para comparar.';el.innerHTML=html;const box=$('#scrollbox');const obs=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');if(s.once)obs.unobserve(x.target)}else if(!s.once)x.target.classList.add('wait')}),{root:box,threshold:.18});el.querySelectorAll('.reveal').forEach(x=>obs.observe(x));$('#scroll-next').onclick=()=>box.scrollTo({top:185,behavior:'smooth'});$('#restart-motion').onclick=renderPreview;previewCleanup=()=>obs.disconnect();break}
+case'gallery':{html=`<h3>${e(s.heading)}</h3><p>Clique em qualquer miniatura.</p><div class="gallery" style="grid-template-columns:repeat(${innerWidth<=520?Number(s.mobile):Number(s.columns)},minmax(0,1fr))">${galleryNames.map((t,i)=>`<div style="min-width:0"><button data-photo="${i}" style="width:100%;border-radius:${e(s.corners)}" aria-label="Ampliar ${t}"><img src="${photo(i)}" alt="${t}, imagem ilustrativa"></button>${s.captions?`<small>${t}</small>`:''}</div>`).join('')}</div>`;note.textContent='Imagens ilustrativas. Na implementação, a IA deve usar as suas fotos reais.';el.innerHTML=html;el.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>showGallery(Number(b.dataset.photo)));break}
+case'quiz':{html=`<h3>${e(s.question)}</h3><div class="quiz-options">${['a','b','c'].map(k=>`<button data-choice="${k}" aria-pressed="${quizChoice===k}" class="${quizChoice===k?'selected':''}">${e(s[k])}</button>`).join('')}</div><button id="quiz-confirm" ${quizChoice?'':'disabled'}>Ver orientação</button><div id="quiz-result" class="result" role="status" hidden></div>`;note.textContent='Escolha uma alternativa, veja a orientação e refaça. O destino do CTA é apenas simulado.';el.innerHTML=html;el.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{quizChoice=b.dataset.choice;renderPreview()});$('#quiz-confirm').onclick=()=>{const r=$('#quiz-result');r.hidden=false;r.innerHTML=`<strong>Sua próxima ação</strong><p>${e(s['r'+quizChoice])}</p><button id="quiz-cta">${e(s.cta)}</button> <button id="quiz-reset" style="background:#486176">Refazer</button><p id="quiz-target" hidden></p>`;$('#quiz-cta').onclick=()=>{$('#quiz-target').hidden=false;$('#quiz-target').textContent='Destino configurado: '+s.url};$('#quiz-reset').onclick=()=>{quizChoice=null;renderPreview()}};break}
+case'calc':{html=`<h3>${e(s.heading)}</h3><div class="calculator-grid"><label>Quantidade (${e(s.unit)})<input class="demo-input" type="number" id="qty" min="0" step="0.01" value="${num(s.initial)}"></label><div><strong>Preço por ${e(s.unit)}</strong><p>${money(num(s.rate))}</p><small>Taxa fixa: ${money(num(s.fixed))}</small></div></div><div class="result" role="status"><div class="calc-result" id="total"></div><p>${e(s.disclaimer)}</p></div>`;note.textContent='Mude a quantidade na demonstração para testar a fórmula em tempo real.';el.innerHTML=html;const calc=()=>{const q=$('#qty').valueAsNumber;$('#total').textContent=Number.isFinite(q)&&q>=0?money(q*num(s.rate)+num(s.fixed)):'Informe uma quantidade válida.'};$('#qty').oninput=calc;calc();break}
+case'share':{let domain=s.url;try{domain=new URL(s.url).hostname}catch{};html=`<div style="background:#dce9de;border-radius:10px;padding:12px"><div class="og-card"><div class="og-art" style="background:linear-gradient(130deg,${/^#[0-9a-f]{6}$/i.test(s.color)?s.color:'#16466f'},#0e2b49)">${ogImage?`<img src="${ogImage}" alt="Imagem selecionada">`:e(s.art)}</div><div class="og-text"><strong>${e(s.title)}</strong><p>${e(s.description)}</p><p>${e(domain)}</p></div></div></div><label style="display:block;margin-top:12px;font-size:13px;font-weight:700">Testar com sua imagem (opcional)<input class="demo-input" type="file" id="og-file" accept="image/*"></label>`;note.textContent='Simulação de compartilhamento. O resultado real depende do aplicativo, da imagem pública e do cache.';el.innerHTML=html;$('#og-file').onchange=()=>{const f=$('#og-file').files[0];if(f&&f.type.startsWith('image/')&&f.size<=10*1024*1024){const r=new FileReader();r.onload=()=>{ogImage=r.result;renderPreview()};r.readAsDataURL(f)}else if(f){note.textContent='Escolha uma imagem de até 10 MB.'}};break}}
+}
+
+function makePrompt(){if(!promptCache)return '';return promptCache+(fileNames.length?'\n\nArquivos que pretendo anexar: '+fileNames.join(', '):'');}
+async function requestPrompt(l){const seq=++promptSeq;promptCache='';const pre=$('#prompt'),copy=$('#copy-prompt'),down=$('#download-prompt'),retry=$('#prompt-retry');if(!pre)return;pre.textContent='Gerando prompt com acesso seguro…';copy.disabled=down.disabled=true;retry.hidden=true;try{const d=await labCall('/api/lab/prompt',{id:l.id,config:{...config()}});if(seq!==promptSeq||current!==l||stage!==2||!pre.isConnected)return;if(typeof d.prompt!=='string'||!d.prompt)throw Error('Resposta inválida.');promptCache=d.prompt;pre.textContent=makePrompt();copy.disabled=down.disabled=false;}catch(e){if(seq!==promptSeq||!pre.isConnected)return;if(!authFailure(e)){pre.textContent='Não foi possível gerar o prompt. Tente novamente.';retry.hidden=false;}}}
+function stageBody(){if(stage===0)return `<div class="split"><div><h2 id="stage-title" tabindex="-1">Veja antes de implementar</h2><p>${current.why}</p><div class="note"><strong>Evite este erro:</strong> ${current.avoid}</div><p class="muted">Experimente o exemplo ao lado. Na próxima etapa, você configura a solução para o seu projeto.</p></div>${frame()}</div>`;if(stage===1)return `<div class="split"><div><h2 id="stage-title" tabindex="-1">Faça do seu jeito</h2><p class="muted">As escolhas abaixo serão usadas no seu prompt. Você não precisa tocar no código.</p><div id="config">${fields()}</div><button class="button outline small" id="reset-config">Restaurar exemplo</button></div>${frame()}</div>`;if(stage===2)return `<div class="split equal"><div><h2 id="stage-title" tabindex="-1">Envie seu projeto à IA</h2><p class="muted">Use a ferramenta que você já conhece. O laboratório não envia arquivos nem executa uma IA diretamente.</p><div class="flowline"><strong>1. Preserve uma cópia</strong><p>Baixe ou duplique os arquivos atuais antes de qualquer mudança.</p></div><div class="flowline"><strong>2. Separe os arquivos</strong><p>Inclua o HTML e, quando existirem, CSS, JavaScript, imagens e demais arquivos necessários. Não anexe senhas, tokens, .env ou dados pessoais.</p><label class="field"><span>Selecionar arquivos (opcional, apenas para listar)</span><input type="file" id="project-files" multiple></label><div class="file-list" id="file-list">${eList()}</div></div><div class="flowline"><strong>3. Abra sua IA e anexe os arquivos</strong><p>Copie o prompt ao lado e envie junto dos arquivos. A seleção acima não transfere arquivos para a IA.</p><div class="ai-links"><a class="button alt small" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a><a class="button alt small" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini ↗</a><a class="button alt small" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude ↗</a></div></div></div><div><h3>Seu prompt personalizado</h3><p class="meta">Contém suas escolhas e regras de preservação do projeto.</p><pre class="promptbox" id="prompt">${esc(makePrompt())}</pre><div class="btnrow"><button class="button" id="copy-prompt" disabled>Copiar prompt</button><button class="button alt" id="download-prompt" disabled>Baixar prompt</button><button class="button outline small" id="prompt-retry" hidden>Tentar novamente</button></div><p class="status" role="status" id="status"></p><div class="note"><strong>Modo Turbo (opcional)</strong><br>Se sua IA tiver acesso autorizado ao projeto, peça que aplique as alterações em uma cópia ou branch, mostre o que mudou e aguarde sua aprovação antes de publicar.</div></div></div>`;const x=state(current);return `<h2 id="stage-title" tabindex="-1">Valide antes de publicar</h2><div class="split equal" style="margin-top:14px"><div><div class="flowline"><strong>1. Receba os arquivos completos</strong><p>Não cole trechos de código. Baixe os arquivos entregues pela IA e confira os caminhos indicados.</p></div><div class="flowline"><strong>2. Teste em uma cópia</strong><p>Abra o HTML localmente quando for possível. Se houver dependências ou servidor, use o ambiente de teste da sua hospedagem ou projeto.</p></div><div class="flowline"><strong>3. Publique somente após conferir</strong><p>GitHub Pages: substitua os arquivos no repositório correto e confirme a implantação. Outra hospedagem: use o gerenciador de arquivos, painel ou fluxo de publicação existente. Preserve o backup para reverter.</p></div><div class="note"><strong>Quer mudar algum detalhe?</strong> Volte à etapa Personalize e gere outro prompt. Ou envie os arquivos atualizados e peça à IA a mudança específica, sem edição manual.</div></div><div><h3>Checklist do seu site real</h3><p class="meta">Marque somente depois de testar seu próprio projeto.</p><div class="checklist">${current.checks.map((c,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${x.checks[i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div><div id="complete" class="complete" ${done(current)?'':'hidden'}><strong id="award-title">Conquista em validação</strong><p id="award-status" role="status">Registrando na sua conta…</p><button class="button alt small" id="award-retry" type="button" hidden>Tentar sincronizar novamente</button></div></div></div>`}
+function eList(){return fileNames.length?esc(fileNames.join(' · ')):'Nenhum arquivo selecionado.'}
+function render(){const l=current;$('#lab').innerHTML=`<button class="back" id="back-home">← Todos os laboratórios</button><div class="labhead"><div><span class="eyebrow">${l.cat} · ${l.time}</span><h1>${l.title}</h1><p class="muted">${l.desc}</p></div><span class="mini-icon">${icon(l.id)}</span></div><nav class="steps" aria-label="Etapas do laboratório">${stages.map((s,i)=>`<button data-stage="${i}" ${access!=='granted'&&i>0?'disabled':''} class="step ${i===stage?'current':i<stage?'past':''}" ${i===stage?'aria-current="step"':''}>${i+1}. ${s}</button>`).join('')}</nav><section class="stage">${stageBody()}</section>${access!=='granted'?'<div class="locked-preview"><strong>Experimente gratuitamente.</strong> Para personalizar, gerar o prompt e conquistar, conclua Do prompt ao site. <a href="/wshub/aluno/">Acessar Portal do aluno</a></div>':''}<div class="actions"><button class="button alt" id="prev" ${stage===0?'disabled':''}>← Voltar</button><button class="button" id="next" ${access!=='granted'?'disabled':''}>${['Personalizar →','Gerar meu prompt →','Testar e publicar →','Voltar à biblioteca →'][stage]}</button></div>`;$('#back-home').onclick=()=>location.hash='';$('#prev').onclick=()=>go(stage-1);$('#next').onclick=()=>stage===3?location.hash='':go(stage+1);$('#lab').querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>go(Number(b.dataset.stage)));if(stage<2)renderPreview();if(stage===1){$('#config').addEventListener('input',ev=>{const t=ev.target;if(!t.dataset.key)return;const v=t.type==='checkbox'?t.checked:t.type==='number'?num(t.value):t.value;config()[t.dataset.key]=v;state(l).checks=Array(l.checks.length).fill(false);store();renderPreview()});$('#reset-config').onclick=()=>{state(l).config=Object.fromEntries(l.fields.map(f=>[f.key,f.value]));state(l).checks=Array(l.checks.length).fill(false);store();quizChoice=null;ogImage='';render()}}if(stage===2){$('#prompt-retry').onclick=()=>requestPrompt(l);requestPrompt(l);$('#project-files').onchange=()=>{fileNames=Array.from($('#project-files').files).filter(f=>!/(^\.env($|\.)|secret|credential|\.pem$|\.key$)/i.test(f.name)).map(f=>f.name);$('#file-list').textContent=fileNames.length?fileNames.join(' · '):'Nenhum arquivo adequado selecionado.';if(promptCache)$('#prompt').textContent=makePrompt()};$('#copy-prompt').onclick=async()=>{try{await navigator.clipboard.writeText(makePrompt());$('#status').textContent='Prompt copiado. Anexe seu projeto à IA e cole o comando.'}catch{const t=document.createElement('textarea');t.value=makePrompt();document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();$('#status').textContent=ok?'Prompt copiado.':'Não foi possível copiar. Selecione o texto do prompt ou baixe o arquivo.'}};$('#download-prompt').onclick=()=>{const u=URL.createObjectURL(new Blob([makePrompt()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=`ws-hub-${l.id}-prompt.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}}if(stage===3){$('#award-retry').onclick=()=>syncAward(l);$('#lab').querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{state(l).checks[Number(b.dataset.check)]=b.checked;store();awardUI(l);if(done(l))syncAward(l)});awardUI(l);if(done(l)&&!remoteAwards[l.id])syncAward(l)}}
+$('#filters').addEventListener('click',ev=>{const b=ev.target.closest('[data-filter]');if(b){filter=b.dataset.filter;catalog()}});$('#catalog').addEventListener('click',ev=>{const b=ev.target.closest('[data-lab]');if(b)location.hash=b.dataset.lab});$('#close-gallery').onclick=()=>$('#gallery-dialog').close();$('#gallery-prev').onclick=()=>showGallery(galleryIndex-1);$('#gallery-next').onclick=()=>showGallery(galleryIndex+1);$('#gallery-dialog').addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')showGallery(galleryIndex-1);if(ev.key==='ArrowRight')showGallery(galleryIndex+1)});function route(){const id=location.hash.slice(1);id?openLab(id):showHome()}window.addEventListener('hashchange',route);route();verifyAccess();
+</script></body></html>

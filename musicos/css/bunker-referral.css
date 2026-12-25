@@ -1,0 +1,222 @@
+/* Componentes exclusivos da campanha Bunker */
+.ws-bunker-overlay[hidden],
+.ws-bunker-dialog[hidden],
+.ws-bunker-reopen[hidden] {
+  display: none !important;
+}
+
+.ws-bunker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100500;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  overflow-y: auto;
+  background: rgba(2, 9, 23, .82);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+
+body.ws-bunker-lock {
+  overflow: hidden;
+}
+
+.ws-bunker-dialog {
+  position: relative;
+  width: min(100%, 540px);
+  max-height: min(90vh, 720px);
+  overflow-y: auto;
+  padding: clamp(26px, 5vw, 42px);
+  border: 1px solid rgba(255, 205, 91, .42);
+  border-radius: 24px;
+  color: #f7f9ff;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(19, 107, 190, .24), transparent 42%),
+    linear-gradient(145deg, #0b2344 0%, #07162f 64%, #061226 100%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .55), 0 0 34px rgba(255, 190, 60, .12);
+  font-family: inherit;
+  animation: ws-bunker-enter .24s ease-out both;
+}
+
+.ws-bunker-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 42px 16px 0;
+  color: #ffd36d;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  line-height: 1.4;
+}
+
+.ws-bunker-kicker span {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffd36d;
+  box-shadow: 0 0 14px rgba(255, 211, 109, .9);
+}
+
+.ws-bunker-dialog h2 {
+  max-width: 440px;
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.ws-bunker-dialog p:not(.ws-bunker-kicker):not(.ws-bunker-footnote):not(.ws-bunker-error) {
+  margin: 0 0 24px;
+  color: rgba(240, 245, 255, .86);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.ws-bunker-dialog p strong {
+  color: #ffd36d;
+  font-weight: 850;
+  letter-spacing: .04em;
+}
+
+.ws-bunker-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+  font: inherit;
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ws-bunker-primary {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 12px;
+  color: #07162f;
+  background: linear-gradient(135deg, #ffe08a, #ffc447);
+  box-shadow: 0 10px 28px rgba(255, 190, 60, .18);
+  font: inherit;
+  font-size: .98rem;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+
+.ws-bunker-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow: 0 14px 32px rgba(255, 190, 60, .25);
+}
+
+.ws-bunker-primary:focus-visible,
+.ws-bunker-close:focus-visible,
+.ws-bunker-reopen:focus-visible,
+.ws-bunker-form input:focus-visible {
+  outline: 3px solid #58c9ff;
+  outline-offset: 3px;
+}
+
+.ws-bunker-footnote {
+  margin: 16px 0 0;
+  color: rgba(219, 230, 247, .58);
+  font-size: .76rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.ws-bunker-form label {
+  display: block;
+  margin: 0 0 8px;
+  color: #f7f9ff;
+  font-size: .88rem;
+  font-weight: 750;
+}
+
+.ws-bunker-form input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 0 0 10px;
+  padding: 13px 15px;
+  border: 1px solid rgba(205, 222, 247, .25);
+  border-radius: 11px;
+  color: #fff;
+  background: rgba(2, 13, 31, .66);
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ws-bunker-form input::placeholder {
+  color: rgba(221, 231, 246, .48);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ws-bunker-form input[aria-invalid="true"] {
+  border-color: #ff8d8d;
+  box-shadow: 0 0 0 2px rgba(255, 100, 100, .12);
+}
+
+.ws-bunker-error {
+  min-height: 1.2em;
+  margin: 0 0 12px;
+  color: #ffb0a8;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.ws-bunker-reopen {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 100400;
+  min-height: 44px;
+  padding: 11px 17px;
+  border: 1px solid rgba(255, 211, 109, .48);
+  border-radius: 999px;
+  color: #07162f;
+  background: linear-gradient(135deg, #ffe08a, #ffc447);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+@keyframes ws-bunker-enter {
+  from { opacity: 0; transform: translateY(12px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 560px) {
+  .ws-bunker-overlay { padding: 14px; }
+  .ws-bunker-dialog { padding: 29px 22px 24px; border-radius: 19px; }
+  .ws-bunker-dialog p:not(.ws-bunker-kicker):not(.ws-bunker-footnote):not(.ws-bunker-error) { font-size: .94rem; }
+  .ws-bunker-reopen { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-bunker-dialog { animation: none; }
+  .ws-bunker-primary { transition: none; }
+}
