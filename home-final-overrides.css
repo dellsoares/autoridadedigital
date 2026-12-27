@@ -383,3 +383,45 @@ body.ws-home #cases .authority-bullets li {
     font-size: 14px !important;
   }
 }
+
+
+
+/* Planetas — contorno padrão seguindo a borda real, como a Lua.
+   Remove anéis externos e concentra o contorno diretamente na esfera. */
+body.ws-home #ws-home-v2 .world::before,
+body.ws-home #ws-home-v2 .world::after,
+body.ws-home #ws-home-v2 .world .selected-orbit,
+body.ws-home #ws-home-v2 .world .selected-orbit-rotor {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+body.ws-home #ws-home-v2 .world .globe {
+  border: 1px solid rgba(247,198,91,.82) !important;
+  box-shadow:
+    0 0 0 1px rgba(247,198,91,.16) inset,
+    0 0 9px rgba(247,198,91,.28),
+    0 0 18px rgba(247,198,91,.14) !important;
+  overflow: hidden !important;
+}
+
+body.ws-home #ws-home-v2 .world:hover .globe,
+body.ws-home #ws-home-v2 .world.chosen .globe {
+  border-color: #F7C65B !important;
+  box-shadow:
+    0 0 0 1px rgba(247,198,91,.26) inset,
+    0 0 14px rgba(247,198,91,.46),
+    0 0 28px rgba(247,198,91,.24) !important;
+}
+
+body.ws-home #ws-home-v2 .world.chosen .name .ring-text {
+  color: #F7C65B !important;
+}
+
+@media (max-width: 850px) {
+  body.ws-home #ws-home-v2 .world .globe {
+    border-width: 1px !important;
+  }
+}
