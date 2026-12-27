@@ -606,6 +606,21 @@
     }
 
     /* HUD Inferior discreto */
+    #ws-cases-section .wsc-hud-bottom {
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem 1rem;
+      padding: 0.55rem 1.35rem;
+      background: rgba(11, 23, 53, 0.90);
+      border-top: 1px solid rgba(140, 232, 255, 0.14);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
 
     /* =========================================================================
        BOTÕES, GRADIENTES E SELOS (TODOS LEVEMENTE ARREDONDADOS)
@@ -2326,6 +2341,22 @@
       #ws-cases-section .wsc-monitor-frame { inset: 4px; }
       #ws-cases-section .wsc-hud-top { padding: 0.7rem 0.75rem 0.65rem; }
       #ws-cases-section .wsc-monitor-stage { padding: 0.9rem 0.75rem 1.2rem; }
+      #ws-cases-section .wsc-hud-bottom { padding: 0.55rem 0.85rem; justify-content: center; text-align: center; }
+      #ws-cases-section .wsc-brand-sep,
+      #ws-cases-section .wsc-brand-sub { display: none; }
+      #ws-cases-section .wsc-dock-btn { min-height: 34px; padding: 0 0.6rem; font-size: 0.72rem; }
+      #ws-cases-section .wsc-dock-btn.is-num { min-width: 34px; padding: 0 0.4rem; }
+      #ws-cases-section .wsc-channel-feature { grid-template-columns: 1fr; }
+      #ws-cases-section .wsc-channel-screen { min-height: 210px; }
+      #ws-cases-section .wsc-channel-info { padding: 0.95rem; }
+      #ws-cases-section .wsc-channel-strip { display: flex; overflow-x: auto; padding-bottom: 0.25rem; }
+      #ws-cases-section .wsc-channel-card { flex: 0 0 156px; }
+      #ws-cases-section .wsc-sub-tab { justify-content: center; text-align: center; padding: 0.4rem 0.25rem; }
+      #ws-cases-section .wsc-sub-avatar { display: none; }
+      #ws-cases-section .wsc-article-strip { gap: 0.25rem; }
+      #ws-cases-section .wsc-overlay { padding: 0.5rem; }
+      #ws-cases-section .wsc-overlay-inner { padding: 1.05rem; max-height: calc(100dvh - 1rem); }
+    }
 
     /* Modo vertical (mobile, tablet retrato e monitor/totem vertical 1080x1920) */
     @media (max-width: 1023px), (max-aspect-ratio: 10/11) {
@@ -2382,6 +2413,9 @@
       #ws-cases-section .wsc-monitor-stage {
         padding: 1.35rem 2rem;
       }
+      #ws-cases-section .wsc-hud-bottom {
+        padding: 0.52rem 1.75rem;
+      }
       #ws-cases-section .wsc-cases-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -2425,6 +2459,9 @@
       #ws-cases-section .wsc-view {
         gap: 0.62rem;
       }
+      #ws-cases-section .wsc-hud-bottom {
+        padding: 0.32rem 1rem;
+      }
       #ws-cases-section .wsc-monitor-frame {
         inset: 5px;
       }
@@ -2435,6 +2472,14 @@
       #ws-cases-section .wsc-monitor-frame { inset: 10px; }
       #ws-cases-section .wsc-hud-top { padding: 0.85rem 2.5rem; }
       #ws-cases-section .wsc-monitor-stage { padding: 1.65rem 3rem; }
+      #ws-cases-section .wsc-hud-bottom { padding: 0.62rem 2.5rem; }
+      #ws-cases-section .wsc-dock-btn { min-height: 40px; padding: 0 1.02rem; font-size: 0.82rem; }
+      #ws-cases-section .wsc-dock-btn.is-num { min-width: 42px; }
+      #ws-cases-section .wsc-cases-grid { gap: 1.35rem; }
+      #ws-cases-section .wsc-case-grid {
+        grid-template-columns: minmax(0, 1.48fr) minmax(430px, 0.86fr);
+        gap: 2.25rem;
+      }
       #ws-cases-section .wsc-stage-tile { min-height: 152px; padding: 1.2rem 1.25rem; }
       #ws-cases-section .wsc-stage-tile-title { font-size: 0.98rem; }
       #ws-cases-section .wsc-article-list { max-height: 460px; }
@@ -2471,6 +2516,25 @@
       opacity: 0.42;
     }
   </style>
+
+<style id="wsc-channel-thumbnails-layer-fix">
+@media (min-width: 1024px) and (min-aspect-ratio: 10/11) {
+  #ws-cases-section .wsc-channel-screen {
+    z-index: 1;
+  }
+
+  #ws-cases-section .wsc-channel-strip {
+    position: relative;
+    z-index: 10;
+  }
+
+  #ws-cases-section .wsc-channel-card {
+    position: relative;
+    z-index: 11;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -2600,6 +2664,7 @@
       <div class="wsc-monitor-stage wsc-scroll">
         <div id="wsc-view-root"></div>
       </div>
+
 </div>
 
     <!-- Overlays fullscreen -->
@@ -4294,25 +4359,115 @@
   if (window.parent === window) return;
 
   try {
-    var parentDoc = window.parent.document;
+    var parentWindow = window.parent;
+    var parentDoc = parentWindow.document;
     var currentFrame = window.frameElement;
     if (!currentFrame) return;
 
-    // Só instala a integração quando o WS Cases está dentro de um <dialog>.
+    var initialUrl = new URL(currentFrame.getAttribute('src') || currentFrame.src, parentWindow.location.href);
+    if (!['wendellsoares.jor.br', 'www.wendellsoares.jor.br'].includes(initialUrl.hostname.toLowerCase())) return;
+    if ((initialUrl.pathname.replace(/\/+$/, '') || '/') !== '/cases') return;
+
     var ownerDialog = Array.from(parentDoc.querySelectorAll('dialog'))
       .find(function (dialog) { return dialog.contains(currentFrame); });
     if (!ownerDialog) return;
 
-    if (parentDoc.getElementById('wsc-case-exit-popup-loader')) return;
+    // Um único listener por documento hospedeiro, evitando pop-ups duplicados.
+    if (parentDoc.__wscCasesExitPopupInstalled) return;
+    parentDoc.__wscCasesExitPopupInstalled = true;
 
-    var loader = parentDoc.createElement('script');
-    loader.id = 'wsc-case-exit-popup-loader';
-    loader.src = 'https://wendellsoares.jor.br/cases/ws-cases-close-popup.js';
-    loader.async = true;
-    parentDoc.head.appendChild(loader);
+    function ensurePopup() {
+      var existing = parentDoc.getElementById('wsc-case-exit-dialog');
+      if (existing) return existing;
+
+      var style = parentDoc.createElement('style');
+      style.id = 'wsc-case-exit-popup-styles';
+      style.textContent = `
+        .wsc-case-exit-dialog {
+          width: min(440px, calc(100vw - 32px)); max-width: none;
+          max-height: calc(100dvh - 32px); padding: 0; overflow: visible;
+          border: 1px solid rgba(247,198,91,.42); border-radius: 16px;
+          background: transparent; color: #fff;
+          box-shadow: 0 28px 90px rgba(0,0,0,.58);
+        }
+        .wsc-case-exit-dialog::backdrop {
+          background: rgba(3,9,22,.76); backdrop-filter: blur(7px);
+          -webkit-backdrop-filter: blur(7px);
+        }
+        .wsc-case-exit-card {
+          position: relative; padding: 34px 32px 30px; border-radius: inherit;
+          background: radial-gradient(ellipse at 88% 0%,rgba(30,200,240,.16),transparent 48%),
+            radial-gradient(ellipse at 0% 100%,rgba(247,198,91,.12),transparent 48%),
+            linear-gradient(145deg,#102c50 0%,#0b1735 62%,#071026 100%);
+          text-align: center;
+        }
+        .wsc-case-exit-close {
+          position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
+          display: grid; place-items: center; border: 1px solid rgba(255,255,255,.2);
+          border-radius: 8px; background: rgba(255,255,255,.06); color: #fff;
+          font: 400 22px/1 system-ui,sans-serif; cursor: pointer;
+        }
+        .wsc-case-exit-kicker {
+          display: block; margin-bottom: 13px; color: #f7c65b;
+          font: 700 10px/1.3 Inter,system-ui,sans-serif; letter-spacing: .16em;
+        }
+        .wsc-case-exit-title {
+          margin: 0; color: #fff; font: 800 clamp(22px,4vw,29px)/1.15 Inter,system-ui,sans-serif;
+          letter-spacing: -.035em;
+        }
+        .wsc-case-exit-copy {
+          margin: 10px 0 24px; color: rgba(235,243,255,.9);
+          font: 500 17px/1.45 Inter,system-ui,sans-serif;
+        }
+        .wsc-case-exit-link {
+          display: inline-flex; min-height: 46px; align-items: center; justify-content: center;
+          gap: 10px; padding: 0 20px; border: 1px solid rgba(255,255,255,.28);
+          border-radius: 9px; background: linear-gradient(135deg,#ffe39a 0%,#f7c65b 55%,#dca63a 100%);
+          color: #0b1735 !important; font: 800 13px/1 Inter,system-ui,sans-serif;
+          text-decoration: none !important; box-shadow: 0 10px 26px rgba(247,198,91,.2);
+        }
+        @media (max-width:520px) {
+          .wsc-case-exit-card { padding: 32px 22px 24px; }
+          .wsc-case-exit-copy { font-size: 15px; margin-bottom: 20px; }
+          .wsc-case-exit-link { width: 100%; }
+        }
+      `;
+      parentDoc.head.appendChild(style);
+
+      var popup = parentDoc.createElement('dialog');
+      popup.id = 'wsc-case-exit-dialog';
+      popup.className = 'wsc-case-exit-dialog';
+      popup.setAttribute('aria-labelledby', 'wsc-case-exit-title');
+      popup.innerHTML = `
+        <div class="wsc-case-exit-card">
+          <button class="wsc-case-exit-close" type="button" aria-label="Fechar aviso">×</button>
+          <span class="wsc-case-exit-kicker">WS / CASES</span>
+          <h2 class="wsc-case-exit-title" id="wsc-case-exit-title">Gostou dos projetos?</h2>
+          <p class="wsc-case-exit-copy">Personalize o seu.</p>
+          <a class="wsc-case-exit-link" href="https://wendellsoares.jor.br/#contato">Personalize o seu projeto <span aria-hidden="true">↗</span></a>
+        </div>
+      `;
+      parentDoc.body.appendChild(popup);
+      popup.querySelector('.wsc-case-exit-close').addEventListener('click', function () { popup.close(); });
+      popup.addEventListener('click', function (event) { if (event.target === popup) popup.close(); });
+      return popup;
+    }
+
+    // Captura o fechamento antes do listener da página principal limpar o src do iframe.
+    parentDoc.addEventListener('close', function (event) {
+      if (event.target !== ownerDialog) return;
+      var liveSrc = currentFrame.getAttribute('src') || currentFrame.src;
+      var liveUrl;
+      try { liveUrl = new URL(liveSrc, parentWindow.location.href); } catch (_) { return; }
+      if ((liveUrl.pathname.replace(/\/+$/, '') || '/') !== '/cases') return;
+
+      parentWindow.setTimeout(function () {
+        var popup = ensurePopup();
+        if (!popup.open) popup.showModal();
+      }, 100);
+    }, true);
   } catch (error) {
-    // Se o navegador bloquear o acesso same-origin, o script pode ser incluído
-    // manualmente na página principal conforme o arquivo de integração.
+    // A integração depende de /cases e da página principal estarem na mesma origem.
   }
 })();
 </script>

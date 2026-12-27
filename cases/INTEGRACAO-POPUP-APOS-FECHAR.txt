@@ -1,40 +1,22 @@
-INTEGRAÇÃO DO POP-UP APÓS FECHAR O WS CASES
+WS CASES — VERSÃO CORRIGIDA
 
-O painel WS Cases foi atualizado:
-- removida a barra inferior inteira;
-- removido o botão comercial que ficava nessa barra;
-- o palco central passa a ocupar o espaço liberado.
-
-POP-UP DE SAÍDA
-
-Quando o WS Cases é aberto dentro do diálogo/iframe da página principal,
-o próprio painel registra automaticamente o script de fechamento na página
-hospedeira. Ao fechar o iframe, aparece o aviso:
-
-Gostou dos projetos?
-Personalize o seu.
-
-O botão "Personalize o seu projeto" leva para:
-https://wendellsoares.jor.br/#contato
+O que mudou nesta entrega:
+- removido somente o bloco inferior com o botão "Quero um projeto assim";
+- mantidos os estilos CSS originais, inclusive todos os breakpoints e regras de layout;
+- preservada a navegação e a visualização de página única no desktop;
+- incluído o pop-up de saída quando o diálogo que contém /cases é fechado.
 
 PUBLICAÇÃO
+1. Substitua o conteúdo atual da pasta /cases pelo conteúdo desta pasta.
+2. Mantenha index.html e a pasta assets juntos.
+3. Não é necessário alterar a página principal: o iframe /cases instala a escuta de fechamento quando aberto no diálogo da mesma origem.
 
-1. Extraia o conteúdo da pasta "seção case" para a pasta /cases do site.
-2. Mantenha index.html, a pasta assets e o arquivo
-   ws-cases-close-popup.js juntos na pasta /cases.
+AO FECHAR O IFRAME
+O pop-up mostra:
+"Gostou dos projetos?"
+"Personalize o seu."
 
-A integração automática funciona quando:
-- a página principal e /cases usam o mesmo domínio (mesma origem);
-- o iframe está dentro de um elemento <dialog>;
-- o iframe aponta para /cases.
+O link "Personalize o seu projeto" aponta para:
+https://wendellsoares.jor.br/#contato
 
-Não aparece ao fechar outros iframes, como os jogos ou outras experiências.
-
-PLANO ALTERNATIVO
-
-Se a política de segurança do site impedir a instalação automática, inclua
-manualmente, antes de </body> na página principal:
-
-<script src="https://wendellsoares.jor.br/cases/ws-cases-close-popup.js" defer></script>
-
-Não é necessário alterar o código que já fecha o diálogo principal.
+A integração é acionada apenas quando /cases é fechado dentro de um elemento <dialog> na página principal do mesmo domínio. A abertura direta de /cases não exibe o pop-up.
