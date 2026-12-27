@@ -752,6 +752,30 @@
         #mini-player { border-color:#F7C65B; }
         .music-btn { color:#F7C65B; border-color:rgba(247,198,91,.55); background:#081A38; }
         .music-btn:hover, .music-btn:focus-visible { color:#07152F; background:#F7C65B; outline:2px solid #fff; outline-offset:2px; }
+        .result-share {
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:9px;
+            margin-top:clamp(18px,3vh,28px);
+        }
+        .result-share-title {
+            color:#F7C65B;
+            font:9px var(--pixel-font);
+            letter-spacing:.1em;
+            text-align:center;
+        }
+        .result-share-btn {
+            width:min(100%,440px);
+            margin:0;
+            border-color:#78C8A4 !important;
+            box-shadow:0 4px 0 #23694F,0 0 16px rgba(37,211,102,.14) !important;
+        }
+        .result-share-btn:hover,
+        .result-share-btn:focus-visible {
+            border-color:#25D366 !important;
+            box-shadow:0 4px 0 #23694F,0 0 22px rgba(37,211,102,.3) !important;
+        }
         .result-next-step {
             display:flex;
             flex-direction:column;
@@ -857,6 +881,9 @@
             .mission-node::before { inset:5px; }
             .mission-node::after { right:13px; top:20px; }
             .mission-orbit { width:94%; height:58%; left:3%; top:21%; }
+            .result-share { margin-top:18px; width:100%; }
+            .result-share-title { font-size:8px; }
+            .result-share-btn { width:100%; min-height:48px; }
             .result-next-step { margin-top:22px; padding-top:14px; }
             .result-next-step-title { font-size:9px; }
             .result-next-step .actions .btn, .result-site-link { width:100%; }
@@ -1090,6 +1117,10 @@
                 <div id="category-results" class="category-results"></div>
                 <p class="footer-note" id="final-fragments"></p>
                 <p class="footer-note" id="date-footer"></p>
+                <section class="result-share" aria-label="Compartilhar resultado">
+                    <div class="result-share-title">COMPARTILHE SUA CONQUISTA</div>
+                    <a id="result-share-whatsapp" href="https://api.whatsapp.com/send?text=" target="_blank" rel="noopener noreferrer" class="btn secondary-btn result-share-btn">COMPARTILHAR PELO WHATSAPP</a>
+                </section>
                 <section class="result-next-step" aria-label="Próxima etapa">
                     <div class="result-next-step-title">PRÓXIMA ETAPA</div>
                     <div class="actions" id="action-buttons"></div>
@@ -2173,34 +2204,45 @@
             const rewardObj = document.getElementById('reward-text');
             const actionsObj = document.getElementById('action-buttons');
             const zapLink = "https://api.whatsapp.com/send/?phone=5531983073854&text=";
+            const shareLink = document.getElementById('result-share-whatsapp');
+            let resultTitle = "Primeiros passos";
 
             couponArea.classList.remove('hidden');
             codeObj.classList.remove('hidden');
             actionsObj.innerHTML = '';
 
             if (score === 20) {
+                resultTitle = "Autoridade estelar";
                 msgObj.innerText = "Autoridade estelar! Você completou a missão com pontuação máxima.";
                 codeObj.innerText = "8BITS_TOP";
                 rewardObj.innerHTML = "Cliente: conteúdo extra. Novo cliente: 5% de desconto + <strong>auditoria gratuita</strong>.";
                 actionsObj.innerHTML = `<a href="${zapLink}Ol%C3%A1!%20Conclu%C3%AD%20o%20WS%20Play%20com%2020%20pontos.%20Quero%20resgatar%20meu%20conte%C3%BAdo%20extra." target="_blank" rel="noopener" class="btn">SOU CLIENTE</a>
                     <a href="${zapLink}Ol%C3%A1!%20Conclu%C3%AD%20o%20WS%20Play%20com%2020%20pontos.%20Quero%20meu%20desconto%20de%205%25%20e%20minha%20auditoria%20gratuita." target="_blank" rel="noopener" class="btn secondary-btn">NÃO SOU CLIENTE</a>`;
             } else if (score >= 17 && score <= 19) {
+                resultTitle = "Excelente conhecimento";
                 msgObj.innerText = "Quase no topo da galáxia! Seu conhecimento está muito bem alinhado.";
                 codeObj.innerText = "8BITS_UP";
                 rewardObj.innerHTML = "Cliente: otimização extra. Novo cliente: <strong>auditoria gratuita</strong>.";
                 actionsObj.innerHTML = `<a href="${zapLink}Ol%C3%A1!%20Conclu%C3%AD%20o%20WS%20Play%20com%20${score}%20pontos.%20Quero%20resgatar%20minha%20otimiza%C3%A7%C3%A3o%20extra." target="_blank" rel="noopener" class="btn">SOU CLIENTE</a>
                     <a href="${zapLink}Ol%C3%A1!%20Conclu%C3%AD%20o%20WS%20Play%20com%20${score}%20pontos.%20Quero%20solicitar%20minha%20auditoria%20gratuita." target="_blank" rel="noopener" class="btn secondary-btn">NÃO SOU CLIENTE</a>`;
             } else if (score >= 12 && score <= 16) {
+                resultTitle = "Órbita certa";
                 msgObj.innerText = "Você está na órbita certa. Hora de ampliar seu repertório.";
                 codeObj.classList.add('hidden');
                 rewardObj.innerHTML = "Você ganhou um <strong>curso gratuito do WS Hub</strong>. Fale com Wendell para receber o acesso.";
                 actionsObj.innerHTML = `<a href="${zapLink}Ol%C3%A1!%20Conclu%C3%AD%20o%20WS%20Play%20com%20${score}%20pontos%20e%20quero%20resgatar%20meu%20curso%20gratuito%20do%20WS%20Hub." target="_blank" rel="noopener" class="btn">RESGATAR CURSO GRATUITO</a>`;
             } else {
+                resultTitle = "Primeiros passos";
                 msgObj.innerText = "Toda jornada tem um ponto de partida. Vamos traçar sua próxima rota.";
                 codeObj.classList.add('hidden');
                 rewardObj.innerText = "Convite especial: converse diretamente com Wendell sobre sua presença digital.";
                 actionsObj.innerHTML = `<a href="${zapLink}Ol%C3%A1,%20Wendell!%20Joguei%20o%20WS%20Play%20e%20quero%20conversar%20sobre%20minha%20presen%C3%A7a%20digital." target="_blank" rel="noopener" class="btn">CONVERSAR COM WENDELL</a>`;
             }
+
+            const gameUrl = "https://wendellsoares.jor.br/wsplay/";
+            const shareText = `Concluí o WS Play — Pausa pra Bônus! 🚀\nMeu resultado: ${resultTitle}\nPontuação: ${score}/20\n\nAgora é sua vez de explorar: ${gameUrl}`;
+            shareLink.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+            shareLink.setAttribute('aria-label', `Compartilhar resultado ${score} de 20 pontos pelo WhatsApp`);
 
             renderCategoryResults();
             const now = new Date();
