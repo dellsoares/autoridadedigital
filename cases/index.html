@@ -2647,6 +2647,232 @@
 }
 </style>
 
+
+<style id="wsc-special-channel-and-landing-4in1">
+  #ws-cases-section .wsc-quadtych {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: rgba(240, 190, 74, 0.34);
+  }
+  #ws-cases-section .wsc-quadtych .wsc-media-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  #ws-cases-section .wsc-special-view {
+    display: flex;
+    min-height: 0;
+    justify-content: stretch;
+  }
+  #ws-cases-section .wsc-special-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.78fr);
+    gap: 0.9rem;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: stretch;
+  }
+  #ws-cases-section .wsc-special-player-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0.45rem;
+    border-radius: 12px;
+    border: 1px solid rgba(140, 232, 255, 0.22);
+    background: linear-gradient(145deg, rgba(3, 10, 27, 0.98), rgba(7, 16, 38, 0.98));
+    box-shadow: 0 16px 38px rgba(4, 10, 26, 0.36);
+  }
+  #ws-cases-section .wsc-special-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #030916;
+  }
+  #ws-cases-section .wsc-special-player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+    background: #030916;
+  }
+
+  #ws-cases-section .wsc-special-player.is-youtube iframe {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    flex: 0 1 auto;
+  }
+  #ws-cases-section .wsc-special-player.is-instagram iframe {
+    width: min(100%, 430px);
+    height: 100%;
+  }
+  #ws-cases-section .wsc-special-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.72rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.95rem;
+    border-radius: 12px;
+    border: 1px solid rgba(140, 232, 255, 0.20);
+    background: linear-gradient(145deg, rgba(9, 32, 65, 0.92), rgba(11, 23, 53, 0.94));
+  }
+  #ws-cases-section .wsc-special-info-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+  #ws-cases-section .wsc-special-info .wsc-channel-title {
+    margin: 0;
+    font-size: clamp(1.1rem, 1.5vw, 1.55rem);
+  }
+  #ws-cases-section .wsc-special-info .wsc-channel-subtitle {
+    margin: 0;
+  }
+  #ws-cases-section .wsc-special-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.12rem;
+  }
+  #ws-cases-section .wsc-special-item {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.62rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.38rem;
+    border: 1px solid rgba(140, 232, 255, 0.18);
+    border-radius: 8px;
+    background: rgba(4, 14, 34, 0.62);
+    color: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+  #ws-cases-section .wsc-special-item:hover,
+  #ws-cases-section .wsc-special-item.is-active {
+    border-color: #F7C65B;
+    background: rgba(247, 198, 91, 0.10);
+  }
+  #ws-cases-section .wsc-special-item.is-active {
+    box-shadow: inset 0 0 0 1px rgba(247, 198, 91, 0.25);
+  }
+  #ws-cases-section .wsc-special-item-thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #071026;
+  }
+  #ws-cases-section .wsc-special-item-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #ws-cases-section .wsc-special-item-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  #ws-cases-section .wsc-special-item-kicker {
+    color: #8CE8FF;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+  }
+  #ws-cases-section .wsc-special-item-title {
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  #ws-cases-section .wsc-special-info .wsc-channel-actions {
+    margin-top: auto;
+  }
+
+  @media (max-width: 1023px) {
+    #ws-cases-section .wsc-special-view {
+      overflow-y: auto;
+      justify-content: flex-start;
+    }
+    #ws-cases-section .wsc-special-feature {
+      grid-template-columns: 1fr;
+      flex: 0 0 auto;
+    }
+    #ws-cases-section .wsc-special-player-shell {
+      min-height: min(62vh, 540px);
+    }
+    #ws-cases-section .wsc-special-player.is-instagram iframe {
+      width: min(100%, 430px);
+    }
+    #ws-cases-section .wsc-special-info {
+      min-height: 0;
+    }
+    #ws-cases-section .wsc-special-item-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+
+  @media (max-width: 640px) {
+    #ws-cases-section .wsc-special-player-shell {
+      min-height: min(58vh, 500px);
+    }
+    #ws-cases-section .wsc-special-item {
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 0.42rem;
+      padding: 0.32rem;
+    }
+    #ws-cases-section .wsc-special-item-kicker {
+      font-size: 0.52rem;
+    }
+    #ws-cases-section .wsc-special-item-title {
+      font-size: 0.68rem;
+    }
+  }
+</style>
+
+
+<style id="wsc-seven-channel-desktop-row">
+  @media (min-width: 1024px) and (min-aspect-ratio: 10/11) {
+    #ws-cases-section .wsc-channel-strip {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+  }
+</style>
+
 </head>
 <body>
 
@@ -2846,6 +3072,9 @@
           duration: '3 segmentos',
           title: 'Landing pages estratégicas',
           cardTitle: 'Landing pages 3 em 1',
+          channelCardTitle: 'Landing pages 4 em 1',
+          channelExtraImage: 'assets/cases/LANDING-3.webp',
+          channelExtraImageAlt: 'Capa adicional do projeto Landing Pages 4 em 1',
           subtitle: 'Ció Balbino · Al Capone · Vantuir Silva',
           badge: '3 nichos · Sob medida',
           metaOverview: 'Criar acervo específico e landing pages personalizadas para três segmentos distintos — música, barbearia e gestão pública — unindo design sob medida e estratégia de rastreabilidade.',
@@ -3258,6 +3487,65 @@
               resultMeter: { label: 'Visibilidade em busca e IA', value: 'Citada na IA', filled: 5, total: 5 }
             }
           ]
+        },
+        {
+          id: 'canal-especial',
+          number: 'ESPECIAL',
+          comingSoon: false,
+          type: 'special-channel',
+          category: 'Canal Especial',
+          duration: '4 atrações',
+          title: 'Canal Especial',
+          cardTitle: 'Canal Especial',
+          subtitle: 'Histórias, ações e participações especiais',
+          badge: '4 atrações disponíveis',
+          summary: 'Uma programação especial com uma linha do tempo institucional, duas ações da Cruz Vermelha e uma participação no Domingão do Huck.',
+          specialItems: [
+            {
+              id: 'linha-tempo-cvb-mg',
+              number: '01',
+              title: 'Linha do tempo CVB-MG',
+              subtitle: '110 anos de história ilustrada e com seus principais marcos.',
+              platform: 'Padlet',
+              platformKey: 'padlet',
+              image: 'assets/cases/canal-especial-01.webp',
+              imageAlt: 'Capa da linha do tempo dos 110 anos da Cruz Vermelha Brasileira em Minas Gerais',
+              embedUrl: 'https://padlet.com/embed/j3ywsib1piz3xhl1'
+            },
+            {
+              id: 'noite-quentinha-cruz-vermelha',
+              number: '02',
+              title: 'Noite Quentinha Cruz Vermelha',
+              subtitle: 'Ação da Cruz Vermelha Brasileira — Minas Gerais.',
+              platform: 'Instagram',
+              platformKey: 'instagram',
+              image: 'assets/cases/canal-especial-02.webp',
+              imageAlt: 'Capa da ação Noite Quentinha da Cruz Vermelha',
+              embedUrl: 'https://www.instagram.com/reel/C9BcJX5N4l1/embed/'
+            },
+            {
+              id: 'cestas-maes-solo',
+              number: '03',
+              title: 'Cestas para mães solos',
+              subtitle: 'Ação de apoio e distribuição de cestas.',
+              platform: 'Instagram',
+              platformKey: 'instagram',
+              image: 'assets/cases/canal-especial-03.webp',
+              imageAlt: 'Capa da ação de cestas para mães solo',
+              embedUrl: 'https://www.instagram.com/reel/DOYQju4jb37/embed/'
+            },
+            {
+              id: 'domingao-do-huck',
+              number: '04',
+              title: 'Participação no Domingão do Huck',
+              subtitle: 'Participação no programa Domingão do Huck.',
+              platform: 'YouTube',
+              platformKey: 'youtube',
+              image: 'assets/cases/canal-especial-04.webp',
+              imageAlt: 'Capa da participação no Domingão do Huck',
+              embedUrl: 'https://www.youtube.com/embed/RLwnUpHDtJ4?start=7'
+            }
+          ]
         }
       ];
 
@@ -3268,6 +3556,7 @@
         activeSubIndex: 0,
         activeMediaIndex: 0,
         activeArticleIndex: 0,
+        activeSpecialIndex: 0,
         xrayOpen: false,
         iaPopoverOpen: false,
         screenLocked: true, // Travado por padrão (rolagem + efeito 3D/brilho)
@@ -3309,6 +3598,7 @@
         const totalProjects = activeCases.reduce(function (sum, c) {
           if (Array.isArray(c.subProjects)) return sum + c.subProjects.length;
           if (Array.isArray(c.articles)) return sum + c.articles.length;
+          if (Array.isArray(c.specialItems)) return sum + c.specialItems.length;
           return sum + 1;
         }, 0);
         return {
@@ -3573,6 +3863,27 @@
 
       function renderCaseThumb(caseObj, heightPx) {
         const hStyle = heightPx ? ' style="height:' + heightPx + 'px;"' : '';
+        if (Array.isArray(caseObj.specialItems) && caseObj.specialItems.length) {
+          return '<div class="wsc-quadtych wsc-special-quadtych"' + hStyle + '>' +
+            caseObj.specialItems.slice(0, 4).map(function (item) {
+              return renderMediaFrame(item, false);
+            }).join('') +
+          '</div>';
+        }
+        if (caseObj.channelExtraImage && Array.isArray(caseObj.subProjects) && caseObj.subProjects.length) {
+          const extra = {
+            id: 'landing-pages-channel-extra',
+            title: 'Landing Pages 4 em 1',
+            image: caseObj.channelExtraImage,
+            imageAlt: caseObj.channelExtraImageAlt || 'Capa adicional de Landing Pages 4 em 1'
+          };
+          return '<div class="wsc-quadtych"' + hStyle + '>' +
+            caseObj.subProjects.slice(0, 3).map(function (sub) {
+              return renderMediaFrame(sub, false);
+            }).join('') +
+            renderMediaFrame(extra, false) +
+          '</div>';
+        }
         if (Array.isArray(caseObj.subProjects) && caseObj.subProjects.length) {
           return '<div class="wsc-triptych"' + hStyle + '>' +
             caseObj.subProjects.slice(0, 3).map(function (sub) {
@@ -3651,6 +3962,7 @@
         if (subEl) {
           if (state.view === 'inicio') subEl.textContent = 'Início';
           else if (state.view === 'canais') subEl.textContent = 'Canais';
+          else if (currentCase.type === 'special-channel') subEl.textContent = 'Canal Especial';
           else if (currentCase.comingSoon) subEl.textContent = 'Case ' + currentCase.number + ' · Em breve';
           else subEl.textContent = 'Case ' + currentCase.number + ' · ' + currentCase.category;
         }
@@ -3729,15 +4041,17 @@
       function renderChannelsView() {
         const selected = getCaseById(state.activeCaseId);
         const selectedNumber = String(selected.number || '01').padStart(2, '0');
+        const selectedTitle = selected.channelCardTitle || selected.cardTitle || selected.title;
         const channelCards = casesData.map(function (c) {
           const number = String(c.number || '00').padStart(2, '0');
           const active = c.id === selected.id;
-          return '<button type="button" data-action="select-channel" data-case-id="' + c.id + '" class="wsc-channel-card' + (active ? ' is-active' : '') + '" aria-pressed="' + active + '" title="Selecionar canal ' + number + ' · ' + (c.cardTitle || c.title) + '">' +
+          const channelTitle = c.channelCardTitle || c.cardTitle || c.title;
+          return '<button type="button" data-action="select-channel" data-case-id="' + c.id + '" class="wsc-channel-card' + (active ? ' is-active' : '') + '" aria-pressed="' + active + '" title="Selecionar canal ' + number + ' · ' + channelTitle + '">' +
             '<span class="wsc-channel-card-screen">' +
               renderCaseThumb(c) +
               '<span class="wsc-channel-card-number">CH ' + number + '</span>' +
             '</span>' +
-            '<span class="wsc-channel-card-title">' + (c.cardTitle || c.title) + '</span>' +
+            '<span class="wsc-channel-card-title">' + channelTitle + '</span>' +
             '<span class="wsc-channel-card-sub">' + c.category + '</span>' +
           '</button>';
         }).join('');
@@ -3752,11 +4066,11 @@
             '</div>' +
             '<div class="wsc-channel-info">' +
               '<span class="wsc-channel-kicker">CH ' + selectedNumber + ' · ' + selected.category + '</span>' +
-              '<h2 class="wsc-channel-title">' + (selected.cardTitle || selected.title) + '</h2>' +
+              '<h2 class="wsc-channel-title">' + selectedTitle + '</h2>' +
               '<p class="wsc-channel-subtitle">' + selected.subtitle + '</p>' +
               '<span class="wsc-channel-badge">' + selected.badge + '</span>' +
               '<div class="wsc-channel-actions">' +
-                '<button type="button" data-action="open-case" data-case-id="' + selected.id + '" class="wsc-btn-gold">Abrir Case ' + selectedNumber + ' <span aria-hidden="true">&rarr;</span></button>' +
+                '<button type="button" data-action="open-case" data-case-id="' + selected.id + '" class="wsc-btn-gold">' + (selected.type === 'special-channel' ? 'Abrir Canal Especial' : 'Abrir Case ' + selectedNumber) + ' <span aria-hidden="true">&rarr;</span></button>' +
                 '<button type="button" data-action="nav" data-target="inicio" class="wsc-btn-cyan-soft">&larr; Início</button>' +
               '</div>' +
             '</div>' +
@@ -3841,9 +4155,57 @@
         '</div>';
       }
 
+
+      function renderSpecialChannelView(caseObj) {
+        const items = caseObj.specialItems || [];
+        const idx = Math.max(0, Math.min(state.activeSpecialIndex || 0, items.length - 1));
+        const active = items[idx];
+        if (!active) return '<div class="wsc-view"><p>Não há atrações disponíveis.</p></div>';
+
+        const platformClass = active.platformKey || 'external';
+        const iframeAllow = active.platformKey === 'padlet'
+          ? 'camera; microphone; geolocation; display-capture; clipboard-write'
+          : (active.platformKey === 'youtube'
+            ? 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+            : 'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share');
+
+        const itemButtons = items.map(function (item, itemIndex) {
+          const isActive = itemIndex === idx;
+          return '<button type="button" data-action="select-special-item" data-special-index="' + itemIndex + '" class="wsc-special-item' + (isActive ? ' is-active' : '') + '" aria-pressed="' + isActive + '">' +
+            '<span class="wsc-special-item-thumb"><img src="' + item.image + '" alt="' + item.imageAlt + '" loading="lazy" /></span>' +
+            '<span class="wsc-special-item-meta">' +
+              '<span class="wsc-special-item-kicker">ATRAÇÃO ' + item.number + ' · ' + item.platform + '</span>' +
+              '<span class="wsc-special-item-title">' + item.title + '</span>' +
+            '</span>' +
+          '</button>';
+        }).join('');
+
+        return '<div class="wsc-view wsc-special-view">' +
+          '<div class="wsc-special-feature">' +
+            '<div class="wsc-special-player-shell">' +
+              '<div class="wsc-special-player is-' + platformClass + '">' +
+                '<iframe src="' + active.embedUrl + '" title="' + active.title + '" loading="eager" allow="' + iframeAllow + '" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+              '</div>' +
+            '</div>' +
+            '<aside class="wsc-special-info">' +
+              '<div class="wsc-special-info-heading">' +
+                '<span class="wsc-channel-kicker">CANAL ESPECIAL · ATRAÇÃO ' + active.number + ' DE 04</span>' +
+                '<h2 class="wsc-channel-title">' + active.title + '</h2>' +
+                '<p class="wsc-channel-subtitle">' + active.subtitle + '</p>' +
+              '</div>' +
+              '<div class="wsc-special-item-list" role="list" aria-label="Atrações do Canal Especial">' + itemButtons + '</div>' +
+              '<div class="wsc-channel-actions">' +
+                '<button type="button" data-action="nav" data-target="canais" class="wsc-btn-cyan-soft">&larr; Canais</button>' +
+              '</div>' +
+            '</aside>' +
+          '</div>' +
+        '</div>';
+      }
+
       function renderCaseDetailView() {
         const caseObj = getCaseById(state.activeCaseId);
         if (caseObj.comingSoon) return renderComingSoonView(caseObj);
+        if (caseObj.type === 'special-channel') return renderSpecialChannelView(caseObj);
         if (caseObj.type === 'articles-gallery') return renderArticlesCaseView(caseObj);
 
         const item = getActiveItem(caseObj);
@@ -4091,8 +4453,8 @@
 
         const caseObj = getCaseById(state.activeCaseId);
 
-        if (state.view !== 'case-detalhe' || caseObj.comingSoon) {
-          const activeCases = casesData.filter(function (c) { return !c.comingSoon; });
+        if (state.view !== 'case-detalhe' || caseObj.comingSoon || caseObj.type === 'special-channel') {
+          const activeCases = casesData.filter(function (c) { return !c.comingSoon && c.type !== 'special-channel'; });
           overlay.innerHTML = '<div class="wsc-overlay-inner is-wide wsc-scroll">' +
             '<div>' +
               '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;">' +
@@ -4326,8 +4688,13 @@
             state.activeSubIndex = 0;
             state.activeMediaIndex = 0;
             state.activeArticleIndex = 0;
+            state.activeSpecialIndex = 0;
             state.view = 'case-detalhe';
             closeOverlays();
+            triggerPulse();
+            render();
+          } else if (action === 'select-special-item') {
+            state.activeSpecialIndex = Math.max(0, Math.min(Number(trigger.getAttribute('data-special-index')) || 0, 3));
             triggerPulse();
             render();
           } else if (action === 'select-sub') {
