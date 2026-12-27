@@ -13,12 +13,14 @@
 <meta content="https://wendellsoares.jor.br/" property="og:url"/>
 <title>Estratégia digital, SEO e GEO | Wendell Soares</title>
 <link href="assets/simbolo-astronauta-512.webp" rel="icon" type="image/webp"/>
-<link href="styles.css?v=20261227" rel="stylesheet"/>
-<link href="home-v2.css?v=20261227-3" rel="stylesheet"/>
+<link href="home-final-styles.css?v=20261227-final" rel="stylesheet"/>
+<link href="home-v2.css?v=20261227-final" rel="stylesheet"/>
 <link href="/shared/global.css" rel="stylesheet"/>
 
 <script defer="" src="script.js"></script>
-<script defer="" src="home-v2.js?v=20261227-3"></script>
+<script defer="" src="home-v2.js?v=20261227-final"></script>
+<script defer="" src="experiencias-v3.js?v=20261227-1"></script>
+<script defer="" src="cases-frame.js?v=20261227-final"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,74 +81,8 @@
 <script defer="" src="/shared/global.js"></script>
 
 <script defer="" src="privacy.js"></script>
-<style id="experience-section-styles">
-  .experience-section { background: #eaf0f6; color: #0d213c; }
-  .experience-section .kicker { color: #326398; }
-  .experience-section .section-head { margin-top: 20px; margin-bottom: 38px; }
-  .experience-section .section-head h2 em { color: #356ca5; }
-  .experience-section .experience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
-  .experience-section .experience-card { min-width: 0; min-height: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; border: 1px solid rgba(14, 45, 82, .14); border-radius: 13px; background: #092647; color: #fff; box-shadow: 0 14px 34px rgba(8, 30, 55, .10); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
-  .experience-section .experience-card:hover { transform: translateY(-5px); border-color: rgba(231, 187, 85, .65); box-shadow: 0 22px 46px rgba(8, 30, 55, .18); }
-  .experience-visual { position: relative; width: 100%; aspect-ratio: 1 / 1; height: auto; flex: 0 0 auto; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: 0; background: #071831; }
-  .experience-poster-visual { background: #071831; }
-  /* Os quatro arquivos têm exatamente 1024 × 1024 px. O enquadramento é integral, sem corte ou zoom. */
-  .experience-section .experience-card .experience-poster { display: block; position: relative; z-index: 1; width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100%; object-fit: contain !important; object-position: center; margin: 0; padding: 0; filter: none; }
-  .experience-visual-index { position: absolute; z-index: 3; left: 13px; top: 12px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(4,15,33,.72); color: #f4d17d; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
-  .experience-copy { display: flex; flex: 1; flex-direction: column; padding: 19px 18px 18px; }
-  .experience-client { display: block; margin-bottom: 10px; color: #b9cde2; font-size: 8px; font-weight: 800; letter-spacing: .13em; line-height: 1.5; }
-  .experience-copy h3 { position: static; max-width: none; min-height: 2.35em; margin: 0 0 10px; color: #fff; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.14; letter-spacing: -.035em; }
-  .experience-copy p { flex: 1; margin: 0 0 17px; color: #bed0e2; font-size: 11px; line-height: 1.7; }
-  .experience-action { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,.28); background: transparent; color: #f2c75d; text-align: left; font-size: 10px; font-weight: 850; letter-spacing: .015em; cursor: pointer; text-decoration: none; }
-  .experience-action span { font-size: 16px; transition: transform .2s ease; }
-  .experience-action:hover span { transform: translate(3px, -2px); }
-  .assistant-visual { display: grid; place-items: center; padding: 17px; background: radial-gradient(circle at 50% 35%, #174b79, transparent 62%), linear-gradient(145deg, #0a2544, #06152b); }
-  .assistant-orbit { position: absolute; width: 230px; height: 125px; border: 1px solid rgba(231,187,85,.26); border-radius: 50%; transform: rotate(-22deg); }
-  .assistant-orbit-two { width: 260px; height: 160px; border-color: rgba(103,176,232,.2); transform: rotate(28deg); }
-  .assistant-preview { position: relative; z-index: 2; width: min(100%, 250px); padding: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(5,18,36,.9); box-shadow: 0 12px 28px rgba(0,0,0,.28); }
-  .assistant-preview-head { display: flex; align-items: center; gap: 9px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.14); }
-  .assistant-preview-head img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; padding: 2px; }
-  .assistant-preview-head span { display: grid; gap: 2px; }
-  .assistant-preview-head strong { color: #fff; font-size: 9px; letter-spacing: .12em; }
-  .assistant-preview-head small { color: #a8c0d9; font-size: 7px; letter-spacing: .1em; }
-  .assistant-preview-head i { width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: #65d49a; box-shadow: 0 0 9px #65d49a88; }
-  .assistant-bubble { max-width: 90%; margin-top: 9px; padding: 8px 10px; border-radius: 8px; font-size: 8px; line-height: 1.45; }
-  .assistant-bubble-user { margin-left: auto; background: #173d64; color: #e7f2ff; }
-  .assistant-bubble-bot { background: #f0f4f8; color: #17314e; }
-  .experience-section .mobile-carousel-controls { margin-top: 22px; }
-  .experience-dialog { width: min(1120px, calc(100vw - 28px)); max-width: 1120px; max-height: 92dvh; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; background: #071831; color: #fff; box-shadow: 0 30px 100px rgba(0,0,0,.62); }
-  .experience-dialog::backdrop { background: rgba(2,8,18,.84); backdrop-filter: blur(7px); }
-  .experience-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 18px; border-bottom: 1px solid rgba(255,255,255,.15); }
-  .experience-dialog-head h2 { margin: 0; color: #fff; font-size: 17px; line-height: 1.3; letter-spacing: -.02em; }
-  .experience-dialog-tools { display: flex; align-items: center; gap: 15px; }
-  .experience-dialog-fallback { color: #f2c75d; font-size: 11px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .experience-dialog-close { width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
-  .experience-dialog-frame { height: min(78dvh, 790px); min-height: 430px; background: #050d1b; }
-  .experience-dialog-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #050d1b; }
-  @media (max-width: 1100px) and (min-width: 701px) {
-    .experience-section .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .experience-section .experience-card { min-height: 440px; }
-  }
-  @media (max-width: 700px) {
-    .experience-section .section-head { margin-bottom: 25px; }
-    .experience-section .experience-grid { display: flex; align-items: stretch; gap: 0; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .experience-section .experience-grid::-webkit-scrollbar { display: none; }
-    .experience-section .experience-grid > .experience-card { flex: 0 0 88%; width: 88%; min-width: 0; min-height: 0; margin-right: 12px; scroll-snap-align: center; }
-    .experience-copy { padding: 20px; }
-    .experience-copy h3 { min-height: 0; font-size: 25px; }
-    .experience-copy p { font-size: 13px; }
-    .experience-action { font-size: 11px; }
-    .experience-dialog { width: 100vw; max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; border-inline: 0; }
-    .experience-dialog-head { padding: 12px 14px; }
-    .experience-dialog-head h2 { font-size: 14px; }
-    .experience-dialog-tools { gap: 9px; }
-    .experience-dialog-fallback { font-size: 9px; white-space: normal; text-align: right; }
-    .experience-dialog-frame { height: calc(100dvh - 66px); min-height: 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .experience-section .experience-card, .experience-action span { transition: none; }
-    .experience-section .experience-card:hover { transform: none; }
-  }
-</style>
+<link href="experiencias-v3.css?v=20261227-final" rel="stylesheet"/>
+<link href="home-final-overrides.css?v=20261227-final" rel="stylesheet"/>
 <!-- Intro da home: estilos isolados para preservar o layout original -->
 <style id="ws-site-intro-styles">
   /* Intro isolada da interface original */
@@ -175,8 +111,8 @@
     cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: color .2s ease, transform .2s ease;
   }
-  #ws-site-intro-skip:hover { color: #f8d379; transform: translateX(2px); }
-  #ws-site-intro-skip:focus-visible { color: #fff; outline: 2px solid #f8d379; outline-offset: 4px; border-radius: 3px; }
+  #ws-site-intro-skip:hover { color: #F7C65B; transform: translateX(2px); }
+  #ws-site-intro-skip:focus-visible { color: #fff; outline: 2px solid #F7C65B; outline-offset: 4px; border-radius: 3px; }
   html.ws-site-intro-lock, html.ws-site-intro-lock body { overflow: hidden !important; }
   /* Evita composição/efeitos da página sob o vídeo; preserva dimensões e HTML. */
   html.ws-site-intro-lock body > :not(#ws-site-intro):not(script) { visibility: hidden !important; }
@@ -325,7 +261,7 @@
 
 </div>
 <div class="item nav-dropdown">
-<a aria-haspopup="true" class="link" href="https://wendellsoares.jor.br/#cases">
+<a aria-haspopup="true" class="link" href="https://wendellsoares.jor.br/cases">
     Cases
     <span aria-hidden="true" class="plus">
      +
@@ -605,77 +541,11 @@
 
 
 </section>
-<div aria-hidden="true" class="ws-orbit-divider" id="orbitDivider"><span class="divider-ray left"></span><span class="divider-ray right"></span><span class="divider-moon"><i></i></span></div></div>
+<div aria-label="Acesso rápido aos cases" class="ws-orbit-divider" id="orbitDivider"><span aria-hidden="true" class="divider-ray left"></span><span aria-hidden="true" class="divider-ray right"></span><button aria-label="Abrir cases" class="divider-moon" id="moonCasesOpen" type="button"><i aria-hidden="true"></i><span aria-hidden="true" class="moon-play"></span></button></div></div>
 
-<section aria-labelledby="focus-title" class="section focus-section experience-section" id="destaques">
-<div class="container">
-<div class="kicker">03 / EXPERIÊNCIAS QUE CONVIDAM À INTERAÇÃO</div>
-<div class="section-head">
-<h2 id="focus-title">Presença digital precisa gerar <em>interação.</em></h2>
-<p>Mais do que aparecer, uma presença digital forte cria caminhos para o público participar, experimentar e avançar. Veja experiências que transformam visitantes em participantes.</p>
-</div>
-<div aria-label="Experiências digitais interativas" aria-roledescription="carrossel" class="focus-grid experience-grid" role="region" tabindex="0">
-<article class="focus-card experience-card" id="experiencia-agendamento">
-<div class="experience-visual experience-poster-visual">
-<img alt="Tela do sistema de agendamento online da Al Capone Barbearia" class="experience-poster" decoding="async" height="1024" loading="lazy" src="assets/experiencias/al-capone-agendamento.webp" width="1024"/>
-</div>
-<div class="experience-copy">
-<span class="experience-client">AL CAPONE BARBEARIA</span>
-<h3>Agendamento que organiza o atendimento.</h3>
-<p>Um sistema próprio para o cliente escolher serviço, profissional e horário, enquanto a equipe acompanha a agenda e a gestão em um só ambiente.</p>
-<button class="experience-action" data-experience-open="" data-experience-title="Agendamento online · Al Capone" data-experience-url="https://alcapone.site/" type="button">Conhecer o sistema</button>
-</div>
-</article>
-<article class="focus-card experience-card" id="experiencia-quinto-dia">
-<div class="experience-visual experience-poster-visual">
-<img alt="Arte do jogo 5º Dia útil, com personagem em frente à entrada de uma agência" class="experience-poster" decoding="async" height="1024" loading="lazy" src="assets/experiencias/5o-dia-util.webp" width="1024"/>
-</div>
-<div class="experience-copy">
-<span class="experience-client">PSICÓLOGO ÂNGELO OLIVEIRA</span>
-<h3>5º Dia útil: o jogo</h3>
-<p>Uma simulação gamificada que coloca o visitante em uma rotina de agência, com situações, tarefas e decisões para experimentar.</p>
-<button class="experience-action" data-experience-open="" data-experience-title="5º Dia útil: o jogo" data-experience-url="https://dellsoares.github.io/modo-aviao/" type="button">Experimentar o jogo</button>
-</div>
-</article>
-<article class="focus-card experience-card" id="experiencia-naboa">
-<div class="experience-visual experience-poster-visual">
-<img alt="Arte do quiz Na rota, na boa, com personagem da Naboa em uma paisagem urbana" class="experience-poster" decoding="async" height="1024" loading="lazy" src="assets/experiencias/na-rota-na-boa.webp" width="1024"/>
-</div>
-<div class="experience-copy">
-<span class="experience-client">NABOA</span>
-<h3>Na rota, na boa</h3>
-<p>Um quiz interativo que ajuda cada pessoa a reconhecer afinidades e descobrir possibilidades de participação voluntária.</p>
-<button class="experience-action" data-experience-open="" data-experience-title="Na rota, na boa · Naboa" data-experience-url="https://portalnaboa.github.io/voluntariado/" type="button">Descobrir meu caminho</button>
-</div>
-</article>
-<article class="focus-card experience-card" id="experiencia-major-h">
-<div class="experience-visual experience-poster-visual">
-<img alt="Ilustração do Major H, mascote astronauta que representa o assistente digital com inteligência artificial" class="experience-poster" decoding="async" height="1024" loading="lazy" src="assets/experiencias/major-h.webp" width="1024"/>
-</div>
-<div class="experience-copy">
-<span class="experience-client">ASSISTENTE DIGITAL · WENDELL SOARES</span>
-<h3>Major H: conversa que orienta.</h3>
-<p>Um chatbot com inteligência artificial que responde dúvidas, apresenta caminhos e ajuda o visitante a encontrar a informação certa.</p>
-<button class="experience-action" data-open-major-h="" type="button">Conversar com Major H</button>
-</div>
-</article>
-</div>
-<div aria-label="Navegar pelas experiências interativas" class="mobile-carousel-controls" data-carousel-controls="focus">
-<button aria-label="Experiência anterior" data-carousel-prev="" type="button">←</button>
-<span aria-live="polite" data-carousel-counter="">01 / 04</span>
-<button aria-label="Próxima experiência" data-carousel-next="" type="button">→</button>
-</div>
-<figure aria-label="Avaliação de Gina Rocha Dutra publicada no Google" class="ws-voice ws-voice--light ws-voice--home">
-<div class="ws-voice__aside"><span class="ws-voice__eyebrow">EXPERIÊNCIAS INTERATIVAS</span><span aria-label="Cinco de cinco estrelas" class="ws-voice__stars">★★★★★</span></div>
-<div class="ws-voice__content"><blockquote>Adorei o joguinho. A interação com usuário está excelente.</blockquote>
-<figcaption><strong>Gina Rocha Dutra</strong><span>·</span><span>Depoimento no Google</span><a aria-label="Consultar avaliações no Perfil da Empresa no Google" href="https://share.google/KvVxmMMnbLuYZfVYy" rel="noopener noreferrer" target="_blank">Consultar no Google</a></figcaption>
-</div>
-</figure>
-</div>
-</section>
 <section aria-labelledby="cases-title" class="section cases-section" id="cases">
-<div class="container"><div class="kicker">04 / ARQUIVO DE MISSÕES</div><div class="section-head cases-head"><h2 id="cases-title">Cases de <em>estratégia consolidada.</em></h2><div><p>Um projeto não é só o que aparece na tela. É o percurso que conecta problema, escolha e execução. Abra os arquivos e examine cada peça da estratégia.</p></div></div></div>
-<div class="container cases-shell"><div aria-label="Explorar arquivos de projetos" class="case-tabs" role="tablist"><button aria-controls="case-site-completo" aria-selected="true" class="case-tab" data-case="site-completo" id="tab-site-completo" role="tab" tabindex="0" type="button"><span>Site completo</span></button><button aria-controls="case-landing-page" aria-selected="false" class="case-tab" data-case="landing-page" id="tab-landing-page" role="tab" tabindex="-1" type="button"><span>Landing page</span></button><button aria-controls="case-faq-para-ias" aria-selected="false" class="case-tab" data-case="faq-para-ias" id="tab-faq-para-ias" role="tab" tabindex="-1" type="button"><span>FAQ para IAs</span></button><button aria-controls="case-wikidata" aria-selected="false" class="case-tab" data-case="wikidata" id="tab-wikidata" role="tab" tabindex="-1" type="button"><span>Wikidata</span></button><button aria-controls="case-dados-anonimizados" aria-selected="false" class="case-tab" data-case="dados-anonimizados" id="tab-dados-anonimizados" role="tab" tabindex="-1" type="button"><span>Dados anonimizados</span></button><button aria-controls="case-conteudos" aria-selected="false" class="case-tab" data-case="conteudos" id="tab-conteudos" role="tab" tabindex="-1" type="button"><span>Conteúdos de autoridade</span></button></div><div class="cases-file"><div aria-labelledby="tab-site-completo" class="case-panel" id="case-site-completo" role="tabpanel" tabindex="0">
+<div class="container"><div class="kicker">03 / ARQUIVO DE MISSÕES</div><div class="section-head cases-head"><h2 id="cases-title">Cases de <em>estratégia consolidada.</em></h2><div><p>Um projeto não é só o que aparece na tela. É o percurso que conecta problema, escolha e execução. Abra os arquivos e examine cada peça da estratégia.</p></div></div></div>
+<div class="container cases-shell"><div aria-label="Explorar arquivos de projetos" class="case-tabs" role="tablist"><button aria-controls="case-site-completo" aria-selected="true" class="case-tab" data-case="site-completo" id="tab-site-completo" role="tab" tabindex="0" type="button"><span>Site e SEO</span></button><button aria-controls="case-landing-page" aria-selected="false" class="case-tab" data-case="landing-page" id="tab-landing-page" role="tab" tabindex="-1" type="button"><span>Landing pages</span></button><button aria-controls="case-faq-para-ias" aria-selected="false" class="case-tab" data-case="faq-para-ias" id="tab-faq-para-ias" role="tab" tabindex="-1" type="button"><span>Reputação digital</span></button><button aria-controls="case-wikidata" aria-selected="false" class="case-tab" data-case="wikidata" id="tab-wikidata" role="tab" tabindex="-1" type="button"><span>Conteúdo</span></button><button aria-controls="case-dados-anonimizados" aria-selected="false" class="case-tab" data-case="dados-anonimizados" id="tab-dados-anonimizados" role="tab" tabindex="-1" type="button"><span>Gestão de dados</span></button><button aria-controls="case-conteudos" aria-selected="false" class="case-tab" data-case="conteudos" id="tab-conteudos" role="tab" tabindex="-1" type="button"><span>Busca e IA</span></button></div><div class="cases-file"><div aria-labelledby="tab-site-completo" class="case-panel" id="case-site-completo" role="tabpanel" tabindex="0">
 <div class="case-panel-grid"><div aria-label="Três imagens do projeto Site completo" aria-roledescription="carrossel" class="case-gallery" data-gallery="" role="region">
 <div class="case-gallery-stage"><figure class="case-gallery-slide" data-caption="Página inicial: posicionamento para bancários e profissionais de alta performance" data-gallery-slide="">
 <a aria-label="Ampliar imagem 1 de Site completo" data-case-lightbox="" href="assets/cases/angelo-1.webp" title="Ampliar imagem nesta página">
@@ -724,7 +594,7 @@
 <div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Resposta do Google com IA que inclui o psicólogo Ângelo Oliveira entre os profissionais citados em busca sobre terapia para bancários em Belo Horizonte" decoding="async" loading="lazy" src="assets/cases/wikidata-visibilidade.webp"/></button><figcaption>Registro de busca com IA · visibilidade temática</figcaption></figure><div class="case-file-content"><div class="case-file-meta">04 / PRESENÇA PÚBLICA <span>· CASE DOCUMENTADO</span></div>
 <h3>Um nome com contexto em diferentes canais.</h3><p class="case-file-deck">Ângelo Oliveira · Posicionamento temático e informações estruturadas</p>
 <p class="case-description">A estratégia de presença digital de Ângelo Oliveira concentra informações sobre sua atuação com bancários, atendimento presencial em Belo Horizonte e atendimento online em todo o Brasil. Conteúdo direcionado, consistência editorial e fontes públicas ajudam a relacionar nome, profissão e especialidade em ambientes de busca e em bases de dados estruturadas, incluindo o trabalho com Wikidata.</p><ul><li>Foco em buscas ligadas a bancários e saúde mental</li><li>Posicionamento local em BH e atendimento remoto nacional</li><li>Site oficial como ponto de referência para informações públicas</li><li>Organização responsável de fontes para bases estruturadas</li></ul><p class="case-evidence">A captura exibida documenta uma menção em resposta do Google com IA, não uma tela do registro Wikidata.</p></div></div></div><div aria-labelledby="tab-dados-anonimizados" class="case-panel" hidden="" id="case-dados-anonimizados" role="tabpanel" tabindex="0">
-<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas" decoding="async" loading="lazy" src="assets/cases/anonimizacao-painel.webp"/></button><figcaption>Resumo operacional agregado · cliente confidencial</figcaption></figure><div class="case-file-content"><div class="case-file-meta">05 / REPUTAÇÃO <span>· CASE DOCUMENTADO</span></div>
+<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Relatório executivo da evolução do processo de remoção e desindexação de dados, com histórico mensal por plataforma e indicadores consolidados" decoding="async" loading="lazy" src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/7d4ccd6c188eae74eec054412cd269d67fbfdf03/assets/cases/anonimizacao-painel.webp"/></button><figcaption>Resumo operacional agregado · cliente confidencial</figcaption></figure><div class="case-file-content"><div class="case-file-meta">05 / REPUTAÇÃO <span>· CASE DOCUMENTADO</span></div>
 <h3>Discrição também é estratégia.</h3><p class="case-file-deck">Cliente confidencial · Gestão de exposição nominal</p>
 <p class="case-description">Um projeto reservado para examinar a exposição de informações pessoais em páginas públicas e encaminhar pedidos individualizados quando havia fundamento e procedimentos cabíveis. A operação envolveu registro das etapas, monitoramento de resultados e construção paralela de presença positiva. O material visual apresenta um recorte operacional fornecido para este case, sem revelar a identidade do cliente.</p><ul><li>Análise caso a caso conforme as regras aplicáveis</li><li>Protocolos individuais e acompanhamento de etapas</li><li>Monitoramento das páginas e eventuais novos registros</li><li>Conteúdo positivo produzido em paralelo</li></ul><p class="case-evidence">Pedidos de anonimização e desindexação dependem de critérios legais, decisões e políticas das plataformas. Resultados podem variar com o tempo e novos registros.</p></div></div></div><div aria-labelledby="tab-conteudos" class="case-panel" hidden="" id="case-conteudos" role="tabpanel" tabindex="0">
 <div class="authority-panel-heading"><div><span class="case-file-meta">06 / VOZ AUTORAL · CONTEÚDO RANQUEADO</span><h3>Conteúdos de autoridade</h3></div><p>Seis exemplos de conteúdos publicados em nichos diferentes, com foco em utilidade, contexto editorial e presença nas buscas. <strong>Clicar na imagem</strong> abre o artigo correspondente.</p></div>
@@ -732,6 +602,67 @@
 <div aria-label="Seis amostras de conteúdos de autoridade passando continuamente" class="authority-desktop-carousel" role="region"><div class="authority-track"><article class="authority-slide"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article></div></div>
 <div aria-label="Seis amostras de conteúdos de autoridade, uma por vez" aria-roledescription="carrossel" class="authority-mobile-carousel" role="region"><div class="authority-mobile-frame"><article class="authority-mobile-slide" data-mobile-slide="0"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="1" hidden=""><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="2" hidden=""><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="3" hidden=""><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="4" hidden=""><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="5" hidden=""><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article></div><div class="authority-controls"><button aria-label="Mostrar conteúdo anterior" id="authority-prev" type="button">←</button><span id="authority-counter">01 / 06</span><button aria-label="Mostrar próximo conteúdo" id="authority-next" type="button">→</button></div></div>
 </div></div><div class="case-file-footer"><span>WS / ARQUIVOS ESTRATÉGICOS</span><span>ALGUNS PERCURSOS MERECEM SER DOCUMENTADOS. ✦</span></div><a class="btn btn-outline cases-detail-link" href="/musicos/">Conheça a solução para músicos e bandas</a></div>
+</section>
+<section aria-labelledby="experience-v3-title" class="section experience-v3" id="destaques">
+  <div class="container experience-v3-layout">
+    <div class="experience-v3-copy">
+      <p class="experience-v3-kicker">04 / Experiências interativas</p>
+      <h2 id="experience-v3-title">Presença que gera <em>interação.</em></h2>
+      <p class="experience-v3-intro">Precisa de mais tempo no seu site? Engajar com propósito? Gerar autoridade? É possível criar widgets, quizzes ou games personalizados para o seu negócio.</p>
+      <p class="experience-v3-support">Escolha a causa, os critérios e a jogabilidade.</p>
+      <div class="experience-v3-examples" aria-label="Exemplos de experiências interativas">
+        <div class="experience-v3-example">
+          <strong>5º Dia Útil</strong>
+          <p>Simule uma rotina bancária e veja se saúde mental e trabalho andam juntos.</p>
+        </div>
+        <div class="experience-v3-example">
+          <strong>Na rota, na boa</strong>
+          <p>Saiba que tipo de voluntariado combina melhor com você.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="experience-v3-stage">
+      <div class="retro-device" data-retro-device>
+        <img
+          alt="Game portátil retrô com a capa Jogos Interativos exibida na tela"
+          class="retro-device-image"
+          decoding="async"
+          height="1448"
+          loading="lazy"
+          src="assets/game-portatil-capa.webp"
+          width="1086"
+        />
+        <button
+          aria-label="Iniciar experiências interativas"
+          class="retro-start-hit"
+          data-retro-start
+          type="button"
+        ></button>
+
+        <div class="retro-menu" data-retro-menu hidden>
+          <p class="retro-menu-heading">ESCOLHA SUA EXPERIÊNCIA</p>
+          <div class="retro-menu-options">
+            <button
+              class="retro-menu-option retro-menu-option--first"
+              data-experience-open
+              data-experience-title="5º Dia Útil"
+              data-experience-url="https://dellsoares.github.io/modo-aviao/"
+              type="button"
+            >5º Dia útil</button>
+            <button
+              class="retro-menu-option retro-menu-option--second"
+              data-experience-open
+              data-experience-title="Na rota, na boa"
+              data-experience-url="https://portalnaboa.github.io/voluntariado/"
+              type="button"
+            >Na rota, na boa</button>
+          </div>
+        </div>
+      </div>
+      <p class="experience-v3-hint">TOQUE NO PORTÁTIL PARA COMEÇAR</p>
+    </div>
+  </div>
 </section>
 <section aria-labelledby="corporate-teaser-title" class="section corporate-teaser-section" id="corporativo">
 <div class="container">
@@ -899,7 +830,7 @@
 <a href="/#inicio">Início</a>
 <a href="/sobre/">Sobre</a>
 <a href="/#servicos">Soluções</a>
-<a href="/#cases">Cases</a>
+<a href="https://wendellsoares.jor.br/cases">Cases</a>
 <a href="/widgets/">Widgets</a>
 <a href="/#contato">Contato</a>
 </div>
@@ -1064,6 +995,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 0);
 });
 </script>
+
+
+<dialog aria-label="Cases de Wendell Soares" class="ws-cases-frame" id="wsCasesFrame">
+  <button aria-label="Fechar cases" class="ws-cases-frame-close" id="wsCasesFrameClose" type="button">×</button>
+  <iframe
+    id="wsCasesFrameIframe"
+    title="Cases de Wendell Soares"
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="fullscreen"
+  ></iframe>
+</dialog>
 
 </body>
 </html>
