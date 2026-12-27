@@ -102,20 +102,6 @@ body.ws-home #cases .case-evidence {
 #ws-home-v2 .divider-moon:after {
   z-index: 1;
 }
-#ws-home-v2 .divider-moon .moon-play {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  top: 50%;
-  width: 13px;
-  height: 16px;
-  display: block;
-  background: #F7C65B;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  transform: translate(-38%, -50%);
-  filter: drop-shadow(0 0 4px rgba(247,198,91,.9));
-  pointer-events: none;
-}
 #ws-home-v2 .divider-moon:hover,
 #ws-home-v2 .divider-moon:focus-visible {
   box-shadow:
@@ -192,5 +178,208 @@ body.ws-home .ws-cases-frame-close:focus-visible {
     width: 42px;
     height: 42px;
     font-size: 27px;
+  }
+}
+
+
+/* CONSOLIDAÇÃO HOME — identificação de seções, divisória orbital e Arquivo de Missões */
+
+/* Todos os textos imediatamente anteriores aos títulos seguem a mesma escala. */
+body.ws-home #inicio .content > .eyebrow,
+body.ws-home #ws-home-v2 #servicos .space-heading > .eyebrow,
+body.ws-home main#conteudo > section .kicker,
+body.ws-home #destaques .experience-v3-kicker {
+  display: block;
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: #F7C65B !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  letter-spacing: .055em !important;
+  text-transform: uppercase !important;
+}
+@media (max-width: 850px) {
+  body.ws-home #inicio .content > .eyebrow,
+  body.ws-home #ws-home-v2 #servicos .space-heading > .eyebrow,
+  body.ws-home main#conteudo > section .kicker,
+  body.ws-home #destaques .experience-v3-kicker {
+    font-size: 15px !important;
+    margin-bottom: 15px;
+  }
+}
+
+/* A divisória fica exatamente na fronteira entre o mapa e os Cases.
+   Sem faixa de fundo e sem altura adicional. */
+body.ws-home #ws-home-v2 {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  z-index: 2;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider {
+  position: relative !important;
+  display: block !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: visible !important;
+  z-index: 8 !important;
+  pointer-events: none;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-ray {
+  position: absolute !important;
+  top: 0 !important;
+  height: var(--orbit-stroke, 2px) !important;
+  z-index: 1;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon {
+  position: absolute !important;
+  left: 50% !important;
+  top: 0 !important;
+  display: block !important;
+  width: 62px !important;
+  height: 62px !important;
+  min-width: 62px !important;
+  min-height: 62px !important;
+  padding: 0 !important;
+  border: 1px solid #F7C65B !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  box-shadow:
+    0 0 10px rgba(247,198,91,.88),
+    0 0 22px rgba(247,198,91,.58),
+    0 0 38px rgba(247,198,91,.32) !important;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.25) !important;
+  transform-origin: center;
+  transition: transform .55s 1.35s, opacity .55s 1.35s, box-shadow .25s ease !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 3 !important;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider.arrived .divider-moon {
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon i {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: url("https://raw.githubusercontent.com/dellsoares/autoridadedigital/4f13d941405747aa83644b1e9a3f01ed0393e460/assets/lua-LUZ.jpg") !important;
+  background-size: 200% 100% !important;
+  background-position: 0% 50%;
+  background-repeat: no-repeat !important;
+  animation: ws-lua-texture-turn 30s linear infinite !important;
+  z-index: 0 !important;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 32% 25%, rgba(255,255,255,.12), transparent 36%, rgba(2,8,22,.18) 68%, rgba(2,8,22,.58) 100%);
+  z-index: 1;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon:hover,
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon:focus-visible {
+  box-shadow:
+    0 0 13px rgba(247,198,91,1),
+    0 0 28px rgba(247,198,91,.78),
+    0 0 46px rgba(247,198,91,.42) !important;
+}
+body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon:focus-visible {
+  outline: 2px solid #F7C65B;
+  outline-offset: 5px;
+}
+body.ws-home #cases {
+  position: relative;
+  z-index: 1;
+}
+@keyframes ws-lua-texture-turn {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@media (max-width: 850px) {
+  body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ws-home #ws-home-v2 .ws-orbit-divider .divider-moon i {
+    animation: none !important;
+  }
+}
+
+/* Seção 03 — vídeo neural como fundo, mantendo leitura e contraste. */
+body.ws-home #cases.cases-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+body.ws-home #cases .cases-neural-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: .38;
+  filter: brightness(.78) saturate(1.08);
+  pointer-events: none;
+}
+body.ws-home #cases.cases-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,26,51,.52), rgba(7,26,51,.68));
+}
+body.ws-home #cases > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Itens do Arquivo de Missões: texto um pouco maior e barra visual removida.
+   O gesto horizontal continua disponível no mobile. */
+body.ws-home #cases .case-tabs {
+  overflow-x: auto;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  overscroll-behavior-x: contain;
+}
+body.ws-home #cases .case-tabs::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+body.ws-home #cases .case-tab {
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+}
+body.ws-home #cases .case-file-content li,
+body.ws-home #cases .authority-bullets li {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+@media (max-width: 700px) {
+  body.ws-home #cases .case-tab {
+    font-size: 13px !important;
+  }
+  body.ws-home #cases .case-file-content li,
+  body.ws-home #cases .authority-bullets li {
+    font-size: 14px !important;
   }
 }
