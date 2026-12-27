@@ -1,0 +1,40 @@
+INTEGRAÇÃO DO POP-UP APÓS FECHAR O WS CASES
+
+O painel WS Cases foi atualizado:
+- removida a barra inferior inteira;
+- removido o botão comercial que ficava nessa barra;
+- o palco central passa a ocupar o espaço liberado.
+
+POP-UP DE SAÍDA
+
+Quando o WS Cases é aberto dentro do diálogo/iframe da página principal,
+o próprio painel registra automaticamente o script de fechamento na página
+hospedeira. Ao fechar o iframe, aparece o aviso:
+
+Gostou dos projetos?
+Personalize o seu.
+
+O botão "Personalize o seu projeto" leva para:
+https://wendellsoares.jor.br/#contato
+
+PUBLICAÇÃO
+
+1. Extraia o conteúdo da pasta "seção case" para a pasta /cases do site.
+2. Mantenha index.html, a pasta assets e o arquivo
+   ws-cases-close-popup.js juntos na pasta /cases.
+
+A integração automática funciona quando:
+- a página principal e /cases usam o mesmo domínio (mesma origem);
+- o iframe está dentro de um elemento <dialog>;
+- o iframe aponta para /cases.
+
+Não aparece ao fechar outros iframes, como os jogos ou outras experiências.
+
+PLANO ALTERNATIVO
+
+Se a política de segurança do site impedir a instalação automática, inclua
+manualmente, antes de </body> na página principal:
+
+<script src="https://wendellsoares.jor.br/cases/ws-cases-close-popup.js" defer></script>
+
+Não é necessário alterar o código que já fecha o diálogo principal.
