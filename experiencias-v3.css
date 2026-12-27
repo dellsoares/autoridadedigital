@@ -420,3 +420,22 @@
     font-size: 37px;
   }
 }
+
+
+/* SEÇÃO 04 — texto complementar acima do título: escala maior e peso regular. */
+.experience-v3-kicker {
+  margin: 0 0 20px;
+  color: #F7C65B;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+@media (max-width: 850px) {
+  .experience-v3-kicker {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .035em;
+  }
+}
