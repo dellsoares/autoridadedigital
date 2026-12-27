@@ -10,6 +10,7 @@
   window.__MAJOR_H_WIDGET_LOADED__ = true;
 
   const assetBase = new URL(script.dataset.assetsBase || '../assets/major-h/', document.baseURI).href;
+  const launcherAsset = 'major-h-avatar-160.webp';
   const assets = {
     welcome: 'major-h-avatar.webp',
     thinking: 'major-h-thinking.webp',
@@ -79,13 +80,9 @@
   const css = `
     :host{all:initial;color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     *,*::before,*::after{box-sizing:border-box}
-    .mh-launcher{position:fixed;z-index:2147483000;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;border:1px solid rgba(103,211,239,.55);border-radius:17px;background:linear-gradient(135deg,#0b2443,#071831 72%);color:#f8f7f2;padding:8px 15px 8px 8px;box-shadow:0 12px 38px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.05) inset;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
-    .mh-launcher:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(0,0,0,.38),0 0 22px rgba(74,198,228,.16)}
-    .mh-launcher img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#0b2342}
-    .mh-launcher-copy{display:grid;gap:2px;text-align:left}
-    .mh-launcher-copy strong{font-size:13px;letter-spacing:.01em;font-weight:750}
-    .mh-launcher-copy span{font-size:10px;color:#b9c9d8}
-    .mh-launcher .mh-pulse{position:absolute;top:7px;left:7px;width:9px;height:9px;border-radius:50%;background:#65d7a5;border:2px solid #0b2443}
+    .mh-launcher{position:fixed;z-index:2147483000;right:24px;bottom:24px;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;box-shadow:none;cursor:pointer;transition:transform .18s ease,filter .18s ease}
+    .mh-launcher:hover{transform:translateY(-2px) scale(1.04);filter:drop-shadow(0 0 11px rgba(74,198,228,.32))}
+    .mh-launcher img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;background:transparent}
     .mh-panel{position:fixed;z-index:2147483001;right:24px;bottom:92px;width:min(410px,calc(100vw - 28px));height:min(650px,calc(100dvh - 120px));min-height:440px;display:none;grid-template-rows:auto 1fr auto;border:1px solid rgba(112,196,220,.35);border-radius:22px;overflow:hidden;background:#071831;color:#f5f7fa;box-shadow:0 24px 80px rgba(0,0,0,.45),0 0 40px rgba(52,151,194,.10)}
     .mh-panel[data-open="true"]{display:grid;animation:mh-in .2s ease-out}
     @keyframes mh-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -133,10 +130,7 @@
     .mh-reset:hover{color:#f1d37d}
     .mh-error{color:#ffd3c9!important;border-color:rgba(255,135,112,.35)!important}
     @media(max-width:600px){
-      .mh-launcher{right:14px;bottom:14px;padding:6px}
-      .mh-launcher img{width:52px;height:52px}
-      .mh-launcher-copy{display:none}
-      .mh-launcher .mh-pulse{top:5px;left:5px}
+      .mh-launcher{right:14px;bottom:14px;width:52px;height:52px;padding:0}
       .mh-panel{inset:8px;width:auto;height:auto;min-height:0;max-height:none;border-radius:19px}
       .mh-header{padding-top:calc(12px + env(safe-area-inset-top))}
       .mh-footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -149,10 +143,8 @@
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.innerHTML = `
     <style>${css}</style>
-    <button class="mh-launcher" type="button" aria-label="Abrir consultor Major H" aria-haspopup="dialog" aria-expanded="false">
-      <span class="mh-pulse" aria-hidden="true"></span>
-      <img alt="" src="${assetBase + assets.welcome}">
-      <span class="mh-launcher-copy"><strong>Conversar com Major H</strong><span>Seu guia de presença digital</span></span>
+    <button class="mh-launcher" type="button" aria-label="Abrir Major H" aria-haspopup="dialog" aria-expanded="false">
+      <img alt="" src="${assetBase + launcherAsset}">
     </button>
     <section class="mh-panel" role="dialog" aria-modal="false" aria-label="Consultor digital Major H" data-open="false">
       <header class="mh-header">
