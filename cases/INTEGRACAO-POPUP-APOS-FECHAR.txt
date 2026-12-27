@@ -20,3 +20,13 @@ O link "Personalize o seu projeto" aponta para:
 https://wendellsoares.jor.br/#contato
 
 A integração é acionada apenas quando /cases é fechado dentro de um elemento <dialog> na página principal do mesmo domínio. A abertura direta de /cases não exibe o pop-up.
+
+
+NAVEGAÇÃO DA TELA INICIAL
+
+- EXPLORAR CASES: abre a aba Canais dentro do painel.
+- PERSONALIZAR: sai do iframe e abre https://wendellsoares.jor.br/#contato.
+- SAIR: sai do iframe e retorna a https://wendellsoares.jor.br/#cases.
+
+O cabeçalho exibe somente a imagem "WS Cases Wendell Soares.webp",
+já existente em assets/cases, sem o quadrinho, título ou subtítulo.

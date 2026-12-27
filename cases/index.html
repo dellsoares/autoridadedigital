@@ -38,7 +38,105 @@
       height: 100% !important;
       overflow: hidden !important;
     }
-  </style>
+  
+    /* Ajustes de marca e ações da tela inicial */
+
+    #ws-cases-section .wsc-brand-image-btn {
+      width: 180px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      justify-self: start;
+    }
+
+    #ws-cases-section .wsc-brand-image-btn:hover {
+      transform: none;
+      background: transparent;
+    }
+
+    #ws-cases-section .wsc-brand-logo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 54px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    #ws-cases-section .wsc-start-view {
+      flex-direction: column;
+      gap: clamp(0.55rem, 1.2vh, 0.9rem);
+      padding: 0.15rem 0 0.35rem;
+    }
+
+    #ws-cases-section .wsc-start-view .wsc-welcome-image {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      height: 100%;
+      max-height: calc(100% - 3.25rem);
+      object-fit: contain;
+    }
+
+    #ws-cases-section .wsc-start-actions {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0 0.5rem;
+    }
+
+    #ws-cases-section .wsc-start-btn {
+      min-width: 138px;
+      min-height: 42px;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      #ws-cases-section .wsc-brand-image-btn {
+        width: 154px;
+      }
+
+      #ws-cases-section .wsc-brand-logo {
+        max-height: 46px;
+      }
+
+      #ws-cases-section .wsc-start-view {
+        gap: 0.55rem;
+        padding: 0.25rem 0 0.65rem;
+      }
+
+      #ws-cases-section .wsc-start-view .wsc-welcome-image {
+        flex: 0 1 auto;
+        height: auto;
+        max-height: calc(100% - 3.1rem);
+      }
+
+      #ws-cases-section .wsc-start-actions {
+        gap: 0.4rem;
+        padding: 0 0.35rem;
+      }
+
+      #ws-cases-section .wsc-start-btn {
+        flex: 1 1 105px;
+        min-width: 105px;
+        min-height: 40px;
+        padding: 0.45rem 0.25rem;
+        font-size: 0.62rem;
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
+    }
+</style>
 
   <!-- =========================================================================
        PAINEL MONITOR FULL-IFRAME — WS CASES
@@ -2535,6 +2633,20 @@
 }
 </style>
 
+
+<style id="wsc-channel-strip-opaque-backdrop">
+@media (min-width: 1024px) and (min-aspect-ratio: 10/11) {
+  #ws-cases-section .wsc-channel-strip {
+    position: relative;
+    z-index: 10;
+    background: #0b1735;
+  }
+  #ws-cases-section .wsc-channel-screen {
+    z-index: 1;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -2607,20 +2719,8 @@
     <div class="wsc-monitor-shell">
       <!-- HUD Superior -->
       <div class="wsc-hud-top">
-        <button type="button" data-action="nav" data-target="inicio" class="wsc-brand-btn">
-          <span class="wsc-brand-mark">
-            <img src="assets/hero/simbolo-astronauta.png" alt="" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-            <svg style="display:none;width:18px;height:18px;" viewBox="0 0 24 24" fill="none">
-              <ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-24 12 12)" stroke="#F0BE4A" stroke-width="1.4"/>
-              <circle cx="12" cy="12" r="2.8" fill="#8CE8FF"/>
-              <circle cx="18.2" cy="8.5" r="1.2" fill="#FFE6A3"/>
-            </svg>
-          </span>
-          <span class="wsc-brand-text">
-            <span class="wsc-brand-name">WS <span class="wsc-text-gold">Cases</span></span>
-            <span class="wsc-brand-sep">|</span>
-            <span id="wsc-brand-subtitle" class="wsc-brand-sub">Início</span>
-          </span>
+        <button type="button" data-action="nav" data-target="inicio" class="wsc-brand-btn wsc-brand-image-btn" aria-label="Ir para início">
+          <img class="wsc-brand-logo" src="assets/cases/WS Cases Wendell Soares.webp" alt="WS Cases — Estratégias e soluções" />
         </button>
 
         <!-- Barra de navegação centralizada -->
@@ -3604,8 +3704,13 @@
       }
 
       function renderWelcomeView() {
-        return '<div class="wsc-welcome-view">' +
+        return '<div class="wsc-welcome-view wsc-start-view">' +
           '<img class="wsc-welcome-image" src="assets/cases/tela-1-cases.webp" alt="WS Cases — Estratégias e soluções" fetchpriority="high" />' +
+          '<div class="wsc-start-actions" aria-label="Ações do WS Cases">' +
+            '<button type="button" data-action="nav" data-target="canais" class="wsc-btn-gold wsc-start-btn">EXPLORAR CASES</button>' +
+            '<a class="wsc-btn-cyan-soft wsc-start-btn" href="https://wendellsoares.jor.br/#contato" target="_top" rel="noopener">PERSONALIZAR</a>' +
+            '<a class="wsc-link-btn wsc-start-btn" href="https://wendellsoares.jor.br/#cases" target="_top" rel="noopener">SAIR</a>' +
+          '</div>' +
         '</div>';
       }
 
