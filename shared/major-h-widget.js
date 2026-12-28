@@ -79,23 +79,16 @@
   const css = `
     :host{all:initial;color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     *,*::before,*::after{box-sizing:border-box}
-    .mh-launcher{position:fixed;z-index:2147483000;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;border:1px solid rgba(103,211,239,.55);border-radius:17px;background:linear-gradient(135deg,#0b2443,#071831 72%);color:#f8f7f2;padding:8px 15px 8px 8px;box-shadow:0 12px 38px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.05) inset;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
-    .mh-launcher:hover{transform:translateY(-2px);box-shadow:0 16px 42px rgba(0,0,0,.38),0 0 22px rgba(74,198,228,.16)}
-    .mh-launcher img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:#0b2342}
-    .mh-launcher-copy{display:grid;gap:2px;text-align:left}
-    .mh-launcher-copy strong{font-size:13px;letter-spacing:.01em;font-weight:750}
-    .mh-launcher-copy span{font-size:10px;color:#b9c9d8}
-    .mh-launcher .mh-pulse{position:absolute;top:7px;left:7px;width:9px;height:9px;border-radius:50%;background:#65d7a5;border:2px solid #0b2443}
+    .mh-launcher{position:fixed;z-index:2147483000;right:24px;bottom:24px;display:grid;width:100px;height:100px;place-items:center;padding:5px;border:1px solid rgba(103,211,239,.62);border-radius:50%;background:linear-gradient(145deg,#12395f,#071831 76%);color:#f8f7f2;box-shadow:0 12px 38px rgba(0,0,0,.32),0 0 0 3px rgba(255,255,255,.045) inset;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,opacity .16s ease}
+    .mh-launcher[hidden]{display:none!important}
+    .mh-launcher:hover{transform:translateY(-2px) scale(1.025);box-shadow:0 16px 42px rgba(0,0,0,.4),0 0 24px rgba(74,198,228,.2)}
+    .mh-launcher img{display:block;width:88px;height:88px;object-fit:contain;border-radius:50%;background:#0b2342}
     .mh-panel{position:fixed;z-index:2147483001;right:24px;bottom:92px;width:min(410px,calc(100vw - 28px));height:min(650px,calc(100dvh - 120px));min-height:440px;display:none;grid-template-rows:auto 1fr auto;border:1px solid rgba(112,196,220,.35);border-radius:22px;overflow:hidden;background:#071831;color:#f5f7fa;box-shadow:0 24px 80px rgba(0,0,0,.45),0 0 40px rgba(52,151,194,.10)}
     .mh-panel[data-open="true"]{display:grid;animation:mh-in .2s ease-out}
     @keyframes mh-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-    .mh-header{display:flex;align-items:center;gap:11px;padding:13px 15px;background:radial-gradient(circle at 12% 0%,rgba(50,151,196,.24),transparent 40%),linear-gradient(120deg,#102e50,#071831 78%);border-bottom:1px solid rgba(255,255,255,.09)}
-    .mh-header img{width:49px;height:49px;object-fit:contain;border-radius:50%;background:#0b2442;flex:0 0 auto}
+    .mh-header{display:flex;align-items:center;gap:11px;padding:14px 15px;background:radial-gradient(circle at 12% 0%,rgba(50,151,196,.24),transparent 40%),linear-gradient(120deg,#102e50,#071831 78%);border-bottom:1px solid rgba(255,255,255,.09)}
     .mh-heading{min-width:0;flex:1}
-    .mh-heading strong{display:block;font-size:14px;letter-spacing:.01em}
-    .mh-heading span{display:block;margin-top:3px;font-size:10px;color:#b9cbdc}
-    .mh-status{display:inline-flex;align-items:center;gap:5px;color:#9ee4c5!important}
-    .mh-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#65d7a5}
+    .mh-heading strong{display:block;font-size:18px;letter-spacing:.005em;font-weight:800}
     .mh-icon-btn{width:33px;height:33px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.05);color:#e8edf3;cursor:pointer;font-size:18px}
     .mh-icon-btn:hover{background:rgba(255,255,255,.12)}
     .mh-body{padding:15px 14px 18px;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 90% 0%,rgba(34,112,158,.13),transparent 42%),#071831}
@@ -133,10 +126,8 @@
     .mh-reset:hover{color:#f1d37d}
     .mh-error{color:#ffd3c9!important;border-color:rgba(255,135,112,.35)!important}
     @media(max-width:600px){
-      .mh-launcher{right:14px;bottom:14px;padding:6px}
-      .mh-launcher img{width:52px;height:52px}
-      .mh-launcher-copy{display:none}
-      .mh-launcher .mh-pulse{top:5px;left:5px}
+      .mh-launcher{right:14px;bottom:14px;width:70px;height:70px;padding:4px}
+      .mh-launcher img{width:60px;height:60px}
       .mh-panel{inset:8px;width:auto;height:auto;min-height:0;max-height:none;border-radius:19px}
       .mh-header{padding-top:calc(12px + env(safe-area-inset-top))}
       .mh-footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
@@ -149,22 +140,19 @@
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.innerHTML = `
     <style>${css}</style>
-    <button class="mh-launcher" type="button" aria-label="Abrir consultor Major H" aria-haspopup="dialog" aria-expanded="false">
-      <span class="mh-pulse" aria-hidden="true"></span>
+    <button class="mh-launcher" type="button" aria-label="Abrir conversa com Major H" title="Conversar com Major H" aria-haspopup="dialog" aria-expanded="false">
       <img alt="" src="${assetBase + assets.welcome}">
-      <span class="mh-launcher-copy"><strong>Conversar com Major H</strong><span>Seu guia de presença digital</span></span>
     </button>
     <section class="mh-panel" role="dialog" aria-modal="false" aria-label="Consultor digital Major H" data-open="false">
       <header class="mh-header">
-        <img class="mh-header-avatar" alt="Major H" src="${assetBase + assets.welcome}">
-        <div class="mh-heading"><strong>Major H</strong><span class="mh-status">Consultor digital</span></div>
-        <button class="mh-icon-btn mh-reset-btn" type="button" aria-label="Reiniciar conversa" title="Reiniciar conversa">↻</button>
+        <div class="mh-heading"><strong>Major H</strong></div>
+        <button class="mh-icon-btn mh-reset-btn" type="button" aria-label="Voltar ao início da conversa" title="Voltar">←</button>
         <button class="mh-icon-btn mh-close" type="button" aria-label="Fechar conversa" title="Fechar">×</button>
       </header>
       <div class="mh-body" aria-live="polite" aria-relevant="additions text">
         <div class="mh-intro">
           <img alt="" src="${assetBase + assets.welcome}">
-          <div class="mh-bubble">Oi! Eu sou o Major H, assistente virtual do Wendell. 🚀<br><br>Posso ajudar você a entender o que sua presença digital precisa — mesmo que ainda não saiba o nome do serviço.</div>
+          <div class="mh-bubble">Olá. Sou seu assistente virtual. É só dizer o que precisa!</div>
         </div>
         <div class="mh-quick-title">Por onde começamos?</div>
         <div class="mh-quick-list" data-quick-list>
@@ -192,9 +180,10 @@
   const body = $('.mh-body');
   const input = $('.mh-input');
   const sendButton = $('.mh-send');
-  const headerAvatar = $('.mh-header-avatar');
 
   let isOpen = false;
+  let isScrolling = false;
+  let scrollStopTimer = null;
   let profile = 'indefinido';
   let history = [];
   let diagnosticQuestions = 0;
@@ -202,22 +191,34 @@
 
   function setExpression(expression = 'welcome') {
     const file = assets[expression] || assets.welcome;
-    headerAvatar.src = assetBase + file;
+    const introAvatar = $('.mh-intro img');
+    if (introAvatar) introAvatar.src = assetBase + file;
   }
-
+  function syncLauncherVisibility() {
+    launcher.hidden = isOpen || isScrolling;
+  }
+  function handlePageScroll() {
+    isScrolling = true;
+    syncLauncherVisibility();
+    window.clearTimeout(scrollStopTimer);
+    scrollStopTimer = window.setTimeout(() => {
+      isScrolling = false;
+      syncLauncherVisibility();
+    }, 220);
+  }
   function openPanel() {
     isOpen = true;
     panel.dataset.open = 'true';
     launcher.setAttribute('aria-expanded', 'true');
-    launcher.hidden = true;
+    syncLauncherVisibility();
     setTimeout(() => input.focus(), 50);
   }
   function closePanel() {
     isOpen = false;
     panel.dataset.open = 'false';
-    launcher.hidden = false;
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus();
+    syncLauncherVisibility();
+    if (!launcher.hidden) launcher.focus();
   }
 
   window.WSMajorH = window.WSMajorH || {};
@@ -380,7 +381,7 @@
     body.innerHTML = `
       <div class="mh-intro">
         <img alt="" src="${assetBase + assets.welcome}">
-        <div class="mh-bubble">Oi! Eu sou o Major H, assistente virtual do Wendell. 🚀<br><br>Posso ajudar você a entender o que sua presença digital precisa — mesmo que ainda não saiba o nome do serviço.</div>
+        <div class="mh-bubble">Olá. Sou seu assistente virtual. É só dizer o que precisa!</div>
       </div>
       <div class="mh-quick-title">Por onde começamos?</div>
       <div class="mh-quick-list" data-quick-list>
@@ -504,6 +505,8 @@
   }
 
   launcher.addEventListener('click', openPanel);
+  window.addEventListener('scroll', handlePageScroll, { passive: true });
+  document.addEventListener('scroll', handlePageScroll, { passive: true, capture: true });
   $('.mh-close').addEventListener('click', closePanel);
   $('.mh-reset-btn').addEventListener('click', resetConversation);
   sendButton.addEventListener('click', sendFreeText);
