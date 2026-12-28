@@ -152,3 +152,16 @@
   .footer-compact__group a,
   .footer-compact__group .footer-compact__privacy { transition: none; }
 }
+
+
+/* Home desktop: impede que a escala global de H2 amplie os títulos do footer. */
+@media (min-width: 851px) {
+  body.ws-home .footer.footer-compact .footer-compact__group h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: .01em;
+    text-transform: none;
+  }
+}
