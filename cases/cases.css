@@ -25,9 +25,13 @@ body.ws-cases-page .header {
   background: rgba(7,24,49,.97);
 }
 body.ws-cases-page .header .logo-lockup img {
-  background: #fff;
-  border-radius: 4px;
+  background: transparent;
+  border-radius: 0;
   max-height: 64px;
+}
+body.ws-cases-page .footer-logo img {
+  background: transparent;
+  border-radius: 0;
 }
 body.ws-cases-page .desktop-nav { gap: clamp(9px,.95vw,14px); }
 body.ws-cases-page .desktop-nav > a,
