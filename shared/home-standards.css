@@ -1,0 +1,590 @@
+/*
+ * Wendell Soares — padronização da Home
+ * Escopo exclusivo: body.ws-home. Não altera estilos globais de outras páginas.
+ * Base: Manual de Identidade Visual v1.0.1 + padrões específicos preservados da Home atual.
+ */
+body.ws-home {
+  --navy: #071831;
+  --navy2: #0A2342;
+  --gold: #F7C65B;
+  --gold2: #E5BD62;
+  --white: #F7F9FC;
+  --ice: #C5D4E6;
+  --paper: #EAF0F6;
+  --ink: #0D213C;
+  --blue: #326398;
+  --muted: #C5D4E6;
+  --line: rgba(197, 212, 230, .18);
+  --container: 1200px;
+  --pad: clamp(16px, 2.4vw, 32px);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--white);
+  background: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+}
+
+body.ws-home :is(h1,h2,h3,h4,h5,h6) {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-transform: none;
+}
+body.ws-home h1 {
+  /* Preserva a escala estática já usada pela Home; a dinâmica fica para a próxima etapa. */
+  font-size: clamp(43px, 4vw, 64px);
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -.062em;
+}
+body.ws-home h2 {
+  font-size: clamp(36px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+body.ws-home h3 {
+  font-size: clamp(25px, 2.4vw, 32px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+body.ws-home h4 {
+  font-size: clamp(22px, 1.8vw, 24px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+body.ws-home h5 {
+  font-size: clamp(18px, 1.5vw, 20px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.015em;
+}
+body.ws-home h6 {
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+body.ws-home p {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+body.ws-home li {
+  font-size: 15px;
+  line-height: 1.6;
+}
+body.ws-home :is(figcaption, .case-gallery-caption, .case-solo-visual figcaption) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+body.ws-home :is(label, input, textarea, select) {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+}
+body.ws-home :is(input, textarea, select) {
+  min-height: 48px;
+  border-radius: 4px;
+}
+body.ws-home textarea { min-height: 120px; }
+body.ws-home :is(button, .btn, .case-visit, .underlink, .service-more, .service-add) {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body.ws-home .btn,
+body.ws-home .case-visit {
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  gap: 10px;
+}
+body.ws-home .underlink {
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+body.ws-home :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Header e navegação: logo institucional completa, menu legível e FAQ fora do header. */
+body.ws-home .header {
+  height: 80px;
+  gap: clamp(12px, 1.4vw, 20px);
+  padding-inline: clamp(16px, 2.4vw, 32px);
+  background: rgba(7, 24, 49, .97);
+  border-bottom: 1px solid rgba(197, 212, 230, .18);
+}
+body.ws-home .header .logo-lockup {
+  display: flex;
+  flex: 0 0 228px;
+  width: 228px;
+  max-width: 228px;
+  min-width: 0;
+  align-items: center;
+  gap: 0;
+}
+body.ws-home .header .logo-lockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 64px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #fff;
+}
+body.ws-home .header .desktop-nav {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(9px, .95vw, 14px);
+  white-space: nowrap;
+}
+body.ws-home .header .desktop-nav > a,
+body.ws-home .header .desktop-nav .nav-dropdown > a {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  transition: color .2s ease;
+}
+body.ws-home .header .desktop-nav > a:hover,
+body.ws-home .header .desktop-nav > a:focus-visible,
+body.ws-home .header .desktop-nav .nav-dropdown > a:hover,
+body.ws-home .header .desktop-nav .nav-dropdown > a:focus-visible {
+  color: #fff;
+}
+body.ws-home .header .desktop-nav .nav-submenu a {
+  color: var(--ice);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 4px;
+}
+body.ws-home .header .desktop-nav .nav-submenu a:hover,
+body.ws-home .header .desktop-nav .nav-submenu a:focus-visible {
+  color: #fff;
+  background: rgba(255,255,255,.08);
+}
+body.ws-home .header .nav-chevron {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 18px;
+  line-height: 1;
+  transform: rotate(0deg);
+  transition: transform .2s ease, color .2s ease;
+}
+body.ws-home .header .nav-dropdown:hover .nav-chevron,
+body.ws-home .header .nav-dropdown:focus-within .nav-chevron {
+  color: #fff;
+  transform: rotate(45deg);
+}
+body.ws-home .header .header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+body.ws-home .header .header-contact {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border-radius: 4px;
+  color: var(--navy);
+  background: var(--gold);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+body.ws-home .header .header-contact:hover,
+body.ws-home .header .header-contact:focus-visible {
+  color: var(--navy);
+  background: #fff;
+}
+body.ws-home .header .menu-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  color: var(--gold);
+}
+body.ws-home .header .menu-toggle:hover,
+body.ws-home .header .menu-toggle:focus-visible {
+  color: #fff;
+  background: rgba(255,255,255,.07);
+}
+body.ws-home .mobile-menu {
+  top: 80px;
+  max-height: calc(100dvh - 80px);
+  background: #0A2342;
+  padding: 18px clamp(16px, 4.5vw, 20px) 26px;
+}
+body.ws-home .mobile-menu > a,
+body.ws-home .mobile-menu .mobile-nav-group > a {
+  min-height: 48px;
+  padding: 12px 0;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+body.ws-home .mobile-menu .mobile-submenu-toggle {
+  min-height: 44px;
+  padding: 8px 0 12px 12px;
+  color: var(--ice);
+  font-size: 14px;
+  font-weight: 600;
+}
+body.ws-home .mobile-menu .mobile-submenu-toggle span {
+  display: inline-block;
+  transform: rotate(0deg);
+  transition: transform .2s ease;
+}
+body.ws-home .mobile-menu .mobile-submenu-toggle[aria-expanded="true"] span {
+  transform: rotate(45deg);
+}
+body.ws-home .mobile-menu .mobile-submenu a {
+  min-height: 40px;
+  padding: 8px 0;
+  color: var(--ice);
+  font-size: 14px;
+  line-height: 1.4;
+}
+body.ws-home .mobile-menu a:hover,
+body.ws-home .mobile-menu a:focus-visible,
+body.ws-home .mobile-menu .mobile-submenu-toggle:hover,
+body.ws-home .mobile-menu .mobile-submenu-toggle:focus-visible {
+  color: #fff;
+}
+body.ws-home .mobile-menu a span { font-size: 12px; }
+
+/* Hierarquia editorial da Home. Títulos de cards seguem o padrão específico de 20 px. */
+body.ws-home .hero-v5-copy h1 {
+  font-size: clamp(43px, 4vw, 64px);
+  font-weight: 750;
+  line-height: 1.13;
+  letter-spacing: -.062em;
+}
+body.ws-home .hero-v5-copy .hero-lead {
+  max-width: 530px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+body.ws-home .section-head h2,
+body.ws-home .intro-grid h2,
+body.ws-home .cases-head h2,
+body.ws-home .faq-grid h2,
+body.ws-home .contact-left h2,
+body.ws-home .corporate-teaser-head h2,
+body.ws-home .widgets-heading h2,
+body.ws-home .about-brand-top h2,
+body.ws-home .journal-heading h2 {
+  font-size: clamp(36px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+body.ws-home .catalog-heading h2 {
+  font-size: clamp(38px, 3.8vw, 48px);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -.05em;
+}
+body.ws-home .section-head p,
+body.ws-home .intro-aside p,
+body.ws-home .catalog-heading p,
+body.ws-home .faq-grid > div > p,
+body.ws-home .contact-left > p,
+body.ws-home .corporate-teaser-head > p,
+body.ws-home .widgets-heading > p,
+body.ws-home .brand-intro > p,
+body.ws-home .journal-heading > p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+body.ws-home .pillar h3,
+body.ws-home .focus-card h3,
+body.ws-home .experience-copy h3,
+body.ws-home .service-card h3,
+body.ws-home .widget-card h3,
+body.ws-home .journal-body h3,
+body.ws-home .home-corporate-card h3,
+body.ws-home .authority-slide-body h4,
+body.ws-home .authority-mobile-slide h4 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+body.ws-home .folder-contents-top h3,
+body.ws-home .case-file-content h3,
+body.ws-home .authority-panel-heading h3 {
+  font-size: clamp(26px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+body.ws-home .form-top h3 { font-size: 22px; line-height: 1.25; }
+body.ws-home .hero-value strong { font-size: 20px; font-weight: 700; }
+body.ws-home .hero-value small { font-size: 15px; line-height: 1.55; }
+body.ws-home .kicker,
+body.ws-home .eyebrow,
+body.ws-home .folder-contents-kicker {
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+body.ws-home .catalog-hint,
+body.ws-home .widget-card-meta,
+body.ws-home .journal-body span,
+body.ws-home .case-file-meta,
+body.ws-home .case-file-footer,
+body.ws-home .case-gallery-index,
+body.ws-home .authority-chip,
+body.ws-home .pillar-top,
+body.ws-home .home-corp-kicker {
+  font-size: 12px;
+  line-height: 1.45;
+}
+body.ws-home .pillar p,
+body.ws-home .focus-card p,
+body.ws-home .experience-copy p,
+body.ws-home .case-description,
+body.ws-home .case-file-content li,
+body.ws-home .authority-bullets li,
+body.ws-home .widget-card p,
+body.ws-home .journal-body p,
+body.ws-home .home-corporate-card p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+body.ws-home .case-evidence { font-size: 14px; line-height: 1.65; }
+body.ws-home .case-gallery-caption { font-size: 13px; line-height: 1.5; }
+body.ws-home .widget-card-cta,
+body.ws-home .journal-body a { font-size: 14px; font-weight: 700; }
+body.ws-home .contact-form label { font-size: 16px; font-weight: 600; line-height: 1.45; }
+body.ws-home .contact-form :is(input,select,textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+body.ws-home .contact-form textarea { min-height: 128px; }
+
+/* Componentes e superfícies: cantos discretos e elevação contida. */
+body.ws-home :is(.pillar,.focus-card,.experience-card,.journal-card,.widget-card,.home-corporate-card,.cases-file,.case-gallery,.case-solo-visual,.case-tab,.contact-form,.faq-list details,.selected-item,.modal,.drawer,.catalog-aside-inner,.folder-contents) {
+  border-radius: 10px;
+}
+body.ws-home .case-tab { border-radius: 8px 8px 0 0; }
+body.ws-home .cases-file { border-radius: 0 10px 10px 10px; }
+body.ws-home .folder-tab { border-radius: 8px 8px 0 0; }
+body.ws-home .folder-contents { border-radius: 0 0 10px 10px; }
+body.ws-home :is(.btn,.case-visit,.service-more,.service-add,.case-gallery-arrow,.authority-controls button,.widgets-carousel-controls button,.frequency-popover-close,.privacy-ack,.privacy-more) {
+  border-radius: 4px !important;
+}
+body.ws-home .service-more,
+body.ws-home .service-add { min-width: 44px; min-height: 44px; }
+body.ws-home .case-gallery-arrow,
+body.ws-home .authority-controls button,
+body.ws-home .widgets-carousel-controls button,
+body.ws-home .frequency-popover-close,
+body.ws-home .mh-context-close,
+body.ws-home .modal-close,
+body.ws-home .case-lightbox-close { min-width: 44px; min-height: 44px; }
+body.ws-home .case-gallery-arrow { width: 44px; height: 44px; }
+body.ws-home .authority-controls button { width: 44px; height: 44px; }
+body.ws-home .frequency-popover-close,
+body.ws-home .mh-context-close,
+body.ws-home .modal-close,
+body.ws-home .case-lightbox-close { width: 44px; height: 44px; }
+body.ws-home .widgets-carousel-controls button { width: 44px; height: 44px; }
+body.ws-home .faq-list summary { font-size: 16px; line-height: 1.5; }
+body.ws-home .faq-list p { font-size: 16px; line-height: 1.7; }
+body.ws-home .case-visit { justify-content: center; }
+body.ws-home .service-card { border-radius: 8px; }
+body.ws-home .pillar:hover { transform: translateY(-3px); }
+body.ws-home .frequency-point-marker {
+  border-radius: 4px;
+  transform: translateY(0);
+}
+body.ws-home .frequency-point:hover .frequency-point-marker,
+body.ws-home .frequency-point:focus-visible .frequency-point-marker,
+body.ws-home .frequency-point.is-active .frequency-point-marker {
+  transform: translateY(-3px);
+}
+body.ws-home #ws-site-intro-skip {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 4px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+body.ws-home .widget-card:hover,
+body.ws-home .experience-card:hover,
+body.ws-home .journal-card:hover,
+body.ws-home .home-corporate-card:hover { transform: translateY(-3px); }
+
+/* Paleta: azul-marinho como base, superfícies claras em azul muito suave e dourado como acento. */
+body.ws-home .catalog-section {
+  background: #EAF0F6;
+  color: #0D213C;
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+body.ws-home .catalog-section .kicker,
+body.ws-home .catalog-heading h2 em,
+body.ws-home .catalog-hint { color: #326398 !important; }
+body.ws-home .catalog-heading h2 { color: #0D213C; }
+body.ws-home .catalog-heading p { color: #344E69; }
+body.ws-home .catalog-aside-inner { background: #F7F9FC; border-color: rgba(13,33,60,.12); }
+body.ws-home .widgets-section {
+  background: #EAF0F6;
+  color: #0D213C;
+}
+body.ws-home .widgets-section:before { opacity: .12; }
+body.ws-home .widgets-heading .kicker,
+body.ws-home .widgets-heading h2 em { color: #326398; }
+body.ws-home .widgets-heading h2 { color: #0D213C; }
+body.ws-home .widgets-heading > p { color: #344E69; }
+body.ws-home .authority-slide,
+body.ws-home .authority-mobile-slide,
+body.ws-home .authority-slide:nth-child(2n) { background: #F7F9FC; }
+body.ws-home .authority-desktop-carousel:before { background: linear-gradient(90deg,#EAF0F6,transparent); }
+body.ws-home .authority-desktop-carousel:after { background: linear-gradient(270deg,#EAF0F6,transparent); }
+body.ws-home .cases-file {
+  background: linear-gradient(155deg,#F7F9FC 0%,#EAF0F6 100%);
+  border-color: #C5D4E6;
+  color: #0D213C;
+}
+body.ws-home .case-tab[aria-selected="true"] {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+body.ws-home .case-evidence {
+  background: #EAF0F6;
+  border-left-color: var(--gold);
+  color: #0D213C;
+}
+body.ws-home .ticker-diagonal {
+  background: #F7F9FC;
+  color: #0D213C;
+  border-bottom-color: var(--gold);
+}
+
+/* Espaçamento e largura de leitura. */
+body.ws-home .container { --container: 1200px; }
+body.ws-home .section { padding-block: 88px; }
+body.ws-home .brand-journal { padding-block: 88px; }
+body.ws-home .catalog-section { padding-block: 88px; }
+body.ws-home .hero-v5-grid { max-width: 1200px; }
+body.ws-home .hero-v5-copy .hero-lead { max-width: 530px; }
+body.ws-home .section-head p,
+body.ws-home .intro-aside p,
+body.ws-home .catalog-heading p,
+body.ws-home .faq-grid > div > p,
+body.ws-home .contact-left > p,
+body.ws-home .corporate-teaser-head > p,
+body.ws-home .widgets-heading > p,
+body.ws-home .brand-intro > p,
+body.ws-home .journal-heading > p { max-width: 760px; }
+
+@media (max-width: 1200px) {
+  body.ws-home .header { padding-inline: clamp(18px,3vw,36px); }
+  body.ws-home .header .desktop-nav { display: none !important; }
+  body.ws-home .header .logo-lockup { flex: 0 1 210px; width: 210px; max-width: 210px; }
+  body.ws-home .header .header-contact { display: inline-flex !important; font-size: 14px; }
+  body.ws-home .header .menu-toggle { display: flex !important; }
+}
+@media (max-width: 900px) {
+  body.ws-home .hero-v5-copy .hero-lead { font-size: 18px; }
+  body.ws-home .section-head p,
+  body.ws-home .intro-aside p,
+  body.ws-home .catalog-heading p,
+  body.ws-home .faq-grid > div > p,
+  body.ws-home .contact-left > p,
+  body.ws-home .corporate-teaser-head > p,
+  body.ws-home .widgets-heading > p,
+  body.ws-home .brand-intro > p,
+  body.ws-home .journal-heading > p { font-size: 16px; }
+}
+@media (max-width: 700px) {
+  body.ws-home { --pad: clamp(16px,4.5vw,20px); }
+  body.ws-home .header { height: 72px; gap: 10px; }
+  body.ws-home .header .logo-lockup { flex: 0 1 164px; width: 164px; max-width: 164px; }
+  body.ws-home .header .logo-lockup img { max-height: 48px; }
+  body.ws-home .header .header-actions { gap: 8px; }
+  body.ws-home .header .header-contact { display: none !important; }
+  body.ws-home .header .menu-toggle { width: 44px; height: 44px; }
+  body.ws-home .mobile-menu { top: 72px; max-height: calc(100dvh - 72px); }
+  body.ws-home .section { padding-block: 56px; }
+  body.ws-home #visao.section-intro { padding-block: 56px; }
+  body.ws-home .brand-journal { padding-block: 56px; }
+  body.ws-home .catalog-section { padding-block: 56px; }
+  body.ws-home :is(h2,.section-head h2,.intro-grid h2,.cases-head h2,.faq-grid h2,.contact-left h2,.corporate-teaser-head h2,.widgets-heading h2,.about-brand-top h2,.journal-heading h2) {
+    font-size: clamp(28px, 7.5vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -.035em;
+  }
+  body.ws-home .catalog-heading h2 { font-size: 42px; line-height: 1.08; }
+  body.ws-home h3 { font-size: clamp(22px, 6vw, 26px); }
+  body.ws-home :is(.pillar h3,.focus-card h3,.experience-copy h3,.service-card h3,.widget-card h3,.journal-body h3,.home-corporate-card h3,.authority-slide-body h4,.authority-mobile-slide h4) {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  body.ws-home :is(.folder-contents-top h3,.case-file-content h3,.authority-panel-heading h3) { font-size: 26px; }
+  body.ws-home .hero-v5-copy h1 {
+    font-size: clamp(38px, 9vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -.055em;
+  }
+  body.ws-home .hero-v5-copy .hero-lead { font-size: 17px; line-height: 1.65; }
+  body.ws-home p { font-size: 16px; line-height: 1.7; }
+  body.ws-home li { font-size: 15px; }
+  body.ws-home .kicker,
+  body.ws-home .eyebrow { font-size: 9px; line-height: 1.5; }
+  body.ws-home .catalog-hint,
+  body.ws-home .widget-card-meta,
+  body.ws-home .journal-body span,
+  body.ws-home .case-file-meta,
+  body.ws-home .case-file-footer,
+  body.ws-home .case-gallery-index,
+  body.ws-home .authority-chip,
+  body.ws-home .pillar-top,
+  body.ws-home .home-corp-kicker { font-size: 12px; }
+  body.ws-home .contact-form { padding: 20px; }
+  body.ws-home .contact-form label { font-size: 16px; }
+  body.ws-home .contact-form :is(input,select,textarea) { font-size: 16px; min-height: 48px; }
+  body.ws-home .contact-form textarea { min-height: 120px; }
+  body.ws-home .case-gallery-arrow,
+  body.ws-home .authority-controls button,
+  body.ws-home .widgets-carousel-controls button { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 390px) {
+  body.ws-home .hero-v5-copy h1 { font-size: 37px; }
+  body.ws-home .header .logo-lockup { flex-basis: 154px; width: 154px; max-width: 154px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.ws-home *, body.ws-home *::before, body.ws-home *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

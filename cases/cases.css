@@ -1,0 +1,104 @@
+/* Página /cases/ — reaproveita a apresentação e os componentes de Cases da Home atual. */
+body.ws-cases-page {
+  --navy: #071831;
+  --navy2: #0A2342;
+  --gold: #F7C65B;
+  --gold2: #E5BD62;
+  --white: #F7F9FC;
+  --paper: #EAF0F6;
+  --ink: #0D213C;
+  --blue: #326398;
+  --container: 1200px;
+  --pad: clamp(16px, 2.4vw, 32px);
+  margin: 0;
+  background: #071831;
+  color: #F7F9FC;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+body.ws-cases-page .header {
+  height: 80px;
+  padding-inline: clamp(16px, 2.4vw, 32px);
+  gap: clamp(12px, 1.4vw, 20px);
+  background: rgba(7,24,49,.97);
+}
+body.ws-cases-page .header .logo-lockup img {
+  background: #fff;
+  border-radius: 4px;
+  max-height: 64px;
+}
+body.ws-cases-page .desktop-nav { gap: clamp(9px,.95vw,14px); }
+body.ws-cases-page .desktop-nav > a,
+body.ws-cases-page .desktop-nav .nav-dropdown > a {
+  color: #F7C65B;
+  font-size: 15px;
+  font-weight: 650;
+}
+body.ws-cases-page .desktop-nav .nav-submenu a { font-size: 13px; }
+body.ws-cases-page .nav-chevron {
+  display:inline-block;
+  color:#F7C65B;
+  font-size:18px;
+  line-height:1;
+  transform:rotate(0deg);
+  transition:transform .2s ease,color .2s ease;
+}
+body.ws-cases-page .nav-dropdown:hover .nav-chevron,
+body.ws-cases-page .nav-dropdown:focus-within .nav-chevron { transform:rotate(45deg); color:#fff; }
+body.ws-cases-page .mobile-submenu-toggle span { display:inline-block; transform:rotate(0deg); transition:transform .2s ease; }
+body.ws-cases-page .mobile-submenu-toggle[aria-expanded="true"] span { transform:rotate(45deg); }
+body.ws-cases-page .header-contact { min-height: 46px; border-radius: 4px; font-size: 15px; }
+body.ws-cases-page .mobile-menu { top: 80px; max-height: calc(100dvh - 80px); background: #0A2342; }
+body.ws-cases-page .mobile-menu > a,
+body.ws-cases-page .mobile-menu .mobile-nav-group > a { font-size: 18px; min-height: 48px; }
+body.ws-cases-page .mobile-menu .mobile-submenu a,
+body.ws-cases-page .mobile-menu .mobile-submenu-toggle { font-size: 14px; }
+body.ws-cases-page .cases-section { padding-block: 88px; }
+body.ws-cases-page .cases-head h1 {
+  font-size: clamp(36px,3.6vw,48px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.04em;
+}
+body.ws-cases-page .cases-head p { font-size: 16px; line-height: 1.7; }
+body.ws-cases-page .case-file-content h3,
+body.ws-cases-page .authority-panel-heading h3 {
+  font-size: clamp(26px,2.5vw,32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+body.ws-cases-page .case-description,
+body.ws-cases-page .case-file-content li,
+body.ws-cases-page .authority-bullets li { font-size: 15px; line-height: 1.65; }
+body.ws-cases-page .case-gallery-caption { font-size: 13px; line-height: 1.5; }
+body.ws-cases-page .case-visit { min-height: 46px; border-radius: 4px; font-size: 15px; font-weight: 700; }
+body.ws-cases-page :is(.cases-file,.case-gallery,.case-solo-visual,.case-tab) { border-radius: 10px; }
+body.ws-cases-page .case-tab { border-radius: 8px 8px 0 0; }
+body.ws-cases-page .cases-file { border-radius: 0 10px 10px 10px; }
+body.ws-cases-page .case-gallery-arrow { width: 44px; height: 44px; border-radius: 4px; }
+body.ws-cases-page .authority-controls button { width: 44px; height: 44px; border-radius: 4px; }
+body.ws-cases-page .footer { background: #071831; }
+@media (max-width:1200px) {
+  body.ws-cases-page .header { padding-inline: clamp(18px,3vw,36px); }
+  body.ws-cases-page .header .desktop-nav { display:none !important; }
+  body.ws-cases-page .header .logo-lockup { flex:0 1 210px; width:210px; max-width:210px; }
+  body.ws-cases-page .header .menu-toggle { display:flex !important; }
+}
+@media (max-width:700px) {
+  body.ws-cases-page .header { height:72px; gap:10px; }
+  body.ws-cases-page .header .logo-lockup { flex:0 1 164px; width:164px; max-width:164px; }
+  body.ws-cases-page .header .logo-lockup img { max-height:48px; }
+  body.ws-cases-page .header .header-contact { display:none !important; }
+  body.ws-cases-page .mobile-menu { top:72px; max-height:calc(100dvh - 72px); }
+  body.ws-cases-page .cases-section { padding-block:56px; }
+  body.ws-cases-page .cases-head { grid-template-columns:1fr; gap:18px; }
+  body.ws-cases-page .cases-head h1 { font-size:clamp(28px,7.5vw,34px); line-height:1.15; }
+  body.ws-cases-page .case-file-content h3,
+  body.ws-cases-page .authority-panel-heading h3 { font-size:26px; }
+}
+@media (max-width:390px) {
+  body.ws-cases-page .header .logo-lockup { flex-basis:154px; width:154px; max-width:154px; }
+}
