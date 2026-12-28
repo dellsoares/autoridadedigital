@@ -1,0 +1,509 @@
+/*
+ * Wendell Soares — sistema tipográfico institucional
+ * Escala aprovada na prévia da Home.
+ * Aplicação exclusiva às páginas públicas do site institucional.
+ * Header, footer, Major H e componentes contextuais são excluídos.
+ */
+
+:root {
+  --ws-type-font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+
+  --ws-type-h1: clamp(43px, 4vw, 64px);
+  --ws-type-h2: clamp(38px, 3.8vw, 58px);
+  --ws-type-h3: clamp(25px, 2.4vw, 34px);
+  --ws-type-h4: clamp(22px, 1.8vw, 24px);
+  --ws-type-h5: clamp(18px, 1.5vw, 20px);
+  --ws-type-h6: clamp(16px, 1.25vw, 18px);
+
+  --ws-type-eyebrow: 14px;
+
+  --ws-text-yellow: #FFBF36;
+  --ws-text-dark: #0D213C;
+  --ws-text-blue: #326398;
+  --ws-text-white: #FFFFFF;
+}
+
+/* Aplicação correta do seletor aos próprios títulos e exclusão das áreas protegidas. */
+body :is(h1, h2, h3, h4, h5, h6):not(.ws-404-sr-only):not(.ws-cases-panel-sr-only):not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  text-wrap: balance;
+}
+
+body h1:not(.ws-404-sr-only):not(.ws-cases-panel-sr-only):not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-h1) !important;
+  font-weight: 750 !important;
+  line-height: 1.13 !important;
+  letter-spacing: -0.062em !important;
+  text-wrap: balance;
+}
+
+body h2:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-h2) !important;
+  font-weight: 700 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.06em !important;
+  text-wrap: balance;
+}
+
+body h3:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-h3) !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.025em !important;
+  text-wrap: balance;
+}
+
+body h4:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-h4) !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+  text-wrap: balance;
+}
+
+body h5:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-h5) !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em !important;
+  text-wrap: balance;
+}
+
+body h6:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-h6) !important;
+  font-weight: 650 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+  text-wrap: balance;
+}
+
+
+/* Hero com imagem lateral: controlar a largura do título favorece duas linhas equilibradas. */
+body :is(.hero-v5-copy, .about-hero-copy, .hero-copy, .beauty-hero, .rep-hero-copy, .wk-hero, .widget-scanner-copy, .corp-hero-copy) h1:not(header *):not(footer *):not([data-major-h-root] *):not(.mh-context *) {
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+/* Eyebrow/kicker aprovado: 14 px, semibold, em desktop e mobile. */
+body :is(
+  .eyebrow,
+  .kicker,
+  .section-kicker,
+  .ap-kicker,
+  .faq-kicker,
+  .faq-eyebrow,
+  .beauty-kicker,
+  .beauty-section-kicker,
+  .beauty-eyebrow,
+  .rep-kicker,
+  .rep-eyebrow,
+  .ws-category-kicker,
+  .widget-kicker,
+  .widget-kicker-blue,
+  .pw-kicker,
+  .ws-hub-eyebrow,
+  .folder-contents-kicker,
+  .home-corp-kicker
+):not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+  font-size: var(--ws-type-eyebrow) !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: var(--ws-text-yellow) !important;
+}
+
+/* Kicker em seções claras: azul de apoio, mantendo contraste. */
+body :is(
+  .catalog-section,
+  .experience-section,
+  .widgets-section,
+  .about-timeline-section,
+  .corp-map,
+  .corp-training,
+  .section-frequencies,
+  .section-fit,
+  .wk-light,
+  .faq-library,
+  .widget-tools-section,
+  .beauty-light-section,
+  .beauty-faq-section
+) :is(
+  .eyebrow,
+  .kicker,
+  .section-kicker,
+  .faq-kicker,
+  .beauty-kicker,
+  .beauty-section-kicker,
+  .widget-kicker,
+  .widget-kicker-blue,
+  .ws-hub-eyebrow
+) {
+  color: var(--ws-text-blue) !important;
+}
+
+/* Cores de destaque tipográfico aprovadas. Não altera fundos, bordas ou botões. */
+body :is(
+  .hero,
+  .galaxy,
+  .corp-dark,
+  .corp-consulting,
+  .corp-politics,
+  .corp-portfolios,
+  .section-testimonial,
+  .section-case,
+  .section-cta,
+  .widget-method-section,
+  .faq-hero,
+  .faq-contact-band,
+  .wk-hero,
+  .wk-author,
+  .rep-hero,
+  .rep-audience-section,
+  .rep-options-section,
+  .rep-faq-section,
+  .about-offer-section,
+  .ws-blog-hero,
+  .ws-blog-closing,
+  .ap-hero,
+  .beauty-hero,
+  .beauty-final-cta
+) :is(h1, h2, h3, h4, h5, h6) em {
+  color: var(--ws-text-yellow) !important;
+  font-style: normal;
+}
+
+body :is(
+  .catalog-section,
+  .experience-section,
+  .widgets-section,
+  .about-timeline-section,
+  .corp-map,
+  .corp-training,
+  .section-frequencies,
+  .section-fit,
+  .wk-light,
+  .faq-library,
+  .widget-tools-section,
+  .beauty-light-section,
+  .beauty-faq-section
+) :is(h1, h2, h3, h4, h5, h6) em {
+  color: var(--ws-text-blue) !important;
+  font-style: normal;
+}
+
+
+/* Cores tipográficas canônicas: branco em heros escuros e azul-escuro em áreas claras. */
+body :is(
+  .hero-v5-copy,
+  .about-hero-copy,
+  .hero-copy,
+  .beauty-hero,
+  .rep-hero-copy,
+  .wk-hero,
+  .widget-scanner-copy,
+  .corp-hero-copy,
+  .ws-blog-hero-copy,
+  .faq-hero,
+  .ap-title-wrap
+) h1:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  color: var(--ws-text-white) !important;
+}
+
+body :is(
+  .catalog-section .catalog-heading,
+  .experience-section .section-head,
+  .widgets-section .widgets-heading,
+  .about-timeline-section .about-section-head,
+  .corp-map .corp-section-head,
+  .corp-training .corp-section-head,
+  .section-frequencies .map-heading,
+  .section-fit .fit-copy,
+  .wk-light .wk-heading,
+  .faq-library .faq-library-intro,
+  .widget-tools-section .widget-section-heading,
+  .beauty-light-section .beauty-section-heading,
+  .beauty-faq-section .beauty-faq-intro
+) h2:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  color: var(--ws-text-dark) !important;
+}
+
+body.article-page .ap-article :is(h2, h3, h4) {
+  color: var(--ws-text-dark) !important;
+}
+
+/* Títulos editoriais dentro dos artigos: escala própria, subordinada ao H1. */
+body.article-page .ap-article h2 {
+  font-size: clamp(32px, 3.2vw, 36px) !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.035em !important;
+}
+
+body.article-page .ap-article h3 {
+  font-size: clamp(22px, 2.3vw, 26px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+}
+
+body.article-page .ap-article h4 {
+  font-size: 22px !important;
+}
+
+body.article-page .ap-side-panel h2 {
+  font-size: 24px !important;
+  line-height: 1.2 !important;
+}
+
+body.article-page .ap-title-wrap h1 {
+  font-size: var(--ws-type-h1) !important;
+}
+
+/* H3 de cards e componentes: mantém o padrão de 20 px aprovado para cards. */
+body :is(
+  .pillar,
+  .focus-card,
+  .experience-copy,
+  .service-card,
+  .widget-card,
+  .widget-card-body,
+  .journal-body,
+  .home-corporate-card,
+  .authority-slide-body,
+  .authority-mobile-slide,
+  .corp-portfolio-card,
+  .corp-solution-card,
+  .corp-audience-title,
+  .corp-service-card,
+  .corp-training-card,
+  .timeline-node-copy,
+  .timeline-feature-copy,
+  .about-offer-card,
+  .beauty-path-card,
+  .beauty-pillar-front,
+  .frequency-card,
+  .rep-option-card,
+  .rep-law-card,
+  .rep-front-card,
+  .rep-context-card,
+  .wk-card,
+  .widget-tool-content,
+  .widget-method-card,
+  .pw-card,
+  .ap-post-card,
+  .ws-blog-category-card,
+  .panel-copy
+) h3,
+body h3.service-title-btn {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Exceções editoriais e títulos de interfaces que não são cards comuns. */
+body :is(.folder-contents-top, .authority-panel-heading, .case-file-content) h3 {
+  font-size: clamp(26px, 2.5vw, 32px) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.03em !important;
+}
+
+body :is(.form-top, .rep-form-heading) h3 {
+  font-size: 22px !important;
+  font-weight: 650 !important;
+  line-height: 1.25 !important;
+}
+
+body .widget-embed-head h3 {
+  font-size: clamp(21px, 2.5vw, 28px) !important;
+  line-height: 1.15 !important;
+}
+
+body :is(.authority-slide-body, .authority-mobile-slide) h4,
+body .beauty-capability-card h4 {
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+/* Texto principal e texto de apoio. */
+body :is(p, li, blockquote, figcaption):not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-family: var(--ws-type-font-family) !important;
+}
+
+body p:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-size: 16px !important;
+  line-height: 1.7 !important;
+}
+
+body li:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+
+body figcaption:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+/* Textos de apoio de Hero e cabeçalhos de seção. */
+body :is(
+  .hero-lead,
+  .ap-deck,
+  .about-hero-copy > p,
+  .hero-copy > p,
+  .widget-scanner-copy > p,
+  .about-section-head > p,
+  .beauty-section-heading > p,
+  .corp-hero-copy > p,
+  .faq-hero-lead,
+  .wk-lead,
+  .rep-hero-copy > p,
+  .beauty-hero-copy > p,
+  .ws-blog-hero-copy > p,
+  .section-head > p,
+  .intro-aside > p,
+  .catalog-heading > p,
+  .faq-grid > div > p,
+  .contact-left > p,
+  .corporate-teaser-head > p,
+  .widgets-heading > p,
+  .brand-intro > p,
+  .journal-heading > p,
+  .corp-section-head > p,
+  .map-heading > p,
+  .faq-library-intro > p
+):not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+  font-size: 18px !important;
+  line-height: 1.65 !important;
+}
+
+body.ws-home .hero-v5-copy .hero-lead {
+  font-size: 20px !important;
+  line-height: 1.65 !important;
+}
+
+
+body.article-page .ap-article > p:first-child {
+  font-size: 18px !important;
+  line-height: 1.65 !important;
+}
+
+/* Parágrafos de cards: 15 px, como na prévia aprovada. */
+body :is(
+  .pillar,
+  .focus-card,
+  .experience-copy,
+  .service-card,
+  .widget-card,
+  .widget-card-body,
+  .journal-body,
+  .home-corporate-card,
+  .corp-portfolio-card,
+  .corp-solution-card,
+  .corp-audience-title,
+  .corp-service-card,
+  .corp-training-card,
+  .about-offer-card,
+  .beauty-path-card,
+  .beauty-pillar-front,
+  .frequency-card,
+  .rep-option-card,
+  .rep-law-card,
+  .rep-front-card,
+  .rep-context-card,
+  .wk-card,
+  .widget-tool-content,
+  .widget-method-card,
+  .pw-card,
+  .ap-post-card,
+  .ws-blog-category-card
+) p {
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+
+/* Mobile: reduz a escala sem perder a hierarquia. */
+@media (max-width: 700px) {
+  body h1:not(.ws-404-sr-only):not(.ws-cases-panel-sr-only):not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+    font-size: clamp(37px, 9vw, 56px) !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.055em !important;
+  }
+
+  body h2:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+    font-size: clamp(36px, 10.5vw, 42px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.05em !important;
+  }
+
+  body h3:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+    font-size: clamp(22px, 6vw, 28px) !important;
+    line-height: 1.2 !important;
+  }
+
+  body h4:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+    font-size: clamp(20px, 5vw, 21px) !important;
+  }
+
+  body h5:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+    font-size: 18px !important;
+  }
+
+  body h6:not(header *):not(footer *):not(.footer *):not(.header *):not(.mobile-menu *):not(.footer-compact *):not(.faq-site-header *):not(.faq-site-footer *):not([data-major-h-root] *):not(.mh-context *) {
+    font-size: 16px !important;
+  }
+
+  body.article-page .ap-article h2 {
+    font-size: clamp(27px, 7vw, 32px) !important;
+  }
+
+  body.article-page .ap-article h3 {
+    font-size: 22px !important;
+  }
+
+  body.article-page .ap-article h4 {
+    font-size: 20px !important;
+  }
+
+  body.article-page .ap-side-panel h2 {
+    font-size: 22px !important;
+  }
+
+  body :is(.pillar, .focus-card, .experience-copy, .service-card, .widget-card,
+    .widget-card-body, .journal-body, .home-corporate-card, .authority-slide-body,
+    .authority-mobile-slide, .corp-portfolio-card, .corp-solution-card,
+    .corp-audience-title, .corp-service-card, .corp-training-card,
+    .timeline-node-copy, .timeline-feature-copy, .about-offer-card,
+    .beauty-path-card, .beauty-pillar-front, .frequency-card, .rep-option-card,
+    .rep-law-card, .rep-front-card, .rep-context-card, .wk-card,
+    .widget-tool-content, .widget-method-card, .pw-card, .ap-post-card,
+    .ws-blog-category-card, .panel-copy) h3,
+  body h3.service-title-btn {
+    font-size: 20px !important;
+  }
+
+  body :is(.hero-lead, .corp-hero-copy > p, .faq-hero-lead, .wk-lead,
+    .rep-hero-copy > p, .beauty-hero-copy > p, .ws-blog-hero-copy > p) {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+  }
+
+  body.ws-home .hero-v5-copy .hero-lead {
+    font-size: 17px !important;
+  }
+
+  body :is(.section-head > p, .intro-aside > p, .catalog-heading > p,
+    .faq-grid > div > p, .contact-left > p, .corporate-teaser-head > p,
+    .widgets-heading > p, .brand-intro > p, .journal-heading > p,
+    .corp-section-head > p, .map-heading > p, .faq-library-intro > p) {
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+  }
+}
