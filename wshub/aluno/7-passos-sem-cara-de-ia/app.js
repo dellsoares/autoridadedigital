@@ -1,4 +1,4 @@
-/* WS Hub · 7 passos para tirar a cara de IA do seu site · v1.0 */
+/* WS Hub · 7 passos para tirar a cara de IA do seu site · v1.5.7 */
 (async()=>{'use strict';
 const bridge=await (window.WSHUB_COURSE_READY||Promise.resolve({ok:false}));
 if(!bridge?.ok)return;
@@ -12,11 +12,45 @@ const KEY=window.WSHUB_STORAGE_KEY||'wshub:7-passos-sem-cara-de-ia:progresso:v1'
 const defaults=()=>({completed:{},maxStage:{},discovery:{},answers:{},practice:{},promptDone:{},checks:{},draftText:'',current:0,stage:0,welcomeSeen:false,activeLibrary:0});
 let S=defaults();
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&typeof saved==='object')S={...defaults(),...saved};}catch(_){}
+if(window.WSHUB_REMOTE_PROGRESS&&typeof window.WSHUB_REMOTE_PROGRESS==='object')S={...S,...window.WSHUB_REMOTE_PROGRESS};
 const $=(q,root=document)=>root.querySelector(q),$$=(q,root=document)=>[...root.querySelectorAll(q)];
 const main=$('#conteudo');
 if(MASTER_PREVIEW){const tag=document.createElement('span');tag.className='ws-master-mode-tag';tag.textContent=MASTER_MODE==='review'?'REVISÃO MASTER · TUDO LIBERADO':'MODO ALUNO · MASTER';tag.style.cssText='display:inline-flex;align-items:center;padding:6px 10px;margin:0 0 12px;border:1px solid #c79b48;border-radius:6px;color:#f1cc7a;background:#112b46;font:700 11px/1.2 system-ui;letter-spacing:.04em';document.querySelector('.top-right')?.prepend(tag);}
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){notify('O navegador não conseguiu guardar o progresso.');}};
+let progressSyncTimer=0,progressSyncBusy=false,progressSyncQueued=null,progressSyncErrorAt=0;
+function progressSnapshot(){
+ const state={current:S.current,stage:S.stage,maxStage:S.maxStage||{},discovery:S.discovery||{},answers:S.answers||{},
+  practice:S.practice||{},promptDone:S.promptDone||{},checks:S.checks||{},draftText:S.draftText||'',
+  welcomeSeen:S.welcomeSeen===true,activeLibrary:Number(S.activeLibrary)||0};
+ try{return JSON.parse(JSON.stringify(state));}catch(_){return state;}
+}
+function syncProgressSnapshot(snapshot,keepalive=false){
+ if(MASTER_PREVIEW||!window.WSHUB7?.saveProgress)return;
+ if(keepalive){window.WSHUB7.flushProgress(snapshot).catch(()=>{});return;}
+ progressSyncQueued=snapshot;
+ if(progressSyncBusy)return;
+ progressSyncBusy=true;
+ (async()=>{
+  while(progressSyncQueued){
+   const next=progressSyncQueued;progressSyncQueued=null;
+   try{await window.WSHUB7.saveProgress(next);}
+   catch(err){
+    const now=Date.now();
+    if(now-progressSyncErrorAt>30000){
+     progressSyncErrorAt=now;
+     console.warn('WS Hub progress sync:',err);
+     if(document.visibilityState==='visible')notify('Não foi possível sincronizar agora. O progresso continua salvo neste navegador e será reenviado.');
+    }
+   }
+  }
+ })().finally(()=>{progressSyncBusy=false;if(progressSyncQueued)syncProgressSnapshot(progressSyncQueued);});
+}
+function scheduleProgressSync(){
+ if(MASTER_PREVIEW||!window.WSHUB7?.saveProgress)return;
+ clearTimeout(progressSyncTimer);
+ progressSyncTimer=setTimeout(()=>syncProgressSnapshot(progressSnapshot()),900);
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(_){notify('O navegador não conseguiu guardar o progresso.');}scheduleProgressSync();};
 const completedCount=()=>LESSONS.filter(l=>S.completed[l.id]).length;
 const currentLesson=()=>LESSONS[Math.max(0,Math.min(S.current,TOTAL-1))];
 const allowed=i=>i===0||LESSONS.slice(0,i).every(l=>!!S.completed[l.id]);
@@ -45,8 +79,8 @@ function renderNav(){
   nav.innerHTML=html;
 }
 function navigate(where){if(where==='library'&&route!=='library')previousRoute=route;retireMajor(false);route=where;closeMenu();history.replaceState(null,'',where==='lesson'?`#passo-${currentLesson().id}`:`#${where}`);render();scrollTop();}
-function intro(){const next=LESSONS.findIndex((l,i)=>allowed(i)&&!S.completed[l.id]);return `<div class="home-shell">
-  <section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · 7 passos</span><h1>7 passos para tirar a <em>cara de IA</em> do seu site</h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button type="button" class="btn btn-gold" data-open-lesson="${next>=0?next:0}">${completedCount()?'Continuar minha transformação':'Começar os 7 passos'} →</button><button type="button" class="btn btn-ghost" data-route="library">Ver biblioteca de prompts</button></div></div><img src="assets/wendell-analogia-2-4.webp" width="640" height="640" alt="Ilustração do instrutor apresentando uma página" fetchpriority="high"></section>
+function intro(){const next=LESSONS.findIndex((l,i)=>allowed(i)&&!S.completed[l.id]);const allCompleted=completedCount()===TOTAL;const hasProgress=completedCount()>0||Number(S.stage)>0||Object.values(S.maxStage||{}).some(v=>Number(v)>0)||Object.keys(S.practice||{}).length>0||Object.keys(S.answers||{}).length>0;const resumeIndex=allowed(Number(S.current))?Number(S.current):(next>=0?next:0);const mainAction=allCompleted?'data-route="final"':hasProgress?`data-resume-lesson="${resumeIndex}"`:`data-open-lesson="${next>=0?next:0}"`;const mainLabel=allCompleted?'Concluir avaliação e certificado':hasProgress?'Continuar minha transformação':'Começar os 7 passos';return `<div class="home-shell">
+  <section class="hero"><div class="hero-content"><span class="kicker">WS Hub · Formação prática · 7 passos</span><h1>7 passos para tirar a <em>cara de IA</em> do seu site</h1><p>${esc(D.course.subtitle)}</p><p><strong>${esc(D.course.tagline)}</strong></p><div class="hero-actions"><button type="button" class="btn btn-gold" ${mainAction}>${mainLabel} →</button><button type="button" class="btn btn-ghost" data-route="library">Ver biblioteca de prompts</button></div></div><img src="assets/wendell-analogia-2-4.webp" width="640" height="640" alt="Ilustração do instrutor apresentando uma página" fetchpriority="high"></section>
   <div class="course-principle"><span class="principle-icon">✦</span><p><strong>Uma ideia importante:</strong> não é sobre esconder que você usou IA. É sobre colocar sua experiência, seus detalhes e suas escolhas no resultado final.</p></div>
   <div class="journey">${LESSONS.map((l,i)=>`<article class="journey-card ${S.completed[l.id]?'done':''}"><span class="journey-num">PASSO ${l.id} ${S.completed[l.id]?'✓':''}</span><h3>${esc(l.title)}</h3><p>${esc(l.goal)}</p><a class="step-link" href="#passo-${l.id}" data-open-lesson="${i}">${S.completed[l.id]?'Rever passo':'Começar passo'} →</a></article>`).join('')}</div>
   <div class="major-inline"><img src="assets/major-h/major-h-avatar-160.webp" alt="Major H" onerror="this.hidden=true"><div><p><strong>O Major H acompanha a jornada.</strong> Abra o assistente durante cada passo para ver dicas, desafios, checklists e guardar suas anotações.</p></div></div>
@@ -68,6 +102,7 @@ function checkpointStep(l){const checks=S.checks[l.id]||{};const ready=l.finalCh
 function renderLesson(){const l=currentLesson();S.stage=Math.min(S.stage,S.completed[l.id]?4:maxStage(l));const builders=[openingStep,discoveryStep,practiceStep,promptStep,checkpointStep];main.innerHTML=lessonHeader(l)+`<article class="chapter-card">${builders[S.stage](l)}</article>`;showMajorFor(l);save();}
 function render(){header();if(route==='home'){main.innerHTML=intro();retireMajor(false);}else if(route==='lesson')renderLesson();else if(route==='library'){main.innerHTML=renderLibrary();retireMajor(false);}else if(route==='final'){main.innerHTML=renderFinal();retireMajor(false);}else{main.innerHTML=intro();}}
 function openLesson(i){if(!Number.isInteger(i)||i<0||i>=TOTAL||!allowed(i)){notify('Conclua o passo anterior para liberar este.');return;}S.current=i;S.stage=0;save();navigate('lesson');}
+function resumeLesson(i){if(!Number.isInteger(i)||i<0||i>=TOTAL||!allowed(i)){notify('Retomando o primeiro passo ainda disponível.');const next=LESSONS.findIndex((l,n)=>allowed(n)&&!S.completed[l.id]);i=next>=0?next:TOTAL-1;}S.current=i;S.stage=Math.max(0,Math.min(4,Number(S.stage)||0,maxStage(LESSONS[i])));save();navigate('lesson');}
 function canAdvance(l){switch(S.stage){case 0:return true;case 1:return !!S.discovery[l.id];case 2:return practiceReady(l);case 3:return !!S.promptDone[l.id];default:return false;}}
 function nextStep(){const l=currentLesson();if(S.stage>=4)return;if(!canAdvance(l)){notify('Conclua a atividade desta tela antes de avançar.');return;}S.maxStage[l.id]=Math.max(maxStage(l),S.stage+1);S.stage++;save();renderLesson();scrollTop();}
 function previousStep(){if(S.stage===0){navigate('home');return;}S.stage=Math.max(0,S.stage-1);save();renderLesson();scrollTop();}
@@ -78,7 +113,7 @@ function renderLibrary(){return `<section class="resource-head"><span class="kic
 const MASTER_PROMPT=String(D.course.masterPrompt||'');
 function renderFinal(){
  if(MASTER_PREVIEW)return `<section class="resource-head"><span class="kicker">WS Hub · Prévia administrativa</span><h1>${MASTER_MODE==='review'?'Revisão integral do curso':'Percurso de teste como aluno'}</h1><p>${MASTER_MODE==='review'?'Todas as etapas estão liberadas para consulta.':'O progresso de teste é local e começa sem etapas concluídas.'} Esta prévia não registra avaliação, não altera matrícula real e não emite certificado.</p></section><div class="finish-card"><h2>Ambiente Master</h2><p>Use o mapa dos passos para navegar pelo conteúdo. Ao sair, você retorna ao Portal do aluno.</p><button type="button" class="btn btn-gold" data-route="home">Voltar ao mapa dos passos</button></div>`;
-const all=completedCount()===TOTAL,st=window.WSHUB7?.status||{},feedbackDone=!!st.feedbackConcluido,certDone=!!st.certificadoEmitido;return `<section class="resource-head"><span class="kicker">WS Hub · Conclusão</span><h1>${all?'Seu site está mais seu.':'Sua transformação está quase lá.'}</h1><p>${all?'Você percorreu os sete passos e tem um roteiro para continuar melhorando o site.':'Conclua os sete passos para fechar sua jornada.'}</p></section><div class="completion-bars"><article><strong>${completedCount()}/7</strong><span>Passos concluídos</span></article><article><strong>${Math.round(completedCount()/TOTAL*100)}%</strong><span>Da jornada</span></article></div><section class="finish-card"><h2>O que você levou desta jornada</h2><div class="final-seven">${LESSONS.map(l=>`<article><strong>Passo ${l.id} · ${esc(l.title)}</strong><span>${esc(l.goal)}</span></article>`).join('')}</div></section><section class="prompt-card"><span class="small-label">Prompt de revisão geral</span><h3>Seu último prompt: o pente-fino completo</h3><p>Use quando fizer uma nova revisão. Ele reúne os sete critérios sem pedir para reconstruir o site.</p><details class="prompt-details"><summary>Ver prompt completo</summary><pre>${esc(MASTER_PROMPT)}</pre></details><button type="button" class="btn btn-gold" data-copy-master>Copiar prompt final</button></section><section class="finish-card"><h2>Avaliação final</h2><p>Responda às quatro perguntas para registrar sua conclusão no WS Hub e liberar o certificado.</p>${feedbackDone?'<div class="feedback success">✓ Avaliação registrada no WS Hub.</div>':`<form id="final-feedback-form"><label>1. Qual foi a mudança mais útil que você fez no seu site?<textarea class="form-control" data-feedback="0" required></textarea></label><label>2. O conteúdo foi claro e fácil de aplicar?<textarea class="form-control" data-feedback="1" required></textarea></label><label>3. Você conseguiu praticar usando ferramentas gratuitas ou recursos que já tinha?<textarea class="form-control" data-feedback="2" required></textarea></label><label>4. O que ainda pretende melhorar no seu site?<textarea class="form-control" data-feedback="3" required></textarea></label><label>De 1 a 10, que nota você dá para esta formação?<input class="form-control" type="number" min="1" max="10" step="1" data-feedback-score required></label><button type="button" class="btn btn-gold" data-action="submit-feedback">Enviar avaliação</button></form>`}<div class="certificate-actions"><button type="button" class="btn btn-gold" data-action="issue-certificate" ${!feedbackDone||certDone?'disabled':''}>${certDone?'Certificado já emitido':'Emitir meu certificado'}</button>${certDone?'<p class="feedback success">✓ Certificado registrado no WS Hub. Você pode solicitar uma nova impressão.</p>':''}</div></section><div class="finish-card"><h2>Guarde seu trabalho</h2><p>Suas anotações e práticas ficam salvas na sua área individual. O progresso oficial e o certificado são registrados no WS Hub.</p><button type="button" class="btn btn-ghost" data-action="download-summary">Baixar meu resumo</button><button type="button" class="btn btn-gold" data-route="home">Voltar ao mapa dos passos</button></div>`;}
+const all=completedCount()===TOTAL,st=window.WSHUB7?.status||{},feedbackDone=!!st.feedbackConcluido,certDone=!!st.certificadoEmitido;return `<section class="resource-head"><span class="kicker">WS Hub · Conclusão</span><h1>${all?'Seu site está mais seu.':'Sua transformação está quase lá.'}</h1><p>${all?'Você percorreu os sete passos e tem um roteiro para continuar melhorando o site.':'Conclua os sete passos para fechar sua jornada.'}</p></section><div class="completion-bars"><article><strong>${completedCount()}/7</strong><span>Passos concluídos</span></article><article><strong>${Math.round(completedCount()/TOTAL*100)}%</strong><span>Da jornada</span></article></div><section class="finish-card"><h2>O que você levou desta jornada</h2><div class="final-seven">${LESSONS.map(l=>`<article><strong>Passo ${l.id} · ${esc(l.title)}</strong><span>${esc(l.goal)}</span></article>`).join('')}</div></section><section class="prompt-card"><span class="small-label">Prompt de revisão geral</span><h3>Seu último prompt: o pente-fino completo</h3><p>Use quando fizer uma nova revisão. Ele reúne os sete critérios sem pedir para reconstruir o site.</p><details class="prompt-details"><summary>Ver prompt completo</summary><pre>${esc(MASTER_PROMPT)}</pre></details><button type="button" class="btn btn-gold" data-copy-master>Copiar prompt final</button></section><section class="finish-card"><h2>Avaliação final</h2><p>Responda às quatro perguntas para registrar sua conclusão no WS Hub e liberar o certificado.</p>${feedbackDone?'<div class="feedback success">✓ Avaliação registrada no WS Hub.</div>':`<form id="final-feedback-form"><label>1. Qual foi a mudança mais útil que você fez no seu site?<textarea class="form-control" data-feedback="0" required></textarea></label><label>2. O conteúdo foi claro e fácil de aplicar?<textarea class="form-control" data-feedback="1" required></textarea></label><label>3. Você conseguiu praticar usando ferramentas gratuitas ou recursos que já tinha?<textarea class="form-control" data-feedback="2" required></textarea></label><label>4. O que ainda pretende melhorar no seu site?<textarea class="form-control" data-feedback="3" required></textarea></label><label>De 1 a 10, que nota você dá para esta formação?<input class="form-control" type="number" min="1" max="10" step="1" data-feedback-score required></label><button type="button" class="btn btn-gold" data-action="submit-feedback">Enviar avaliação</button></form>`}<div class="certificate-actions"><button type="button" class="btn btn-gold" data-action="issue-certificate" ${!feedbackDone?'disabled':''}>${certDone?'Abrir meu certificado':'Emitir meu certificado'}</button>${certDone?'<p class="feedback success">✓ Certificado registrado no WS Hub. Você pode abrir ou imprimir novamente o mesmo registro.</p>':''}</div></section><div class="finish-card"><h2>Guarde seu trabalho</h2><p>Suas anotações e práticas ficam salvas na sua área individual. O progresso oficial e o certificado são registrados no WS Hub.</p><button type="button" class="btn btn-ghost" data-action="download-summary">Baixar meu resumo</button><button type="button" class="btn btn-gold" data-route="home">Voltar ao mapa dos passos</button></div>`;}
 function summaryText(){return 'WS HUB · 7 PASSOS PARA TIRAR A CARA DE IA DO SEU SITE\n\n'+LESSONS.map(l=>`PASSO ${l.id} · ${l.title}\nConcluído: ${S.completed[l.id]?'Sim':'Não'}\nPrática: ${JSON.stringify(S.practice[l.id]||{})}\nAnotação: ${S.answers['note-'+l.id]||''}\n`).join('\n')+'\nRASCUNHO CONTÍNUO\n'+(S.draftText||'');}
 
 /* Major H · mesmas quatro abas do curso de referência */
@@ -109,6 +144,7 @@ async function onClick(e){const el=e.target.closest('button,a');if(!el)return;
   if(el.dataset.draftDownload!==undefined){downloadText('rascunho-7-passos-sem-cara-de-ia.txt',S.draftText||'');notify('Rascunho baixado.');return;}
   if(el.dataset.draftClear!==undefined){if(confirm('Limpar todo o rascunho?')){S.draftText='';save();$('#major-draft-area').value='';notify('Rascunho limpo.');}return;}
   if(el.dataset.route){navigate(el.dataset.route);return;}
+  if(el.dataset.resumeLesson!==undefined){resumeLesson(Number(el.dataset.resumeLesson));return;}
   if(el.dataset.openLesson!==undefined){openLesson(Number(el.dataset.openLesson));return;}
   if(el.dataset.jumpStep!==undefined){const target=Number(el.dataset.jumpStep),l=currentLesson();if(target>=0&&target<=4&&(target<=maxStage(l)||S.completed[l.id])){S.stage=target;save();renderLesson();scrollTop();}return;}
   if(el.dataset.choice!==undefined){const l=currentLesson(),n=Number(el.dataset.choice);S.answers['choice-'+l.id]=n;S.discovery[l.id]=n===l.discovery.correct;save();renderLesson();return;}
@@ -123,5 +159,6 @@ document.addEventListener('click',onClick);document.addEventListener('input',onI
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/passo-(\d{2})/);if(m){const i=LESSONS.findIndex(x=>x.id===m[1]);if(i>=0&&allowed(i)){S.current=i;S.stage=0;save();route='lesson';render();}}});
 
 // Inicialização após validação da matrícula e carregamento do progresso oficial.
-header();render();welcome();
+header();render();welcome();if(!MASTER_PREVIEW)scheduleProgressSync();
+window.addEventListener('pagehide',()=>{clearTimeout(progressSyncTimer);if(!MASTER_PREVIEW)syncProgressSnapshot(progressSnapshot(),true);});
 })();
