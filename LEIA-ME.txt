@@ -1,21 +1,16 @@
-PÁGINA /BELEZA/ — WENDELL SOARES
+CORREÇÃO PONTUAL — HEADER E PÁGINA FAQ
 
-Esta versão ajusta a escala dos títulos, o contraste da seção Ponto de Partida e as perguntas frequentes com dados estruturados FAQPage.
+Substitua os arquivos mantendo exatamente esta estrutura na raiz do repositório:
 
-COMO PUBLICAR
-1. Extraia a pasta 'beleza' na raiz do repositório do site.
-2. O arquivo principal ficará em /beleza/index.html.
-3. Publique normalmente pelo fluxo já utilizado no site.
+- shared/header.html
+- shared/global.css
+- shared/typography.css
 
-ARQUIVOS COMPARTILHADOS REUTILIZADOS
-- /styles.css
-- /shared/global.css
-- /shared/global.js
-- /privacy.js
-- /assets/simbolo-astronauta.webp
+Depois, faça commit e push na branch main para o GitHub Actions reconstruir e publicar o site.
 
-Não substitua os arquivos compartilhados. O CSS e o JavaScript próprios da página ficam em /beleza/css/ e /beleza/js/.
-O header e o footer internos da página foram preservados.
+O que esta correção faz:
+1. Remove FAQ do menu desktop e do menu mobile. O link da página permanece no rodapé.
+2. Garante que o botão “Fale comigo” não exiba seta, inclusive em cabeçalhos antigos durante a sincronização.
+3. Preserva a tipografia e a hierarquia visual próprias da página /faq/, sem interferência das regras tipográficas globais.
 
-ATENÇÃO — MENU DA PÁGINA INICIAL
-O item Beleza ainda precisa ser inserido no index.html da raiz do site, pois esse arquivo não está neste pacote. O menu da página inicial é independente do header interno de /beleza/. Para aplicar a inclusão exata no menu desktop, menu mobile e mapa de navegação do rodapé da home, é necessário editar somente o /index.html da raiz.
+Não altera o conteúdo das demais páginas.

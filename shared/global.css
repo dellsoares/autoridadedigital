@@ -76,3 +76,9 @@ html{scroll-padding-top:108px;}section[id], main[id]{scroll-margin-top:108px;}.h
 @media(prefers-reduced-motion:reduce){
   .header .desktop-nav a,.header .header-contact,.header .menu-toggle{transition:none!important;}
 }
+
+/* Remove qualquer seta residual do CTA em cabeçalhos antigos durante a transição. */
+.header .header-contact::before,
+.header .header-contact::after,
+.header .header-contact > span[aria-hidden="true"]{content:none!important;display:none!important;}
+.header .header-contact{gap:0!important;}
