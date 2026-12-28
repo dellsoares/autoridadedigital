@@ -136,8 +136,8 @@ body.ws-home .header .logo-lockup img {
   height: auto;
   max-height: 64px;
   object-fit: contain;
-  border-radius: 4px;
-  background: #fff;
+  border-radius: 0;
+  background: transparent;
 }
 body.ws-home .header .desktop-nav {
   display: flex;

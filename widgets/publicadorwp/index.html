@@ -24,29 +24,34 @@
   <script src="/privacy.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://wendellsoares.jor.br/widgets/publicadorwp/#app","name":"Gerador de publicador Google Docs para WordPress","url":"https://wendellsoares.jor.br/widgets/publicadorwp/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"creator":{"@type":"Person","name":"Wendell Soares","url":"https://wendellsoares.jor.br/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://wendellsoares.jor.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://wendellsoares.jor.br/blog/"},{"@type":"ListItem","position":3,"name":"Publicador Google Docs para WordPress","item":"https://wendellsoares.jor.br/widgets/publicadorwp/"}]},{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Esta ferramenta envia meus dados para algum servidor?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Tudo é gerado no seu navegador. Os dados que você digita não saem desta página, e a senha de aplicação do WordPress nunca é pedida aqui: ela é configurada só no seu Google Apps Script."}}, {"@type": "Question", "name": "Preciso saber programar para usar?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Você preenche o formulário, baixa os arquivos e cola cada um no lugar indicado. O guia gerado explica todos os passos de instalação."}}, {"@type": "Question", "name": "Funciona com qualquer tema do WordPress?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona com temas que usam o editor de blocos. O publicador envia o conteúdo como blocos nativos, e o tema aplica o layout do blog, como em um post escrito manualmente."}}, {"@type": "Question", "name": "Posso usar com Yoast SEO ou sem plugin de SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Escolha o plugin no formulário. Para Rank Math e Yoast, o gerador cria um mini plugin que libera os campos de SEO na REST API. Sem plugin de SEO, a descrição vai no resumo do post."}}]}]}</script>
 <meta property="og:image" content="https://wendellsoares.jor.br/assets/og/widgets.jpg">
+
+<link rel="stylesheet" href="/shared/header-standard.css?v=20261228-2">
+<script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>
 </head>
-<body class="widget-page">
+<body class="widget-page ws-standard-header">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <header class="header" id="topo">
-  <a aria-label="Wendell Soares, página inicial" class="logo-lockup" href="/#topo">
-    <span aria-hidden="true" class="logo-animated"><img alt="Símbolo astronauta Wendell Soares" height="58" src="/assets/seo-images/7c3cc1e9991d279d41.webp" width="58"/></span>
-    <span class="brand-name"><strong>Wendell Soares</strong><small>AUTORIDADE DIGITAL</small></span>
+  <a aria-label="Wendell Soares — página inicial" class="logo-lockup" href="/#topo">
+    <img alt="Wendell Soares — Estratégia para Autoridade Digital" decoding="async" height="756" src="/assets/logos/Wendell_Soares_logo_oficial_header.webp" width="2600"/>
   </a>
+
   <nav aria-label="Navegação principal" class="desktop-nav">
-    <a href="/#inicio" aria-current="page">Início</a>
+    <a href="/#inicio">Início</a>
     <a href="/sobre/">Sobre</a>
     <a href="/#servicos">Soluções</a>
+
     <div class="nav-dropdown">
-      <a href="/#cases" aria-haspopup="true">Cases <span aria-hidden="true" class="nav-chevron">⌄</span></a>
-      <div class="nav-submenu" aria-label="Cases">
+      <a aria-haspopup="true" href="/cases/">Cases <span aria-hidden="true" class="nav-chevron">+</span></a>
+      <div aria-label="Cases" class="nav-submenu">
         <span class="nav-submenu-heading">Explorar cases</span>
         <a href="/musicos/">Músicos</a>
         <a href="/beleza/">Beleza</a>
       </div>
     </div>
+
     <div class="nav-dropdown">
-      <a href="/blog/" aria-haspopup="true">Blog <span aria-hidden="true" class="nav-chevron">⌄</span></a>
-      <div class="nav-submenu" aria-label="Categorias do Blog">
+      <a aria-haspopup="true" href="/blog/">Blog <span aria-hidden="true" class="nav-chevron">+</span></a>
+      <div aria-label="Categorias do Blog" class="nav-submenu">
         <span class="nav-submenu-heading">Explorar categorias</span>
         <a href="/autoridade-digital/">Autoridade digital</a>
         <a href="/experiencia-e-dados/">Experiência e dados</a>
@@ -58,45 +63,49 @@
         <a href="/radar-de-novidades/">Radar de novidades</a>
       </div>
     </div>
+
     <div class="nav-dropdown">
-      <a aria-current="page" href="/widgets/">Widgets <span aria-hidden="true" class="nav-chevron">⌄</span></a>
-      <div class="nav-submenu" aria-label="Widgets">
+      <a href="/widgets/" aria-current="page">Widgets <span aria-hidden="true" class="nav-chevron">+</span></a>
+      <div aria-label="Widgets" class="nav-submenu">
         <span class="nav-submenu-heading">Explorar widgets</span>
         <a href="/widgets/publicadorwp/" aria-current="page">Publicador WP</a>
-        <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+        <a href="https://dellsoares.github.io/scanner-ws/" rel="noopener noreferrer" target="_blank">Scanner WS</a>
       </div>
     </div>
+
     <div class="nav-dropdown">
-<a href="/treinamentos/">Treinamentos <span aria-hidden="true" class="nav-chevron">⌄</span></a>
-<div class="nav-submenu" aria-label="Treinamentos">
-<span class="nav-submenu-heading">Formação e aprendizagem</span>
-<a href="/treinamentos/">Palestras e treinamentos</a>
-<a href="/wshub/aluno/">Portal do aluno</a>
-</div>
-</div>
-    <a href="/faq/">FAQ</a>
-  </nav>
+      <a aria-haspopup="true" href="/treinamentos/">Treinamentos <span aria-hidden="true" class="nav-chevron">+</span></a>
+      <div aria-label="Treinamentos" class="nav-submenu">
+        <span class="nav-submenu-heading">Formação e aprendizagem</span>
+        <a href="/treinamentos/">Palestras e treinamentos</a>
+        <a href="/wshub/aluno/">Portal do aluno</a>
+      </div>
+    </div>
+</nav>
+
   <div class="header-actions">
-    <a class="btn btn-gold header-contact" href="/#contato">Fale comigo<span aria-hidden="true">↗</span></a>
+    <a class="btn btn-gold header-contact" href="/#contato">Fale comigo</a>
     <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span></button>
   </div>
 </header>
 
 <nav aria-label="Menu para celular" class="mobile-menu" hidden id="mobile-menu">
-  <a href="/#inicio" aria-current="page">Início <span>01</span></a>
+  <a href="/#inicio">Início <span>01</span></a>
   <a href="/sobre/">Sobre <span>02</span></a>
   <a href="/#servicos">Soluções <span>03</span></a>
+
   <div class="mobile-nav-group">
-    <a href="/#cases">Cases <span>04</span></a>
-    <button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cases <span aria-hidden="true">⌄</span></button>
+    <a href="/cases/">Cases <span>04</span></a>
+    <button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cases <span aria-hidden="true">+</span></button>
     <div class="mobile-submenu" hidden id="mobile-cases-submenu">
       <a href="/musicos/">Músicos</a>
       <a href="/beleza/">Beleza</a>
     </div>
   </div>
+
   <div class="mobile-nav-group">
     <a href="/blog/">Blog <span>05</span></a>
-    <button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Categorias do Blog <span aria-hidden="true">⌄</span></button>
+    <button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Categorias do Blog <span aria-hidden="true">+</span></button>
     <div class="mobile-submenu" hidden id="mobile-blog-submenu">
       <a href="/autoridade-digital/">Autoridade digital</a>
       <a href="/experiencia-e-dados/">Experiência e dados</a>
@@ -108,24 +117,25 @@
       <a href="/radar-de-novidades/">Radar de novidades</a>
     </div>
   </div>
+
   <div class="mobile-nav-group">
-    <a aria-current="page" href="/widgets/">Widgets <span>06</span></a>
-    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets <span aria-hidden="true">⌄</span></button>
+    <a href="/widgets/" aria-current="page">Widgets <span>06</span></a>
+    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets <span aria-hidden="true">+</span></button>
     <div class="mobile-submenu" hidden id="mobile-widgets-submenu">
       <a href="/widgets/publicadorwp/" aria-current="page">Publicador WP</a>
-      <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+      <a href="https://dellsoares.github.io/scanner-ws/" rel="noopener noreferrer" target="_blank">Scanner WS</a>
     </div>
   </div>
+
   <div class="mobile-nav-group">
-<a href="/treinamentos/">Treinamentos <span>07</span></a>
-<button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar treinamentos <span aria-hidden="true">⌄</span></button>
-<div class="mobile-submenu" hidden id="mobile-cursos-submenu">
-<a href="/treinamentos/">Palestras e treinamentos</a>
-<a href="/wshub/aluno/">Portal do aluno</a>
-</div>
-</div>
-  <a href="/faq/">FAQ <span>08</span></a>
-  <a href="/#contato">Contato <span>09</span></a>
+    <a href="/treinamentos/">Treinamentos <span>07</span></a>
+    <button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar treinamentos <span aria-hidden="true">+</span></button>
+    <div class="mobile-submenu" hidden id="mobile-cursos-submenu">
+      <a href="/treinamentos/">Palestras e treinamentos</a>
+      <a href="/wshub/aluno/">Portal do aluno</a>
+    </div>
+  </div>
+<a href="/#contato">Contato <span>08</span></a>
 </nav>
 
 <main id="conteudo" class="pw">
