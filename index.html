@@ -5,22 +5,19 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="#071831" name="theme-color"/>
-<meta content="Estratégia digital, SEO e GEO para marcas e profissionais. Wendell Soares integra conteúdo, sites e IA para ampliar visibilidade, reputação e autoridade." name="description"/>
-<link href="https://wendellsoares.jor.br/" rel="canonical"/>
-<meta content="website" property="og:type"/>
-<meta content="Estratégia digital, SEO e GEO | Wendell Soares" property="og:title"/>
-<meta content="Estratégia digital, SEO e GEO para marcas e profissionais. Conteúdo, sites, reputação e inteligência artificial para ampliar visibilidade e autoridade." property="og:description">
-<meta content="https://wendellsoares.jor.br/" property="og:url"/>
+<meta name="description" content="Estratégia digital, SEO e GEO para marcas e profissionais. Wendell Soares integra conteúdo, sites e IA para ampliar visibilidade, reputação e autoridade."/>
+<link rel="canonical" href="https://wendellsoares.jor.br/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Estratégia digital, SEO e GEO | Wendell Soares">
+<meta property="og:description" content="Estratégia digital, SEO e GEO para marcas e profissionais. Conteúdo, sites, reputação e inteligência artificial para ampliar visibilidade e autoridade."/>
+<meta property="og:url" content="https://wendellsoares.jor.br/"/>
 <title>Estratégia digital, SEO e GEO | Wendell Soares</title>
 <link href="assets/simbolo-astronauta-512.webp" rel="icon" type="image/webp"/>
-<link href="home-final-styles.css?v=20261227-final" rel="stylesheet"/>
-<link href="home-v2.css?v=20261227-final" rel="stylesheet"/>
-<link href="/shared/global.css" rel="stylesheet"/>
-
+<link href="styles.css?v=20261218" rel="stylesheet"/>
+<link as="image" fetchpriority="high" href="/assets/avatar_wendell.webp" imagesizes="(max-width: 700px) 90vw, 48vw" imagesrcset="/assets/seo-images/2193c0c56f2b94d73a.webp 640w, /assets/avatar_wendell.webp 864w" rel="preload"/>
+<link rel="stylesheet" href="/shared/global.css"/>
+<link rel="stylesheet" href="/shared/major-h-context.css?v=2"/>
 <script defer="" src="script.js"></script>
-<script defer="" src="home-v2.js?v=20261227-final"></script>
-<script defer="" src="experiencias-v3.js?v=20261227-game-interaction-2"></script>
-<script defer="" src="cases-frame.js?v=20261227-final"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -78,11 +75,79 @@
   ]
 }
 </script>
-<script defer="" src="/shared/global.js"></script>
+  <script src="/shared/global.js" defer></script>
+<script src="/shared/major-h-context.js?v=2" defer></script>
+<script src="/privacy.js" defer></script>
 
-<script defer="" src="privacy.js"></script>
-<link href="experiencias-v3.css?v=20261227-final" rel="stylesheet"/>
-<link href="home-final-overrides.css?v=20261227-final-4" rel="stylesheet"/>
+<style id="experience-section-styles">
+  .experience-section { background: #eaf0f6; color: #0d213c; }
+  .experience-section .kicker { color: #326398; }
+  .experience-section .section-head { margin-top: 20px; margin-bottom: 38px; }
+  .experience-section .section-head h2 em { color: #356ca5; }
+  .experience-section .experience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  .experience-section .experience-card { min-width: 0; min-height: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; border: 1px solid rgba(14, 45, 82, .14); border-radius: 13px; background: #092647; color: #fff; box-shadow: 0 14px 34px rgba(8, 30, 55, .10); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+  .experience-section .experience-card:hover { transform: translateY(-5px); border-color: rgba(231, 187, 85, .65); box-shadow: 0 22px 46px rgba(8, 30, 55, .18); }
+  .experience-visual { position: relative; width: 100%; aspect-ratio: 1 / 1; height: auto; flex: 0 0 auto; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: 0; background: #071831; }
+  .experience-poster-visual { background: #071831; }
+  /* Os quatro arquivos têm exatamente 1024 × 1024 px. O enquadramento é integral, sem corte ou zoom. */
+  .experience-section .experience-card .experience-poster { display: block; position: relative; z-index: 1; width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100%; object-fit: contain !important; object-position: center; margin: 0; padding: 0; filter: none; }
+  .experience-visual-index { position: absolute; z-index: 3; left: 13px; top: 12px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(4,15,33,.72); color: #f4d17d; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
+  .experience-copy { display: flex; flex: 1; flex-direction: column; padding: 19px 18px 18px; }
+  .experience-client { display: block; margin-bottom: 10px; color: #b9cde2; font-size: 8px; font-weight: 800; letter-spacing: .13em; line-height: 1.5; }
+  .experience-copy h3 { position: static; max-width: none; min-height: 2.35em; margin: 0 0 10px; color: #fff; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.14; letter-spacing: -.035em; }
+  .experience-copy p { flex: 1; margin: 0 0 17px; color: #bed0e2; font-size: 11px; line-height: 1.7; }
+  .experience-action { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,.28); background: transparent; color: #f2c75d; text-align: left; font-size: 10px; font-weight: 850; letter-spacing: .015em; cursor: pointer; text-decoration: none; }
+  .experience-action span { font-size: 16px; transition: transform .2s ease; }
+  .experience-action:hover span { transform: translate(3px, -2px); }
+  .assistant-visual { display: grid; place-items: center; padding: 17px; background: radial-gradient(circle at 50% 35%, #174b79, transparent 62%), linear-gradient(145deg, #0a2544, #06152b); }
+  .assistant-orbit { position: absolute; width: 230px; height: 125px; border: 1px solid rgba(231,187,85,.26); border-radius: 50%; transform: rotate(-22deg); }
+  .assistant-orbit-two { width: 260px; height: 160px; border-color: rgba(103,176,232,.2); transform: rotate(28deg); }
+  .assistant-preview { position: relative; z-index: 2; width: min(100%, 250px); padding: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(5,18,36,.9); box-shadow: 0 12px 28px rgba(0,0,0,.28); }
+  .assistant-preview-head { display: flex; align-items: center; gap: 9px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .assistant-preview-head img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; padding: 2px; }
+  .assistant-preview-head span { display: grid; gap: 2px; }
+  .assistant-preview-head strong { color: #fff; font-size: 9px; letter-spacing: .12em; }
+  .assistant-preview-head small { color: #a8c0d9; font-size: 7px; letter-spacing: .1em; }
+  .assistant-preview-head i { width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: #65d49a; box-shadow: 0 0 9px #65d49a88; }
+  .assistant-bubble { max-width: 90%; margin-top: 9px; padding: 8px 10px; border-radius: 8px; font-size: 8px; line-height: 1.45; }
+  .assistant-bubble-user { margin-left: auto; background: #173d64; color: #e7f2ff; }
+  .assistant-bubble-bot { background: #f0f4f8; color: #17314e; }
+  .experience-section .mobile-carousel-controls { margin-top: 22px; }
+  .experience-dialog { width: min(1120px, calc(100vw - 28px)); max-width: 1120px; max-height: 92dvh; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; background: #071831; color: #fff; box-shadow: 0 30px 100px rgba(0,0,0,.62); }
+  .experience-dialog::backdrop { background: rgba(2,8,18,.84); backdrop-filter: blur(7px); }
+  .experience-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 18px; border-bottom: 1px solid rgba(255,255,255,.15); }
+  .experience-dialog-head h2 { margin: 0; color: #fff; font-size: 17px; line-height: 1.3; letter-spacing: -.02em; }
+  .experience-dialog-tools { display: flex; align-items: center; gap: 15px; }
+  .experience-dialog-fallback { color: #f2c75d; font-size: 11px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .experience-dialog-close { width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  .experience-dialog-frame { height: min(78dvh, 790px); min-height: 430px; background: #050d1b; }
+  .experience-dialog-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #050d1b; }
+  @media (max-width: 1100px) and (min-width: 701px) {
+    .experience-section .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .experience-section .experience-card { min-height: 440px; }
+  }
+  @media (max-width: 700px) {
+    .experience-section .section-head { margin-bottom: 25px; }
+    .experience-section .experience-grid { display: flex; align-items: stretch; gap: 0; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .experience-section .experience-grid::-webkit-scrollbar { display: none; }
+    .experience-section .experience-grid > .experience-card { flex: 0 0 88%; width: 88%; min-width: 0; min-height: 0; margin-right: 12px; scroll-snap-align: center; }
+    .experience-copy { padding: 20px; }
+    .experience-copy h3 { min-height: 0; font-size: 25px; }
+    .experience-copy p { font-size: 13px; }
+    .experience-action { font-size: 11px; }
+    .experience-dialog { width: 100vw; max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; border-inline: 0; }
+    .experience-dialog-head { padding: 12px 14px; }
+    .experience-dialog-head h2 { font-size: 14px; }
+    .experience-dialog-tools { gap: 9px; }
+    .experience-dialog-fallback { font-size: 9px; white-space: normal; text-align: right; }
+    .experience-dialog-frame { height: calc(100dvh - 66px); min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .experience-section .experience-card, .experience-action span { transition: none; }
+    .experience-section .experience-card:hover { transform: none; }
+  }
+</style>
+
 <!-- Intro da home: estilos isolados para preservar o layout original -->
 <style id="ws-site-intro-styles">
   /* Intro isolada da interface original */
@@ -90,7 +155,7 @@
   #ws-site-intro {
     position: fixed; inset: 0; z-index: 2147483000;
     width: 100%; height: 100vh; height: 100dvh;
-    overflow: hidden; background: #061326 url('assets/simbolo-astronauta-512.webp') center / 112px no-repeat;
+    overflow: hidden; background: #061326 url('/assets/simbolo-astronauta-512.webp') center / 112px no-repeat;
     opacity: 1; transition: opacity .5s ease;
   }
   #ws-site-intro.ws-site-intro-closing { opacity: 0; pointer-events: none; }
@@ -111,8 +176,8 @@
     cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: color .2s ease, transform .2s ease;
   }
-  #ws-site-intro-skip:hover { color: #F7C65B; transform: translateX(2px); }
-  #ws-site-intro-skip:focus-visible { color: #fff; outline: 2px solid #F7C65B; outline-offset: 4px; border-radius: 3px; }
+  #ws-site-intro-skip:hover { color: #f8d379; transform: translateX(2px); }
+  #ws-site-intro-skip:focus-visible { color: #fff; outline: 2px solid #f8d379; outline-offset: 4px; border-radius: 3px; }
   html.ws-site-intro-lock, html.ws-site-intro-lock body { overflow: hidden !important; }
   /* Evita composição/efeitos da página sob o vídeo; preserva dimensões e HTML. */
   html.ws-site-intro-lock body > :not(#ws-site-intro):not(script) { visibility: hidden !important; }
@@ -131,15 +196,15 @@
   }
   @media (prefers-reduced-motion: reduce) { #ws-site-intro { transition: none; } }
 </style>
-<meta content="https://wendellsoares.jor.br/assets/og/institucional.jpg" property="og:image"/>
-<meta content="summary_large_image" name="twitter:card"/>
-<link as="image" fetchpriority="high" href="assets/avatar_wendell.webp" imagesizes="(max-width: 850px) 63vw, 29vw" rel="preload"/>
-</meta></head>
+
+<meta property="og:image" content="https://wendellsoares.jor.br/assets/og/institucional.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
 <body class="ws-home">
 <!-- Intro cinematográfica da home: primeira visita por sessão, com opção de pular -->
-<div aria-label="Abertura do site" aria-modal="true" hidden="" id="ws-site-intro" role="dialog">
-<video aria-hidden="true" id="ws-site-intro-video" muted="" playsinline="" preload="none" webkit-playsinline=""></video>
-<button aria-label="Pular introdução" id="ws-site-intro-skip" title="Pular introdução" type="button"><span aria-hidden="true">→</span></button>
+<div id="ws-site-intro" role="dialog" aria-modal="true" aria-label="Abertura do site" hidden>
+  <video id="ws-site-intro-video" muted playsinline webkit-playsinline preload="none" aria-hidden="true"></video>
+  <button id="ws-site-intro-skip" type="button" aria-label="Pular introdução" title="Pular introdução"><span aria-hidden="true">→</span></button>
 </div>
 <script id="ws-site-intro-script">
 (() => {
@@ -229,7 +294,7 @@
   skip.focus({ preventScroll: true });
   video.muted = true;
   // Nova codificação com 30fps constantes; ?v=2 invalida o cache do MP4 antigo.
-  video.src = 'assets/intro-video-compatibilidade.mp4?v=2';
+  video.src = '/assets/intro-video-compatibilidade.mp4?v=2';
   totalTimer = window.setTimeout(() => finish(), 9500);
   startTimer = window.setTimeout(() => finish(), 3500);
   try {
@@ -240,313 +305,282 @@
   }
 })();
 </script>
+
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="header ws-approved-header" id="topo">
-<a aria-label="Wendell Soares, página inicial" class="brand" href="#inicio">
-<img alt="Wendell Soares — Estratégia para Autoridade Digital" height="595" src="assets/logo-header-home.webp" width="2048"/>
-</a>
-<nav aria-label="Navegação principal" class="nav reference-nav" id="ws-nav">
-<div class="item">
-<a aria-current="page" class="link" href="#inicio">
-    Início
-   </a>
-</div>
-<div class="item">
-<a class="link" href="https://wendellsoares.jor.br/sobre">
-    Sobre
-   </a>
-</div>
-<div class="item">
-<a class="link" href="#servicos">Soluções</a>
-
-</div>
-<div class="item nav-dropdown">
-<a aria-haspopup="true" class="link" href="https://wendellsoares.jor.br/cases">
-    Cases
-    <span aria-hidden="true" class="plus">
-     +
-    </span>
-</a>
-<div aria-label="Cases" class="drop nav-submenu">
-<a href="https://wendellsoares.jor.br/musicos/">
-     Músicos
-    </a>
-<a href="https://wendellsoares.jor.br/beleza/">
-     Beleza
-    </a>
-</div>
-</div>
-<div class="item nav-dropdown">
-<a aria-haspopup="true" class="link" href="https://wendellsoares.jor.br/blog/">
-    Blog
-    <span aria-hidden="true" class="plus">
-     +
-    </span>
-</a>
-<div aria-label="Categorias do Blog" class="drop nav-submenu">
-<a href="https://wendellsoares.jor.br/autoridade-digital/">
-     Autoridade digital
-    </a>
-<a href="https://wendellsoares.jor.br/experiencia-e-dados/">
-     Experiência e dados
-    </a>
-<a href="https://wendellsoares.jor.br/fora-de-orbita/">
-     Fora de órbita
-    </a>
-<a href="https://wendellsoares.jor.br/ia-na-pratica/">
-     IA na prática
-    </a>
-<a href="https://wendellsoares.jor.br/manual-de-sobrevivencia/">
-     Manual de sobrevivência
-    </a>
-<a href="https://wendellsoares.jor.br/mergulho-profundo/">
-     Mergulho profundo
-    </a>
-<a href="https://wendellsoares.jor.br/pitacos-digitais/">
-     Pitacos digitais
-    </a>
-<a href="https://wendellsoares.jor.br/radar-de-novidades/">
-     Radar de novidades
-    </a>
+<header class="header" id="topo">
+  <a aria-label="Wendell Soares, página inicial" class="logo-lockup" href="/#topo">
+    <span aria-hidden="true" class="logo-animated"><img alt="Símbolo astronauta Wendell Soares" height="58" src="/assets/seo-images/7c3cc1e9991d279d41.webp" width="58"/></span>
+    <span class="brand-name"><strong>Wendell Soares</strong><small>AUTORIDADE DIGITAL</small></span>
+  </a>
+  <nav aria-label="Navegação principal" class="desktop-nav">
+    <a href="/#inicio" aria-current="page">Início</a>
+    <a href="/sobre/">Sobre</a>
+    <a href="/#servicos">Soluções</a>
+    <div class="nav-dropdown">
+      <a href="/#cases" aria-haspopup="true">Cases <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Cases">
+        <span class="nav-submenu-heading">Explorar cases</span>
+        <a href="/musicos/">Músicos</a>
+        <a href="/beleza/">Beleza</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/blog/" aria-haspopup="true">Blog <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Categorias do Blog">
+        <span class="nav-submenu-heading">Explorar categorias</span>
+        <a href="/autoridade-digital/">Autoridade digital</a>
+        <a href="/experiencia-e-dados/">Experiência e dados</a>
+        <a href="/fora-de-orbita/">Fora de órbita</a>
+        <a href="/ia-na-pratica/">IA na prática</a>
+        <a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+        <a href="/mergulho-profundo/">Mergulho profundo</a>
+        <a href="/pitacos-digitais/">Pitacos digitais</a>
+        <a href="/radar-de-novidades/">Radar de novidades</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+      <a href="/widgets/">Widgets <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+      <div class="nav-submenu" aria-label="Widgets">
+        <span class="nav-submenu-heading">Explorar widgets</span>
+        <a href="/widgets/publicadorwp/">Publicador WP</a>
+        <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+      </div>
+    </div>
+    <div class="nav-dropdown">
+<a href="/treinamentos/">Treinamentos <span aria-hidden="true" class="nav-chevron">⌄</span></a>
+<div class="nav-submenu" aria-label="Treinamentos">
+<span class="nav-submenu-heading">Formação e aprendizagem</span>
+<a href="/treinamentos/">Palestras e treinamentos</a>
+<a href="/wshub/aluno/">Portal do aluno</a>
 </div>
 </div>
-<div class="item nav-dropdown">
-<a class="link" href="https://wendellsoares.jor.br/widgets/">
-    Widgets
-    <span aria-hidden="true" class="plus">
-     +
-    </span>
-</a>
-<div aria-label="Widgets" class="drop nav-submenu">
-<a href="https://wendellsoares.jor.br/widgets/publicadorwp/">
-     Publicador WP
-    </a>
-<a href="https://dellsoares.github.io/scanner-ws/" rel="noopener noreferrer" target="_blank">
-     Scanner WS
-    </a>
+    <a href="/faq/">FAQ</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn btn-gold header-contact" href="/#contato">Fale comigo</a>
+    <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menu-toggle" type="button"><span></span><span></span></button>
+  </div>
+</header>
+<nav aria-label="Menu para celular" class="mobile-menu" hidden id="mobile-menu">
+  <a href="/#inicio" aria-current="page">Início <span>01</span></a>
+  <a href="/sobre/">Sobre <span>02</span></a>
+  <a href="/#servicos">Soluções <span>03</span></a>
+  <div class="mobile-nav-group">
+    <a href="/#cases">Cases <span>04</span></a>
+    <button aria-controls="mobile-cases-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar cases <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-cases-submenu">
+      <a href="/musicos/">Músicos</a>
+      <a href="/beleza/">Beleza</a>
+    </div>
+  </div>
+  <div class="mobile-nav-group">
+    <a href="/blog/">Blog <span>05</span></a>
+    <button aria-controls="mobile-blog-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Categorias do Blog <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-blog-submenu">
+      <a href="/autoridade-digital/">Autoridade digital</a>
+      <a href="/experiencia-e-dados/">Experiência e dados</a>
+      <a href="/fora-de-orbita/">Fora de órbita</a>
+      <a href="/ia-na-pratica/">IA na prática</a>
+      <a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+      <a href="/mergulho-profundo/">Mergulho profundo</a>
+      <a href="/pitacos-digitais/">Pitacos digitais</a>
+      <a href="/radar-de-novidades/">Radar de novidades</a>
+    </div>
+  </div>
+  <div class="mobile-nav-group">
+    <a href="/widgets/">Widgets <span>06</span></a>
+    <button aria-controls="mobile-widgets-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar widgets <span aria-hidden="true">⌄</span></button>
+    <div class="mobile-submenu" hidden id="mobile-widgets-submenu">
+      <a href="/widgets/publicadorwp/">Publicador WP</a>
+      <a href="https://dellsoares.github.io/scanner-ws/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+    </div>
+  </div>
+  <div class="mobile-nav-group">
+<a href="/treinamentos/">Treinamentos <span>07</span></a>
+<button aria-controls="mobile-cursos-submenu" aria-expanded="false" class="mobile-submenu-toggle" data-mobile-submenu-toggle type="button">Explorar treinamentos <span aria-hidden="true">⌄</span></button>
+<div class="mobile-submenu" hidden id="mobile-cursos-submenu">
+<a href="/treinamentos/">Palestras e treinamentos</a>
+<a href="/wshub/aluno/">Portal do aluno</a>
 </div>
 </div>
-<div class="item nav-dropdown">
-<a class="link" href="https://wendellsoares.jor.br/treinamentos/">
-    Treinamentos
-    <span aria-hidden="true" class="plus">
-     +
-    </span>
-</a>
-<div aria-label="Treinamentos" class="drop nav-submenu">
-<a href="https://wendellsoares.jor.br/treinamentos/">
-     Palestras e treinamentos
-    </a>
-<a href="https://wendellsoares.jor.br/wshub/aluno/">
-     Portal do aluno
-    </a>
-</div>
-</div>
+  <a href="/faq/">FAQ <span>08</span></a>
+  <a href="/#contato">Contato <span>09</span></a>
 </nav>
-<a class="cta" href="https://wendellsoares.jor.br/#contato">
-  Vamos conversar
- </a>
-<button aria-controls="ws-nav" aria-expanded="false" aria-label="Abrir menu" class="menu-toggle">
-  ☰
- </button>
-</header>
+
 <main id="conteudo">
-<div class="cinematic" id="ws-home-v2">
-<video autoplay="" class="continuous-video" loop="" muted="" playsinline="">
-<source src="assets/video-hero.mp4" type="video/mp4"/>
-</video>
-<section aria-labelledby="hero-title" class="hero" id="inicio">
-<div class="shade">
+<section aria-labelledby="hero-title" class="hero galaxy" id="inicio">
+<div aria-hidden="true" class="cosmic-planet"></div><div aria-hidden="true" class="cosmic-flare"></div><div aria-hidden="true" class="cosmic-stars"></div>
+<div class="container hero-v5-grid">
+<div class="hero-v5-copy reveal is-visible">
+<div class="eyebrow"><span class="dot"></span> ESTRATÉGIA • CONTEÚDO • INTELIGÊNCIA ARTIFICIAL</div>
+<h1 id="hero-title">Seja autoridade para <em>pessoas.</em><br/>Seja referência para <em>algoritmos.</em></h1>
+<p class="hero-lead">Com as IAs, trocou-se parte dos cliques por perguntas. Eu conecto conteúdo, experiência e tecnologia para sua marca ganhar contexto, ser encontrada e fazer parte das respostas que importam.</p>
+<div class="hero-context-line"><div class="mh-context mh-context--hero" data-major-h-context>
+<button class="mh-context-trigger" type="button" data-major-h-context-trigger aria-expanded="false" aria-controls="mh-context-authority" aria-label="Major H explica o que é autoridade digital" title="Major H explica">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="38" loading="lazy" src="/assets/seo-images/c354904f4ce505959b.webp" width="38"/><span class="mh-context-trigger-mark" aria-hidden="true">?</span>
+</button>
+<section class="mh-context-panel" id="mh-context-authority" role="region" aria-labelledby="mh-context-authority-title" hidden>
+<div class="mh-context-panel-head"><img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/f3a83ad9ba231ec684.webp" width="44"/><div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h2 id="mh-context-authority-title" style="margin:0;color:#fff;font-size:17px;line-height:1.2;letter-spacing:-.035em;font-weight:700">O que é autoridade digital?</h2></div><button class="mh-context-close" type="button" data-major-h-context-close aria-label="Fechar explicação">×</button></div>
+<div class="mh-context-panel-copy"><p><strong>Autoridade digital</strong> é o reconhecimento que uma marca constrói quando apresenta informações claras, demonstra experiência, publica conteúdo útil e mantém uma presença coerente nos canais em que atua.</p><p>Não é apenas aparecer em uma busca. É oferecer contexto e sinais de confiança para que pessoas compreendam seu trabalho e mecanismos digitais consigam interpretar suas informações.</p><p class="mh-context-summary">Visibilidade abre a porta. Consistência, utilidade e credibilidade ajudam a construir autoridade.</p></div>
+<div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu projeto</button></div>
+</section>
+</div></div>
+<a class="btn btn-gold btn-hero" href="#servicos">Vamos criar sua rota</a>
 </div>
-<section class="content">
-<p class="eyebrow">
-    01 / INTELIGÊNCIA DIGITAL EM MOVIMENTO
-   </p>
-<h1 class="h1" id="hero-title">
-<span class="line">
-     Seja
-    </span>
-<span class="line gold">
-<span class="swap" id="verb">
-      encontrado
-     </span>
-</span>
-<span class="line">
-     por
-     <span class="gold swap" id="aud">
-      pessoas
-     </span>
-</span>
-</h1>
-<p class="copy">
-    As IAs transformaram cliques em perguntas.
-    <br/>
-    Eu
-    <strong class="connect">
-     conecto
-    </strong>
-<strong>
-     conteúdo
-    </strong>
-    ,
-    <strong>
-     experiência
-    </strong>
-    e
-    <br/>
-<strong>
-     tecnologia
-    </strong>
-    para sua marca ganhar contexto
-    <br/>
-    e se tornar parte das respostas que importam.
-   </p>
-<div class="cube-row">
-<div class="cube-scene">
-<div class="cube" id="cube">
-<div class="face">
-       +
-      </div>
-<div class="face">
-       +
-      </div>
-<div class="face">
-       +
-      </div>
-<div class="face">
-       +
-      </div>
-<div class="face">
-       +
-      </div>
-<div class="face">
-       +
-      </div>
+<div aria-label="Retrato de Wendell Soares" class="hero-v5-person reveal is-visible">
+<span aria-hidden="true" class="portrait-glow"></span>
+<img alt="Retrato de Wendell Soares" class="hero-cutout" decoding="async" fetchpriority="high" height="1157" loading="eager" sizes="(max-width: 700px) 90vw, 48vw" src="/assets/avatar_wendell.webp" srcset="/assets/seo-images/2193c0c56f2b94d73a.webp 640w, /assets/avatar_wendell.webp 864w" width="864"/>
 </div>
-</div>
-<div class="typed">
-<span id="typed">
-      Performance
-     </span>
-<span class="cursor">
-</span>
+<div class="hero-v5-values reveal is-visible">
+<a class="hero-value" href="#visao"><span class="value-symbol">〽</span><span><strong>Performance</strong><small>O sinal que atravessa o ruído.</small></span></a>
+<a class="hero-value" href="#visao"><span class="value-symbol">◎</span><span><strong>Conversão</strong><small>O refrão que permanece.</small></span></a>
+<a class="hero-value" href="#visao"><span class="value-symbol">✧</span><span><strong>Autoridade</strong><small>A assinatura que continua ecoando.</small></span></a>
 </div>
 </div>
 </section>
-<div aria-hidden="true" class="brand-orbit">
-<img alt="" src="assets/hero-astronauta.png"/>
-</div>
-<img alt="Wendell Soares" class="portrait" src="assets/avatar_wendell.webp"/>
+<div aria-hidden="true" class="ticker ticker-diagonal"><div class="ticker-track"><span>ESTRATÉGIA ✧ CONTEÚDO ✧ EXPERIÊNCIA ✧ REPUTAÇÃO ✧ IA ✧ POSICIONAMENTO ✧ ESTRATÉGIA ✧ CONTEÚDO ✧ EXPERIÊNCIA ✧ REPUTAÇÃO ✧ IA ✧ POSICIONAMENTO ✧</span><span>ESTRATÉGIA ✧ CONTEÚDO ✧ EXPERIÊNCIA ✧ REPUTAÇÃO ✧ IA ✧ POSICIONAMENTO ✧ ESTRATÉGIA ✧ CONTEÚDO ✧ EXPERIÊNCIA ✧ REPUTAÇÃO ✧ IA ✧ POSICIONAMENTO ✧</span></div></div>
+<section aria-labelledby="services-title" class="section catalog-section" id="servicos"><div class="container catalog-folders-grid">
+<div class="catalog-heading reveal"><div class="kicker">01 / ATUAÇÃO ESTRATÉGICA</div><h2 id="services-title">Mapa de soluções em <em>estratégia digital.</em></h2><p>Escolha a frente que combina com seu momento. Abra uma pasta para explorar serviços sem se perder numa lista infinita.</p><p class="catalog-hint">SELECIONE UMA PASTA PARA COMEÇAR</p></div>
+<div class="catalog-folder-region reveal"><div aria-label="Pastas de serviços" class="folder-filter-grid" id="filters" role="tablist">
+<button type="button" class="folder-tab" role="tab" data-filter="presenca" aria-selected="true" aria-controls="services-list" tabindex="0"><span class="folder-icon" aria-hidden="true">▣</span><span class="folder-title">Presença digital</span></button>
+<button type="button" class="folder-tab" role="tab" data-filter="conteudo" aria-selected="false" aria-controls="services-list" tabindex="-1"><span class="folder-icon" aria-hidden="true">▤</span><span class="folder-title">Conteúdo que conecta</span></button>
+<button type="button" class="folder-tab" role="tab" data-filter="identidade" aria-selected="false" aria-controls="services-list" tabindex="-1"><span class="folder-icon" aria-hidden="true">◉</span><span class="folder-title">Identidade em movimento</span></button>
+<button type="button" class="folder-tab" role="tab" data-filter="visibilidade" aria-selected="false" aria-controls="services-list" tabindex="-1"><span class="folder-icon" aria-hidden="true">⌕</span><span class="folder-title">Busca e IA</span></button>
+<button type="button" class="folder-tab" role="tab" data-filter="reputacao" aria-selected="false" aria-controls="services-list" tabindex="-1"><span class="folder-icon" aria-hidden="true">◇</span><span class="folder-title">Reputação e posicionamento</span></button>
+<button type="button" class="folder-tab" role="tab" data-filter="interacao" aria-selected="false" aria-controls="services-list" tabindex="-1"><span class="folder-icon" aria-hidden="true">✧</span><span class="folder-title">Experiências interativas</span></button>
+</div><div class="folder-contents"><div class="folder-contents-top"><div class="folder-title-block"><span class="folder-contents-kicker">PASTA ABERTA</span><div class="folder-title-row"><h3 id="folder-current-title">Presença digital</h3><div class="mh-context" data-major-h-context data-major-h-category="presenca">
+<button class="mh-context-trigger" type="button" data-major-h-context-trigger aria-expanded="false" aria-controls="mh-context-sites" aria-label="Major H explica a diferença entre site e landing page" title="Major H explica">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="38" loading="lazy" src="/assets/seo-images/c354904f4ce505959b.webp" width="38"/><span class="mh-context-trigger-mark" aria-hidden="true">?</span>
+</button>
+<section class="mh-context-panel" id="mh-context-sites" role="region" aria-labelledby="mh-context-sites-title" hidden>
+<div class="mh-context-panel-head"><img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/f3a83ad9ba231ec684.webp" width="44"/><div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-sites-title">Site ou landing page?</h3></div><button class="mh-context-close" type="button" data-major-h-context-close aria-label="Fechar explicação">×</button></div>
+<div class="mh-context-panel-copy"><p><strong>Um site</strong> é uma base digital mais completa: reúne páginas sobre a empresa, serviços, portfólio, conteúdos e canais de contato. É indicado quando a pessoa precisa conhecer melhor a marca e navegar por diferentes assuntos.</p><p><strong>Uma landing page</strong> é uma página focada em uma oferta, campanha ou ação. Ela reduz distrações e conduz o visitante a um próximo passo, como pedir orçamento ou se inscrever.</p><p class="mh-context-summary">Em resumo: o site organiza sua presença; a landing page concentra a conversão. Os dois podem trabalhar juntos.</p></div>
+<div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu projeto</button></div>
 </section>
-<section aria-label="Indicadores digitais" class="comet">
-<div aria-hidden="true" class="trail">
-<span class="comet-trace">
-</span>
-<span class="comet-head">
-</span>
+</div></div></div><label class="search"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg><input aria-label="Buscar serviços" autocomplete="off" id="service-search" placeholder="Buscar solução..." type="search"/></label></div><div aria-live="polite" class="service-list" id="services-list">
+<article class="service-card" aria-label="Criação de sites"><span class="service-number">01</span><button class="service-title-btn" type="button" data-service="sites" aria-label="Ver detalhes de Criação de sites"><h3>Criação de sites</h3></button></article>
+<article class="service-card" aria-label="Landing pages"><span class="service-number">02</span><button class="service-title-btn" type="button" data-service="landing" aria-label="Ver detalhes de Landing pages"><h3>Landing pages</h3></button></article>
+<article class="service-card" aria-label="Perfil da Empresa no Google"><span class="service-number">03</span><button class="service-title-btn" type="button" data-service="google-perfil" aria-label="Ver detalhes de Perfil da Empresa no Google"><h3>Perfil da Empresa no Google</h3></button></article>
+<article class="service-card" aria-label="Presença no LinkedIn"><span class="service-number">04</span><button class="service-title-btn" type="button" data-service="linkedin" aria-label="Ver detalhes de Presença no LinkedIn"><h3>Presença no LinkedIn</h3></button></article>
+</div><div class="list-footer"><span id="result-count">4 soluções nesta pasta</span><button class="underlink" id="reset-filters" type="button">Ver primeira pasta</button></div></div><a class="btn btn-outline catalog-detail-link" href="/treinamentos/">Conheça as soluções corporativas</a></div>
+</div></section><section aria-labelledby="visao-title" class="section section-intro galaxy intro-blue" id="visao">
+<div class="container">
+<div class="kicker">02 / O PONTO DE PARTIDA</div>
+<div class="intro-grid"><div class="intro-title-row"><h2 id="visao-title">Uma estratégia. <em>Três frequências.</em></h2><div class="mh-context mh-context--end" data-major-h-context>
+<button class="mh-context-trigger" type="button" data-major-h-context-trigger aria-expanded="false" aria-controls="mh-context-frequency" aria-label="Major H explica performance, conversão e autoridade" title="Major H explica">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="38" loading="lazy" src="/assets/seo-images/c354904f4ce505959b.webp" width="38"/><span class="mh-context-trigger-mark" aria-hidden="true">?</span>
+</button>
+<section class="mh-context-panel" id="mh-context-frequency" role="region" aria-labelledby="mh-context-frequency-title" hidden>
+<div class="mh-context-panel-head"><img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/f3a83ad9ba231ec684.webp" width="44"/><div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-frequency-title">As três frequências trabalham juntas</h3></div><button class="mh-context-close" type="button" data-major-h-context-close aria-label="Fechar explicação">×</button></div>
+<div class="mh-context-panel-copy"><p><strong>Performance</strong> faz as informações chegarem às pessoas e serem encontradas.</p><p><strong>Conversão</strong> transforma interesse em um próximo passo, como pedir informações, solicitar orçamento ou contratar.</p><p><strong>Autoridade</strong> constrói confiança e reconhecimento por meio de uma presença coerente e de informações consistentes.</p><p class="mh-context-summary">Uma estratégia consistente conecta as três frentes de acordo com o objetivo de cada projeto.</p></div>
+<div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu projeto</button></div>
+</section>
+</div></div><div class="intro-aside"><p>Onde a presença digital se torna autoridade onde e pra quem faz sentido.</p></div></div>
+<div class="frequency-timeline" id="solucoes" aria-label="Três frequências da estratégia">
+  <div class="frequency-timeline-track">
+    <span class="frequency-timeline-line" aria-hidden="true"></span>
+    <button class="frequency-point" type="button" data-frequency-point data-frequency-number="01" aria-expanded="false" aria-controls="frequency-popover" aria-describedby="frequency-desc-performance">
+      <span class="frequency-point-marker" aria-hidden="true">01</span>
+      <span class="frequency-point-label">Performance</span>
+      <span class="frequency-point-caption">O sinal que atravessa o ruído.</span>
+      <span class="visually-hidden" id="frequency-desc-performance">Organizo sites, conteúdos e informações para que pessoas e mecanismos de busca consigam chegar até você sem perder o caminho.</span>
+    </button>
+    <button class="frequency-point" type="button" data-frequency-point data-frequency-number="02" aria-expanded="false" aria-controls="frequency-popover" aria-describedby="frequency-desc-conversao">
+      <span class="frequency-point-marker" aria-hidden="true">02</span>
+      <span class="frequency-point-label">Conversão</span>
+      <span class="frequency-point-caption">O refrão que permanece.</span>
+      <span class="visually-hidden" id="frequency-desc-conversao">Transformo informação em páginas, narrativas e experiências que ajudam seu público a entender o valor da sua oferta e dar o próximo passo.</span>
+    </button>
+    <button class="frequency-point" type="button" data-frequency-point data-frequency-number="03" aria-expanded="false" aria-controls="frequency-popover" aria-describedby="frequency-desc-autoridade">
+      <span class="frequency-point-marker" aria-hidden="true">03</span>
+      <span class="frequency-point-label">Autoridade</span>
+      <span class="frequency-point-caption">A assinatura que continua ecoando.</span>
+      <span class="visually-hidden" id="frequency-desc-autoridade">Construo presença coerente e repertório público verificável, para seu nome ter contexto, credibilidade e reconhecimento.</span>
+    </button>
+  </div>
+  <div class="frequency-popover" id="frequency-popover" role="region" aria-live="polite" aria-labelledby="frequency-popover-title" hidden>
+    <span class="frequency-popover-index" id="frequency-popover-index"></span>
+    <div class="frequency-popover-copy">
+      <h3 id="frequency-popover-title">Entenda as três frequências</h3>
+      <p id="frequency-popover-text"></p>
+    </div>
+    <button class="frequency-popover-close" id="frequency-popover-close" type="button" aria-label="Fechar detalhes">×</button>
+  </div>
 </div>
-<div class="metrics">
-<details>
-<summary>
-<b>
-      50 milhões
-     </b>
-<span>
-      Usuários de IA generativa no Brasil
-     </span>
-</summary>
-<small>
-     Estimativa de referência: TIC Domicílios 2025, Cetic.br.
-    </small>
-</details>
-<details>
-<summary>
-<b>
-      185 milhões
-     </b>
-<span>
-      Usuários de internet no Brasil
-     </span>
-</summary>
-<small>
-     DataReportal, Digital 2026: Brazil.
-    </small>
-</details>
-<details>
-<summary>
-<b>
-      150 milhões
-     </b>
-<span>
-      Identidades de usuários em redes sociais no Brasil
-     </span>
-</summary>
-<small>
-     DataReportal, Digital 2026: Brazil. Identidades não equivalem a pessoas únicas.
-    </small>
-</details>
 </div>
 </section>
-<section aria-labelledby="services-title" class="space-v2" id="servicos">
-<video aria-hidden="true" autoplay="" class="space-v2-video" loop="" muted="" playsinline="" preload="metadata" poster="assets/galaxy.webp">
-<source src="assets/fundo-2.mp4" type="video/mp4"/>
-</video>
-<header class="space-heading">
-<p class="eyebrow">
-    02 / ATUAÇÃO ESTRATÉGICA
-   </p>
-<h2 id="services-title">
-    Mapa de
-    <em>
-     soluções digitais.
-    </em>
-</h2>
-<p>
-    Explore seis territórios e descubra as soluções para sua presença digital.
-   </p>
-</header>
-<div class="universe">
-<div class="galaxy-core">
-</div>
-<svg aria-hidden="true" class="orbit-lines" preserveaspectratio="none" viewbox="0 0 800 540">
-<ellipse cx="400" cy="270" rx="315" ry="180" transform="rotate(-12 400 270)">
-</ellipse>
-</svg>
-<div id="planets2">
-</div>
+<section aria-labelledby="focus-title" class="section focus-section experience-section" id="destaques">
+  <div class="container">
+    <div class="kicker">03 / EXPERIÊNCIAS QUE CONVIDAM À INTERAÇÃO</div>
+    <div class="section-head">
+      <h2 id="focus-title">Presença digital precisa gerar <em>interação.</em></h2>
+      <p>Mais do que aparecer, uma presença digital forte cria caminhos para o público participar, experimentar e avançar. Veja experiências que transformam visitantes em participantes.</p>
+    </div>
+    <div class="focus-grid experience-grid" role="region" aria-label="Experiências digitais interativas" aria-roledescription="carrossel" tabindex="0">
+      <article class="focus-card experience-card" id="experiencia-agendamento">
+        <div class="experience-visual experience-poster-visual">
+          <img class="experience-poster" src="assets/experiencias/al-capone-agendamento.webp" alt="Tela do sistema de agendamento online da Al Capone Barbearia" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="experience-copy">
+          <span class="experience-client">AL CAPONE BARBEARIA</span>
+          <h3>Agendamento que organiza o atendimento.</h3>
+          <p>Um sistema próprio para o cliente escolher serviço, profissional e horário, enquanto a equipe acompanha a agenda e a gestão em um só ambiente.</p>
+          <button class="experience-action" type="button" data-experience-open data-experience-title="Agendamento online · Al Capone" data-experience-url="https://alcapone.site/">Conhecer o sistema</button>
+        </div>
+      </article>
 
-</div>
-<aside aria-live="polite" class="readout" hidden="" id="readout">
-<button aria-label="Fechar painel" id="dismiss">
-    ×
-   </button>
-<p class="eyebrow" id="territory">
-</p>
-<h3 id="solutionTitle">
-</h3>
-<div id="solutionItems">
-</div>
-</aside>
-<div class="guide-v2" id="guide2">
-<img alt="Major H, astronauta holográfico de viseira fechada" src="assets/hologram.webp"/>
-<div>
-<p class="eyebrow">
-     MAJOR H
-    </p>
-<p>
-     <strong>Personalize uma solução.</strong>
-    </p>
-</div>
-</div>
+      <article class="focus-card experience-card" id="experiencia-quinto-dia">
+        <div class="experience-visual experience-poster-visual">
+          <img class="experience-poster" src="assets/experiencias/5o-dia-util.webp" alt="Arte do jogo 5º Dia útil, com personagem em frente à entrada de uma agência" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="experience-copy">
+          <span class="experience-client">PSICÓLOGO ÂNGELO OLIVEIRA</span>
+          <h3>5º Dia útil: o jogo</h3>
+          <p>Uma simulação gamificada que coloca o visitante em uma rotina de agência, com situações, tarefas e decisões para experimentar.</p>
+          <button class="experience-action" type="button" data-experience-open data-experience-title="5º Dia útil: o jogo" data-experience-url="https://dellsoares.github.io/modo-aviao/">Experimentar o jogo</button>
+        </div>
+      </article>
 
+      <article class="focus-card experience-card" id="experiencia-naboa">
+        <div class="experience-visual experience-poster-visual">
+          <img class="experience-poster" src="assets/experiencias/na-rota-na-boa.webp" alt="Arte do quiz Na rota, na boa, com personagem da Naboa em uma paisagem urbana" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="experience-copy">
+          <span class="experience-client">NABOA</span>
+          <h3>Na rota, na boa</h3>
+          <p>Um quiz interativo que ajuda cada pessoa a reconhecer afinidades e descobrir possibilidades de participação voluntária.</p>
+          <button class="experience-action" type="button" data-experience-open data-experience-title="Na rota, na boa · Naboa" data-experience-url="https://portalnaboa.github.io/voluntariado/">Descobrir meu caminho</button>
+        </div>
+      </article>
 
+      <article class="focus-card experience-card" id="experiencia-major-h">
+        <div class="experience-visual experience-poster-visual">
+          <img class="experience-poster" src="assets/experiencias/major-h.webp" alt="Ilustração do Major H, mascote astronauta que representa o assistente digital com inteligência artificial" width="1024" height="1024" loading="lazy" decoding="async">
+        </div>
+        <div class="experience-copy">
+          <span class="experience-client">ASSISTENTE DIGITAL · WENDELL SOARES</span>
+          <h3>Major H: conversa que orienta.</h3>
+          <p>Um chatbot com inteligência artificial que responde dúvidas, apresenta caminhos e ajuda o visitante a encontrar a informação certa.</p>
+          <button class="experience-action" type="button" data-open-major-h>Conversar com Major H</button>
+        </div>
+      </article>
+    </div>
+    <div class="mobile-carousel-controls" data-carousel-controls="focus" aria-label="Navegar pelas experiências interativas">
+      <button type="button" data-carousel-prev aria-label="Experiência anterior">←</button>
+      <span data-carousel-counter aria-live="polite">01 / 04</span>
+      <button type="button" data-carousel-next aria-label="Próxima experiência">→</button>
+    </div>
+    <figure class="ws-voice ws-voice--light ws-voice--home" aria-label="Avaliação de Gina Rocha Dutra publicada no Google">
+  <div class="ws-voice__aside"><span class="ws-voice__eyebrow">EXPERIÊNCIAS INTERATIVAS</span><span class="ws-voice__stars" aria-label="Cinco de cinco estrelas">★★★★★</span></div>
+  <div class="ws-voice__content"><blockquote>Adorei o joguinho. A interação com usuário está excelente.</blockquote>
+    <figcaption><strong>Gina Rocha Dutra</strong><span>·</span><span>Depoimento no Google</span><a href="https://share.google/KvVxmMMnbLuYZfVYy" target="_blank" rel="noopener noreferrer" aria-label="Consultar avaliações no Perfil da Empresa no Google">Consultar no Google</a></figcaption>
+  </div>
+</figure>
+  </div>
 </section>
-<div aria-label="Acesso rápido aos cases" class="ws-orbit-divider" id="orbitDivider"><span aria-hidden="true" class="divider-ray left"></span><span aria-hidden="true" class="divider-ray right"></span><button aria-label="Abrir cases" class="divider-moon" id="moonCasesOpen" type="button"><i aria-hidden="true"></i></button></div></div>
-
 <section aria-labelledby="cases-title" class="section cases-section" id="cases">
-<video aria-hidden="true" class="cases-neural-bg" autoplay muted loop playsinline preload="metadata" tabindex="-1"><source src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/b89855fb7a7ef73936b8934d0db3265cb16b0f79/assets/neural-fundo.mp4" type="video/mp4"/></video>
-<div class="container"><div class="kicker">03 / ARQUIVO DE MISSÕES</div><div class="section-head cases-head"><h2 id="cases-title">Cases de <em>estratégia consolidada.</em></h2><div><p>Um projeto não é só o que aparece na tela. É o percurso que conecta problema, escolha e execução. Abra os arquivos e examine cada peça da estratégia.</p></div></div></div>
-<div class="container cases-shell"><div aria-label="Explorar arquivos de projetos" class="case-tabs" role="tablist"><button aria-controls="case-site-completo" aria-selected="true" class="case-tab" data-case="site-completo" id="tab-site-completo" role="tab" tabindex="0" type="button"><span>Site e SEO</span></button><button aria-controls="case-landing-page" aria-selected="false" class="case-tab" data-case="landing-page" id="tab-landing-page" role="tab" tabindex="-1" type="button"><span>Landing pages</span></button><button aria-controls="case-faq-para-ias" aria-selected="false" class="case-tab" data-case="faq-para-ias" id="tab-faq-para-ias" role="tab" tabindex="-1" type="button"><span>Reputação digital</span></button><button aria-controls="case-wikidata" aria-selected="false" class="case-tab" data-case="wikidata" id="tab-wikidata" role="tab" tabindex="-1" type="button"><span>Conteúdo</span></button><button aria-controls="case-dados-anonimizados" aria-selected="false" class="case-tab" data-case="dados-anonimizados" id="tab-dados-anonimizados" role="tab" tabindex="-1" type="button"><span>Gestão de dados</span></button><button aria-controls="case-conteudos" aria-selected="false" class="case-tab" data-case="conteudos" id="tab-conteudos" role="tab" tabindex="-1" type="button"><span>Busca e IA</span></button></div><div class="cases-file"><div aria-labelledby="tab-site-completo" class="case-panel" id="case-site-completo" role="tabpanel" tabindex="0">
+<div class="container"><div class="kicker">04 / ARQUIVO DE MISSÕES</div><div class="section-head cases-head"><h2 id="cases-title">Cases de <em>estratégia consolidada.</em></h2><div><p>Um projeto não é só o que aparece na tela. É o percurso que conecta problema, escolha e execução. Abra os arquivos e examine cada peça da estratégia.</p></div></div></div>
+<div class="container cases-shell"><div aria-label="Explorar arquivos de projetos" class="case-tabs" role="tablist"><button aria-controls="case-site-completo" aria-selected="true" class="case-tab" data-case="site-completo" id="tab-site-completo" role="tab" tabindex="0" type="button"><span>Site completo</span></button><button aria-controls="case-landing-page" aria-selected="false" class="case-tab" data-case="landing-page" id="tab-landing-page" role="tab" tabindex="-1" type="button"><span>Landing page</span></button><button aria-controls="case-faq-para-ias" aria-selected="false" class="case-tab" data-case="faq-para-ias" id="tab-faq-para-ias" role="tab" tabindex="-1" type="button"><span>FAQ para IAs</span></button><button aria-controls="case-wikidata" aria-selected="false" class="case-tab" data-case="wikidata" id="tab-wikidata" role="tab" tabindex="-1" type="button"><span>Wikidata</span></button><button aria-controls="case-dados-anonimizados" aria-selected="false" class="case-tab" data-case="dados-anonimizados" id="tab-dados-anonimizados" role="tab" tabindex="-1" type="button"><span>Dados anonimizados</span></button><button aria-controls="case-conteudos" aria-selected="false" class="case-tab" data-case="conteudos" id="tab-conteudos" role="tab" tabindex="-1" type="button"><span>Conteúdos de autoridade</span></button></div><div class="cases-file"><div aria-labelledby="tab-site-completo" class="case-panel" id="case-site-completo" role="tabpanel" tabindex="0">
 <div class="case-panel-grid"><div aria-label="Três imagens do projeto Site completo" aria-roledescription="carrossel" class="case-gallery" data-gallery="" role="region">
 <div class="case-gallery-stage"><figure class="case-gallery-slide" data-caption="Página inicial: posicionamento para bancários e profissionais de alta performance" data-gallery-slide="">
 <a aria-label="Ampliar imagem 1 de Site completo" data-case-lightbox="" href="assets/cases/angelo-1.webp" title="Ampliar imagem nesta página">
@@ -595,7 +629,7 @@
 <div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Resposta do Google com IA que inclui o psicólogo Ângelo Oliveira entre os profissionais citados em busca sobre terapia para bancários em Belo Horizonte" decoding="async" loading="lazy" src="assets/cases/wikidata-visibilidade.webp"/></button><figcaption>Registro de busca com IA · visibilidade temática</figcaption></figure><div class="case-file-content"><div class="case-file-meta">04 / PRESENÇA PÚBLICA <span>· CASE DOCUMENTADO</span></div>
 <h3>Um nome com contexto em diferentes canais.</h3><p class="case-file-deck">Ângelo Oliveira · Posicionamento temático e informações estruturadas</p>
 <p class="case-description">A estratégia de presença digital de Ângelo Oliveira concentra informações sobre sua atuação com bancários, atendimento presencial em Belo Horizonte e atendimento online em todo o Brasil. Conteúdo direcionado, consistência editorial e fontes públicas ajudam a relacionar nome, profissão e especialidade em ambientes de busca e em bases de dados estruturadas, incluindo o trabalho com Wikidata.</p><ul><li>Foco em buscas ligadas a bancários e saúde mental</li><li>Posicionamento local em BH e atendimento remoto nacional</li><li>Site oficial como ponto de referência para informações públicas</li><li>Organização responsável de fontes para bases estruturadas</li></ul><p class="case-evidence">A captura exibida documenta uma menção em resposta do Google com IA, não uma tela do registro Wikidata.</p></div></div></div><div aria-labelledby="tab-dados-anonimizados" class="case-panel" hidden="" id="case-dados-anonimizados" role="tabpanel" tabindex="0">
-<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Relatório executivo da evolução do processo de remoção e desindexação de dados, com histórico mensal por plataforma e indicadores consolidados" decoding="async" loading="lazy" src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/7d4ccd6c188eae74eec054412cd269d67fbfdf03/assets/cases/anonimizacao-painel.webp"/></button><figcaption>Resumo operacional agregado · cliente confidencial</figcaption></figure><div class="case-file-content"><div class="case-file-meta">05 / REPUTAÇÃO <span>· CASE DOCUMENTADO</span></div>
+<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas" decoding="async" loading="lazy" src="assets/cases/anonimizacao-painel.webp"/></button><figcaption>Resumo operacional agregado · cliente confidencial</figcaption></figure><div class="case-file-content"><div class="case-file-meta">05 / REPUTAÇÃO <span>· CASE DOCUMENTADO</span></div>
 <h3>Discrição também é estratégia.</h3><p class="case-file-deck">Cliente confidencial · Gestão de exposição nominal</p>
 <p class="case-description">Um projeto reservado para examinar a exposição de informações pessoais em páginas públicas e encaminhar pedidos individualizados quando havia fundamento e procedimentos cabíveis. A operação envolveu registro das etapas, monitoramento de resultados e construção paralela de presença positiva. O material visual apresenta um recorte operacional fornecido para este case, sem revelar a identidade do cliente.</p><ul><li>Análise caso a caso conforme as regras aplicáveis</li><li>Protocolos individuais e acompanhamento de etapas</li><li>Monitoramento das páginas e eventuais novos registros</li><li>Conteúdo positivo produzido em paralelo</li></ul><p class="case-evidence">Pedidos de anonimização e desindexação dependem de critérios legais, decisões e políticas das plataformas. Resultados podem variar com o tempo e novos registros.</p></div></div></div><div aria-labelledby="tab-conteudos" class="case-panel" hidden="" id="case-conteudos" role="tabpanel" tabindex="0">
 <div class="authority-panel-heading"><div><span class="case-file-meta">06 / VOZ AUTORAL · CONTEÚDO RANQUEADO</span><h3>Conteúdos de autoridade</h3></div><p>Seis exemplos de conteúdos publicados em nichos diferentes, com foco em utilidade, contexto editorial e presença nas buscas. <strong>Clicar na imagem</strong> abre o artigo correspondente.</p></div>
@@ -604,128 +638,76 @@
 <div aria-label="Seis amostras de conteúdos de autoridade, uma por vez" aria-roledescription="carrossel" class="authority-mobile-carousel" role="region"><div class="authority-mobile-frame"><article class="authority-mobile-slide" data-mobile-slide="0"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="1" hidden=""><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="2" hidden=""><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="3" hidden=""><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="4" hidden=""><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="5" hidden=""><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article></div><div class="authority-controls"><button aria-label="Mostrar conteúdo anterior" id="authority-prev" type="button">←</button><span id="authority-counter">01 / 06</span><button aria-label="Mostrar próximo conteúdo" id="authority-next" type="button">→</button></div></div>
 </div></div><div class="case-file-footer"><span>WS / ARQUIVOS ESTRATÉGICOS</span><span>ALGUNS PERCURSOS MERECEM SER DOCUMENTADOS. ✦</span></div><a class="btn btn-outline cases-detail-link" href="/musicos/">Conheça a solução para músicos e bandas</a></div>
 </section>
-<section aria-labelledby="experience-v3-title" class="section experience-v3" id="destaques">
-  <div class="container experience-v3-layout">
-    <div class="experience-v3-copy">
-      <p class="experience-v3-kicker">04 / Experiências interativas</p>
-      <h2 id="experience-v3-title">Presença que gera <em>interação.</em></h2>
-      <p class="experience-v3-intro">Precisa de mais tempo no seu site? Engajar com propósito? Gerar autoridade? É possível criar widgets, quizzes ou games personalizados para o seu negócio.</p>
-      <p class="experience-v3-support">Escolha a causa, os critérios e a jogabilidade.</p>
-      <div class="experience-v3-examples" aria-label="Exemplos de experiências interativas">
-        <div class="experience-v3-example">
-          <strong>5º Dia Útil</strong>
-          <p>Simule uma rotina bancária e veja se saúde mental e trabalho andam juntos.</p>
-        </div>
-        <div class="experience-v3-example">
-          <strong>Na rota, na boa</strong>
-          <p>Saiba que tipo de voluntariado combina melhor com você.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="experience-v3-stage">
-      <div class="retro-device" data-retro-device>
-        <img
-          alt="Game portátil retrô com a capa Jogos Interativos exibida na tela"
-          class="retro-device-image"
-          decoding="async"
-          height="1448"
-          loading="lazy"
-          src="/assets/game-portatil-capa.webp?v=20261227-game-fix"
-          width="1086"
-        />
-        <button
-          aria-label="Iniciar experiências interativas"
-          class="retro-start-hit"
-          data-retro-start
-          type="button"
-        ></button>
-
-        <div class="retro-menu" data-retro-menu hidden>
-          <p class="retro-menu-heading">ESCOLHA SUA EXPERIÊNCIA</p>
-          <div class="retro-menu-options">
-            <button
-              class="retro-menu-option retro-menu-option--first"
-              data-experience-open
-              data-experience-title="5º Dia Útil"
-              data-experience-url="https://dellsoares.github.io/modo-aviao/"
-              type="button"
-            >5º Dia útil</button>
-            <button
-              class="retro-menu-option retro-menu-option--second"
-              data-experience-open
-              data-experience-title="Na rota, na boa"
-              data-experience-url="https://portalnaboa.github.io/voluntariado/"
-              type="button"
-            >Na rota, na boa</button>
-          </div>
-        </div>
-      </div>
-      <p class="experience-v3-hint">TOQUE NO PORTÁTIL PARA COMEÇAR</p>
-    </div>
-  </div>
-</section>
 <section aria-labelledby="corporate-teaser-title" class="section corporate-teaser-section" id="corporativo">
 <div class="container">
-<div class="corporate-teaser-head">
-<div>
-<div class="kicker">05 / SOLUÇÕES PARA EMPRESAS E INSTITUIÇÕES</div>
-<h2 id="corporate-teaser-title">Conhecimento que movimenta <em>pessoas e organizações.</em></h2>
-</div>
-<p>Palestras, consultorias, assessorias e treinamentos para transformar conhecimento em posicionamento, autoridade e ação.</p>
-</div>
-<div class="corporate-teaser-grid">
-<a class="home-corporate-card" href="treinamentos/">
-<span aria-hidden="true" class="home-corp-icon"><svg viewbox="0 0 24 24"><rect height="12" rx="3" width="6" x="9" y="2.5"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg></span>
-<span class="home-corp-meta">01 / PALESTRAS</span>
-<strong>Ideias que abrem novas perspectivas.</strong>
-<span class="home-corp-description">Comunicação, autoridade, reputação e inteligência artificial para diferentes públicos.</span>
-<span class="home-corp-link">Conheça as palestras</span>
-</a>
-<a class="home-corporate-card" href="treinamentos/">
-<span aria-hidden="true" class="home-corp-icon"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"></path></svg></span>
-<span class="home-corp-meta">02 / CONSULTORIA</span>
-<strong>Diagnóstico e direção para avançar.</strong>
-<span class="home-corp-description">Estratégia personalizada para presença digital, posicionamento e autoridade.</span>
-<span class="home-corp-link">Conheça a consultoria</span>
-</a>
-<a class="home-corporate-card" href="treinamentos/">
-<span aria-hidden="true" class="home-corp-icon"><svg viewbox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5.1-3.4 8.3-8 10-4.6-1.7-8-4.9-8-10V6l8-3.5Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg></span>
-<span class="home-corp-meta">03 / ASSESSORIA POLÍTICA</span>
-<strong>Posicionamento público com estratégia.</strong>
-<span class="home-corp-description">Comunicação e reputação para campanhas, mandatos e lideranças políticas.</span>
-<span class="home-corp-link">Conheça a assessoria</span>
-</a>
-<a class="home-corporate-card" href="treinamentos/">
-<span aria-hidden="true" class="home-corp-icon"><svg viewbox="0 0 24 24"><path d="M4 4.5h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"></path><path d="M20 4.5h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z"></path></svg></span>
-<span class="home-corp-meta">04 / TREINAMENTOS E WORKSHOPS</span>
-<strong>Conhecimento que vira prática.</strong>
-<span class="home-corp-description">Capacitação em E-E-A-T, autoridade digital e produção de conteúdo.</span>
-<span class="home-corp-link">Conheça os treinamentos</span>
-</a>
-</div>
-<div class="corporate-teaser-footer">
-<p>Para empresas, instituições, equipes e lideranças.</p>
-<a class="btn btn-gold" href="treinamentos/">Conheça as soluções corporativas</a>
-</div>
+  <div class="corporate-teaser-head">
+    <div>
+      <div class="kicker">SOLUÇÕES PARA EMPRESAS E INSTITUIÇÕES</div>
+      <h2 id="corporate-teaser-title">Conhecimento que movimenta <em>pessoas e organizações.</em></h2>
+    </div>
+    <p>Palestras, consultorias, assessorias e treinamentos para transformar conhecimento em posicionamento, autoridade e ação.</p>
+  </div>
+  <div class="corporate-teaser-grid">
+    <a class="home-corporate-card" href="treinamentos/">
+      <span class="home-corp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></span>
+      <span class="home-corp-meta">01 / PALESTRAS</span>
+      <strong>Ideias que abrem novas perspectivas.</strong>
+      <span class="home-corp-description">Comunicação, autoridade, reputação e inteligência artificial para diferentes públicos.</span>
+      <span class="home-corp-link">Conheça as palestras</span>
+    </a>
+    <a class="home-corporate-card" href="treinamentos/">
+      <span class="home-corp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.4 5.2-5.2 2.4 2.4-5.2 5.2-2.4Z"/></svg></span>
+      <span class="home-corp-meta">02 / CONSULTORIA</span>
+      <strong>Diagnóstico e direção para avançar.</strong>
+      <span class="home-corp-description">Estratégia personalizada para presença digital, posicionamento e autoridade.</span>
+      <span class="home-corp-link">Conheça a consultoria</span>
+    </a>
+    <a class="home-corporate-card" href="treinamentos/">
+      <span class="home-corp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 20 6v5.5c0 5.1-3.4 8.3-8 10-4.6-1.7-8-4.9-8-10V6l8-3.5Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg></span>
+      <span class="home-corp-meta">03 / ASSESSORIA POLÍTICA</span>
+      <strong>Posicionamento público com estratégia.</strong>
+      <span class="home-corp-description">Comunicação e reputação para campanhas, mandatos e lideranças políticas.</span>
+      <span class="home-corp-link">Conheça a assessoria</span>
+    </a>
+    <a class="home-corporate-card" href="treinamentos/">
+      <span class="home-corp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4.5h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z"/></svg></span>
+      <span class="home-corp-meta">04 / TREINAMENTOS E WORKSHOPS</span>
+      <strong>Conhecimento que vira prática.</strong>
+      <span class="home-corp-description">Capacitação em E-E-A-T, autoridade digital e produção de conteúdo.</span>
+      <span class="home-corp-link">Conheça os treinamentos</span>
+    </a>
+  </div>
+  <div class="corporate-teaser-footer">
+    <p>Para empresas, instituições, equipes e lideranças.</p>
+    <a class="btn btn-gold" href="treinamentos/">Conheça as soluções corporativas</a>
+  </div>
 </div>
 </section>
 <section aria-labelledby="about-title" class="brand-journal section galaxy" id="sobre">
 <div class="container brand-journal-grid">
 <div class="brand-intro reveal">
 <div class="about-brand-top"><div class="emblem-motion">
-<img alt="Retrato de Wendell Soares" decoding="async" height="1500" loading="lazy" src="assets/avatar_wendell.webp" width="1500"/>
-</div><div><span class="kicker">06 / QUEM CONECTA AS PEÇAS</span><h2 id="about-title">Quem conecta <em>as peças.</em></h2></div></div>
+<img alt="Retrato de Wendell Soares" decoding="async" height="1500" loading="lazy" src="/avatar_wendell.png" width="1500"/>
+</div><div><span class="kicker">05 / QUEM CONECTA AS PEÇAS</span><h2 id="about-title">Quem conecta <em>as peças.</em></h2></div></div>
 <p>Sou Wendell Soares. Pós-graduado em Estratégia SEO/GEO e Marketing Digital, jornalista, escritor, redator, copywriter, estrategista digital e, acima de tudo, um curioso nato e apaixonado pelo ambiente online.</p>
 <p>Em outros tempos, eu poderia ser o sobrinho que sabe fazer. Mas, hoje, faço do meu trabalho uma rotina de escuta e excelência para entregar o melhor que posso, com foco em <strong>performance, conversão e autoridade.</strong></p>
 <div class="about-tags"><span>ESTRATÉGIA</span><span>CRIATIVIDADE</span><span>SEO/GEO</span></div>
 </div>
 <div aria-labelledby="blog-title" class="journal reveal" id="blog">
-<div class="journal-heading"><div class="journal-heading-main"><div class="kicker">07 / BLOG</div><div class="journal-title-row"><h2 id="blog-title">Ideias que ampliam <em>o alcance.</em></h2></div></div><p>Três temas para afinar decisões e expandir sua presença digital.</p></div>
+<div class="journal-heading"><div class="journal-heading-main"><div class="kicker">06 / BLOG</div><div class="journal-title-row"><h2 id="blog-title">Ideias que ampliam <em>o alcance.</em></h2><div class="mh-context mh-context--journal" data-major-h-context>
+<button class="mh-context-trigger" type="button" data-major-h-context-trigger aria-expanded="false" aria-controls="mh-context-seo-geo" aria-label="Major H explica a diferença entre SEO e GEO" title="Major H explica">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="38" loading="lazy" src="/assets/seo-images/c354904f4ce505959b.webp" width="38"/><span class="mh-context-trigger-mark" aria-hidden="true">?</span>
+</button>
+<section class="mh-context-panel" id="mh-context-seo-geo" role="region" aria-labelledby="mh-context-seo-geo-title" hidden>
+<div class="mh-context-panel-head"><img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/f3a83ad9ba231ec684.webp" width="44"/><div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-seo-geo-title">SEO e GEO: qual é a diferença?</h3></div><button class="mh-context-close" type="button" data-major-h-context-close aria-label="Fechar explicação">×</button></div>
+<div class="mh-context-panel-copy"><p><strong>SEO</strong> reúne práticas que ajudam páginas a serem rastreadas, compreendidas e encontradas nos mecanismos de busca, respondendo bem às pesquisas das pessoas.</p><p><strong>GEO</strong> é a otimização de conteúdo e contexto para facilitar a compreensão e o uso das informações por mecanismos e experiências de busca com inteligência artificial.</p><p class="mh-context-summary">As duas frentes se complementam: conteúdo útil, confiável, bem estruturado e claro é a base. Nenhuma técnica garante posições ou citações.</p></div>
+<div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu projeto</button></div>
+</section>
+</div></div></div><p>Três temas para afinar decisões e expandir sua presença digital.</p></div>
 <div class="journal-cards">
-<article class="journal-card"><div class="journal-art journal-seo"><img alt="Capa original do artigo SEO em 2027: o que muda?" decoding="async" height="572" loading="lazy" src="assets/posts/seo-em-2027-1.webp" width="1024"/></div><div class="journal-body"><span>BUSCAS / IA</span><h3>SEO em 2027: o que muda?</h3><a aria-label="Ler SEO em 2027" href="https://wendellsoares.jor.br/blog/seo-em-2027/">Explorar tema</a></div></article>
-<article class="journal-card"><div class="journal-art journal-authority"><img alt="Capa original do artigo Autoridade digital: 27 dicas" decoding="async" height="572" loading="lazy" src="assets/posts/capa-autoridade-digital.webp" width="1024"/></div><div class="journal-body"><span>POSICIONAMENTO</span><h3>Autoridade digital: 27 dicas</h3><a aria-label="Ler dicas de autoridade digital" href="https://wendellsoares.jor.br/blog/dicas-para-autoridade-digital/">Explorar tema</a></div></article>
-<article class="journal-card"><div class="journal-art journal-politics"><img alt="Capa original do artigo Campanha política online" decoding="async" height="572" loading="lazy" src="assets/posts/poliica-online.webp" width="1024"/></div><div class="journal-body"><span>COMUNICAÇÃO</span><h3>Campanha política online</h3><a aria-label="Ler campanha política online" href="https://wendellsoares.jor.br/blog/politica-online/">Explorar tema</a></div></article>
+<article class="journal-card"><div class="journal-art journal-seo"><img alt="Capa original do artigo SEO em 2027: o que muda?" decoding="async" height="572" loading="lazy" src="/assets/posts/seo-em-2027-1.webp" width="1024"/></div><div class="journal-body"><span>BUSCAS / IA</span><h3>SEO em 2027: o que muda?</h3><a aria-label="Ler SEO em 2027" href="https://wendellsoares.jor.br/blog/seo-em-2027/">Explorar tema</a></div></article>
+<article class="journal-card"><div class="journal-art journal-authority"><img alt="Capa original do artigo Autoridade digital: 27 dicas" decoding="async" height="572" loading="lazy" src="/assets/posts/capa-autoridade-digital.webp" width="1024"/></div><div class="journal-body"><span>POSICIONAMENTO</span><h3>Autoridade digital: 27 dicas</h3><a aria-label="Ler dicas de autoridade digital" href="https://wendellsoares.jor.br/blog/dicas-para-autoridade-digital/">Explorar tema</a></div></article>
+<article class="journal-card"><div class="journal-art journal-politics"><img alt="Capa original do artigo Campanha política online" decoding="async" height="572" loading="lazy" src="/assets/posts/poliica-online.webp" width="1024"/></div><div class="journal-body"><span>COMUNICAÇÃO</span><h3>Campanha política online</h3><a aria-label="Ler campanha política online" href="https://wendellsoares.jor.br/blog/politica-online/">Explorar tema</a></div></article>
 </div>
 <a class="journal-all" href="/blog/">Acesse o blog completo</a>
 <a class="btn btn-outline about-detail-link" href="/sobre/">Conheça minha trajetória</a>
@@ -735,11 +717,20 @@
 <section aria-labelledby="widgets-title" class="section widgets-section" id="widgets">
 <div class="container">
 <div class="widgets-heading">
-<div><div class="kicker">08 / WIDGETS</div><div class="widgets-title-row"><h2 id="widgets-title">Central de <em>Inteligência Digital.</em></h2></div></div>
+<div><div class="kicker">07 / WIDGETS</div><div class="widgets-title-row"><h2 id="widgets-title">Central de <em>Inteligência Digital.</em></h2><div class="mh-context mh-context--end" data-major-h-context>
+<button class="mh-context-trigger" type="button" data-major-h-context-trigger aria-expanded="false" aria-controls="mh-context-widgets" aria-label="Major H explica o que são widgets interativos" title="Major H explica">
+<img alt="Mascote Major H, assistente virtual do site" decoding="async" height="38" loading="lazy" src="/assets/seo-images/c354904f4ce505959b.webp" width="38"/><span class="mh-context-trigger-mark" aria-hidden="true">?</span>
+</button>
+<section class="mh-context-panel" id="mh-context-widgets" role="region" aria-labelledby="mh-context-widgets-title" hidden>
+<div class="mh-context-panel-head"><img alt="Mascote Major H, assistente virtual do site" decoding="async" height="44" loading="lazy" src="/assets/seo-images/f3a83ad9ba231ec684.webp" width="44"/><div><span class="mh-context-eyebrow">MAJOR H EXPLICA</span><h3 id="mh-context-widgets-title">O que são widgets interativos?</h3></div><button class="mh-context-close" type="button" data-major-h-context-close aria-label="Fechar explicação">×</button></div>
+<div class="mh-context-panel-copy"><p>Widgets são pequenas ferramentas interativas incorporadas a um site, como checklists, calculadoras, quizzes e diagnósticos.</p><p>Em vez de apenas ler, o visitante participa, responde, compara ou descobre algo sobre sua própria necessidade.</p><p class="mh-context-summary">Quando têm um objetivo claro, os widgets tornam a experiência mais útil e podem criar um caminho natural para o contato. Eles complementam o conteúdo e não substituem uma boa estrutura de SEO.</p></div>
+<div class="mh-context-panel-footer"><button type="button" data-major-h-open-chat>Quero conversar sobre meu projeto</button></div>
+</section>
+</div></div></div>
 <p>Ferramentas práticas para avaliar sua presença digital, planejar conteúdos e encontrar oportunidades reais de evolução.</p>
 </div>
 <div class="widgets-grid">
-<div aria-label="Carrossel das três primeiras ferramentas" aria-roledescription="carrossel" class="widgets-carousel" data-widgets-carousel="" role="region">
+<div aria-label="Carrossel das três primeiras ferramentas" aria-roledescription="carrossel" class="widgets-carousel" data-widgets-carousel role="region">
 <div class="widgets-carousel-track" tabindex="0">
 <article class="widget-card">
 <a aria-label="Abrir Checklist de Autoridade" class="widget-card-link" href="https://dellsoares.github.io/marcaoverview/" rel="noopener noreferrer" target="_blank">
@@ -761,9 +752,9 @@
 </article>
 </div>
 <div aria-label="Controles do carrossel de ferramentas" class="widgets-carousel-controls">
-<button aria-label="Ferramenta anterior" data-widgets-prev="" type="button">←</button>
-<span aria-live="polite" data-widgets-count="">01 / 03</span>
-<button aria-label="Próxima ferramenta" data-widgets-next="" type="button">→</button>
+<button aria-label="Ferramenta anterior" data-widgets-prev type="button">←</button>
+<span aria-live="polite" data-widgets-count>01 / 03</span>
+<button aria-label="Próxima ferramenta" data-widgets-next type="button">→</button>
 </div>
 </div>
 <article class="widget-card widget-card-featured">
@@ -775,7 +766,7 @@
 </div>
 </div>
 </section>
-<section class="section faq-section" id="faq"><div class="container faq-grid"><div><div class="kicker">09 / PERGUNTAS NO RADAR</div><h2>Antes de escolher a rota, <em>vale ajustar o sinal.</em></h2><p>Respostas rápidas para começar com critérios claros.</p><a class="btn btn-gold faq-full-link" href="/faq/">Ver FAQ completo</a></div><div class="faq-list">
+<section class="section faq-section" id="faq"><div class="container faq-grid"><div><div class="kicker">08 / PERGUNTAS NO RADAR</div><h2>Antes de escolher a rota, <em>vale ajustar o sinal.</em></h2><p>Respostas rápidas para começar com critérios claros.</p><a class="btn btn-gold faq-full-link" href="/faq/">Ver FAQ completo</a></div><div class="faq-list">
 <details><summary>Preciso contratar todos os serviços?<span>+</span></summary><p>Não. O ponto de partida é identificar sua prioridade. Podemos trabalhar em uma entrega específica ou montar um plano com várias frentes.</p></details>
 <details><summary>Você garante que minha marca será citada por IAs?<span>+</span></summary><p>Não. Nenhum profissional controla as respostas das plataformas. O trabalho melhora clareza, organização, qualidade e acesso às informações, respeitando as orientações de cada serviço.</p></details>
 <details><summary>É possível retirar qualquer página antiga do Google?<span>+</span></summary><p>Depende. Avalio se o conteúdo foi removido ou alterado, quem controla a página e quais procedimentos são cabíveis. Algumas solicitações são temporárias ou podem ser recusadas.</p></details>
@@ -783,11 +774,16 @@
 <details><summary>O site precisa ser completamente refeito para funcionar melhor?<span>+</span></summary><p>Nem sempre. Uma auditoria pode apontar ajustes de conteúdo, estrutura, velocidade e legibilidade que aproveitem o site atual.</p></details>
 <details><summary>Como começa um projeto?<span>+</span></summary><p>Você descreve o objetivo e os obstáculos atuais. A partir disso, definimos prioridades, entregáveis e formato de trabalho antes de qualquer execução.</p></details>
 </div></div></section>
-<section class="section contact-section galaxy" id="contato"><div class="container contact-layout"><div class="contact-left"><div class="kicker"><span class="dot"></span> 10 / INÍCIO DE UMA CONVERSA</div><h2>Seu próximo movimento <em>começa aqui.</em></h2><p>Conte qual sinal sua marca precisa emitir com mais clareza. A gente começa com um problema concreto, não com uma lista interminável de promessas.</p><div class="contact-small"><span>CONVERSA ESTRATÉGICA</span><i></i><span>ESCOPO SOB MEDIDA</span></div><div aria-hidden="true" class="contact-celestial contact-celestial-logo"><img alt="Símbolo celestial astronauta Wendell Soares" decoding="async" height="190" loading="lazy" src="assets/seo-images/f5e54723dc0b6fedb2.webp" width="190"/></div></div><form accept-charset="UTF-8" action="https://formspree.io/f/xkjjdrae" class="contact-form" id="contact-form" method="POST"><input name="_subject" type="hidden" value="Novo contato pelo site de Wendell Soares"/><input name="origem" type="hidden" value="Home Wendell Soares"/><div class="form-top"><span>FORMULÁRIO DE CONTATO / 01</span><h3>Qual é sua próxima missão?</h3></div><label>Como posso chamar você?<input autocomplete="name" maxlength="90" name="nome" placeholder="Seu nome" required=""/></label><div class="form-two"><label>E-mail para retorno<input autocomplete="email" maxlength="150" name="email" placeholder="seu@email.com" type="email"/></label><label>Principal objetivo<select name="objetivo"><option value="">Escolha uma área</option><option>Melhorar meu site</option><option>Ser encontrado em buscas e IAs</option><option>Criar conteúdo que converte</option><option>Fortalecer minha reputação</option><option>Renovar minha marca</option><option>Gerir meus atendimentos</option><option>Quero ajuda para definir</option></select></label></div><label>O que você quer melhorar?<textarea maxlength="1500" name="mensagem" placeholder="Em poucas linhas: seu desafio, seu público e o que espera alcançar." rows="4"></textarea></label><div class="form-bottom"><span>Seu formulário será enviado direto para o e-mail dell.soares@gmail.com</span><button class="btn btn-gold" type="submit">Enviar mensagem</button></div><div class="briefing-result" hidden="" id="briefing-result"><h4>Mensagem enviada</h4><p>Seu contato foi encaminhado com sucesso. Se quiser, guarde também o resumo abaixo.</p><textarea aria-label="Briefing gerado" id="briefing-output" readonly="" rows="7"></textarea><button class="btn btn-outline" id="copy-briefing" type="button">Copiar briefing</button></div></form></div></section>
+<section class="section contact-section galaxy" id="contato"><div class="container contact-layout"><div class="contact-left"><div class="kicker"><span class="dot"></span> 09 / INÍCIO DE UMA CONVERSA</div><h2>Seu próximo movimento <em>começa aqui.</em></h2><p>Conte qual sinal sua marca precisa emitir com mais clareza. A gente começa com um problema concreto, não com uma lista interminável de promessas.</p><div class="contact-small"><span>CONVERSA ESTRATÉGICA</span><i></i><span>ESCOPO SOB MEDIDA</span></div><div aria-hidden="true" class="contact-celestial contact-celestial-logo"><img alt="Símbolo celestial astronauta Wendell Soares" decoding="async" height="190" loading="lazy" src="/assets/seo-images/f5e54723dc0b6fedb2.webp" width="190"/></div></div><form accept-charset="UTF-8" action="https://formspree.io/f/xkjjdrae" class="contact-form" id="contact-form" method="POST"><input name="_subject" type="hidden" value="Novo contato pelo site de Wendell Soares"/><input name="origem" type="hidden" value="Home Wendell Soares"/><div class="form-top"><span>FORMULÁRIO DE CONTATO / 01</span><h3>Qual é sua próxima missão?</h3></div><label>Como posso chamar você?<input autocomplete="name" maxlength="90" name="nome" placeholder="Seu nome" required=""/></label><div class="form-two"><label>E-mail para retorno<input autocomplete="email" maxlength="150" name="email" placeholder="seu@email.com" type="email"/></label><label>Principal objetivo<select name="objetivo"><option value="">Escolha uma área</option><option>Melhorar meu site</option><option>Ser encontrado em buscas e IAs</option><option>Criar conteúdo que converte</option><option>Fortalecer minha reputação</option><option>Renovar minha marca</option><option>Gerir meus atendimentos</option><option>Quero ajuda para definir</option></select></label></div><label>O que você quer melhorar?<textarea maxlength="1500" name="mensagem" placeholder="Em poucas linhas: seu desafio, seu público e o que espera alcançar." rows="4"></textarea></label><div class="form-bottom"><span>Seu formulário será enviado direto para o e-mail dell.soares@gmail.com</span><button class="btn btn-gold" type="submit">Enviar mensagem</button></div><div class="briefing-result" hidden="" id="briefing-result"><h4>Mensagem enviada</h4><p>Seu contato foi encaminhado com sucesso. Se quiser, guarde também o resumo abaixo.</p><textarea aria-label="Briefing gerado" id="briefing-output" readonly="" rows="7"></textarea><button class="btn btn-outline" id="copy-briefing" type="button">Copiar briefing</button></div></form></div></section>
 </main>
+
+
+
 <div class="overlay" hidden="" id="overlay"></div>
+
 <div aria-hidden="true" aria-labelledby="modal-title" aria-modal="true" class="modal" id="detail-modal" role="dialog"><button aria-label="Fechar detalhes" class="close modal-close" data-close="" type="button">×</button><div id="modal-body"></div></div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
+
 <div aria-labelledby="case-lightbox-caption" aria-modal="true" class="case-lightbox" hidden="" id="case-lightbox" role="dialog">
 <div class="case-lightbox-panel">
 <button aria-label="Reduzir e fechar imagem ampliada" class="case-lightbox-close" id="case-lightbox-close" type="button">×</button>
@@ -796,104 +792,120 @@
 <span class="case-lightbox-hint">Clique fora da imagem ou pressione Esc para fechar</span>
 </div>
 </div>
+
+
+
+
+
+
+
+
+
+
 <footer class="footer">
-<div class="container">
-<div class="footer-main">
-<div class="footer-identity">
-<a class="footer-logo" href="/#topo">
-<img alt="Símbolo astronauta Wendell Soares" height="58" src="assets/seo-images/7c3cc1e9991d279d41.webp" width="58"/>
-<span>WENDELL<br/><b>SOARES</b></span>
-</a>
-<p>Autoridade digital para pessoas.<br/>Clareza para algoritmos.</p>
-</div>
-<div class="footer-motto">Uma boa ideia não precisa ocupar o universo.<br/><em>Precisa encontrar sua órbita.</em></div>
-</div>
-<nav aria-labelledby="footer-map-title" class="footer-map">
-<div class="footer-map-heading">
-<div>
-<span class="footer-map-kicker">WS / MAPA DE NAVEGAÇÃO</span>
-<h2 id="footer-map-title">Encontre sua <em>órbita.</em></h2>
-<p>Abra uma rota e descubra os caminhos do site.</p>
-</div>
-<div aria-hidden="true" class="footer-map-constellation">
-<span class="footer-map-planet"></span>
-<i></i><b></b><small></small>
-</div>
-</div>
-<div class="footer-map-grid">
-<details class="footer-map-node">
-<summary>
-<span aria-hidden="true" class="footer-map-symbol">◎</span>
-<span class="footer-map-copy"><small>ÓRBITA 01</small><strong>Explorar</strong><span>As áreas principais do site</span></span>
-<span aria-hidden="true" class="footer-map-indicator">+</span>
-</summary>
-<div class="footer-map-links">
-<a href="/#inicio">Início</a>
-<a href="/sobre/">Sobre</a>
-<a href="/#servicos">Soluções</a>
-<a href="https://wendellsoares.jor.br/cases">Cases</a>
-<a href="/widgets/">Widgets</a>
-<a href="/#contato">Contato</a>
-</div>
-</details>
-<details class="footer-map-node">
-<summary>
-<span aria-hidden="true" class="footer-map-symbol">✧</span>
-<span class="footer-map-copy"><small>ÓRBITA 02</small><strong>Projetos</strong><span>Serviços e frentes de atuação</span></span>
-<span aria-hidden="true" class="footer-map-indicator">+</span>
-</summary>
-<div class="footer-map-links">
-<a href="/musicos/">Músicos</a>
-<a href="/beleza/">Beleza</a>
-<a href="/treinamentos/">Treinamentos</a>
-<a href="/wikidata/">Wikidata para empresas</a>
-</div>
-</details>
-<details class="footer-map-node">
-<summary>
-<span aria-hidden="true" class="footer-map-symbol">⌘</span>
-<span class="footer-map-copy"><small>ÓRBITA 03</small><strong>Conhecimento</strong><span>Blog, categorias e perguntas</span></span>
-<span aria-hidden="true" class="footer-map-indicator">+</span>
-</summary>
-<div class="footer-map-links">
-<a href="/blog/">Blog completo</a>
-<a href="/faq/">Perguntas frequentes</a>
-<a href="/autoridade-digital/">Autoridade digital</a>
-<a href="/experiencia-e-dados/">Experiência e dados</a>
-<a href="/fora-de-orbita/">Fora de órbita</a>
-<a href="/ia-na-pratica/">IA na prática</a>
-<a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
-<a href="/mergulho-profundo/">Mergulho profundo</a>
-<a href="/pitacos-digitais/">Pitacos digitais</a>
-<a href="/radar-de-novidades/">Radar de novidades</a>
-</div>
-</details>
-<details class="footer-map-node">
-<summary>
-<span aria-hidden="true" class="footer-map-symbol">✦</span>
-<span class="footer-map-copy"><small>ÓRBITA 04</small><strong>Leituras em destaque</strong><span>Ideias para ampliar repertório</span></span>
-<span aria-hidden="true" class="footer-map-indicator">+</span>
-</summary>
-<div class="footer-map-links">
-<a href="/blog/seo-em-2027/">SEO em 2027: o que muda?</a>
-<a href="/blog/dicas-para-autoridade-digital/">Autoridade digital: 27 dicas</a>
-<a href="/blog/politica-online/">Campanha política online</a>
-<a href="/blog/wikidata-para-empresas/">Wikidata para empresas</a>
-</div>
-</details>
-<details class="footer-map-node">
-<summary>
-<span aria-hidden="true" class="footer-map-symbol">◇</span>
-<span class="footer-map-copy"><small>ÓRBITA 05</small><strong>Ferramentas</strong><span>Experiências e recursos digitais</span></span>
-<span aria-hidden="true" class="footer-map-indicator">+</span>
-</summary>
-<div class="footer-map-links">
-<a href="https://dellsoares.github.io/marcaoverview/" rel="noopener noreferrer" target="_blank">Checklist de autoridade</a>
-<a href="https://dellsoares.github.io/ias/" rel="noopener noreferrer" target="_blank">Termômetro de maturidade em IA</a>
-<a href="https://dellsoares.github.io/pauta/" rel="noopener noreferrer" target="_blank">Estúdio de pautas</a>
-<a href="https://scanner-ws.dell-soares.workers.dev/" rel="noopener noreferrer" target="_blank">Scanner WS</a>
-</div>
-</details>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-identity">
+        <a class="footer-logo" href="/#topo">
+          <img alt="Símbolo astronauta Wendell Soares" height="58" src="/assets/seo-images/7c3cc1e9991d279d41.webp" width="58"/>
+          <span>WENDELL<br/><b>SOARES</b></span>
+        </a>
+        <p>Autoridade digital para pessoas.<br/>Clareza para algoritmos.</p>
+      </div>
+      <div class="footer-motto">Uma boa ideia não precisa ocupar o universo.<br/><em>Precisa encontrar sua órbita.</em></div>
+    </div>
+
+    <nav aria-labelledby="footer-map-title" class="footer-map">
+      <div class="footer-map-heading">
+        <div>
+          <span class="footer-map-kicker">WS / MAPA DE NAVEGAÇÃO</span>
+          <h2 id="footer-map-title">Encontre sua <em>órbita.</em></h2>
+          <p>Abra uma rota e descubra os caminhos do site.</p>
+        </div>
+        <div aria-hidden="true" class="footer-map-constellation">
+          <span class="footer-map-planet"></span>
+          <i></i><b></b><small></small>
+        </div>
+      </div>
+
+      <div class="footer-map-grid">
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">◎</span>
+            <span class="footer-map-copy"><small>ÓRBITA 01</small><strong>Explorar</strong><span>As áreas principais do site</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/#inicio">Início</a>
+            <a href="/sobre/">Sobre</a>
+            <a href="/#servicos">Soluções</a>
+            <a href="/#cases">Cases</a>
+            <a href="/widgets/">Widgets</a>
+            <a href="/#contato">Contato</a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">✧</span>
+            <span class="footer-map-copy"><small>ÓRBITA 02</small><strong>Projetos</strong><span>Serviços e frentes de atuação</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/musicos/">Músicos</a>
+            <a href="/beleza/">Beleza</a>
+            <a href="/treinamentos/">Treinamentos</a>
+            <a href="/wikidata/">Wikidata para empresas</a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">⌘</span>
+            <span class="footer-map-copy"><small>ÓRBITA 03</small><strong>Conhecimento</strong><span>Blog, categorias e perguntas</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/blog/">Blog completo</a>
+            <a href="/faq/">Perguntas frequentes</a>
+            <a href="/autoridade-digital/">Autoridade digital</a>
+            <a href="/experiencia-e-dados/">Experiência e dados</a>
+            <a href="/fora-de-orbita/">Fora de órbita</a>
+            <a href="/ia-na-pratica/">IA na prática</a>
+            <a href="/manual-de-sobrevivencia/">Manual de sobrevivência</a>
+            <a href="/mergulho-profundo/">Mergulho profundo</a>
+            <a href="/pitacos-digitais/">Pitacos digitais</a>
+            <a href="/radar-de-novidades/">Radar de novidades</a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">✦</span>
+            <span class="footer-map-copy"><small>ÓRBITA 04</small><strong>Leituras em destaque</strong><span>Ideias para ampliar repertório</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="/blog/seo-em-2027/">SEO em 2027: o que muda?</a>
+            <a href="/blog/dicas-para-autoridade-digital/">Autoridade digital: 27 dicas</a>
+            <a href="/blog/politica-online/">Campanha política online</a>
+            <a href="/blog/wikidata-para-empresas/">Wikidata para empresas</a>
+          </div>
+        </details>
+
+        <details class="footer-map-node">
+          <summary>
+            <span aria-hidden="true" class="footer-map-symbol">◇</span>
+            <span class="footer-map-copy"><small>ÓRBITA 05</small><strong>Ferramentas</strong><span>Experiências e recursos digitais</span></span>
+            <span aria-hidden="true" class="footer-map-indicator">+</span>
+          </summary>
+          <div class="footer-map-links">
+            <a href="https://dellsoares.github.io/marcaoverview/" target="_blank" rel="noopener noreferrer">Checklist de autoridade</a>
+            <a href="https://dellsoares.github.io/ias/" target="_blank" rel="noopener noreferrer">Termômetro de maturidade em IA</a>
+            <a href="https://dellsoares.github.io/pauta/" target="_blank" rel="noopener noreferrer">Estúdio de pautas</a>
+            <a href="https://scanner-ws.dell-soares.workers.dev/" target="_blank" rel="noopener noreferrer">Scanner WS</a>
+          </div>
+        </details>
 <details class="footer-map-node">
 <summary>
 <span aria-hidden="true" class="footer-map-symbol">✦</span>
@@ -905,35 +917,37 @@
 <a href="/wshub/aluno/">Portal do aluno</a>
 </div>
 </details>
-</div>
-</nav>
-<div class="footer-bottom">
-<span class="footer-credit">Site criado por Wendell Soares · © 2026 Todos os direitos reservados</span>
-<a href="/#topo">Voltar ao topo</a>
-<button aria-label="Abrir aviso de privacidade e cookies" class="footer-privacy" id="privacy-reopen" type="button">Privacidade e cookies</button>
-</div>
-</div>
+      </div>
+    </nav>
+
+    <div class="footer-bottom">
+      <span class="footer-credit">Site criado por Wendell Soares · © 2026 Todos os direitos reservados</span>
+      <a href="/#topo">Voltar ao topo</a>
+      <button aria-label="Abrir aviso de privacidade e cookies" class="footer-privacy" id="privacy-reopen" type="button">Privacidade e cookies</button>
+    </div>
+  </div>
 </footer>
-<section aria-label="Aviso de privacidade e cookies" class="privacy-notice" hidden="" id="privacy-notice">
-<div class="privacy-notice-title"><span aria-hidden="true">✦</span><strong>Privacidade e cookies</strong></div>
-<p>Usamos armazenamento local apenas para guardar sua escolha sobre este aviso de privacidade. Não utilizamos cookies de publicidade. O formulário de contato envia os dados pelo serviço de processamento configurado.</p>
-<div class="privacy-actions">
-<button aria-controls="privacy-details" aria-expanded="false" class="privacy-more" id="privacy-more" type="button">Detalhes</button>
-<button class="privacy-ack" id="privacy-ack" type="button">Entendi</button>
-</div>
-<p class="privacy-details" hidden="" id="privacy-details">Ao enviar o formulário, você compartilha nome, e-mail (se informado), objetivo e mensagem. As informações são processadas pelo serviço de formulário configurado e encaminhadas ao e-mail indicado. Para dúvidas ou solicitações relacionadas aos seus dados: <a href="mailto:dell.soares@gmail.com">dell.soares@gmail.com</a>. Você pode reabrir este aviso pelo rodapé.</p>
+<section aria-label="Aviso de privacidade e cookies" class="privacy-notice" hidden id="privacy-notice">
+  <div class="privacy-notice-title"><span aria-hidden="true">✦</span><strong>Privacidade e cookies</strong></div>
+  <p>Usamos armazenamento local apenas para guardar sua escolha sobre este aviso de privacidade. Não utilizamos cookies de publicidade. O formulário de contato envia os dados pelo serviço de processamento configurado.</p>
+  <div class="privacy-actions">
+    <button aria-controls="privacy-details" aria-expanded="false" class="privacy-more" id="privacy-more" type="button">Detalhes</button>
+    <button class="privacy-ack" id="privacy-ack" type="button">Entendi</button>
+  </div>
+  <p class="privacy-details" hidden id="privacy-details">Ao enviar o formulário, você compartilha nome, e-mail (se informado), objetivo e mensagem. As informações são processadas pelo serviço de formulário configurado e encaminhadas ao e-mail indicado. Para dúvidas ou solicitações relacionadas aos seus dados: <a href="mailto:dell.soares@gmail.com">dell.soares@gmail.com</a>. Você pode reabrir este aviso pelo rodapé.</p>
 </section>
-<dialog aria-labelledby="experience-dialog-title" class="experience-dialog" id="experience-dialog">
-<div class="experience-dialog-head">
-<h2 id="experience-dialog-title">Experiência interativa</h2>
-<div class="experience-dialog-tools">
-<a class="experience-dialog-fallback" href="#" id="experience-dialog-fallback" rel="noopener noreferrer" target="_blank">Se não abrir aqui, abrir em nova aba</a>
-<button aria-label="Fechar experiência" class="experience-dialog-close" id="experience-dialog-close" type="button">×</button>
-</div>
-</div>
-<div class="experience-dialog-frame">
-<iframe allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen="" id="experience-dialog-iframe" loading="eager" referrerpolicy="strict-origin-when-cross-origin" src="about:blank" title="Experiência interativa"></iframe>
-</div>
+
+<dialog class="experience-dialog" id="experience-dialog" aria-labelledby="experience-dialog-title">
+  <div class="experience-dialog-head">
+    <h2 id="experience-dialog-title">Experiência interativa</h2>
+    <div class="experience-dialog-tools">
+      <a class="experience-dialog-fallback" id="experience-dialog-fallback" href="#" target="_blank" rel="noopener noreferrer">Se não abrir aqui, abrir em nova aba</a>
+      <button class="experience-dialog-close" type="button" id="experience-dialog-close" aria-label="Fechar experiência">×</button>
+    </div>
+  </div>
+  <div class="experience-dialog-frame">
+    <iframe id="experience-dialog-iframe" title="Experiência interativa" src="about:blank" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; gamepad; pointer-lock" allowfullscreen></iframe>
+  </div>
 </dialog>
 <script id="experience-section-script">
 (() => {
@@ -998,16 +1012,78 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 
-<dialog aria-label="Cases de Wendell Soares" class="ws-cases-frame" id="wsCasesFrame">
-  <button aria-label="Fechar cases" class="ws-cases-frame-close" id="wsCasesFrameClose" type="button">×</button>
-  <iframe
-    id="wsCasesFrameIframe"
-    title="Cases de Wendell Soares"
-    loading="lazy"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allow="fullscreen"
-  ></iframe>
-</dialog>
+<script id="frequency-timeline-script">
+(() => {
+  const root = document.querySelector('.frequency-timeline');
+  if (!root) return;
+  const points = [...root.querySelectorAll('[data-frequency-point]')];
+  const popover = root.querySelector('#frequency-popover');
+  const index = root.querySelector('#frequency-popover-index');
+  const title = root.querySelector('#frequency-popover-title');
+  const copy = root.querySelector('#frequency-popover-text');
+  const closeButton = root.querySelector('#frequency-popover-close');
+  if (!points.length || !popover || !index || !title || !copy || !closeButton) return;
+
+  let activePoint = null;
+  let pinned = false;
+
+  const close = () => {
+    popover.hidden = true;
+    root.classList.remove('has-open-frequency');
+    points.forEach((point) => {
+      point.setAttribute('aria-expanded', 'false');
+      point.classList.remove('is-active');
+    });
+    activePoint = null;
+    pinned = false;
+  };
+
+  const open = (point, pin = false) => {
+    const label = point.querySelector('.frequency-point-label')?.textContent.trim() || '';
+    const tagline = point.querySelector('.frequency-point-caption')?.textContent.trim() || '';
+    const description = document.getElementById(point.getAttribute('aria-describedby'))?.textContent.trim() || '';
+    index.textContent = `${point.dataset.frequencyNumber} / ${label.toLocaleUpperCase('pt-BR')}`;
+    title.textContent = tagline;
+    copy.textContent = description;
+    popover.hidden = false;
+    root.classList.add('has-open-frequency');
+    points.forEach((item) => {
+      const selected = item === point;
+      item.setAttribute('aria-expanded', selected ? 'true' : 'false');
+      item.classList.toggle('is-active', selected);
+    });
+    activePoint = point;
+    pinned = pin;
+  };
+
+  points.forEach((point) => {
+    point.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' && !pinned) open(point, false);
+    });
+    point.addEventListener('focus', () => {
+      if (!pinned) open(point, false);
+    });
+    point.addEventListener('click', () => {
+      if (activePoint === point && pinned) close();
+      else open(point, true);
+    });
+  });
+
+  root.addEventListener('pointerleave', () => {
+    if (!pinned) close();
+  });
+  root.addEventListener('focusout', (event) => {
+    if (!pinned && !root.contains(event.relatedTarget)) close();
+  });
+  closeButton.addEventListener('click', close);
+  document.addEventListener('pointerdown', (event) => {
+    if (!root.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') close();
+  });
+})();
+</script>
 
 </body>
 </html>
