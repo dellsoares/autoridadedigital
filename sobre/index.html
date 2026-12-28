@@ -59,11 +59,6 @@
     .about-hero-mark img { position: relative; z-index: 1; width: min(72%, 250px); aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 15px 38px rgba(0,0,0,.28)); animation: aboutFloat 7s ease-in-out infinite; }
     .about-hero-mark span { position: absolute; z-index: 2; bottom: 2px; right: 0; color: #91a9c4; font-size: 9px; letter-spacing: .2em; font-weight: 800; }
 
-    .about-route-strip { overflow: hidden; border-block: 1px solid rgba(222,235,250,.12); background: #0a2342; padding: 13px 0; }
-    .about-route-strip-track { display: flex; width: max-content; gap: 34px; animation: aboutMarquee 42s linear infinite; color: #a8bfd8; font-size: 9px; font-weight: 850; letter-spacing: .2em; white-space: nowrap; }
-    .about-route-strip-track span { display: inline-flex; align-items: center; gap: 34px; }
-    .about-route-strip-track b { color: #f7c65b; font-weight: 500; }
-
     /* LINHA DO TEMPO - cards compactos e alternados */
     .about-timeline-section { position: relative; overflow: hidden; padding: clamp(68px, 7vw, 96px) 0 clamp(76px, 8vw, 108px); background: #eaf0f6; color: #0d213c; }
     .about-timeline-section::before { content: ""; position: absolute; width: 520px; height: 520px; left: -360px; top: 18%; border: 1px solid rgba(50,99,152,.08); border-radius: 50%; box-shadow: 0 0 0 55px rgba(50,99,152,.025), 0 0 0 110px rgba(50,99,152,.018); pointer-events: none; }
@@ -144,7 +139,6 @@
     .about-timeline-item:nth-child(2n) { transition-delay: .06s; }
     .about-timeline-item:nth-child(3n) { transition-delay: .11s; }
     @keyframes aboutFloat { 50% { transform: translateY(-9px); } }
-    @keyframes aboutMarquee { to { transform: translateX(-50%); } }
     @keyframes timelineDialogIn { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     @media (max-width: 1100px) {
@@ -211,11 +205,11 @@
       .about-offer-card { min-height: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .about-hero-mark img, .about-route-strip-track { animation: none; }
+      .about-hero-mark img { animation: none; }
       .timeline-card, .about-offer-card, [data-about-reveal], .timeline-dialog[open] { transition: none; animation: none; transform: none; opacity: 1; }
     }
 
-    /* AJUSTES DE TIPOGRAFIA, FAIXA E HERO */
+    /* AJUSTES DE TIPOGRAFIA E HERO */
     .about-hero-copy h1 {
       font-size: 40px;
       line-height: 1.08;
@@ -228,42 +222,6 @@
     }
     .about-hero-mark img {
       width: min(90%, 320px);
-    }
-
-    /* FAIXA CONTÍNUA - mesma linguagem visual da home */
-    .about-route-strip {
-      position: relative;
-      z-index: 9;
-      margin: 10px 0 -8px;
-      overflow: hidden;
-      border: 0;
-      background: #f7f8fb;
-      color: #0b2050;
-      padding: 20px 0 18px;
-      transform: skewY(-2deg);
-      box-shadow: 0 10px 40px #021b3852;
-      font-size: clamp(14px, 1.42vw, 19px);
-      letter-spacing: .17em;
-    }
-    .about-route-strip-track {
-      display: flex;
-      width: max-content;
-      gap: 36px;
-      animation: aboutMarquee 64s linear infinite;
-      color: inherit;
-      font-size: inherit;
-      font-weight: 900;
-      letter-spacing: inherit;
-    }
-    .about-route-strip-track span {
-      display: inline-flex;
-      align-items: center;
-      gap: 20px;
-      font-weight: 900;
-    }
-    .about-route-strip-track b {
-      color: #d49b2c;
-      font-weight: 900;
     }
 
     /* LINHA DO TEMPO HORIZONTAL E CONTÍNUA */
@@ -528,13 +486,6 @@
       .about-hero-copy h1 { font-size: 40px; }
       .about-section-head h2,
       .about-offer-head h2 { font-size: clamp(34px, 8.5vw, 43px); }
-      .about-route-strip {
-        margin: 4px 0 -6px;
-        padding: 15px 0;
-        font-size: 14px;
-        transform: skewY(-1.6deg);
-      }
-      .about-route-strip-track { animation-duration: 42s; }
       .timeline-instruction { margin: -12px 0 15px; text-align: left; }
       .timeline-viewport { padding: 18px 0 25px; margin-bottom: 12px; }
       .timeline-viewport::before { top: 75px; }
@@ -558,7 +509,6 @@
       .timeline-feature-open { margin-top: 15px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .about-route-strip-track,
       .timeline-track {
         animation: none;
       }
@@ -830,13 +780,6 @@
       </div>
     </div>
   </section>
-  <div class="about-route-strip" aria-hidden="true">
-    <div class="about-route-strip-track">
-      <span>VENDAS <b>✦</b> COMUNICAÇÃO <b>✦</b> SETOR PÚBLICO <b>✦</b> PROJETOS SOCIAIS <b>✦</b> MARKETING DIGITAL <b>✦</b> SEO / GEO <b>✦</b> INTELIGÊNCIA ARTIFICIAL <b>✦</b></span>
-      <span>VENDAS <b>✦</b> COMUNICAÇÃO <b>✦</b> SETOR PÚBLICO <b>✦</b> PROJETOS SOCIAIS <b>✦</b> MARKETING DIGITAL <b>✦</b> SEO / GEO <b>✦</b> INTELIGÊNCIA ARTIFICIAL <b>✦</b></span>
-    </div>
-  </div>
-
   <section class="about-timeline-section" id="trajetoria" aria-labelledby="timeline-title">
     <div class="container">
       <div class="about-section-head" data-about-reveal>

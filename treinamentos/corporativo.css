@@ -24,8 +24,6 @@
 .corp-hero-stamp strong,.corp-hero-stamp small{display:block}
 .corp-hero-stamp strong{font-size:11px;color:#fff;letter-spacing:.04em}
 .corp-hero-stamp small{font-size:10px;color:#9eb2c9;margin-top:3px}
-.corp-ticker{background:var(--gold);color:#10233d;padding:24px 0 22px}
-.corp-ticker .ticker-track{font-size:10px;font-weight:900;letter-spacing:.17em}
 
 .corp-section{padding:105px 0}
 .corp-section-head{display:grid;grid-template-columns:1.2fr .8fr;gap:9%;align-items:end;margin-bottom:42px}
@@ -187,7 +185,6 @@
   .corp-stamp-icon{width:29px;height:29px}
   .corp-hero-stamp strong{font-size:9px}
   .corp-hero-stamp small{font-size:8px}
-  .corp-ticker .ticker-track{font-size:8px}
   .corp-section{padding:73px 0}
   .corp-section-head{display:block;margin-bottom:28px}
   .corp-section-head h2{font-size:clamp(29.25px,7.2vw,42px);margin-top:14px}
@@ -357,7 +354,6 @@
 .corp-portfolio-card-general p{max-width:700px;margin:0}
 .corp-portfolio-card-general .corp-portfolio-download{margin:0}
 @media(max-width:700px){
-  .corp-ticker{padding:18px 0}
   .corp-portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .corp-portfolio-card{min-height:205px;padding:17px 15px}
   .corp-portfolio-card h3{font-size:18px}

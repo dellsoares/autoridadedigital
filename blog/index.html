@@ -77,37 +77,6 @@
       .ws-blog-page .ws-blog-orbit-ring.ring-three { width: 100%; height: 88%; }
     }
 
-    /* Faixa: medidas, cores, inclinacao e ritmo da home. */
-    .ws-blog-page .ws-blog-ticker.ticker-diagonal {
-      display: block; width: auto; position: relative; z-index: 9;
-      overflow: hidden; margin: 10px 0 -8px; padding: 20px 0 18px;
-      height: auto; min-height: 0; border: 0; border-radius: 0;
-      transform: skewY(-2deg); background: #f7f8fb; color: #0b2050;
-      box-shadow: 0 10px 40px #021b3852;
-      font-size: clamp(14px, 1.42vw, 19px); font-weight: 800;
-      line-height: normal; letter-spacing: .17em;
-    }
-    .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track {
-      display: flex; align-items: center; width: max-content; max-width: none;
-      gap: 36px; padding: 0; margin: 0;
-      transform: skewY(0deg); animation: wsBlogHomeMarquee 64s linear infinite;
-    }
-    .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track span {
-      display: block; flex: 0 0 auto; padding: 0; margin: 0;
-      white-space: nowrap; color: inherit; font-size: inherit;
-      font-weight: 900; line-height: inherit; letter-spacing: inherit;
-    }
-    @keyframes wsBlogHomeMarquee { to { transform: translateX(-50%); } }
-    @media (max-width: 700px) {
-      .ws-blog-page .ws-blog-ticker.ticker-diagonal {
-        font-size: 14px; margin: 4px 0 -6px; padding: 15px 0; transform: skewY(-1.6deg);
-      }
-      .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track { animation-duration: 42s; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ws-blog-page .ws-blog-ticker.ticker-diagonal .ticker-track { animation: none; }
-    }
-
     /* Botoes sem setas decorativas; mantem rotulos, links e controles. */
     .ws-blog-page .btn { justify-content: center; gap: 0; }
   </style>
@@ -266,9 +235,6 @@
 </div>
 <div class="container ws-blog-hero-foot"><span>CLAREZA PARA PESSOAS</span><i>✳</i><span>CONTEXTO PARA ALGORITMOS</span></div>
 </section>
-<div aria-hidden="true" class="ws-blog-ticker ticker ticker-diagonal"><div class="ws-blog-ticker-track ticker-track">
-<span>AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧ AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧</span><span>AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧ AUTORIDADE ✧ EXPERIÊNCIA ✧ INTELIGÊNCIA ARTIFICIAL ✧ TECNOLOGIA ✧ DADOS ✧ REPUTAÇÃO ✧</span>
-</div></div>
 <section aria-labelledby="ws-blog-categories-title" class="container ws-blog-categories" id="categorias">
 <div class="ws-blog-section-head ws-blog-reveal">
 <div class="blog-ai-heading-block">

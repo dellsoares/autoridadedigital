@@ -482,41 +482,6 @@
 
   
 
-    /* Movimento sutil alinhado às outras páginas do site. */
-    .beauty-page .beauty-ticker {
-      position: relative;
-      z-index: 9;
-      margin: 10px 0 -8px;
-      padding: 20px 0 18px;
-      border: 0;
-      border-bottom: 2px solid #e2ac37;
-      background: #f7f8fb;
-      color: #0b2050;
-      box-shadow: 0 10px 40px #021b3852;
-      font-size: clamp(14px, 1.42vw, 19px);
-      letter-spacing: .17em;
-      transform: skewY(-2deg);
-    }
-    .beauty-page .beauty-ticker-track {
-      display: flex;
-      width: max-content;
-      gap: 36px;
-      transform: skewY(0deg);
-      animation: beautyTicker 64s linear infinite;
-    }
-    .beauty-page .beauty-ticker-track span {
-      display: block;
-      padding: 14px 24px;
-      color: inherit;
-      font-size: inherit;
-      font-weight: 900;
-      line-height: 1.65;
-      white-space: nowrap;
-    }
-    @keyframes beautyTicker {
-      to { transform: translateX(-50%); }
-    }
-
     .beauty-page .beauty-device {
       animation: beautyDeviceFloat 8.5s ease-in-out infinite;
       will-change: transform;
@@ -579,20 +544,12 @@
     }
 
     @media (max-width: 700px) {
-      .beauty-page .beauty-ticker {
-        margin: 4px 0 -6px;
-        padding: 15px 0;
-        font-size: 14px;
-        transform: skewY(-1.6deg);
-      }
-      .beauty-page .beauty-ticker-track { animation-duration: 42s; }
     }
     @media (prefers-reduced-motion: reduce) {
       .beauty-page .beauty-device,
       .beauty-page .beauty-schedule-preview,
       .beauty-page .beauty-orbit-one,
-      .beauty-page .beauty-orbit-two,
-      .beauty-page .beauty-ticker-track {
+      .beauty-page .beauty-orbit-two {
         animation: none !important;
         will-change: auto;
       }
@@ -609,10 +566,6 @@
 
 
   <style id="beauty-final-adjustments">
-    /* A faixa utiliza as mesmas classes e regras compartilhadas da home. */
-    @media (prefers-reduced-motion: reduce) {
-      .beauty-page .ticker-diagonal .ticker-track { animation: none !important; }
-    }
     /* O site completo: frente e verso, sem alterar a grade original. */
     .beauty-page #site .beauty-pillar-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; align-items:stretch; }
     .beauty-page #site .beauty-pillar-flip { position:relative; display:block; padding:0; min-height:0; height:360px; border:0; background:transparent; box-shadow:none; overflow:visible; perspective:1100px; border-radius:12px; }
@@ -836,10 +789,6 @@
       </div>
     </div>
   </section>
-
-<div aria-hidden="true" class="ticker ticker-diagonal">
-  <div class="ticker-track"><span>ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧ ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧</span><span>ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧ ESTRATÉGIA ✧ DESIGN ✧ EXPERIÊNCIA ✧ PRESENÇA ✧ AGENDAMENTO ✧ SEO LOCAL ✧ AUTONOMIA ✧</span></div>
-</div>
 
   <section class="beauty-section beauty-path-section" id="agendamento">
     <div class="beauty-shell">
