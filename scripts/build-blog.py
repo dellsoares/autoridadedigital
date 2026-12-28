@@ -8,8 +8,6 @@ import json
 import math
 import re
 import shutil
-import subprocess
-import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlparse
@@ -362,18 +360,6 @@ def build():
     make_articles(posts);update_listings(posts);sitemap(posts)
     (OUT/'blog-generated.json').write_text(json.dumps(sorted(current),indent=2)+'\n',encoding='utf-8')
     (OUT/'.nojekyll').touch()
-
-    # O layout institucional é aplicado como parte do próprio build.
-    # Assim, todos os workflows que chamam build-blog.py publicam o mesmo
-    # header/footer, sem depender de uma etapa separada no YAML do GitHub Actions.
-    sync_script = ROOT / 'scripts' / 'sync-shared.py'
-    if not sync_script.is_file():
-        raise FileNotFoundError(
-            'scripts/sync-shared.py não encontrado. O build foi interrompido '
-            'para evitar publicar páginas com header/footer desatualizados.'
-        )
-    subprocess.run([sys.executable, str(sync_script)], cwd=ROOT, check=True)
-
-    print(f'Build concluído: {len(posts)} artigo(s) publicado(s). Layout institucional sincronizado. Saída: _site/')
+    print(f'Build concluído: {len(posts)} artigo(s) publicado(s). Fontes preservadas. Saída: _site/')
 
 if __name__=='__main__':build()
