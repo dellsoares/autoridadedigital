@@ -1,0 +1,140 @@
+/* Footer institucional compacto — aplicado somente às páginas com header consolidado. */
+.footer.footer-compact {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 48px 0 20px;
+  color: #F7F9FC;
+  background: #071831;
+  border-top: 1px solid rgba(197, 212, 230, .16);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.footer.footer-compact,
+.footer.footer-compact * { box-sizing: border-box; }
+.footer.footer-compact > .footer-compact__container {
+  width: min(100%, 1200px);
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.4vw, 32px);
+}
+.footer-compact__layout {
+  display: grid;
+  grid-template-columns: minmax(230px, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 96px);
+  padding-bottom: 34px;
+}
+.footer-compact__brand { min-width: 0; }
+.footer-compact__logo {
+  display: inline-flex;
+  width: min(100%, 250px);
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+.footer-compact__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68px;
+  object-fit: contain;
+  object-position: left center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.footer-compact__message {
+  margin: 17px 0 0;
+  color: #F7F9FC;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+.footer-compact__message span { color: #F7C65B; }
+.footer-compact__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4.5vw, 64px);
+  min-width: 0;
+}
+.footer-compact__group { min-width: 0; }
+.footer-compact__group h2 {
+  margin: 0 0 12px;
+  color: #F7C65B;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .035em;
+  text-transform: none;
+}
+.footer-compact__group ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-compact__group li { margin: 0; padding: 0; }
+.footer-compact__group a,
+.footer-compact__group .footer-compact__privacy {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  margin: 0;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  color: #C5D4E6;
+  background: transparent;
+  font: 500 15px/1.4 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.footer-compact__group a:hover,
+.footer-compact__group a:focus-visible,
+.footer-compact__group .footer-compact__privacy:hover,
+.footer-compact__group .footer-compact__privacy:focus-visible {
+  color: #F7C65B;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.footer-compact__group :is(a, .footer-compact__privacy):focus-visible,
+.footer-compact__logo:focus-visible {
+  outline: 2px solid #F7C65B;
+  outline-offset: 3px;
+}
+.footer-compact__bottom {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 17px;
+  border-top: 1px solid rgba(197, 212, 230, .16);
+  color: rgba(197, 212, 230, .72);
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 850px) {
+  .footer.footer-compact { padding-top: 38px; }
+  .footer-compact__layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 28px;
+  }
+  .footer-compact__logo { width: min(100%, 230px); }
+  .footer-compact__message { margin-top: 13px; }
+}
+@media (max-width: 560px) {
+  .footer.footer-compact { padding: 32px 0 18px; }
+  .footer-compact__nav { grid-template-columns: 1fr; gap: 22px; }
+  .footer-compact__group h2 { margin-bottom: 7px; }
+  .footer-compact__group ul { gap: 0; }
+  .footer-compact__bottom { justify-content: flex-start; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-compact__group a,
+  .footer-compact__group .footer-compact__privacy { transition: none; }
+}
