@@ -91,20 +91,38 @@ def is_independent(path: Path, html: str) -> bool:
 
 
 def ensure_head_assets(html: str) -> str:
-    """Garante CSS, fonte e scripts básicos sem duplicar referências existentes."""
-    def has_href(path: str, source: str) -> bool:
+    """Garante CSS, fonte e scripts básicos e invalida cache dos componentes globais."""
+    def set_versioned_stylesheet(source: str, path: str, version: str) -> tuple[str, bool]:
         target = re.escape(path.lstrip('/'))
-        return bool(re.search(r'<link\b(?=[^>]*\bhref=["\'](?:[^"\']*/)?' + target + r'(?:\?[^"\']*)?["\'])', source, re.I))
+        pattern = re.compile(
+            r'<link\b(?=[^>]*\bhref=["\'](?:[^"\']*/)?' + target +
+            r'(?:\?[^"\']*)?["\'])[^>]*>',
+            re.I,
+        )
+        match = pattern.search(source)
+        if match:
+            tag = re.sub(
+                r'(\bhref=["\'])[^"\']*(["\'])',
+                lambda m: m.group(1) + path + '?v=' + version + m.group(2),
+                match.group(0),
+                count=1,
+                flags=re.I,
+            )
+            return source[:match.start()] + tag + source[match.end():], True
+        return source, False
 
     # O CSS-base deve vir antes do CSS específico da página.
-    if not has_href('/styles.css', html):
+    if not re.search(r'<link\b(?=[^>]*\bhref=["\'](?:[^"\']*/)?styles\.css(?:\?[^"\']*)?["\'])', html, re.I):
         html = re.sub(r'(<head\b[^>]*>)', r'\1\n<link rel="stylesheet" href="/styles.css">', html, count=1, flags=re.I)
 
+    html, has_global = set_versioned_stylesheet(html, '/shared/global.css', '1.1.0')
+    html, has_typography = set_versioned_stylesheet(html, '/shared/typography.css', '1.1.0')
+
     additions: list[str] = []
-    if not has_href('/shared/global.css', html):
-        additions.append('<link rel="stylesheet" href="/shared/global.css">')
-    if not has_href('/shared/typography.css', html):
-        additions.append('<link rel="stylesheet" href="/shared/typography.css?v=1.0.0">')
+    if not has_global:
+        additions.append('<link rel="stylesheet" href="/shared/global.css?v=1.1.0">')
+    if not has_typography:
+        additions.append('<link rel="stylesheet" href="/shared/typography.css?v=1.1.0">')
 
     if 'fonts.googleapis.com' not in html:
         additions.append('<link rel="preconnect" href="https://fonts.googleapis.com">')

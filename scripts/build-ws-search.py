@@ -12,7 +12,7 @@ OUT = ROOT / '_site'
 TAG = '<script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>'
 HOSTS = {'wendellsoares.jor.br', 'www.wendellsoares.jor.br'}
 PRIVATE = {'admin', 'aluno', 'propostas', 'presenca', 'inscricao', 'certificado', 'convite', 'wsvip', 'lab', 'nr35beta', 'content', 'storage', 'teste', 'privado'}
-INDEPENDENT_DIRS = {'content', 'lilianfranca', 'promo1', 'promo2', 'shared', 'widget', 'wshub'}
+INDEPENDENT_DIRS = {'assets', 'content', 'lilianfranca', 'promo1', 'promo2', 'shared', 'widget', 'wshub', 'admin', 'aluno', 'wsvip', 'lab', 'storage'}
 SCRIPT_RE = re.compile(r'<script\b(?=[^>]*\bdata-ws-search\b)[^>]*>[\s\S]*?</script>', re.I)
 
 

@@ -1,16 +1,35 @@
-CORREÇÃO PONTUAL — HEADER E PÁGINA FAQ
+ATUALIZAÇÃO FINAL — WENDELL SOARES
+Header, footer, busca, tipografia e sincronização de novas páginas institucionais.
 
-Substitua os arquivos mantendo exatamente esta estrutura na raiz do repositório:
+INSTALAÇÃO
+1. Extraia este ZIP na raiz do repositório autoridadedigital (a mesma pasta do index.html).
+2. Aceite substituir os arquivos correspondentes.
+3. Faça commit e push para a branch main.
+4. Aguarde os dois fluxos do GitHub Actions concluírem a publicação.
 
-- shared/header.html
-- shared/global.css
-- shared/typography.css
+O QUE ESTA VERSÃO ENTREGA
+- Header único em todas as páginas institucionais.
+- Menu: Início, Sobre, Soluções, Cases, Blog, Widgets e Treinamentos. FAQ não aparece no menu.
+- Cases aponta para /cases/.
+- Logo oficial fornecida, usada no header e no footer.
+- Busca no topo direito, imediatamente antes de “Fale comigo”.
+- Itens do menu em #F7C65B; branco no hover.
+- “Fale comigo” sem seta.
+- Em larguras de até 1200px, o menu inteiro recolhe para o botão de menu, sem comprimir os itens.
+- Footer único.
+- Tipografia Inter padronizada nas páginas institucionais.
+- A página FAQ mantém sua tipografia e identidade próprias, mas recebe o header e footer compartilhados. O link para FAQ permanece no mapa do footer.
+- Novas páginas institucionais com <main> recebem automaticamente header, footer, CSS e busca durante a publicação.
 
-Depois, faça commit e push na branch main para o GitHub Actions reconstruir e publicar o site.
+PRESERVAÇÃO
+WS Hub, portal de alunos, áreas independentes e microsites permanecem fora da sincronização institucional.
 
-O que esta correção faz:
-1. Remove FAQ do menu desktop e do menu mobile. O link da página permanece no rodapé.
-2. Garante que o botão “Fale comigo” não exiba seta, inclusive em cabeçalhos antigos durante a sincronização.
-3. Preserva a tipografia e a hierarquia visual próprias da página /faq/, sem interferência das regras tipográficas globais.
-
-Não altera o conteúdo das demais páginas.
+VALIDAÇÃO REALIZADA NO BUILD LOCAL
+- 34 páginas institucionais geradas.
+- 1 estrutura de header compartilhado e 1 footer compartilhado.
+- FAQ ausente dos menus desktop e mobile.
+- CTA sem seta.
+- Busca inserida nas 34 páginas institucionais.
+- 30 páginas incluídas no índice de busca.
+- Teste de nova página confirmou inclusão automática de header, footer, tipografia e busca.
+- CSS validado sem erros de sintaxe.
