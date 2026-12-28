@@ -1,35 +1,18 @@
-ATUALIZAÇÃO FINAL — WENDELL SOARES
-Header, footer, busca, tipografia e sincronização de novas páginas institucionais.
+WS CASES — PAINEL INTERATIVO
 
-INSTALAÇÃO
-1. Extraia este ZIP na raiz do repositório autoridadedigital (a mesma pasta do index.html).
-2. Aceite substituir os arquivos correspondentes.
-3. Faça commit e push para a branch main.
-4. Aguarde os dois fluxos do GitHub Actions concluírem a publicação.
+Arquivos para atualização na raiz do repositório:
+- cases/index.html: mantém o header e o footer institucionais existentes e incorpora o painel por iframe.
+- cases/painel.html: painel interativo atualizado.
+- assets/cases/: três imagens novas (capa, artigos e Wikidata).
+- assets/experiencias/: duas imagens novas (5º Dia útil e Rota NABOA).
 
-O QUE ESTA VERSÃO ENTREGA
-- Header único em todas as páginas institucionais.
-- Menu: Início, Sobre, Soluções, Cases, Blog, Widgets e Treinamentos. FAQ não aparece no menu.
-- Cases aponta para /cases/.
-- Logo oficial fornecida, usada no header e no footer.
-- Busca no topo direito, imediatamente antes de “Fale comigo”.
-- Itens do menu em #F7C65B; branco no hover.
-- “Fale comigo” sem seta.
-- Em larguras de até 1200px, o menu inteiro recolhe para o botão de menu, sem comprimir os itens.
-- Footer único.
-- Tipografia Inter padronizada nas páginas institucionais.
-- A página FAQ mantém sua tipografia e identidade próprias, mas recebe o header e footer compartilhados. O link para FAQ permanece no mapa do footer.
-- Novas páginas institucionais com <main> recebem automaticamente header, footer, CSS e busca durante a publicação.
+Não substituir nem excluir os assets já existentes em assets/cases/ e assets/experiencias/.
+A logo WS Cases é carregada da URL raw do commit informado pelo proprietário.
 
-PRESERVAÇÃO
-WS Hub, portal de alunos, áreas independentes e microsites permanecem fora da sincronização institucional.
+Ações do painel:
+- Explorar canais: abre a seleção dos sete cases.
+- Solicitar proposta: abre /#contato na janela principal.
+- Sair: retorna à Home na janela principal.
+- O Raio-X foi removido.
 
-VALIDAÇÃO REALIZADA NO BUILD LOCAL
-- 34 páginas institucionais geradas.
-- 1 estrutura de header compartilhado e 1 footer compartilhado.
-- FAQ ausente dos menus desktop e mobile.
-- CTA sem seta.
-- Busca inserida nas 34 páginas institucionais.
-- 30 páginas incluídas no índice de busca.
-- Teste de nova página confirmou inclusão automática de header, footer, tipografia e busca.
-- CSS validado sem erros de sintaxe.
+Preservados: header institucional, footer atual da página, conteúdo e destinos externos dos games.
