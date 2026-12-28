@@ -83,8 +83,11 @@ def configure_student_shortcut():
     """Configura apenas o atalho do Portal do aluno na saída publicada."""
     portal=OUT/'wshub/aluno/index.html'
     manifest=OUT/'wshub/aluno/manifest.webmanifest'
+    if not portal.is_file() and not manifest.is_file():
+        print('Atalho do Portal do aluno não alterado: WS Hub não está incluído neste pacote; conteúdo independente preservado fora do build principal.')
+        return
     if not portal.is_file() or not manifest.is_file():
-        raise SystemExit('Portal do aluno ou manifesto de atalho ausente.')
+        raise SystemExit('Pacote parcial do Portal do aluno: HTML e manifesto precisam estar presentes juntos.')
     for icon in ('icon-192.png','icon-512.png'):
         if not (OUT/'wshub'/icon).is_file():
             raise SystemExit(f'Ícone oficial do WS Hub ausente: {icon}')

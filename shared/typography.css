@@ -1,0 +1,20 @@
+/* Sistema tipográfico único para as páginas institucionais do site. */
+:root{
+  --ws-font-family:Inter,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif;
+  --ws-font-body:15px;
+  --ws-line-body:1.68;
+}
+html{font-synthesis:none;text-rendering:optimizeLegibility;}
+body{
+  font-family:var(--ws-font-family)!important;
+  font-size:var(--ws-font-body)!important;
+  line-height:var(--ws-line-body)!important;
+}
+body :is(h1,h2,h3,h4,h5,h6){font-family:var(--ws-font-family)!important;}
+body h1:not(.ws-404-sr-only){font-weight:900!important;letter-spacing:-.055em!important;line-height:1.04!important;}
+body h2{font-weight:850!important;letter-spacing:-.045em!important;line-height:1.08!important;}
+body h3{font-weight:800!important;letter-spacing:-.035em!important;line-height:1.16!important;}
+body :is(h4,h5,h6){font-weight:750!important;letter-spacing:-.02em!important;line-height:1.2!important;}
+body :is(p,li,figcaption,blockquote,summary,label,button,input,textarea,select){font-family:var(--ws-font-family)!important;}
+body :is(p,li,figcaption,blockquote){line-height:var(--ws-line-body)!important;}
+body :is(code,pre,kbd,samp){font-family:ui-monospace,SFMono-Regular,Consolas,monospace!important;}

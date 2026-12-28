@@ -70,19 +70,46 @@ Observação: o relatório resumido do scanner informa nove URLs não analisáve
 - Links de aprofundamento adicionados às apresentações de Sobre, Serviços e ao case de música.
 - Sitemap atualizado com `/musicos/`.
 
-### Componentes compartilhados
+### Componentes compartilhados — padrão atual
 
-Os arquivos-mestre ficam em `shared/header.html` e `shared/footer.html`. O CSS e o comportamento do menu ficam em `shared/global.css` e `shared/global.js`.
+Os arquivos-mestre são:
 
-Quando editar o header ou o footer, execute:
+- `shared/header.html`: logo oficial, navegação desktop e menu mobile.
+- `shared/footer.html`: rodapé institucional único.
+- `shared/global.css` e `shared/global.js`: aparência e comportamento dos componentes.
+- `shared/typography.css`: família tipográfica, pesos, entrelinhas e espaçamento dos títulos.
+
+O build aplica esses arquivos às páginas institucionais automaticamente. Qualquer novo HTML institucional com um elemento `<main>` recebe o header, o menu mobile, o footer e os arquivos de estilo durante a publicação. Para uma página que precise manter identidade independente, use `data-ws-layout="independent"` no `<body>` ou mantenha-a em um dos diretórios independentes definidos em `scripts/sync-shared.py`.
+
+Ordem do build local:
 
 ```bash
+python scripts/build-blog.py
 python scripts/sync-shared.py
+python scripts/build-open-graph.py
+python scripts/seo-pos-build.py
+python scripts/build-ws-search.py
 ```
 
-A rotina replica os componentes no HTML estático de cada página. Assim, o site continua compatível com GitHub Pages, sem depender de inclusão de HTML por JavaScript no navegador. Para futuros subdomínios com repositórios independentes, será necessário incorporar também a pasta `shared/` e a rotina de sincronização.
+Os dois workflows do GitHub Actions também executam a sincronização depois da geração do blog. A busca global é carregada no header, antes de “Fale comigo”, nas páginas que usam o layout institucional.
 
 
 ## Publicação de artigos
 
 Consulte [`BLOG-PUBLICACAO.md`](BLOG-PUBLICACAO.md) para criar artigos em HTML, inserir imagens internas e publicar automaticamente nas categorias do blog. O modelo copiável fica em `content/posts/_MODELO-ARTIGO.html`.
+
+
+## Versão 13 — header, footer, busca e tipografia globais
+
+- Header e menu mobile passam a usar `shared/header.html` como fonte única; a logo oficial é exibida sem texto duplicado ao lado.
+- Itens do menu começam em dourado `#F7C65B` e ficam brancos no hover.
+- Cases aponta para `/cases/`, com redirecionamento para a seção de cases da home.
+- Busca global movida para o header, antes do botão “Fale comigo”; removido o acionador flutuante inferior.
+- Footer passa a usar `shared/footer.html` como fonte única e a logo oficial.
+- `shared/typography.css` padroniza família tipográfica, pesos, tracking e entrelinhas sem alterar os tamanhos específicos dos componentes e das páginas.
+- `scripts/sync-shared.py` sincroniza as páginas institucionais e injeta o layout em novas páginas com `<main>`, preservando microsites e páginas independentes.
+- Os workflows do GitHub Actions executam a sincronização automaticamente após a geração do blog.
+
+### Observação de publicação do pacote atual
+
+O ZIP de origem desta atualização não contém `wshub/aluno/` nem o manifesto/ícones do Portal do aluno. O build principal não tenta recriar esse portal e preserva sua independência. O workflow `deploy-hostgator.yml` mantém a verificação de existência do portal antes do envio ao servidor; portanto, a publicação automática na HostGator continuará interrompida se esses arquivos não estiverem presentes no pacote de implantação. Essa trava foi mantida para não substituir ou apagar acidentalmente o WS Hub.
