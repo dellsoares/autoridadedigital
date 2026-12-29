@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- WS Hub Portal do Aluno 1.5.8 · Cursos e WS Lab separados -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -46,6 +47,7 @@
 #enroll-coupon-wrap[hidden]{display:none!important}
 #app-status:empty,#enroll-error:empty{display:none}
 #app-status:not(:empty),#enroll-error:not(:empty){background:#102f50;border-left:3px solid var(--gold);padding:10px 12px;line-height:1.5;border-radius:6px;color:var(--ink);overflow-wrap:anywhere}
+.ws-lab-card{border-color:#8a7655}.ws-lab-card .tag{letter-spacing:.06em}.ws-lab-card button{white-space:normal}
 </style>
 <script>
 // Encaminha somente acessos legados explícitos para o formulário preservado.
@@ -146,7 +148,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
     <p id="auth-status" role="status" class="msg" aria-live="polite"></p>
   </div>
 </section>
-<section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><p id="app-status" class="msg" role="status" aria-live="polite" tabindex="-1"></p><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><section id="ws-lab-access" hidden style="margin-top:24px" aria-labelledby="ws-lab-title"><div class="separator"></div><h2 id="ws-lab-title">Meu laboratório</h2><article class="course" style="border-color:#957b53"><div><span class="tag" id="ws-lab-status">WS HUB LAB</span><h3>Turbine seu site</h3><p class="muted" id="ws-lab-description"></p></div><a id="ws-lab-link" class="button outline" href="/wshub/lab/">Conhecer laboratório</a></article></section><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div></section>
+<section id="dashboard" hidden><div class="btns" style="justify-content:space-between;align-items:start"><div><span class="eyebrow">Meu espaço de aprendizagem</span><h1 id="welcome">Bem-vindo ao WS Hub</h1><p class="muted" id="profile-email"></p></div><button id="exit" class="button outline">Sair da conta</button></div><p id="app-status" class="msg" role="status" aria-live="polite" tabindex="-1"></p><div class="catalog-dashboard"><a class="catalog-link" href="/wshub/cursos/">Acesse aqui todos os cursos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><h2>Meus cursos</h2><p class="muted">Seus cursos, avanços e certificados ficam organizados aqui.</p><div id="my-courses" class="course-list"></div><section id="ws-lab-access" hidden style="margin-top:24px" aria-labelledby="ws-lab-title"><div class="separator"></div><h2 id="ws-lab-title">Laboratório complementar · Do prompt ao site</h2><article class="course" style="border-color:#957b53"><div><span class="tag" id="ws-lab-status">BÔNUS DA FORMAÇÃO</span><h3>Turbine seu site</h3><p class="muted" id="ws-lab-description"></p></div><a id="ws-lab-link" class="button outline" href="/wshub/lab/">Conhecer laboratório</a></article></section><section id="ws-labs-section" hidden style="margin-top:26px" aria-labelledby="ws-labs-title"><div class="separator"></div><h2 id="ws-labs-title">WS Lab</h2><p class="muted">Experiências complementares e práticas. Não são cursos e não emitem certificados.</p><h3>Meus Labs</h3><div id="my-labs" class="course-list"></div><h3 id="open-labs-title">Disponíveis para você</h3><div id="open-labs" class="course-list"></div><div id="locked-labs-wrap" hidden><h3>Bloqueados por pré-requisito</h3><div id="locked-labs" class="course-list"></div></div></section><div class="separator"></div><h2>Outras formações</h2><p class="muted">Escolha uma formação com inscrições abertas. Ela será vinculada à mesma conta.</p><div id="open-courses" class="course-list"></div><section id="locked-courses-wrap" hidden style="margin-top:20px"><h3>Formações com pré-requisito pendente</h3><p class="muted">Conclua os cursos indicados para liberar a inscrição.</p><div id="locked-courses" class="course-list"></div></section></section>
 </main>
 <dialog id="enroll-dialog" aria-labelledby="enroll-heading"><h2 id="enroll-heading">Inscrição na formação</h2><p class="muted" id="enroll-title"></p><form id="enroll-form" novalidate><label for="enroll-phone">Celular com DDD (no primeiro cadastro)</label><input id="enroll-phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(31) 99999-9999"><label id="enroll-coupon-wrap" for="enroll-coupon" hidden>Cupom de desconto (opcional)<input id="enroll-coupon" type="text" autocomplete="off" maxlength="30" placeholder="Digite seu cupom"></label><div class="checkboxline"><input type="checkbox" id="enroll-consent" required><label for="enroll-consent">Autorizo o uso dos meus dados para inscrição, acompanhamento da formação e emissão do certificado, conforme o aviso de privacidade do WS Hub.</label></div><p id="enroll-error" class="msg" role="alert"></p><div class="btns"><button class="button" type="submit" id="enroll-submit">Confirmar matrícula</button><button class="button alt" type="button" id="enroll-cancel">Cancelar</button></div></form></dialog>
 <footer class="footer"><div class="wrap">WS Hub · Ambiente de aprendizagem · <a href="/wshub/">Página principal</a></div></footer>
@@ -192,22 +194,39 @@ function coursePage(slug,experiencia){
  return '/wshub/aluno/curso/?ref='+encodeURIComponent(slug);
 }
 function card(course,active){
- const wrapper=node('article','course');const left=node('div');const tag=node('span','tag',active?'MATRÍCULA '+course.situacao.toUpperCase():'INSCRIÇÕES ABERTAS');left.append(tag);
+ const wrapper=node('article','course');const left=node('div');const locked=course.situacao==='pre_requisito';
+ const tag=node('span','tag',locked?'PRÉ-REQUISITO PENDENTE':active?'MATRÍCULA '+course.situacao.toUpperCase():'INSCRIÇÕES ABERTAS');left.append(tag);
  left.append(node('h3','',course.titulo));
  if(course.subtitulo)left.append(node('p','muted',course.subtitulo));
  if(active)left.append(node('p','muted',(course.concluidas||0)+' de '+(course.totalAulas||0)+' aulas concluídas'+(course.certificadoId?' · Certificado emitido':'')));
  else left.append(node('p','muted','Investimento: '+coursePriceText(course)));
- if(active&&course.online&&course.situacao==='concluida'){
- const action=node('button','button alt',course.certificadoId?'Abrir certificado':course.feedbackConcluido?'Meu certificado':'Avaliar curso');
- action.onclick=async()=>{action.disabled=true;try{const t=await call('/api/conta/formacoes/'+encodeURIComponent(course.slug)+'/acesso',{method:'POST'});await WSAvaliacao.show(course.slug,t.token)}catch(e){alert(e.message)}finally{action.disabled=false}};
- left.append(action);
+ if(locked&&course.preRequisitosPendentes?.length)left.append(node('p','muted','Conclua: '+course.preRequisitosPendentes.join(', ')));
+ if(active&&course.online&&course.situacao==='concluida'&&!locked){
+  const action=node('button','button alt',course.certificadoId?'Abrir certificado':course.feedbackConcluido?'Meu certificado':'Avaliar curso');
+  action.onclick=async()=>{action.disabled=true;try{const t=await call('/api/conta/formacoes/'+encodeURIComponent(course.slug)+'/acesso',{method:'POST'});await WSAvaliacao.show(course.slug,t.token)}catch(e){alert(e.message)}finally{action.disabled=false}};
+  left.append(action);
  }
  if(course.plano?.mode==='opcional'&&!course.certificadoId)left.append(node('p','muted','Certificado opcional · '+(course.plano.valor/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})));
  wrapper.append(left);
- const btn=node('button','button '+(active?'':'alt'),active?(course.situacao==='pendente'?'Aguardando aprovação':'Continuar meu curso'):(course.cortesia?(course.cobranca==='pago'?'Ativar cortesia':'Solicitar cortesia'):course.cobranca==='pago'?'Comprar curso':'Inscrever-me'));
- if(active&&course.situacao!=='ativa'&&course.situacao!=='concluida')btn.disabled=true;
+ const btn=node('button','button '+(active?'':'alt'),locked?'Conclua os pré-requisitos':active?(course.situacao==='pendente'?'Aguardando aprovação':'Continuar meu curso'):(course.cortesia?(course.cobranca==='pago'?'Ativar cortesia':'Solicitar cortesia'):course.cobranca==='pago'?'Comprar curso':'Inscrever-me'));
+ if(locked||(active&&course.situacao!=='ativa'&&course.situacao!=='concluida'))btn.disabled=true;
  btn.addEventListener('click',()=>active?openCourse(course):openEnrollment(course));wrapper.append(btn);return wrapper;
 }
+function labCard(lab,mode){
+ const wrapper=node('article','course ws-lab-card'),left=node('div');
+ const labLocked=mode==='blocked'||lab.situacao==='pre_requisito',labDenied=lab.situacao==='bloqueada'||lab.situacao==='pendente';const tag=node('span','tag',labLocked?'PRÉ-REQUISITO PENDENTE':labDenied?'ACESSO BLOQUEADO':'WS LAB · COMPLEMENTAR');left.append(tag);
+ left.append(node('h3','',lab.titulo));if(lab.subtitulo)left.append(node('p','muted',lab.subtitulo));
+ if(mode==='active')left.append(node('p','muted',(lab.concluidas||0)+' de '+(lab.totalAulas||0)+' etapas concluídas · Sem certificado'));
+ if(lab.preRequisitos?.length)left.append(node('p','muted','Pré-requisito: '+lab.preRequisitos.join(', ')));
+ if(mode==='blocked'&&lab.preRequisitosPendentes?.length)left.append(node('p','muted','Conclua: '+lab.preRequisitosPendentes.join(', ')));
+ wrapper.append(left);const btn=node('button','button '+(mode==='active'?'':'alt'),mode==='blocked'?'Conclua os pré-requisitos':mode==='active'?'Acessar WS Lab':'Abrir WS Lab');
+ if(mode==='blocked'||(mode==='active'&&['bloqueada','pendente','pre_requisito'].includes(lab.situacao)))btn.disabled=true;
+ btn.addEventListener('click',()=>openCourse(lab));wrapper.append(btn);return wrapper;
+}
+function lockedCourseCard(course){
+ const wrapper=node('article','course'),left=node('div');left.append(node('span','tag','PRÉ-REQUISITO'));left.append(node('h3','',course.titulo));if(course.subtitulo)left.append(node('p','muted',course.subtitulo));left.append(node('p','muted','Para se inscrever, conclua: '+(course.preRequisitosPendentes||[]).join(', ')));wrapper.append(left);const btn=node('button','button alt','Conclua os pré-requisitos');btn.disabled=true;wrapper.append(btn);return wrapper;
+}
+
 const requestMaster155=data=>call('/api/conta/master',{method:'POST',data});
 async function openMaster155(c,mode='review'){
  if(!c)return;
@@ -226,20 +245,25 @@ async function openMaster155(c,mode='review'){
 function renderMaster155(){
  $('master155')?.remove();if(!me?.master)return;
  const area=node('section','panel');area.id='master155';
- const title=node('h2','','Acesso master'),hint=node('p','muted','Escolha como deseja percorrer a formação. A prévia não altera matrículas, progresso oficial ou certificados.');
- const select=node('select');select.setAttribute('aria-label','Curso para revisar');select.style.cssText='width:100%;max-width:100%;padding:12px;color:#fff;background:#102e4d;border:1px solid #345674;border-radius:8px';
- for(const c of me.cursosMaster){const opt=node('option','',c.titulo+' · '+c.status);opt.value=c.slug;select.append(opt)}
- const mode=node('select');mode.setAttribute('aria-label','Modo de acesso Master');mode.style.cssText=select.style.cssText;
- const studentMode=node('option','','Modo aluno · começar do início');studentMode.value='student';
- const reviewMode=node('option','','Modo revisão · tudo liberado');reviewMode.value='review';reviewMode.selected=true;mode.append(studentMode,reviewMode);
- const open=node('button','button','Abrir curso');const buttons=node('div','btns');buttons.style.marginTop='12px';buttons.append(open);
- const note=node('p','muted','Modo aluno: progresso de teste separado do aluno real. Modo revisão: todas as etapas liberadas. Nenhum dos dois emite certificado.');
- area.append(title,hint,select,mode,buttons,note);
- const heading=$('my-courses').previousElementSibling;
- (heading?.matches('h2,h3')?heading:$('my-courses')).before(area);
- open.disabled=!select.value;
- open.onclick=()=>openMaster155(me.cursosMaster.find(x=>x.slug===select.value),mode.value);
+ const title=node('h2','','Acesso master'),hint=node('p','muted','Revise Cursos e WS Labs separadamente. A prévia não altera matrículas, progresso oficial ou certificados.');
+ const courseSelect=node('select');courseSelect.setAttribute('aria-label','Curso para revisar');courseSelect.style.cssText='width:100%;max-width:100%;padding:12px;color:#fff;background:#102e4d;border:1px solid #345674;border-radius:8px';
+ courseSelect.append(node('option','','Selecione um Curso'));courseSelect.options[0].value='';
+ for(const c of me.cursosMaster||[]){const opt=node('option','',c.titulo+' · '+c.status);opt.value=c.slug;courseSelect.append(opt)}
+ const labSelect=node('select');labSelect.setAttribute('aria-label','WS Lab para revisar');labSelect.style.cssText=courseSelect.style.cssText;
+ labSelect.append(node('option','','Selecione um WS Lab'));labSelect.options[0].value='';
+ for(const c of me.labsMaster||[]){const opt=node('option','',c.titulo+' · '+c.status);opt.value=c.slug;labSelect.append(opt)}
+ const mode=node('select');mode.setAttribute('aria-label','Modo de acesso Master');mode.style.cssText=courseSelect.style.cssText;
+ const studentMode=node('option','','Modo aluno · começar do início');studentMode.value='student';const reviewMode=node('option','','Modo revisão · tudo liberado');reviewMode.value='review';reviewMode.selected=true;mode.append(studentMode,reviewMode);
+ const openCourseButton=node('button','button','Abrir Curso');const openLabButton=node('button','button alt','Abrir WS Lab');const buttons=node('div','btns');buttons.style.marginTop='12px';buttons.append(openCourseButton,openLabButton);
+ const note=node('p','muted','Modo aluno: progresso de teste separado do aluno real. Modo revisão: todas as etapas liberadas. WS Labs não emitem certificado.');
+ area.append(title,hint,node('label','','Curso'),courseSelect,node('label','','WS Lab'),labSelect,mode,buttons,note);
+ const heading=$('my-courses').previousElementSibling;(heading?.matches('h2,h3')?heading:$('my-courses')).before(area);
+ openCourseButton.disabled=!courseSelect.value;openLabButton.disabled=!labSelect.value;
+ courseSelect.onchange=()=>openCourseButton.disabled=!courseSelect.value;labSelect.onchange=()=>openLabButton.disabled=!labSelect.value;
+ openCourseButton.onclick=()=>openMaster155(me.cursosMaster.find(x=>x.slug===courseSelect.value),mode.value);
+ openLabButton.onclick=()=>openMaster155(me.labsMaster.find(x=>x.slug===labSelect.value),mode.value);
 }
+
 
 
 async function refresh(){
@@ -247,26 +271,34 @@ async function refresh(){
  const retired=new Set(['jovens','curriculo-e-midias-digitais-para-jovens']);
  me.formacoes=(me.formacoes||[]).filter(c=>!retired.has(c.slug));
  me.disponiveis=(me.disponiveis||[]).filter(c=>!retired.has(c.slug));
+ me.disponiveisBloqueadas=(me.disponiveisBloqueadas||[]).filter(c=>!retired.has(c.slug));
+ me.labs=me.labs||[];me.labsDisponiveis=me.labsDisponiveis||[];me.labsBloqueados=me.labsBloqueados||[];
  setAuthenticated(true);
  const first=(me.aluno?.nome||'').split(/\s+/)[0];$('welcome').textContent=first?'Olá, '+first+'!':'Bem-vindo de volta!';
  $('profile-email').textContent=me.aluno?.email||'';
  const mine=$('my-courses'),available=$('open-courses');mine.replaceChildren();available.replaceChildren();
+ const myLabs=$('my-labs'),openLabs=$('open-labs'),lockedLabs=$('locked-labs'),lockedCourses=$('locked-courses');myLabs.replaceChildren();openLabs.replaceChildren();lockedLabs.replaceChildren();lockedCourses.replaceChildren();
  if(!me.formacoes?.length)mine.append(node('p','muted','Você ainda não possui matrículas. Escolha uma formação abaixo.'));
  else me.formacoes.forEach(x=>mine.append(card(x,true)));
  renderMaster155();
  const labCourse=me.formacoes.find(c=>c.slug==='do-prompt-ao-site');
  const labUnlocked=labCourse?.situacao==='concluida';
  $('ws-lab-access').hidden=!labCourse;
- $('ws-lab-status').textContent=labUnlocked?'ACESSO LIBERADO':'BENEFÍCIO DA FORMAÇÃO';
+ $('ws-lab-status').textContent=labUnlocked?'ACESSO LIBERADO':'BÔNUS DA FORMAÇÃO';
  $('ws-lab-description').textContent=labUnlocked?'Seu primeiro site foi apenas o começo. Explore as experiências e conquistas digitais. Acesso permanente.':'Conclua Do prompt ao site para desbloquear o laboratório. Você já pode conhecer as demonstrações.';
  $('ws-lab-link').textContent=labUnlocked?'Acessar meu laboratório':'Conhecer laboratório';
  $('ws-lab-link').className=labUnlocked?'button':'button outline';
  if(!me.disponiveis?.length)available.append(node('p','muted','Nenhuma nova formação com inscrições abertas no momento.'));
  else me.disponiveis.forEach(x=>available.append(card(x,false)));
+ const labsSection=$('ws-labs-section');labsSection.hidden=!(me.labs.length||me.labsDisponiveis.length||me.labsBloqueados.length);
+ if(!me.labs.length)myLabs.append(node('p','muted','Você ainda não abriu nenhum WS Lab.'));else me.labs.forEach(x=>myLabs.append(labCard(x,'active')));
+ if(!me.labsDisponiveis.length)openLabs.append(node('p','muted','Nenhum WS Lab novo está liberado para sua conta.'));else me.labsDisponiveis.forEach(x=>openLabs.append(labCard(x,'available')));
+ $('locked-labs-wrap').hidden=!me.labsBloqueados.length;if(me.labsBloqueados.length)me.labsBloqueados.forEach(x=>lockedLabs.append(labCard(x,'blocked')));
+ $('locked-courses-wrap').hidden=!me.disponiveisBloqueadas.length;if(me.disponiveisBloqueadas.length)me.disponiveisBloqueadas.forEach(x=>lockedCourses.append(lockedCourseCard(x)));
  // Acesso direto pelo catálogo: usa o login existente e identifica a formação correta.
  if(!deepLinkHandled){
    const query=new URLSearchParams(location.search);const refParam=query.get('ref');
-   const requested=query.get('curso')||(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam)?refParam:'');
+   const requested=query.get('curso')||((me.labs||[]).concat(me.labsDisponiveis||[],me.labsBloqueados||[]).some(x=>x.slug===refParam)?refParam:(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam)?refParam:''));
    if(requested){
      deepLinkHandled=true;query.delete('curso');if(['do-prompt-ao-site','do-prompt-ao-sistema','autoridade-digital','ia-na-pratica','curriculo-e-midias-digitais','jovens','curriculo-e-midias-digitais-para-jovens'].includes(refParam))query.delete('ref');
      history.replaceState(null,'',location.pathname+(query.toString()?'?'+query.toString():'')+location.hash);
@@ -282,12 +314,17 @@ async function refresh(){
        (requested==='autoridade-digital'&&/autoridade digital/i.test(course.titulo||''))||
        (requested==='do-prompt-ao-site'&&/do prompt ao site/i.test(course.titulo||''))||
        (requested==='do-prompt-ao-sistema'&&/do prompt ao sistema/i.test(course.titulo||''));
-     const enrolled=(me.formacoes||[]).find(match);
-     const open=(me.disponiveis||[]).find(match);
-     const masterTarget=me.master&&me.cursosMaster?.find(match);
+     const enrolled=(me.formacoes||[]).find(match),open=(me.disponiveis||[]).find(match);
+     const enrolledLab=(me.labs||[]).find(match),openLab=(me.labsDisponiveis||[]).find(match),blockedLab=(me.labsBloqueados||[]).find(match);
+     const blockedCourse=(me.disponiveisBloqueadas||[]).find(match);
+     const masterTarget=me.master&&[...(me.cursosMaster||[]),...(me.labsMaster||[])].find(match);
      if(masterTarget)await openMaster155(masterTarget);
+     else if(enrolledLab)openCourse(enrolledLab);
+     else if(openLab)openCourse(openLab);
+     else if(blockedLab)info('app-status','Este WS Lab exige a conclusão de: '+(blockedLab.preRequisitosPendentes||[]).join(', ')+'.');
      else if(enrolled&&['ativa','concluida'].includes(enrolled.situacao))openCourse(enrolled);
      else if(enrolled)info('app-status','Você já está matriculado nesta formação. Confira o estado da matrícula em Minhas formações.');
+     else if(blockedCourse)info('app-status','Para se inscrever, conclua: '+(blockedCourse.preRequisitosPendentes||[]).join(', ')+'.');
      else if(open)openEnrollment(open);
      else info('app-status','Esta formação não está com inscrições abertas para sua conta. Confira as formações disponíveis abaixo.');
    }
