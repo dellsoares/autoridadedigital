@@ -646,12 +646,304 @@
     body.about-page #mobile-menu > a[aria-current="page"] {
       color: #fff !important;
     }
-  </style>
+  
+
+    /* HERO SOBRE — nova composição tipográfica e retrato recortado */
+    .about-page .about-page-hero {
+      padding: clamp(58px, 6.5vw, 88px) 0 clamp(58px, 6vw, 82px);
+      overflow: hidden;
+    }
+    .about-page .about-page-hero::after {
+      right: -15%;
+      top: -20%;
+      opacity: .72;
+    }
+    .about-page .about-hero-grid {
+      grid-template-columns: minmax(0, 1.18fr) minmax(330px, .82fr);
+      gap: clamp(24px, 4.2vw, 58px);
+      align-items: center;
+    }
+    .about-page .about-hero-copy {
+      max-width: 720px;
+      position: relative;
+      z-index: 2;
+    }
+    .about-page .about-hero-copy .kicker {
+      margin-bottom: 22px;
+      color: #FFBF36;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+    .about-page .about-hero-title,
+    #about-page-title.about-hero-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      max-width: 100%;
+      margin: 0 0 26px;
+      color: #FFFFFF !important;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
+      font-size: clamp(45px, 4.55vw, 64px) !important;
+      font-weight: 750 !important;
+      line-height: 1.04 !important;
+      letter-spacing: -.058em !important;
+      text-wrap: balance;
+    }
+    .about-page .about-title-line {
+      display: block;
+      min-height: 1.08em;
+      color: #FFBF36;
+      white-space: nowrap;
+    }
+    .about-page .about-title-line--fixed {
+      color: #FFFFFF;
+      font-size: .78em;
+      line-height: 1.14;
+      letter-spacing: -.05em;
+      margin: .04em 0 .06em;
+    }
+    .about-page .about-word-slot {
+      position: relative;
+      display: inline-grid;
+      overflow: hidden;
+      height: 1.12em;
+      vertical-align: bottom;
+      min-width: 11ch;
+      line-height: 1.08;
+      isolation: isolate;
+    }
+    .about-page .about-word-slot--second {
+      min-width: 12ch;
+    }
+    .about-page .about-word {
+      grid-area: 1 / 1;
+      display: block;
+      align-self: start;
+      white-space: nowrap;
+      color: #FFBF36;
+      transform: translateY(0);
+      opacity: 1;
+      transition: transform .48s cubic-bezier(.2,.72,.22,1), opacity .38s ease;
+      will-change: transform, opacity;
+    }
+    .about-page .about-word.is-entering {
+      transform: translateY(112%);
+      opacity: 0;
+    }
+    .about-page .about-word.is-entering.is-current {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .about-page .about-word.is-exiting {
+      transform: translateY(-112%);
+      opacity: 0;
+    }
+    .about-page .about-hero-lead,
+    #about-hero-lead {
+      max-width: 690px;
+      margin: 0;
+      color: #D5DFEA !important;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
+      font-size: clamp(15px, 1.25vw, 17px) !important;
+      font-weight: 400;
+      line-height: 1.68 !important;
+      letter-spacing: 0;
+    }
+    .about-page .about-lead-line {
+      display: block;
+    }
+    .about-page .about-hero-lead strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .about-page .about-hero-lead .about-lead-highlight {
+      color: #FFBF36 !important;
+      font-weight: 700;
+    }
+    .about-page .about-hero-visual {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 390px);
+      aspect-ratio: 1108 / 1901;
+      margin: 0 auto;
+      isolation: isolate;
+    }
+    .about-page .about-hero-visual::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 82%;
+      aspect-ratio: 1;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(50,99,152,.24), rgba(50,99,152,.08) 48%, transparent 72%);
+      pointer-events: none;
+    }
+    .about-page .about-hero-visual > img {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 30px rgba(0,0,0,.22));
+    }
+    .about-page .about-service-panel {
+      position: absolute;
+      z-index: 3;
+      left: 55%;
+      top: 66%;
+      width: min(70%, 182px);
+      transform: translate(-50%, -50%) perspective(900px) rotateX(5deg) rotateY(-7deg);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      padding: 7px;
+      border: 1px solid rgba(255,191,54,.42);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(9,28,51,.94), rgba(22,54,86,.91));
+      box-shadow: 0 15px 32px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .about-page .about-service-tile {
+      min-width: 0;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 6px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(50,99,152,.17));
+      color: #FFFFFF;
+      font-size: 8px;
+      line-height: 1.15;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .about-page .about-service-tile svg {
+      display: block;
+      flex: 0 0 17px;
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: #FFBF36;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 3px rgba(50,99,152,.65));
+    }
+    .about-page .about-sr-only {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0,0,0,0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
+    @media (max-width: 1100px) {
+      .about-page .about-hero-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+        gap: 24px;
+      }
+      .about-page .about-hero-title,
+      #about-page-title.about-hero-title {
+        font-size: clamp(43px, 4.7vw, 55px) !important;
+      }
+      .about-page .about-hero-visual {
+        width: min(100%, 350px);
+      }
+    }
+    @media (max-width: 760px) {
+      .about-page .about-page-hero {
+        padding: 58px 0 48px;
+      }
+      .about-page .about-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+      }
+      .about-page .about-hero-copy {
+        max-width: 100%;
+      }
+      .about-page .about-hero-title,
+      #about-page-title.about-hero-title {
+        font-size: clamp(42px, 10.2vw, 54px) !important;
+        line-height: 1.05 !important;
+        margin-bottom: 22px;
+      }
+      .about-page .about-title-line {
+        min-height: 1.08em;
+      }
+      .about-page .about-title-line--fixed {
+        font-size: .76em;
+      }
+      .about-page .about-word-slot {
+        min-width: 11ch;
+      }
+      .about-page .about-word-slot--second {
+        min-width: 12ch;
+      }
+      .about-page .about-hero-lead,
+      #about-hero-lead {
+        max-width: 100%;
+        font-size: 16px !important;
+        line-height: 1.65 !important;
+      }
+      .about-page .about-lead-line {
+        display: inline;
+      }
+      .about-page .about-hero-visual {
+        width: min(88%, 330px);
+        margin: 0 auto;
+      }
+      .about-page .about-service-panel {
+        width: min(72%, 172px);
+        left: 55%;
+        top: 66%;
+        gap: 5px;
+        padding: 6px;
+      }
+      .about-page .about-service-tile {
+        min-height: 31px;
+        gap: 4px;
+        padding: 5px;
+        font-size: 7px;
+      }
+      .about-page .about-service-tile svg {
+        flex-basis: 16px;
+        width: 16px;
+        height: 16px;
+      }
+    }
+    @media (max-width: 380px) {
+      .about-page .about-hero-title,
+      #about-page-title.about-hero-title {
+        font-size: 39px !important;
+      }
+      .about-page .about-service-panel {
+        width: min(72%, 172px);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-page .about-word {
+        transition: none !important;
+      }
+    }
+</style>
 
 <link rel="stylesheet" href="/shared/header-standard.css?v=20261228-2">
 <script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>
   <link rel="stylesheet" href="/shared/footer-compact.css?v=20261228-2">
 <link rel="stylesheet" href="/shared/site-typography.css?v=20261228-1"/>
+  <link rel="preload" as="image" href="/assets/sobre/wendell-sobre-hero.webp" fetchpriority="high"/>
 </head>
 <body class="about-page ws-standard-header">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -762,25 +1054,79 @@
 <a href="/#contato">Contato <span>08</span></a>
 </nav>
 <main id="conteudo">
-  <section class="about-page-hero galaxy" id="inicio" aria-labelledby="about-page-title">
-    <div class="container">
-      <div class="about-hero-grid">
-        <div class="about-hero-copy" data-about-reveal>
-          <div class="kicker"><span class="dot"></span> 05 / QUEM CONECTA AS PEÇAS</div>
-          <h1 id="about-page-title">De vendas à inteligência artificial: uma trajetória construída <em>na prática.</em></h1>
-          <p>Minha história passa por vendas, comunicação institucional, setor público, projetos sociais, marketing digital e tecnologia. Cada etapa me aproximou de problemas diferentes - e me ensinou a olhar para cada projeto com atenção à mensagem, à operação e às pessoas que precisam tomar uma decisão.</p>
-          <div class="about-hero-actions">
-            <a class="btn btn-gold" href="#trajetoria">Percorrer a linha do tempo <span aria-hidden="true">↘</span></a>
-            <a class="about-text-link" href="/#contato">Conversar sobre um projeto ↗</a>
+  <section aria-labelledby="about-page-title" class="about-page-hero galaxy" id="inicio">
+  <div class="container">
+    <div class="about-hero-grid">
+      <div class="about-hero-copy">
+        <div class="kicker"><span class="dot" aria-hidden="true"></span> TRAJETÓRIA</div>
+
+        <h1 class="about-hero-title" id="about-page-title">
+          <span class="about-sr-only">Estratégia, comunicação, experiência e propósito para conectar negócios, pessoas e instituições.</span>
+          <span class="about-title-line" aria-hidden="true">
+            <span class="about-word-slot about-word-slot--first" data-words='["Estratégia","Comunicação","Experiência","Propósito"]'>
+              <span class="about-word is-current">Estratégia</span>
+            </span>
+          </span>
+          <span class="about-title-line about-title-line--fixed" aria-hidden="true">para conectar</span>
+          <span class="about-title-line" aria-hidden="true">
+            <span class="about-word-slot about-word-slot--second" data-words='["negócios","pessoas","instituições"]'>
+              <span class="about-word is-current">negócios</span>
+            </span>
+          </span>
+        </h1>
+
+        <p class="about-hero-lead" id="about-hero-lead">
+          <span class="about-lead-line">Minha trajetória reúne <strong>experiências</strong> em agências de marketing e SEO,</span>
+          <span class="about-lead-line">na Câmara Legislativa, em associação comercial, assessoria,</span>
+          <span class="about-lead-line">voluntariado e serviços B2B. Hoje, <strong class="about-lead-highlight">transformo</strong> esse repertório</span>
+          <span class="about-lead-line">multidisciplinar em uma atuação personalizada e estratégica.</span>
+        </p>
+      </div>
+
+      <figure class="about-hero-visual" aria-label="Retrato de Wendell Soares apresentando quatro áreas de atuação digital">
+        <img
+          src="/assets/sobre/wendell-sobre-hero.webp"
+          alt="Retrato de Wendell Soares com a palma da mão aberta."
+          width="1108"
+          height="1901"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="about-service-panel" role="list" aria-label="Principais áreas de atuação">
+          <div class="about-service-tile" role="listitem">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#FFBF36" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="5.5" width="25" height="21" rx="3"/>
+              <path d="M4 12h24M8 9h.1M11 9h.1M14 9h.1M9 17h7M9 21h14"/>
+            </svg>
+            <span>Sites</span>
+          </div>
+          <div class="about-service-tile" role="listitem">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#FFBF36" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="13.5" cy="13.5" r="8.5"/>
+              <path d="m20 20 7 7M13.5 9v9M9 13.5h9"/>
+            </svg>
+            <span>SEO + IA</span>
+          </div>
+          <div class="about-service-tile" role="listitem">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#FFBF36" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M8 3.5h11l6 6v19H8z"/>
+              <path d="M19 3.5v7h6M12 16h9M12 20h9M12 24h6"/>
+            </svg>
+            <span>Conteúdo</span>
+          </div>
+          <div class="about-service-tile" role="listitem">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#FFBF36" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="12"/>
+              <circle cx="16" cy="16" r="6"/>
+              <path d="m20.5 11.5-3 8-6 2 3-8z"/>
+            </svg>
+            <span>Estratégia</span>
           </div>
         </div>
-        <div class="about-hero-mark" aria-label="Símbolo da marca Wendell Soares">
-          <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/d55039d8ee3612ff43ed9807cc6dea86c215ff3d/avatar_wendell.png" alt="Retrato de Wendell Soares" width="1254" height="1254" fetchpriority="high">
-          <span>WS / 2007-2025</span>
-        </div>
-      </div>
+      </figure>
     </div>
-  </section>
+  </div>
+</section>
   <section class="about-timeline-section" id="trajetoria" aria-labelledby="timeline-title">
     <div class="container">
       <div class="about-section-head" data-about-reveal>
@@ -1217,5 +1563,42 @@
     dialog?.addEventListener('close', () => lastTrigger?.focus());
   })();
 </script>
+
+<script id="about-hero-word-rotators">
+(() => {
+  const root = document.querySelector('.about-page-hero');
+  if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  root.querySelectorAll('.about-word-slot').forEach((slot, index) => {
+    let words;
+    try { words = JSON.parse(slot.dataset.words || '[]'); } catch (_) { words = []; }
+    if (words.length < 2) return;
+
+    let currentIndex = 0;
+    const rotate = () => {
+      const current = slot.querySelector('.about-word.is-current');
+      if (!current) return;
+
+      current.classList.remove('is-current');
+      current.classList.add('is-exiting');
+
+      currentIndex = (currentIndex + 1) % words.length;
+      const next = document.createElement('span');
+      next.className = 'about-word is-entering';
+      next.textContent = words[currentIndex];
+      slot.appendChild(next);
+
+      requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-current')));
+      window.setTimeout(() => current.remove(), 520);
+    };
+
+    window.setTimeout(() => {
+      rotate();
+      window.setInterval(rotate, 3600);
+    }, 3300 + index * 480);
+  });
+})();
+</script>
+
 </body>
 </html>
