@@ -31,6 +31,30 @@
   });
 })();
 
+
+
+/* Giro dos cards: clique para revelar o texto e novo clique para retornar. */
+(() => {
+  const cards = document.querySelectorAll('.ws-reputation-page main .rep-flip-card');
+  cards.forEach(card => {
+    const front = card.querySelector('.rep-flip-front');
+    const back = card.querySelector('.rep-flip-back');
+    const title = card.querySelector('.rep-flip-title')?.textContent.trim() || 'Card';
+    if (!front || !back) return;
+
+    const setFlipped = flipped => {
+      card.classList.toggle('is-flipped', flipped);
+      card.setAttribute('aria-expanded', String(flipped));
+      card.setAttribute('aria-label', `${title}. ${flipped ? 'Voltar ao título.' : 'Mostrar explicação.'}`);
+      front.setAttribute('aria-hidden', String(flipped));
+      back.setAttribute('aria-hidden', String(!flipped));
+    };
+
+    setFlipped(false);
+    card.addEventListener('click', () => setFlipped(!card.classList.contains('is-flipped')));
+  });
+})();
+
 /* Entradas ao rolar, independentes do script da home. */
 (() => {
   const page = document.querySelector('.ws-reputation-page');

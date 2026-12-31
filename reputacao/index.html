@@ -18,11 +18,11 @@
   <link rel="stylesheet" href="/reputacao/site-base.css?v=4">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/shared/global.css">
-  <link rel="stylesheet" href="/reputacao/reputacao.css?v=4">
+  <link rel="stylesheet" href="/reputacao/reputacao.css?v=5">
   <link rel="stylesheet" href="/reputacao/ilustracoes.css?v=4">
   <script src="/shared/global.js" defer></script>
   <script src="/privacy.js" defer></script>
-  <script src="/reputacao/script.js?v=4" defer></script>
+  <script src="/reputacao/script.js?v=5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -225,24 +225,39 @@
           <p class="rep-section-aside">Jusbrasil, Escavador, tribunais e mecanismos de busca podem exibir referências a processos. Mas um resultado isolado não explica, por si só, a posição da pessoa, o andamento do caso ou seu desfecho.</p>
         </div>
         <div class="rep-context-grid">
-          <article class="rep-context-card">
-            <span class="rep-card-number">01</span>
-            <div class="rep-card-symbol">⌕</div>
-            <h3>O nome aparece</h3>
-            <p>Uma pesquisa pode reunir páginas de diferentes origens, períodos e naturezas. É necessário identificar cada URL e a fonte responsável pela informação.</p>
-          </article>
-          <article class="rep-context-card rep-context-card-featured">
-            <span class="rep-card-number">02</span>
-            <div class="rep-card-symbol">◇</div>
-            <h3>O contexto importa</h3>
-            <p>Ser autor, réu, interessado ou representante são situações diferentes. A presença em um registro não equivale, por si só, a uma condenação ou comprovação de irregularidade.</p>
-          </article>
-          <article class="rep-context-card">
-            <span class="rep-card-number">03</span>
-            <div class="rep-card-symbol">◎</div>
-            <h3>A presença precisa ser construída</h3>
-            <p>Quando a trajetória profissional e pública está pouco documentada, registros de terceiros podem ocupar espaço relevante. Conteúdo legítimo ajuda a oferecer mais contexto.</p>
-          </article>
+          <button class="rep-context-card rep-flip-card" type="button" aria-expanded="false" aria-label="O nome aparece. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">⌕</span>
+                <span class="rep-flip-title">O nome aparece</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Uma pesquisa pode reunir páginas de diferentes origens, períodos e naturezas. É necessário identificar cada URL e a fonte responsável pela informação.</span>
+              </span>
+            </span>
+          </button>
+          <button class="rep-context-card rep-context-card-featured rep-flip-card" type="button" aria-expanded="false" aria-label="O contexto importa. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">◇</span>
+                <span class="rep-flip-title">O contexto importa</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Ser autor, réu, interessado ou representante são situações diferentes. A presença em um registro não equivale, por si só, a uma condenação ou comprovação de irregularidade.</span>
+              </span>
+            </span>
+          </button>
+          <button class="rep-context-card rep-flip-card" type="button" aria-expanded="false" aria-label="A presença precisa ser construída. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">◎</span>
+                <span class="rep-flip-title">A presença precisa ser construída</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Quando a trajetória profissional e pública está pouco documentada, registros de terceiros podem ocupar espaço relevante. Conteúdo legítimo ajuda a oferecer mais contexto.</span>
+              </span>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -293,7 +308,7 @@
           </article>
           <article class="rep-front-card rep-front-card-highlight">
             <div class="rep-front-top"><span>Frente 02</span><span class="rep-front-icon">✧</span></div>
-            <h3>Construção de presença positiva</h3>
+            <h3>Presença positiva</h3>
             <p class="rep-front-description">Desenvolver conteúdo institucional e informativo para apresentar trajetória, atuação, realizações e posicionamentos com clareza e consistência.</p>
             <figure class="rep-editorial-art rep-editorial-art-front">
               <div class="rep-editorial-art-media">
@@ -324,10 +339,50 @@
           <p class="rep-section-aside">Os termos são diferentes e não representam direitos automáticos. A medida adequada depende da origem, do conteúdo, do interesse público, da legislação e das regras de cada plataforma.</p>
         </div>
         <div class="rep-options-grid">
-          <article class="rep-option-card"><span>01</span><h3>Desidentificação</h3><p>Avaliação de pedidos para reduzir ou retirar a associação direta entre um nome e determinado registro, quando houver hipótese e canal cabíveis.</p></article>
-          <article class="rep-option-card"><span>02</span><h3>Desindexação</h3><p>Pedido para desvincular uma página de determinadas pesquisas, sem necessariamente excluir o conteúdo original da fonte.</p></article>
-          <article class="rep-option-card"><span>03</span><h3>Correção ou atualização</h3><p>Encaminhamento de solicitações para corrigir informações incorretas, incompletas ou desatualizadas, junto ao responsável adequado.</p></article>
-          <article class="rep-option-card"><span>04</span><h3>Remoção de conteúdo</h3><p>Avaliação de situações em que exista fundamento específico para solicitar a retirada de uma publicação ou dado. Não se aplica apenas porque o conteúdo é desfavorável.</p></article>
+          <button class="rep-option-card rep-flip-card" type="button" aria-expanded="false" aria-label="Desidentificação. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">◌</span>
+                <span class="rep-flip-title">Desidentificação</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Avaliação de pedidos para reduzir ou retirar a associação direta entre um nome e determinado registro, quando houver hipótese e canal cabíveis.</span>
+              </span>
+            </span>
+          </button>
+          <button class="rep-option-card rep-flip-card" type="button" aria-expanded="false" aria-label="Desindexação. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">⌕</span>
+                <span class="rep-flip-title">Desindexação</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Pedido para desvincular uma página de determinadas pesquisas, sem necessariamente excluir o conteúdo original da fonte.</span>
+              </span>
+            </span>
+          </button>
+          <button class="rep-option-card rep-flip-card" type="button" aria-expanded="false" aria-label="Correção ou atualização. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">✎</span>
+                <span class="rep-flip-title">Correção ou atualização</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Encaminhamento de solicitações para corrigir informações incorretas, incompletas ou desatualizadas, junto ao responsável adequado.</span>
+              </span>
+            </span>
+          </button>
+          <button class="rep-option-card rep-flip-card" type="button" aria-expanded="false" aria-label="Remoção de conteúdo. Mostrar explicação.">
+            <span class="rep-flip-inner">
+              <span class="rep-flip-face rep-flip-front" aria-hidden="false">
+                <span class="rep-flip-icon" aria-hidden="true">⊖</span>
+                <span class="rep-flip-title">Remoção de conteúdo</span>
+              </span>
+              <span class="rep-flip-face rep-flip-back" aria-hidden="true">
+                <span class="rep-flip-back-copy">Avaliação de situações em que exista fundamento específico para solicitar a retirada de uma publicação ou dado. Não se aplica apenas porque o conteúdo é desfavorável.</span>
+              </span>
+            </span>
+          </button>
         </div>
         <p class="rep-terms-note"><strong>Importante:</strong> anonimização, desidentificação, desindexação, correção e remoção não são sinônimos. O enquadramento é feito conforme o caso concreto.</p>
       </div>
@@ -362,7 +417,7 @@
         <div class="rep-case-layout">
           <figure class="rep-case-figure">
             <button class="rep-case-image-button" type="button" data-open-case-image aria-label="Ampliar imagem do painel operacional do case">
-              <img src="/assets/cases/anonimizacao-painel.webp" alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas" loading="lazy" decoding="async">
+              <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/a34fb647c9ba07ab2127874f43ca542df7721d00/assets/cases/anonimizacao-painel-2.webp" alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas" loading="lazy" decoding="async">
               <span class="rep-image-zoom">Ampliar imagem</span>
             </button>
             <figcaption>Recorte operacional fornecido para o case - dados de identificação preservados.</figcaption>
@@ -603,7 +658,7 @@
 
   <dialog class="rep-image-dialog" id="rep-image-dialog" aria-label="Imagem ampliada do case">
     <button class="rep-image-dialog-close" type="button" data-close-case-image aria-label="Fechar imagem ampliada">×</button>
-    <img src="/assets/cases/anonimizacao-painel.webp" alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas">
+    <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/a34fb647c9ba07ab2127874f43ca542df7721d00/assets/cases/anonimizacao-painel-2.webp" alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas">
     <p>Recorte operacional fornecido para o case - dados de identificação preservados.</p>
   </dialog>
 </body>

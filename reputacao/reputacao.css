@@ -103,3 +103,102 @@
 
 /* Botões sem setas decorativas, inclusive quando herdadas da folha global. */
 .ws-reputation-page :is(a.btn,button.btn,.rep-text-link,.rep-law-card a,.rep-image-zoom)::after{content:none!important;display:none!important}
+
+
+/* Cards interativos com giro horizontal: O ponto de partida e Possibilidades avaliadas. */
+.ws-reputation-page main .rep-flip-card {
+  display: block;
+  width: 100%;
+  height: 214px;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--rep-line);
+  border-radius: 14px;
+  color: #f8faff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(140deg,#102e54,#0d2141);
+  box-shadow: 0 12px 32px #020d222b;
+  transition: transform .25s,border-color .25s,box-shadow .25s,opacity .78s cubic-bezier(.2,.7,.25,1),translate .78s cubic-bezier(.2,.7,.25,1);
+}
+.ws-reputation-page main .rep-context-card-featured.rep-flip-card {
+  border-color: #efbd51;
+  background: linear-gradient(145deg,#254367,#102b4f);
+}
+.ws-reputation-page main .rep-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .72s cubic-bezier(.2,.75,.25,1);
+}
+.ws-reputation-page main .rep-flip-card.is-flipped .rep-flip-inner {
+  transform: rotateY(180deg);
+}
+.ws-reputation-page main .rep-flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: clamp(20px,2.2vw,28px);
+}
+.ws-reputation-page main .rep-flip-front {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 18px;
+}
+.ws-reputation-page main .rep-flip-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #f7c65b66;
+  border-radius: 14px;
+  background: #f7c65b12;
+  color: var(--rep-gold);
+  font-size: 32px;
+  line-height: 1;
+}
+.ws-reputation-page main .rep-flip-title {
+  display: block;
+  min-width: 0;
+  color: #f8faff;
+  font-size: clamp(19px,1.65vw,25px);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+.ws-reputation-page main .rep-flip-back {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  transform: rotateY(180deg);
+}
+.ws-reputation-page main .rep-flip-back-copy {
+  display: block;
+  color: var(--rep-muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.ws-reputation-page main .rep-flip-card:focus-visible {
+  outline: 3px solid #e4ad40;
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .ws-reputation-page main .rep-flip-card { height: 184px; }
+  .ws-reputation-page main .rep-flip-face { padding: 22px; }
+  .ws-reputation-page main .rep-flip-icon { flex-basis: 46px; width: 46px; height: 46px; font-size: 29px; }
+  .ws-reputation-page main .rep-flip-title { font-size: clamp(20px,5.5vw,25px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-reputation-page main .rep-flip-inner,
+  .ws-reputation-page main .rep-flip-card { transition: none; }
+}
