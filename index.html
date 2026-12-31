@@ -2067,6 +2067,88 @@ body.ci-dialog-open { overflow:hidden; }
   cursor: pointer;
 }
 </style>
+<style id="central-intelligence-controls-overlay">
+/* Barra de controle independente do painel e do documento carregado no iframe. */
+#widgets .ci-dialog {
+  isolation: isolate;
+}
+#widgets .ci-dialog-controls {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+#widgets .ci-dialog-controls .ci-dialog-back,
+#widgets .ci-dialog-controls .ci-dialog-close {
+  position: relative !important;
+  z-index: 2147483647 !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  box-shadow: 0 4px 22px rgba(0,0,0,.45) !important;
+}
+#widgets .ci-dialog-controls .ci-dialog-back {
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  border: 1px solid #FFBF36 !important;
+  border-radius: 9px !important;
+  background: #0D213C !important;
+  color: #FFBF36 !important;
+  font: 700 13px/1 Inter,system-ui,sans-serif !important;
+  white-space: nowrap !important;
+}
+#widgets .ci-dialog-controls .ci-dialog-close {
+  flex: 0 0 44px !important;
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border: 1px solid #FFBF36 !important;
+  border-radius: 9px !important;
+  background: #0D213C !important;
+  color: #FFBF36 !important;
+  font: 400 29px/1 Inter,system-ui,sans-serif !important;
+}
+#widgets .ci-dialog-controls .ci-dialog-back:hover,
+#widgets .ci-dialog-controls .ci-dialog-close:hover {
+  background: #FFBF36 !important;
+  color: #0D213C !important;
+}
+#widgets .ci-dialog-panel > .ci-dialog-header {
+  display: none !important;
+}
+@media (max-width: 700px) {
+  #widgets .ci-dialog-controls {
+    top: 8px !important;
+    left: 8px !important;
+    right: 8px !important;
+    min-height: 40px !important;
+  }
+  #widgets .ci-dialog-controls .ci-dialog-back {
+    min-height: 40px !important;
+    padding: 0 11px !important;
+    font-size: 12px !important;
+  }
+  #widgets .ci-dialog-controls .ci-dialog-close {
+    flex-basis: 40px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+</style>
 </head>
 <body class="ws-home">
 <!-- Intro cinematográfica da home: primeira visita por sessão, com opção de pular -->
@@ -2769,16 +2851,6 @@ body.ci-dialog-open { overflow:hidden; }
 <div class="ci-dialog" data-ci-dialog hidden>
   <div class="ci-dialog-backdrop" data-ci-close></div>
   <section class="ci-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="ci-dialog-title">
-    <header class="ci-dialog-header">
-      <button class="ci-dialog-back" type="button" data-ci-close aria-label="Voltar à Home">
-        <span aria-hidden="true">←</span> Voltar à Home
-      </button>
-      <div class="ci-dialog-heading">
-        <span class="ci-dialog-kicker">CENTRAL DE INTELIGÊNCIA DIGITAL</span>
-        <h3 id="ci-dialog-title">Recurso selecionado</h3>
-      </div>
-      <button class="ci-dialog-close" type="button" data-ci-close aria-label="Fechar recurso">×</button>
-    </header>
     <div class="ci-iframe-wrap">
       <iframe data-ci-iframe title="Recurso da Central de Inteligência Digital" src="about:blank" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </div>
@@ -2787,6 +2859,17 @@ body.ci-dialog-open { overflow:hidden; }
       <a data-ci-external-link href="#" target="_blank" rel="noopener noreferrer">Se não carregar, abrir em nova aba</a>
     </footer>
   </section>
+  <div class="ci-dialog-controls" role="toolbar" aria-label="Controles do recurso">
+      <button class="ci-dialog-back" type="button" data-ci-close aria-label="Voltar à Home">
+        <span aria-hidden="true">←</span> Voltar à Home
+      </button>
+      <div class="ci-dialog-heading">
+        <span class="ci-dialog-kicker">CENTRAL DE INTELIGÊNCIA DIGITAL</span>
+        <h3 id="ci-dialog-title">Recurso selecionado</h3>
+      </div>
+      <button class="ci-dialog-close" type="button" data-ci-close aria-label="Fechar recurso">×</button>
+    </div>
+
 </div>
 </div>
 </section>
@@ -3167,7 +3250,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const title = dialog.querySelector('#ci-dialog-title');
   const description = dialog.querySelector('[data-ci-dialog-description]');
   const externalLink = dialog.querySelector('[data-ci-external-link]');
-  const closeButtons = dialog.querySelectorAll('[data-ci-close]');
   const resources = {
     checklist: {
       name: 'Checklist de autoridade',
@@ -3213,7 +3295,7 @@ document.addEventListener('DOMContentLoaded', () => {
     frame.src = resource.url;
     dialog.hidden = false;
     document.body.classList.add('ci-dialog-open');
-    const back = dialog.querySelector('.ci-dialog-back');
+    const back = dialog.querySelector('.ci-dialog-controls .ci-dialog-back');
     if (back) back.focus();
   };
 
@@ -3235,17 +3317,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  closeButtons.forEach((button) => button.addEventListener('click', closeDialog));
-
-  // Handler explícito do botão Voltar à Home.
-  const backButton = dialog.querySelector('.ci-dialog-back');
-  if (backButton) {
-    backButton.addEventListener('click', (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      closeDialog();
-    });
-  }
+  // Controles em camada independente: delegação única para voltar, fechar e backdrop.
+  dialog.addEventListener('click', (event) => {
+    const control = event.target.closest('[data-ci-close]');
+    if (!control) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeDialog();
+  });
 
   document.addEventListener('keydown', (event) => {
     if (dialog.hidden) return;
@@ -3254,7 +3333,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (event.key === 'Tab') {
-      const focusable = Array.from(dialog.querySelectorAll('button, a[href]'));
+      const focusable = Array.from(dialog.querySelectorAll('.ci-dialog-controls button, .ci-dialog-footer a[href]'));
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
