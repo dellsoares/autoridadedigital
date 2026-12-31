@@ -443,7 +443,7 @@
   position:relative;
   z-index:1;
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr);
   gap:clamp(8px,1.6vw,24px);
   align-items:center;
   min-height:580px;
@@ -565,10 +565,11 @@
 }
 .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
   display:block;
-  width:min(100%,620px);
-  height:auto;
-  max-width:100%;
-  max-height:500px;
+  width:auto;
+  height:555px;
+  max-width:none;
+  max-height:555px;
+  flex:0 0 auto;
   object-fit:contain;
   object-position:center bottom;
   align-self:flex-end;
@@ -579,6 +580,16 @@
   position:relative;
   top:10px;
   animation:corpHeroPortraitFloat 7s ease-in-out infinite;
+  left:10px;
+}
+@media(max-width:1350px) and (min-width:1101px){
+  .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
+    width:100%;
+    height:auto;
+    max-width:100%;
+    max-height:490px;
+    left:0;
+  }
 }
 @keyframes corpHeroPortraitFloat{
   50%{transform:translateY(-7px)}
@@ -596,6 +607,8 @@
   .corporate-page .corp-hero-lead{font-size:18px !important}
   .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
     width:100%;
+    height:auto;
+    max-width:100%;
     max-height:450px;
   }
 }
@@ -658,7 +671,7 @@
     justify-content:center;
   }
   .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
-    width:min(100%,620px);
+    width:min(100%,335px);
     height:auto;
     max-width:100%;
     max-height:none;
