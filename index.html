@@ -1328,19 +1328,25 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
 }
 #cases .case-field strong {
   color:#0D213C;
-  display:inline-block;
-  margin-right:5px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:.09em;
-  text-transform:uppercase;
+  display:inline;
+  margin:0;
+  font-family:inherit;
+  font-size:inherit;
+  font-weight:750;
+  letter-spacing:normal;
+  line-height:inherit;
+  text-transform:none;
   white-space:nowrap;
 }
 #cases .case-field strong::before {
-  content:"✦";
+  content:none;
+}
+#cases .case-field strong::after {
+  content:" |";
+  display:inline;
+  margin:0 5px 0 2px;
   color:#0D213C;
-  font-size:10px;
-  margin-right:6px;
+  font-weight:500;
 }
 #cases .case-file-content .case-visit { margin-top:16px; }
 #cases .case-structured-fields--authority {
