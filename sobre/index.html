@@ -867,7 +867,464 @@
       .about-page .about-word { transition: none !important; }
       .about-page .about-hero-visual.hero-v5-person img.hero-cutout { animation: none !important; }
     }
-</style>
+
+
+    /* LINHA DO TEMPO — CARDS QUADRADOS COM VIRADA E CARROSSEL */
+    .about-timeline-section .timeline-carousel {
+      --timeline-gap: clamp(9px, 1.8vw, 20px);
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 42px;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .about-timeline-section .timeline-viewport {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 10px 0 18px;
+      overflow: hidden;
+      outline: none;
+    }
+    .about-timeline-section .timeline-viewport::before { display: none; }
+    .about-timeline-section .timeline-track {
+      display: flex;
+      align-items: stretch;
+      gap: var(--timeline-gap);
+      width: 100%;
+      max-width: none;
+      animation: none !important;
+      transform: translate3d(0, 0, 0);
+      transition: transform .78s cubic-bezier(.22, .72, .18, 1);
+      will-change: transform;
+    }
+    .about-timeline-section .about-timeline-item {
+      display: block;
+      position: relative;
+      flex: 0 0 calc((100% - (2 * var(--timeline-gap))) / 3);
+      width: auto;
+      min-width: 0;
+      align-self: stretch;
+      padding: 0;
+      text-align: left;
+      transition: none;
+    }
+    .about-timeline-section .about-timeline-item::before { content: none !important; }
+    .about-timeline-section .timeline-flip-card {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      perspective: 1200px;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .about-timeline-section .timeline-flip-card:focus-visible {
+      outline: 3px solid #FFBF36;
+      outline-offset: 5px;
+      border-radius: 17px;
+    }
+    .about-timeline-section .timeline-flip-inner {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border-radius: inherit;
+      transform-style: preserve-3d;
+      transition: transform .78s cubic-bezier(.2, .78, .2, 1);
+      will-change: transform;
+    }
+    .about-timeline-section .about-timeline-item.is-flipped .timeline-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .about-timeline-section .timeline-card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(50, 99, 152, .32);
+      border-radius: inherit;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 15px 36px rgba(7, 24, 49, .16);
+    }
+    .about-timeline-section .timeline-card-front {
+      justify-content: flex-end;
+      background: #0D213C;
+    }
+    .about-timeline-section .timeline-card-front img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: inherit;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .8s cubic-bezier(.2, .78, .2, 1);
+    }
+    .about-timeline-section .timeline-card-front::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(180deg, transparent, rgba(7, 24, 49, .94));
+      pointer-events: none;
+    }
+    .about-timeline-section .timeline-card-date {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      color: #FFBF36;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 750;
+      line-height: 1.15;
+      letter-spacing: .015em;
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+    }
+    .about-timeline-section .timeline-card-back {
+      justify-content: center;
+      gap: 13px;
+      padding: clamp(14px, 2vw, 24px);
+      transform: rotateY(180deg);
+      border-color: rgba(255, 191, 54, .58);
+      background: linear-gradient(145deg, #0D213C 0%, #173A60 68%, #234E78 100%);
+      color: #fff;
+    }
+    .about-timeline-section .timeline-card-back::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      width: 42px;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: #FFBF36;
+    }
+    .about-timeline-section .timeline-card-back h3 {
+      margin: 0;
+      color: #FFBF36;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -.025em;
+    }
+    .about-timeline-section .timeline-card-back p {
+      margin: 0;
+      color: #EAF0F6;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.35;
+      overflow: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,191,54,.65) transparent;
+    }
+    .about-timeline-section .timeline-arrow {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 52px;
+      padding: 0 0 5px;
+      border: 1px solid rgba(50, 99, 152, .28);
+      border-radius: 13px;
+      background: #0D213C;
+      color: #FFBF36;
+      box-shadow: 0 8px 22px rgba(7,24,49,.12);
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 300;
+      line-height: 1;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .about-timeline-section .timeline-arrow:hover {
+      transform: translateY(-2px);
+      border-color: #FFBF36;
+      background: #173A60;
+      box-shadow: 0 12px 26px rgba(7,24,49,.18);
+    }
+    .about-timeline-section .timeline-arrow:active { transform: scale(.96); }
+    .about-timeline-section .timeline-arrow:focus-visible {
+      outline: 3px solid rgba(255,191,54,.55);
+      outline-offset: 3px;
+    }
+    .about-timeline-section .timeline-flip-card:hover .timeline-card-front img {
+      transform: scale(1.035);
+    }
+    .about-timeline-section .timeline-flip-card:hover .timeline-card-face {
+      box-shadow: 0 19px 42px rgba(7,24,49,.2);
+    }
+    .about-timeline-section .timeline-track .about-timeline-item.is-clone {
+      pointer-events: auto;
+    }
+    @media (max-width: 760px) {
+      .about-timeline-section .timeline-carousel {
+        --timeline-gap: 8px;
+        display: block;
+      }
+      .about-timeline-section .timeline-viewport {
+        padding: 8px 0 14px;
+      }
+      .about-timeline-section .timeline-arrow {
+        position: absolute;
+        z-index: 4;
+        top: -38px;
+        width: 30px;
+        height: 32px;
+        border-radius: 9px;
+        font-size: 27px;
+      }
+      .about-timeline-section .timeline-arrow--prev { right: 38px; }
+      .about-timeline-section .timeline-arrow--next { right: 0; }
+      .about-timeline-section .timeline-card-date {
+        padding: 8px 7px;
+        font-size: 12px;
+      }
+      .about-timeline-section .timeline-card-back {
+        gap: 7px;
+        padding: 8px;
+      }
+      .about-timeline-section .timeline-card-back::before {
+        left: 8px;
+        width: 25px;
+        height: 2px;
+      }
+      .about-timeline-section .timeline-card-back h3,
+      .about-timeline-section .timeline-card-back p {
+        font-size: 18px;
+        line-height: 1.2;
+      }
+    }
+    @media (max-width: 380px) {
+      .about-timeline-section .timeline-carousel {
+        --timeline-gap: 6px;
+      }
+      .about-timeline-section .timeline-arrow {
+        width: 27px;
+        height: 30px;
+        font-size: 24px;
+      }
+      .about-timeline-section .timeline-arrow--prev { right: 34px; }
+      .about-timeline-section .timeline-card-back {
+        padding: 6px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-timeline-section .timeline-track,
+      .about-timeline-section .timeline-flip-inner,
+      .about-timeline-section .timeline-card-front img,
+      .about-timeline-section .timeline-arrow {
+        transition: none !important;
+      }
+    }
+
+
+    /* AJUSTES SOLICITADOS — LINHA DO TEMPO, CARDS DE SOLUÇÕES E CTA */
+    .about-timeline-section .about-section-head > p.timeline-lead {
+      max-width: 740px;
+      margin: 0 auto;
+      color: #52657a;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: clamp(17px, 1.45vw, 18px);
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    .about-offer-section .about-offer-grid {
+      align-items: stretch;
+    }
+    .about-offer-section .about-offer-card {
+      min-width: 0;
+      min-height: 0;
+      aspect-ratio: 1.55 / 1;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      box-shadow: none;
+    }
+    .about-offer-section .about-offer-card::before {
+      display: none;
+    }
+    .about-offer-section .about-offer-card:hover {
+      transform: none;
+      border-color: transparent;
+      background: transparent;
+    }
+    .about-offer-section .about-offer-flip {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 14px;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      perspective: 1200px;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .about-offer-section .about-offer-inner {
+      position: absolute;
+      inset: 0;
+      display: block;
+      border-radius: inherit;
+      transform-style: preserve-3d;
+      transition: transform .78s cubic-bezier(.2, .78, .2, 1);
+      will-change: transform;
+    }
+    .about-offer-section .about-offer-card.is-flipped .about-offer-inner {
+      transform: rotateY(180deg);
+    }
+    .about-offer-section .about-offer-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      padding: clamp(20px, 2.4vw, 30px);
+      overflow: hidden;
+      border: 1px solid rgba(91, 139, 184, .42);
+      border-radius: inherit;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 15px 36px rgba(0, 0, 0, .18);
+    }
+    .about-offer-section .about-offer-front {
+      background: linear-gradient(145deg, #102b49 0%, #173a60 72%, #204a73 100%);
+    }
+    .about-offer-section .about-offer-number {
+      display: block;
+      margin: 0;
+      color: #FFBF36;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .06em;
+      line-height: 1.35;
+    }
+    .about-offer-section .about-offer-title {
+      display: block;
+      color: #FFFFFF;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: clamp(18px, 1.55vw, 21px);
+      font-weight: 650;
+      line-height: 1.25;
+      letter-spacing: -.025em;
+    }
+    .about-offer-section .about-offer-back {
+      transform: rotateY(180deg);
+      border-color: rgba(255, 191, 54, .58);
+      background: linear-gradient(145deg, #0D213C 0%, #173A60 68%, #234E78 100%);
+    }
+    .about-offer-section .about-offer-description {
+      display: block;
+      color: #EAF0F6;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+    .about-offer-section .about-offer-flip:focus-visible {
+      outline: 3px solid #FFBF36;
+      outline-offset: 5px;
+      border-radius: 15px;
+    }
+    .about-offer-section .about-offer-flip:hover .about-offer-front {
+      border-color: rgba(255, 191, 54, .72);
+    }
+
+    .about-offer-section .ws-voice--about .ws-voice__content blockquote {
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 400 !important;
+      line-height: 1.65 !important;
+      letter-spacing: normal !important;
+    }
+
+    .about-offer-section .about-contact-title {
+      margin: 0 0 12px;
+      color: #FFFFFF;
+      font-size: clamp(24px, 2.7vw, 32px);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -.045em;
+    }
+    .about-offer-section .about-contact-title > span {
+      display: block;
+    }
+    .about-offer-section .about-contact-title em {
+      color: #FFBF36;
+      font-style: normal;
+    }
+    .about-offer-section .about-contact-copy {
+      max-width: 680px;
+      margin: 0;
+      color: #D5DFEA;
+      font-family: Inter, "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif !important;
+      font-size: clamp(18px, 1.45vw, 20px) !important;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+    .about-offer-section .about-word-slot--cta {
+      min-width: 12ch;
+      height: 1.13em;
+      line-height: 1.13;
+      vertical-align: bottom;
+    }
+
+    @media (max-width: 760px) {
+      .about-timeline-section .about-section-head > p.timeline-lead {
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      .about-offer-section .about-offer-card {
+        aspect-ratio: 1.65 / 1;
+      }
+      .about-offer-section .about-contact-title {
+        font-size: clamp(23px, 6vw, 29px);
+      }
+      .about-offer-section .about-contact-copy {
+        font-size: 18px !important;
+      }
+      .about-offer-section .ws-voice--about .ws-voice__content blockquote {
+        font-size: 16px !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .about-offer-section .about-offer-inner {
+        transition: none !important;
+      }
+    }
+
+  </style>
 
 <link rel="stylesheet" href="/shared/header-standard.css?v=20261228-2">
 <script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>
@@ -1033,18 +1490,15 @@
     <div class="container">
       <div class="about-section-head" data-about-reveal>
         <div class="kicker">01 / LINHA DO TEMPO</div>
-        <h2 id="timeline-title">O que cada etapa me ensinou - e o que levo para <em>cada projeto.</em></h2>
-        <p>Uma trajetória feita de experiências que se cruzam. Veja o que cada fase acrescentou ao meu jeito de pensar, comunicar e criar soluções.</p>
+        <h2 id="timeline-title">Diferentes aprendizados<br>para projetos convergentes.</h2>
+        <p class="timeline-lead">Uma trajetória feita de experiências que se cruzam. Veja o que cada fase acrescentou ao meu jeito de pensar, comunicar e criar soluções.</p>
       </div>
-      <aside class="timeline-overlap-note" data-about-reveal>
-        <strong>PERÍODOS QUE SE CRUZAM</strong>
-        <p>Estudo e trabalho aconteceram em paralelo - e uma experiência foi alimentando a outra.</p>
-      </aside>
-      <p class="timeline-instruction" data-about-reveal>A linha percorre as experiências continuamente. Selecione uma etapa para ampliar a imagem e explorar o que ela acrescentou ao meu trabalho.</p>
+      <p class="timeline-instruction" data-about-reveal>Os cards avançam suavemente. Clique em uma experiência para revelar o texto e use as setas para navegar.</p>
 
-      <div class="timeline-viewport" aria-label="Linha do tempo profissional em movimento">
-        <div class="timeline-track" id="timeline-track">
-          <div class="timeline-track-group" id="timeline-track-group">
+      <div class="timeline-carousel" role="region" aria-label="Carrossel da linha do tempo">
+        <button class="timeline-arrow timeline-arrow--prev" id="timeline-prev" type="button" aria-label="Ver experiências anteriores">‹</button>
+        <div class="timeline-viewport" id="timeline-viewport" tabindex="0" aria-label="Três experiências por vez. Use as setas para navegar.">
+          <div class="timeline-track" id="timeline-track">
         <article class="about-timeline-item" data-about-reveal
           data-period="2007-2017"
           data-category="VENDAS E GESTÃO COMERCIAL"
@@ -1224,22 +1678,7 @@
         </article>
           </div>
         </div>
-      </div>
-      <div class="timeline-feature" id="timeline-feature" aria-live="polite">
-        <figure class="timeline-feature-media">
-          <img id="timeline-feature-image" src="/assets/sobre/vendas-equipe.webp"
-            alt="Wendell em uma fotografia de sua fase de atuação comercial, ao lado de colegas e de um veículo amarelo"
-            width="1200" height="900" loading="lazy" decoding="async">
-        </figure>
-        <div class="timeline-feature-copy">
-          <div class="timeline-feature-meta">
-            <span id="timeline-feature-period">2007-2017</span>
-            <span id="timeline-feature-category">VENDAS E GESTÃO COMERCIAL</span>
-          </div>
-          <h3 id="timeline-feature-title">Antes de tudo, vendedor.</h3>
-          <p id="timeline-feature-summary">Aprendi a ajustar a oferta à necessidade real - e a reconhecer onde uma venda pode se perder.</p>
-          <button class="timeline-feature-open" id="timeline-feature-open" type="button">Conhecer essa etapa <span aria-hidden="true">↗</span></button>
-        </div>
+        <button class="timeline-arrow timeline-arrow--next" id="timeline-next" type="button" aria-label="Ver próximas experiências">›</button>
       </div>
     </div>
   </section>
@@ -1255,36 +1694,76 @@
       </div>
       <div class="about-offer-grid">
         <article class="about-offer-card" data-about-reveal>
-          <span class="about-offer-number">01 / ESCUTA</span>
-          <h3>Diagnóstico antes da solução.</h3>
-          <p>Entender público, oferta, rotina e gargalos antes de recomendar uma mudança ou desenvolver uma ferramenta.</p>
+          <button class="about-offer-flip" type="button" aria-pressed="false" aria-label="Revelar descrição: Diagnóstico antes da solução.">
+            <span class="about-offer-inner">
+              <span class="about-offer-face about-offer-front" aria-hidden="false">
+                <span class="about-offer-number">01 / ESCUTA</span>
+                <span class="about-offer-title" role="heading" aria-level="3">Diagnóstico antes da solução.</span>
+              </span>
+              <span class="about-offer-face about-offer-back" aria-hidden="true">
+                <span class="about-offer-description">Entender público, oferta, rotina e gargalos antes de recomendar uma mudança ou desenvolver uma ferramenta.</span>
+              </span>
+            </span>
+          </button>
         </article>
         <article class="about-offer-card" data-about-reveal>
-          <span class="about-offer-number">02 / POSICIONAMENTO</span>
-          <h3>Presença que faz sentido.</h3>
-          <p>Sites, conteúdo, SEO e GEO para que marcas e profissionais sejam encontrados, compreendidos e lembrados.</p>
+          <button class="about-offer-flip" type="button" aria-pressed="false" aria-label="Revelar descrição: Presença que faz sentido.">
+            <span class="about-offer-inner">
+              <span class="about-offer-face about-offer-front" aria-hidden="false">
+                <span class="about-offer-number">02 / POSICIONAMENTO</span>
+                <span class="about-offer-title" role="heading" aria-level="3">Presença que faz sentido.</span>
+              </span>
+              <span class="about-offer-face about-offer-back" aria-hidden="true">
+                <span class="about-offer-description">Sites, conteúdo, SEO e GEO para que marcas e profissionais sejam encontrados, compreendidos e lembrados.</span>
+              </span>
+            </span>
+          </button>
         </article>
         <article class="about-offer-card" data-about-reveal>
-          <span class="about-offer-number">03 / TECNOLOGIA</span>
-          <h3>Experiências feitas para usar.</h3>
-          <p>SaaS, aplicativos, quizzes, games, assistentes virtuais e integrações pensados para necessidades específicas.</p>
+          <button class="about-offer-flip" type="button" aria-pressed="false" aria-label="Revelar descrição: Experiências feitas para usar.">
+            <span class="about-offer-inner">
+              <span class="about-offer-face about-offer-front" aria-hidden="false">
+                <span class="about-offer-number">03 / TECNOLOGIA</span>
+                <span class="about-offer-title" role="heading" aria-level="3">Experiências feitas para usar.</span>
+              </span>
+              <span class="about-offer-face about-offer-back" aria-hidden="true">
+                <span class="about-offer-description">SaaS, aplicativos, quizzes, games, assistentes virtuais e integrações pensados para necessidades específicas.</span>
+              </span>
+            </span>
+          </button>
         </article>
         <article class="about-offer-card" data-about-reveal>
-          <span class="about-offer-number">04 / COMUNICAÇÃO</span>
-          <h3>Estratégia com responsabilidade.</h3>
-          <p>Mensagens e posicionamento adaptados ao contexto de empresas, instituições e lideranças, com clareza e critério.</p>
+          <button class="about-offer-flip" type="button" aria-pressed="false" aria-label="Revelar descrição: Estratégia com responsabilidade.">
+            <span class="about-offer-inner">
+              <span class="about-offer-face about-offer-front" aria-hidden="false">
+                <span class="about-offer-number">04 / COMUNICAÇÃO</span>
+                <span class="about-offer-title" role="heading" aria-level="3">Estratégia com responsabilidade.</span>
+              </span>
+              <span class="about-offer-face about-offer-back" aria-hidden="true">
+                <span class="about-offer-description">Mensagens e posicionamento adaptados ao contexto de empresas, instituições e lideranças, com clareza e critério.</span>
+              </span>
+            </span>
+          </button>
         </article>
       </div>
       <figure class="ws-voice ws-voice--dark ws-voice--about" aria-label="Avaliação de Kenny Lopes Rodrigues Leite publicada no Google">
   <div class="ws-voice__aside"><span class="ws-voice__eyebrow">SOBRE A EXPERIÊNCIA DE TRABALHO</span><span class="ws-voice__stars" aria-label="Cinco de cinco estrelas">★★★★★</span></div>
-  <div class="ws-voice__content"><blockquote>Já contratei os serviços de consultoria da empresa e tive uma experiência extremamente positiva. O trabalho foi conduzido com pontualidade, profissionalismo e entregas que superaram as expectativas. Recomendo pela qualidade, comprometimento e seriedade ao longo de todo o processo.</blockquote>
+  <div class="ws-voice__content"><blockquote>Contratei os serviços de consultoria e tive uma experiência muito positiva. O trabalho foi pontual, profissional e superou minhas expectativas. Recomendo pela qualidade e seriedade.</blockquote>
     <figcaption><strong>Kenny Lopes Rodrigues Leite</strong><span>·</span><span>Depoimento no Google</span><a href="https://share.google/KvVxmMMnbLuYZfVYy" target="_blank" rel="noopener noreferrer" aria-label="Consultar avaliações no Perfil da Empresa no Google">Consultar no Google ↗</a></figcaption>
   </div>
 </figure>
       <div class="about-contact-band" data-about-reveal>
         <div>
-          <h3>Seu projeto não precisa de uma fórmula pronta.</h3>
-          <p>Precisa de uma solução coerente com a realidade, o público e o resultado que você busca.</p>
+          <h3 class="about-contact-title">
+            <span>Seu <em>projeto</em> não precisa</span>
+            <span>de uma <em>fórmula</em> pronta.</span>
+          </h3>
+          <p class="about-contact-copy">Precisa de uma solução coerente com
+            <span class="about-word-slot about-word-slot--cta" data-words='["a realidade","o público","o resultado"]'>
+              <span class="about-word is-current">a realidade</span>
+            </span>
+            que você busca.
+          </p>
         </div>
         <a class="btn btn-gold" href="/#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
       </div>
@@ -1352,8 +1831,9 @@
 </section>
 <script>
   (() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const revealItems = document.querySelectorAll('[data-about-reveal]');
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!('IntersectionObserver' in window) || reduceMotion) {
       revealItems.forEach(item => item.classList.add('is-visible'));
     } else {
       const observer = new IntersectionObserver((entries, obs) => {
@@ -1367,102 +1847,165 @@
       revealItems.forEach(item => observer.observe(item));
     }
 
-    const dialog = document.getElementById('timeline-dialog');
-    const dialogPeriod = document.getElementById('timeline-dialog-period');
-    const dialogCategory = document.getElementById('timeline-dialog-category');
-    const dialogTitle = document.getElementById('timeline-dialog-title');
-    const dialogBody = document.getElementById('timeline-dialog-body');
-    const closeButton = dialog?.querySelector('.timeline-dialog-close');
-    const timelineItems = [...document.querySelectorAll('.about-timeline-item')];
-    const timelineTrack = document.getElementById('timeline-track');
-    const timelineGroup = document.getElementById('timeline-track-group');
-    const featureImage = document.getElementById('timeline-feature-image');
-    const featurePeriod = document.getElementById('timeline-feature-period');
-    const featureCategory = document.getElementById('timeline-feature-category');
-    const featureTitle = document.getElementById('timeline-feature-title');
-    const featureSummary = document.getElementById('timeline-feature-summary');
-    const featureOpen = document.getElementById('timeline-feature-open');
-    let selectedTimelineItem = null;
-    let lastTrigger = null;
+    const track = document.getElementById('timeline-track');
+    const viewport = document.getElementById('timeline-viewport');
+    const previous = document.getElementById('timeline-prev');
+    const next = document.getElementById('timeline-next');
+    if (!track || !viewport) return;
 
-    function selectTimelineItem(item) {
+    const originals = [...track.querySelectorAll(':scope > .about-timeline-item')];
+    if (!originals.length) return;
+
+    // Monta as duas faces sem duplicar imagens fora dos próprios cards.
+    originals.forEach(item => {
+      const sourceImage = item.querySelector('.timeline-node img');
+      const image = sourceImage ? sourceImage.cloneNode(true) : document.createElement('img');
+      const flipButton = document.createElement('button');
+      const inner = document.createElement('span');
+      const front = document.createElement('span');
+      const back = document.createElement('span');
+      const date = document.createElement('span');
+      const title = document.createElement('h3');
+      const summary = document.createElement('p');
+
+      flipButton.type = 'button';
+      flipButton.className = 'timeline-flip-card';
+      flipButton.setAttribute('aria-pressed', 'false');
+      flipButton.setAttribute('aria-label', `Revelar texto: ${item.dataset.title || 'experiência'}`);
+      inner.className = 'timeline-flip-inner';
+      front.className = 'timeline-card-face timeline-card-front';
+      back.className = 'timeline-card-face timeline-card-back';
+      date.className = 'timeline-card-date';
+      date.textContent = item.dataset.period || '';
+      title.textContent = item.dataset.title || '';
+      summary.textContent = item.dataset.summary || '';
+      image.alt = image.alt || item.dataset.title || 'Imagem da trajetória';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+
+      front.append(image, date);
+      back.append(title, summary);
+      inner.append(front, back);
+      flipButton.append(inner);
+
+      item.querySelector('.timeline-node')?.remove();
+      item.querySelector('.timeline-node-copy')?.remove();
+      item.prepend(flipButton);
+      item.classList.add('timeline-slide');
+    });
+
+    const count = originals.length;
+    const cloneCard = item => {
+      const clone = item.cloneNode(true);
+      clone.classList.add('is-clone', 'is-visible');
+      clone.classList.remove('is-flipped');
+      clone.removeAttribute('data-about-reveal');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('button').forEach(button => button.setAttribute('tabindex', '-1'));
+      return clone;
+    };
+
+    const leadingClones = originals.slice(-3).map(cloneCard);
+    const trailingClones = originals.slice(0, 3).map(cloneCard);
+    track.prepend(...leadingClones);
+    track.append(...trailingClones);
+
+    let index = 3;
+    let autoplay = null;
+    let isPaused = reduceMotion;
+
+    const cardStep = () => {
+      const card = track.querySelector('.about-timeline-item');
+      if (!card) return 0;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const positionTrack = (animate = true) => {
+      track.style.transition = animate && !reduceMotion
+        ? 'transform .78s cubic-bezier(.22, .72, .18, 1)'
+        : 'none';
+      track.style.transform = `translate3d(${-index * cardStep()}px, 0, 0)`;
+    };
+
+    const resetFlips = () => {
+      track.querySelectorAll('.about-timeline-item.is-flipped').forEach(item => {
+        item.classList.remove('is-flipped');
+        item.querySelector('.timeline-flip-card')?.setAttribute('aria-pressed', 'false');
+      });
+    };
+
+    const pauseAutoplay = () => {
+      isPaused = true;
+      if (autoplay) window.clearInterval(autoplay);
+      autoplay = null;
+    };
+
+    const moveNext = () => {
+      resetFlips();
+      index += 1;
+      positionTrack(true);
+    };
+
+    const movePrevious = () => {
+      resetFlips();
+      index -= 1;
+      positionTrack(true);
+    };
+
+    track.addEventListener('transitionend', event => {
+      if (event.target !== track) return;
+      if (index >= count + 3) {
+        index = 3;
+        positionTrack(false);
+      } else if (index < 3) {
+        index = count + 2;
+        positionTrack(false);
+      }
+    });
+
+    track.addEventListener('click', event => {
+      const button = event.target.closest('.timeline-flip-card');
+      if (!button) return;
+      pauseAutoplay();
+      const item = button.closest('.about-timeline-item');
       if (!item) return;
-      selectedTimelineItem = item;
-
-      timelineItems.forEach(current => {
-        const active = current === item;
-        current.classList.toggle('is-selected', active);
-        current.querySelector('[data-timeline-select]')?.setAttribute('aria-pressed', String(active));
-      });
-
-      const image = item.querySelector('.timeline-node img');
-      if (image && featureImage) {
-        featureImage.src = image.getAttribute('src') || '';
-        featureImage.alt = image.getAttribute('alt') || 'Imagem desta etapa da trajetória';
-      }
-      if (featurePeriod) featurePeriod.textContent = item.dataset.period || '';
-      if (featureCategory) featureCategory.textContent = item.dataset.category || '';
-      if (featureTitle) featureTitle.textContent = item.dataset.title || '';
-      if (featureSummary) featureSummary.textContent = item.dataset.summary || '';
-    }
-
-    function openTimelineDialog(item) {
-      if (!dialog || !item) return;
-      const template = item.querySelector('.timeline-detail-template');
-      if (!template) return;
-
-      lastTrigger = featureOpen;
-      dialogPeriod.textContent = item.dataset.period || '';
-      dialogCategory.textContent = item.dataset.category || '';
-      dialogTitle.textContent = item.dataset.title || 'Conheça essa etapa';
-      dialogBody.replaceChildren(template.content.cloneNode(true));
-
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else dialog.setAttribute('open', '');
-    }
-
-    timelineItems.forEach(item => {
-      item.querySelector('[data-timeline-select]')?.addEventListener('click', () => {
-        selectTimelineItem(item);
-      });
+      const flipped = item.classList.toggle('is-flipped');
+      button.setAttribute('aria-pressed', String(flipped));
+      button.setAttribute('aria-label', `${flipped ? 'Ocultar texto' : 'Revelar texto'}: ${item.dataset.title || 'experiência'}`);
     });
 
-    featureOpen?.addEventListener('click', () => {
-      openTimelineDialog(selectedTimelineItem);
+    previous?.addEventListener('click', () => {
+      pauseAutoplay();
+      movePrevious();
+    });
+    next?.addEventListener('click', () => {
+      pauseAutoplay();
+      moveNext();
     });
 
-    if (timelineGroup && timelineTrack) {
-      const duplicate = timelineGroup.cloneNode(true);
-      duplicate.classList.add('timeline-track-group--clone');
-      duplicate.setAttribute('aria-hidden', 'true');
-      duplicate.removeAttribute('id');
-      duplicate.querySelectorAll('[data-about-reveal]').forEach(item => {
-        item.removeAttribute('data-about-reveal');
-        item.classList.add('is-visible');
-      });
-      duplicate.querySelectorAll('button').forEach(button => {
-        button.removeAttribute('data-timeline-select');
-        button.disabled = true;
-        button.tabIndex = -1;
-      });
-      timelineTrack.append(duplicate);
-    }
-
-    selectTimelineItem(timelineItems[0]);
-
-    closeButton?.addEventListener('click', () => {
-      if (typeof dialog.close === 'function') dialog.close();
-      else dialog.removeAttribute('open');
-    });
-
-    dialog?.addEventListener('click', event => {
-      if (event.target === dialog) {
-        if (typeof dialog.close === 'function') dialog.close();
-        else dialog.removeAttribute('open');
+    viewport.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        pauseAutoplay();
+        movePrevious();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        pauseAutoplay();
+        moveNext();
       }
     });
 
-    dialog?.addEventListener('close', () => lastTrigger?.focus());
+    positionTrack(false);
+    if (!isPaused) autoplay = window.setInterval(moveNext, 4400);
+
+    const refreshPosition = () => positionTrack(false);
+    if ('ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(refreshPosition);
+      resizeObserver.observe(viewport);
+    } else {
+      window.addEventListener('resize', refreshPosition, { passive: true });
+    }
   })();
 </script>
 
@@ -1499,6 +2042,79 @@
       window.setInterval(rotate, 3600);
     }, 3300 + index * 480);
   });
+})();
+</script>
+
+
+<script id="about-offer-card-flips">
+(() => {
+  const grid = document.querySelector('.about-offer-grid');
+  if (!grid) return;
+
+  const cards = [...grid.querySelectorAll('.about-offer-card')];
+  cards.forEach(card => {
+    const button = card.querySelector('.about-offer-flip');
+    const title = card.querySelector('.about-offer-title')?.textContent.trim() || 'solução';
+    if (!button) return;
+
+    button.addEventListener('click', () => {
+      const shouldOpen = !card.classList.contains('is-flipped');
+
+      cards.forEach(other => {
+        other.classList.remove('is-flipped');
+        const otherButton = other.querySelector('.about-offer-flip');
+        const otherTitle = other.querySelector('.about-offer-title')?.textContent.trim() || 'solução';
+        const front = other.querySelector('.about-offer-front');
+        const back = other.querySelector('.about-offer-back');
+        otherButton?.setAttribute('aria-pressed', 'false');
+        otherButton?.setAttribute('aria-label', `Revelar descrição: ${otherTitle}`);
+        front?.setAttribute('aria-hidden', 'false');
+        back?.setAttribute('aria-hidden', 'true');
+      });
+
+      if (shouldOpen) {
+        card.classList.add('is-flipped');
+        button.setAttribute('aria-pressed', 'true');
+        button.setAttribute('aria-label', `Voltar à frente: ${title}`);
+        card.querySelector('.about-offer-front')?.setAttribute('aria-hidden', 'true');
+        card.querySelector('.about-offer-back')?.setAttribute('aria-hidden', 'false');
+      }
+    });
+  });
+})();
+</script>
+
+<script id="about-contact-word-rotator">
+(() => {
+  const slot = document.querySelector('.about-contact-band .about-word-slot--cta');
+  if (!slot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let words;
+  try { words = JSON.parse(slot.dataset.words || '[]'); } catch (_) { words = []; }
+  if (words.length < 2) return;
+
+  let currentIndex = 0;
+  const rotate = () => {
+    const current = slot.querySelector('.about-word.is-current');
+    if (!current) return;
+
+    current.classList.remove('is-current');
+    current.classList.add('is-exiting');
+
+    currentIndex = (currentIndex + 1) % words.length;
+    const next = document.createElement('span');
+    next.className = 'about-word is-entering';
+    next.textContent = words[currentIndex];
+    slot.appendChild(next);
+
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-current')));
+    window.setTimeout(() => current.remove(), 520);
+  };
+
+  window.setTimeout(() => {
+    rotate();
+    window.setInterval(rotate, 3600);
+  }, 3300);
 })();
 </script>
 
