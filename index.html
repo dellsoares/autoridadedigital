@@ -88,58 +88,252 @@
   .experience-section .kicker { color: #326398; }
   .experience-section .section-head { margin-top: 20px; margin-bottom: 38px; }
   .experience-section .section-head h2 em { color: #356ca5; }
-  .experience-section .experience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
-  .experience-section .experience-card { min-width: 0; min-height: 0; padding: 0; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; border: 1px solid rgba(14, 45, 82, .14); border-radius: 13px; background: #092647; color: #fff; box-shadow: 0 14px 34px rgba(8, 30, 55, .10); transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
-  .experience-section .experience-card:hover { transform: translateY(-5px); border-color: rgba(231, 187, 85, .65); box-shadow: 0 22px 46px rgba(8, 30, 55, .18); }
-  .experience-visual { position: relative; width: 100%; aspect-ratio: 1 / 1; height: auto; flex: 0 0 auto; overflow: hidden; isolation: isolate; display: grid; place-items: center; padding: 0; background: #071831; }
-  .experience-poster-visual { background: #071831; }
-  /* Os quatro arquivos têm exatamente 1024 × 1024 px. O enquadramento é integral, sem corte ou zoom. */
-  .experience-section .experience-card .experience-poster { display: block; position: relative; z-index: 1; width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100%; object-fit: contain !important; object-position: center; margin: 0; padding: 0; filter: none; }
-  .experience-visual-index { position: absolute; z-index: 3; left: 13px; top: 12px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.25); background: rgba(4,15,33,.72); color: #f4d17d; font-size: 8px; font-weight: 800; letter-spacing: .13em; }
-  .experience-copy { display: flex; flex: 1; flex-direction: column; padding: 19px 18px 18px; }
-  .experience-client { display: block; margin-bottom: 10px; color: #b9cde2; font-size: 8px; font-weight: 800; letter-spacing: .13em; line-height: 1.5; }
-  .experience-copy h3 { position: static; max-width: none; min-height: 2.35em; margin: 0 0 10px; color: #fff; font-size: clamp(19px, 1.55vw, 23px); line-height: 1.14; letter-spacing: -.035em; }
-  .experience-copy p { flex: 1; margin: 0 0 17px; color: #bed0e2; font-size: 11px; line-height: 1.7; }
-  .experience-action { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,.28); background: transparent; color: #f2c75d; text-align: left; font-size: 10px; font-weight: 850; letter-spacing: .015em; cursor: pointer; text-decoration: none; }
-  .experience-action span { font-size: 16px; transition: transform .2s ease; }
-  .experience-action:hover span { transform: translate(3px, -2px); }
-  .assistant-visual { display: grid; place-items: center; padding: 17px; background: radial-gradient(circle at 50% 35%, #174b79, transparent 62%), linear-gradient(145deg, #0a2544, #06152b); }
-  .assistant-orbit { position: absolute; width: 230px; height: 125px; border: 1px solid rgba(231,187,85,.26); border-radius: 50%; transform: rotate(-22deg); }
-  .assistant-orbit-two { width: 260px; height: 160px; border-color: rgba(103,176,232,.2); transform: rotate(28deg); }
-  .assistant-preview { position: relative; z-index: 2; width: min(100%, 250px); padding: 12px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; background: rgba(5,18,36,.9); box-shadow: 0 12px 28px rgba(0,0,0,.28); }
-  .assistant-preview-head { display: flex; align-items: center; gap: 9px; padding-bottom: 9px; border-bottom: 1px solid rgba(255,255,255,.14); }
-  .assistant-preview-head img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #fff; padding: 2px; }
-  .assistant-preview-head span { display: grid; gap: 2px; }
-  .assistant-preview-head strong { color: #fff; font-size: 9px; letter-spacing: .12em; }
-  .assistant-preview-head small { color: #a8c0d9; font-size: 7px; letter-spacing: .1em; }
-  .assistant-preview-head i { width: 7px; height: 7px; margin-left: auto; border-radius: 50%; background: #65d49a; box-shadow: 0 0 9px #65d49a88; }
-  .assistant-bubble { max-width: 90%; margin-top: 9px; padding: 8px 10px; border-radius: 8px; font-size: 8px; line-height: 1.45; }
-  .assistant-bubble-user { margin-left: auto; background: #173d64; color: #e7f2ff; }
-  .assistant-bubble-bot { background: #f0f4f8; color: #17314e; }
+
+  .experience-section .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .experience-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .experience-flip {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    overflow: visible;
+    perspective: 1200px;
+    background: transparent;
+    color: #fff;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .experience-flip-inner {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transform-style: preserve-3d;
+    transition: transform .72s cubic-bezier(.2,.75,.2,1);
+  }
+  .experience-flip[aria-expanded="true"] .experience-flip-inner {
+    transform: rotateY(180deg);
+  }
+  .experience-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border: 1px solid rgba(14,45,82,.18);
+    border-radius: 14px;
+    background: #071831;
+    box-shadow: 0 14px 34px rgba(8,30,55,.13);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .experience-front img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+  }
+  .experience-front::after {
+    content: "";
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(3,13,27,.30) 28%, rgba(3,13,27,.94) 100%);
+    pointer-events: none;
+  }
+  .experience-card-title {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    padding: 0 15px 16px;
+    color: #f7c65b;
+    font-size: clamp(13px, 1.15vw, 17px);
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+  }
+  .experience-back {
+    justify-content: center;
+    padding: clamp(15px, 1.5vw, 21px);
+    transform: rotateY(180deg);
+    background:
+      radial-gradient(circle at 88% 10%, rgba(61,128,184,.24), transparent 42%),
+      linear-gradient(145deg, #0d3156, #071831 78%);
+  }
+  .experience-client {
+    display: block;
+    margin: 0 0 10px;
+    color: #b9cde2;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .13em;
+    line-height: 1.5;
+  }
+  .experience-back h3 {
+    margin: 0 0 11px;
+    color: #f7c65b;
+    font-size: clamp(15px, 1.35vw, 19px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -.035em;
+  }
+  .experience-back p {
+    margin: 0;
+    color: #d1deeb;
+    font-size: clamp(10px, .92vw, 12px);
+    line-height: 1.65;
+  }
+  .experience-flip:focus-visible {
+    outline: 3px solid #e8a827;
+    outline-offset: 5px;
+  }
+  .experience-action {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 13px;
+    border: 1px solid rgba(9,38,71,.22);
+    border-radius: 9px;
+    background: #092647;
+    color: #f7c65b;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .015em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .experience-action:hover {
+    transform: translateY(-2px);
+    border-color: #e8a827;
+    background: #f7c65b;
+    color: #071831;
+  }
   .experience-section .mobile-carousel-controls { margin-top: 22px; }
-  .experience-dialog { width: min(1120px, calc(100vw - 28px)); max-width: 1120px; max-height: 92dvh; padding: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.22); border-radius: 16px; background: #071831; color: #fff; box-shadow: 0 30px 100px rgba(0,0,0,.62); }
+
+  .experience-dialog {
+    width: min(1120px, calc(100vw - 28px));
+    max-width: 1120px;
+    max-height: 92dvh;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 16px;
+    background: #071831;
+    color: #fff;
+    box-shadow: 0 30px 100px rgba(0,0,0,.62);
+  }
   .experience-dialog::backdrop { background: rgba(2,8,18,.84); backdrop-filter: blur(7px); }
-  .experience-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 18px; border-bottom: 1px solid rgba(255,255,255,.15); }
-  .experience-dialog-head h2 { margin: 0; color: #fff; font-size: 17px; line-height: 1.3; letter-spacing: -.02em; }
+  .experience-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .experience-dialog-head h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
   .experience-dialog-tools { display: flex; align-items: center; gap: 15px; }
-  .experience-dialog-fallback { color: #f2c75d; font-size: 11px; font-weight: 750; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .experience-dialog-close { width: 36px; height: 36px; flex: 0 0 36px; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; background: transparent; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+  .experience-dialog-fallback {
+    color: #f2c75d;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
+  .experience-dialog-close {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
   .experience-dialog-frame { height: min(78dvh, 790px); min-height: 430px; background: #050d1b; }
-  .experience-dialog-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #050d1b; }
+  .experience-dialog-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #050d1b;
+  }
+
   @media (max-width: 1100px) and (min-width: 701px) {
     .experience-section .experience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .experience-section .experience-card { min-height: 440px; }
+    .experience-back { padding: 20px; }
+    .experience-back p { font-size: 12px; }
   }
   @media (max-width: 700px) {
     .experience-section .section-head { margin-bottom: 25px; }
-    .experience-section .experience-grid { display: flex; align-items: stretch; gap: 0; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .experience-section .experience-grid {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
     .experience-section .experience-grid::-webkit-scrollbar { display: none; }
-    .experience-section .experience-grid > .experience-card { flex: 0 0 88%; width: 88%; min-width: 0; min-height: 0; margin-right: 12px; scroll-snap-align: center; }
-    .experience-copy { padding: 20px; }
-    .experience-copy h3 { min-height: 0; font-size: 25px; }
-    .experience-copy p { font-size: 13px; }
-    .experience-action { font-size: 11px; }
-    .experience-dialog { width: 100vw; max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; border-inline: 0; }
+    .experience-section .experience-grid > .experience-item {
+      flex: 0 0 88%;
+      width: 88%;
+      min-width: 0;
+      margin-right: 12px;
+      scroll-snap-align: center;
+    }
+    .experience-card-title { padding: 0 17px 18px; font-size: clamp(15px, 4.2vw, 18px); }
+    .experience-back { padding: 22px; }
+    .experience-back h3 { font-size: 19px; }
+    .experience-back p { font-size: 13px; line-height: 1.65; }
+    .experience-action { min-height: 46px; font-size: 11px; }
+    .experience-dialog {
+      width: 100vw;
+      max-width: none;
+      max-height: 100dvh;
+      height: 100dvh;
+      border-radius: 0;
+      border-inline: 0;
+    }
     .experience-dialog-head { padding: 12px 14px; }
     .experience-dialog-head h2 { font-size: 14px; }
     .experience-dialog-tools { gap: 9px; }
@@ -147,8 +341,8 @@
     .experience-dialog-frame { height: calc(100dvh - 66px); min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .experience-section .experience-card, .experience-action span { transition: none; }
-    .experience-section .experience-card:hover { transform: none; }
+    .experience-flip-inner, .experience-action { transition: none; }
+    .experience-action:hover { transform: none; }
   }
 </style>
 
@@ -1446,52 +1640,72 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
       <p>Mais do que aparecer, uma presença digital forte cria caminhos para o público participar, experimentar e avançar. Veja experiências que transformam visitantes em participantes.</p>
     </div>
     <div class="focus-grid experience-grid" role="region" aria-label="Experiências digitais interativas" aria-roledescription="carrossel" tabindex="0">
-      <article class="focus-card experience-card" id="experiencia-agendamento">
-        <div class="experience-visual experience-poster-visual">
-          <img class="experience-poster" src="assets/experiencias/al-capone-agendamento.webp" alt="Tela do sistema de agendamento online da Al Capone Barbearia" width="1024" height="1024" loading="lazy" decoding="async">
-        </div>
-        <div class="experience-copy">
-          <span class="experience-client">AL CAPONE BARBEARIA</span>
-          <h3>Agendamento que organiza o atendimento.</h3>
-          <p>Um sistema próprio para o cliente escolher serviço, profissional e horário, enquanto a equipe acompanha a agenda e a gestão em um só ambiente.</p>
-          <button class="experience-action" type="button" data-experience-open data-experience-title="Agendamento online · Al Capone" data-experience-url="https://alcapone.site/">Conhecer o sistema</button>
-        </div>
+      <article class="experience-item" id="experiencia-quinto-dia">
+        <button class="experience-flip" type="button" aria-expanded="false" aria-controls="experiencia-quinto-dia-verso" aria-label="Mostrar informações sobre 5º Dia útil">
+          <span class="experience-flip-inner">
+            <span class="experience-face experience-front" aria-hidden="false">
+              <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/990b106cb100862a2278b2fa4902fc8f55a3b092/assets/experiencias/5o-dia-util.webp" alt="Arte do jogo 5º Dia útil" width="1024" height="1024" loading="lazy" decoding="async">
+              <span class="experience-card-title">5º Dia útil: o jogo</span>
+            </span>
+            <span class="experience-face experience-back" aria-hidden="true" id="experiencia-quinto-dia-verso">
+              <span class="experience-client">PSICÓLOGO ÂNGELO OLIVEIRA</span>
+              <h3>5º Dia útil: o jogo</h3>
+              <p>Uma simulação gamificada que coloca o visitante em uma rotina de agência, com situações, tarefas e decisões para experimentar.</p>
+            </span>
+          </span>
+        </button>
+        <button class="experience-action" type="button" data-experience-open data-experience-title="5º Dia útil: o jogo" data-experience-url="https://dellsoares.github.io/modo-aviao/">Experimentar o game</button>
       </article>
 
-      <article class="focus-card experience-card" id="experiencia-quinto-dia">
-        <div class="experience-visual experience-poster-visual">
-          <img class="experience-poster" src="assets/experiencias/5o-dia-util.webp" alt="Arte do jogo 5º Dia útil, com personagem em frente à entrada de uma agência" width="1024" height="1024" loading="lazy" decoding="async">
-        </div>
-        <div class="experience-copy">
-          <span class="experience-client">PSICÓLOGO ÂNGELO OLIVEIRA</span>
-          <h3>5º Dia útil: o jogo</h3>
-          <p>Uma simulação gamificada que coloca o visitante em uma rotina de agência, com situações, tarefas e decisões para experimentar.</p>
-          <button class="experience-action" type="button" data-experience-open data-experience-title="5º Dia útil: o jogo" data-experience-url="https://dellsoares.github.io/modo-aviao/">Experimentar o jogo</button>
-        </div>
+      <article class="experience-item" id="experiencia-naboa">
+        <button class="experience-flip" type="button" aria-expanded="false" aria-controls="experiencia-naboa-verso" aria-label="Mostrar informações sobre Na rota, na boa">
+          <span class="experience-flip-inner">
+            <span class="experience-face experience-front" aria-hidden="false">
+              <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/990b106cb100862a2278b2fa4902fc8f55a3b092/assets/experiencias/na-rota-na-boa.webp" alt="Arte do quiz Na rota, na boa" width="1024" height="1024" loading="lazy" decoding="async">
+              <span class="experience-card-title">Na rota, na boa</span>
+            </span>
+            <span class="experience-face experience-back" aria-hidden="true" id="experiencia-naboa-verso">
+              <span class="experience-client">NABOA</span>
+              <h3>Na rota, na boa</h3>
+              <p>Um quiz interativo que ajuda cada pessoa a reconhecer afinidades e descobrir possibilidades de participação voluntária.</p>
+            </span>
+          </span>
+        </button>
+        <button class="experience-action" type="button" data-experience-open data-experience-title="Na rota, na boa · Naboa" data-experience-url="https://portalnaboa.github.io/voluntariado/">Experimentar o game</button>
       </article>
 
-      <article class="focus-card experience-card" id="experiencia-naboa">
-        <div class="experience-visual experience-poster-visual">
-          <img class="experience-poster" src="assets/experiencias/na-rota-na-boa.webp" alt="Arte do quiz Na rota, na boa, com personagem da Naboa em uma paisagem urbana" width="1024" height="1024" loading="lazy" decoding="async">
-        </div>
-        <div class="experience-copy">
-          <span class="experience-client">NABOA</span>
-          <h3>Na rota, na boa</h3>
-          <p>Um quiz interativo que ajuda cada pessoa a reconhecer afinidades e descobrir possibilidades de participação voluntária.</p>
-          <button class="experience-action" type="button" data-experience-open data-experience-title="Na rota, na boa · Naboa" data-experience-url="https://portalnaboa.github.io/voluntariado/">Descobrir meu caminho</button>
-        </div>
+      <article class="experience-item" id="experiencia-wsplay">
+        <button class="experience-flip" type="button" aria-expanded="false" aria-controls="experiencia-wsplay-verso" aria-label="Mostrar informações sobre WS Play">
+          <span class="experience-flip-inner">
+            <span class="experience-face experience-front" aria-hidden="false">
+              <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/2b91f58b1431bb0df644c6272002fbce9d83b1dd/assets/experiencias/wsplay.webp" alt="Arte do WS Play" width="1024" height="1024" loading="lazy" decoding="async">
+              <span class="experience-card-title">WS Play: Um game lúdico</span>
+            </span>
+            <span class="experience-face experience-back" aria-hidden="true" id="experiencia-wsplay-verso">
+              <span class="experience-client">WS PLAY · WENDELL SOARES</span>
+              <h3>WS Play: Um game lúdico</h3>
+              <p>A experiência aqui une os serviços prestados numa jornada lúdica e musical com exemplos reais de autoridade na indústria fonográfica.</p>
+            </span>
+          </span>
+        </button>
+        <button class="experience-action" type="button" data-experience-open data-experience-title="WS Play: Um game lúdico" data-experience-url="https://wendellsoares.jor.br/wsplay/">Experimentar o game</button>
       </article>
 
-      <article class="focus-card experience-card" id="experiencia-major-h">
-        <div class="experience-visual experience-poster-visual">
-          <img class="experience-poster" src="assets/experiencias/major-h.webp" alt="Ilustração do Major H, mascote astronauta que representa o assistente digital com inteligência artificial" width="1024" height="1024" loading="lazy" decoding="async">
-        </div>
-        <div class="experience-copy">
-          <span class="experience-client">ASSISTENTE DIGITAL · WENDELL SOARES</span>
-          <h3>Major H: conversa que orienta.</h3>
-          <p>Um chatbot com inteligência artificial que responde dúvidas, apresenta caminhos e ajuda o visitante a encontrar a informação certa.</p>
-          <button class="experience-action" type="button" data-open-major-h>Conversar com Major H</button>
-        </div>
+      <article class="experience-item" id="experiencia-major-h">
+        <button class="experience-flip" type="button" aria-expanded="false" aria-controls="experiencia-major-h-verso" aria-label="Mostrar informações sobre Major H">
+          <span class="experience-flip-inner">
+            <span class="experience-face experience-front" aria-hidden="false">
+              <img src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/2b91f58b1431bb0df644c6272002fbce9d83b1dd/assets/experiencias/major-h.webp" alt="Ilustração do Major H, assistente digital com inteligência artificial" width="1024" height="1024" loading="lazy" decoding="async">
+              <span class="experience-card-title">Major H: conversa que orienta</span>
+            </span>
+            <span class="experience-face experience-back" aria-hidden="true" id="experiencia-major-h-verso">
+              <span class="experience-client">ASSISTENTE DIGITAL · WENDELL SOARES</span>
+              <h3>Major H: conversa que orienta</h3>
+              <p>Um chatbot com inteligência artificial que responde dúvidas, apresenta caminhos e ajuda o visitante a encontrar a informação certa.</p>
+            </span>
+          </span>
+        </button>
+        <button class="experience-action" type="button" data-open-major-h>Experimentar o game</button>
       </article>
     </div>
     <div class="mobile-carousel-controls" data-carousel-controls="focus" aria-label="Navegar pelas experiências interativas">
@@ -1782,6 +1996,27 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
   const title = document.getElementById('experience-dialog-title');
   const fallback = document.getElementById('experience-dialog-fallback');
   const close = document.getElementById('experience-dialog-close');
+
+  // Um único card pode permanecer aberto; abrir outro fecha automaticamente o anterior.
+  const flipCards = Array.from(document.querySelectorAll('.experience-flip'));
+  flipCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const shouldOpen = card.getAttribute('aria-expanded') !== 'true';
+      flipCards.forEach((other) => {
+        const isOpen = other === card && shouldOpen;
+        const front = other.querySelector('.experience-front');
+        const back = other.querySelector('.experience-back');
+        const cardName = other.getAttribute('aria-label') || 'esta experiência';
+        other.setAttribute('aria-expanded', String(isOpen));
+        other.setAttribute('aria-label', isOpen
+          ? cardName.replace(/^Mostrar informações sobre /, 'Ocultar informações sobre ')
+          : cardName.replace(/^Ocultar informações sobre /, 'Mostrar informações sobre '));
+        front?.setAttribute('aria-hidden', String(isOpen));
+        back?.setAttribute('aria-hidden', String(!isOpen));
+      });
+    });
+  });
+
   if (!dialog || !frame || !title || !fallback || !close) return;
 
   document.querySelectorAll('[data-experience-open]').forEach((trigger) => {
