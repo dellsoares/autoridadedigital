@@ -1467,9 +1467,14 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
   letter-spacing: .06em;
 }
 #blog .journal-body h3 {
-  min-height: 2.4em;
-  margin: 8px 0 13px;
-  font-size: clamp(22px, 1.7vw, 24px);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.36em;
+  max-height: 2.36em;
+  margin: 7px 0 9px;
+  font-size: 18px;
   line-height: 1.18;
   font-weight: 680;
   letter-spacing: -.035em;
@@ -1508,6 +1513,29 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
     margin: 7px 0 11px;
     font-size: clamp(18px, 4.8vw, 21px);
     line-height: 1.2;
+  }
+}
+
+/* Compactação vertical dos cards após a redução dos títulos. */
+#blog .journal-body {
+  padding: 11px 12px 12px;
+}
+#blog .journal-body > span {
+  margin-bottom: 6px;
+}
+#blog .journal-body > a {
+  margin-top: 0;
+}
+@media (max-width: 700px) {
+  #blog .journal-body {
+    padding: 10px 11px 11px;
+  }
+  #blog .journal-body h3 {
+    min-height: 2.36em;
+    max-height: 2.36em;
+    margin: 6px 0 8px;
+    font-size: 17px;
+    line-height: 1.18;
   }
 }
 </style>
