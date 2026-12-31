@@ -1986,6 +1986,87 @@ body.ci-dialog-open { overflow:hidden; }
   }
 }
 </style>
+<style id="central-intelligence-back-home">
+/* Retorno explícito da ferramenta para a Home, sem recarregar a página. */
+#widgets .ci-dialog-header {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+#widgets .ci-dialog-back {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(255,191,54,.78);
+  border-radius: 9px;
+  background: rgba(9,29,55,.88);
+  color: #FFBF36;
+  font: 700 13px/1 Inter,system-ui,sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0,0,0,.22);
+  pointer-events: auto;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+#widgets .ci-dialog-back span {
+  font-size: 18px;
+  line-height: .8;
+}
+#widgets .ci-dialog-back:hover {
+  background: #FFBF36;
+  color: #0D213C;
+  transform: translateX(-2px);
+}
+#widgets .ci-dialog-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  pointer-events: auto;
+}
+#widgets .ci-dialog-heading h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#widgets .ci-dialog-close {
+  flex: 0 0 42px;
+}
+@media (max-width: 700px) {
+  #widgets .ci-dialog-header {
+    gap: 8px;
+    padding: 10px;
+  }
+  #widgets .ci-dialog-back {
+    min-height: 38px;
+    gap: 6px;
+    padding: 0 9px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  #widgets .ci-dialog-back span { font-size: 16px; }
+  #widgets .ci-dialog-heading { text-align: left; }
+  #widgets .ci-dialog-kicker { font-size: 8px; }
+  #widgets .ci-dialog-heading h3 { font-size: 14px; }
+  #widgets .ci-dialog-close {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+</style>
+<style id="central-intelligence-back-button-fix">
+/* O cabeçalho é transparente ao mouse, mas os dois botões precisam receber cliques. */
+#widgets .ci-dialog-header .ci-dialog-back,
+#widgets .ci-dialog-header .ci-dialog-close {
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 6;
+  cursor: pointer;
+}
+</style>
 </head>
 <body class="ws-home">
 <!-- Intro cinematográfica da home: primeira visita por sessão, com opção de pular -->
@@ -2689,7 +2770,10 @@ body.ci-dialog-open { overflow:hidden; }
   <div class="ci-dialog-backdrop" data-ci-close></div>
   <section class="ci-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="ci-dialog-title">
     <header class="ci-dialog-header">
-      <div>
+      <button class="ci-dialog-back" type="button" data-ci-close aria-label="Voltar à Home">
+        <span aria-hidden="true">←</span> Voltar à Home
+      </button>
+      <div class="ci-dialog-heading">
         <span class="ci-dialog-kicker">CENTRAL DE INTELIGÊNCIA DIGITAL</span>
         <h3 id="ci-dialog-title">Recurso selecionado</h3>
       </div>
@@ -2770,7 +2854,7 @@ body.ci-dialog-open { overflow:hidden; }
             <li><a href="https://wendellsoares.jor.br/wshub/">WS Hub</a></li>
             <li><a href="https://wendellsoares.jor.br/wshub/lab/">WS Hub Lab</a></li>
             <li><a href="https://wstools.site/" target="_blank" rel="noopener noreferrer">WS Tools</a></li>
-            <li><a href="https://scanner-ws.dell-soares.workers.dev/" target="_blank" rel="noopener noreferrer">WS Scanner</a></li>
+            <li><a href="https://wendellsoares.jor.br/ws-scanner/" target="_blank" rel="noopener noreferrer">WS Scanner</a></li>
             <li><a href="https://wendellsoares.jor.br/wsplay/">WS Play</a></li>
           </ul>
         </section>
@@ -3087,22 +3171,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const resources = {
     checklist: {
       name: 'Checklist de autoridade',
-      url: 'https://dellsoares.github.io/marcaoverview/',
+      url: 'https://wendellsoares.jor.br/checklist-de-autoridade/',
       description: 'Avalie clareza, estrutura e sinais de confiança do seu site.'
     },
     maturidade: {
       name: 'Maturidade em IA',
-      url: 'https://dellsoares.github.io/ias/',
+      url: 'https://wendellsoares.jor.br/maturidade-em-ia/',
       description: 'Avalie o nível de preparação da sua marca para ser compreendida por inteligências artificiais.'
     },
     pautas: {
       name: 'Estúdio de pautas',
-      url: 'https://dellsoares.github.io/pauta/',
+      url: 'https://wendellsoares.jor.br/estudio-de-pautas/',
       description: 'Transforme temas em pautas estratégicas com foco em SEO, GEO e conversão.'
     },
     scanner: {
       name: 'WS Scanner',
-      url: 'https://scanner-ws.dell-soares.workers.dev/',
+      url: 'https://wendellsoares.jor.br/ws-scanner/',
       description: 'Rastreie páginas e identifique oportunidades de melhoria.'
     }
   };
@@ -3129,8 +3213,8 @@ document.addEventListener('DOMContentLoaded', () => {
     frame.src = resource.url;
     dialog.hidden = false;
     document.body.classList.add('ci-dialog-open');
-    const close = dialog.querySelector('.ci-dialog-close');
-    if (close) close.focus();
+    const back = dialog.querySelector('.ci-dialog-back');
+    if (back) back.focus();
   };
 
   const closeDialog = () => {
@@ -3152,6 +3236,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   closeButtons.forEach((button) => button.addEventListener('click', closeDialog));
+
+  // Handler explícito do botão Voltar à Home.
+  const backButton = dialog.querySelector('.ci-dialog-back');
+  if (backButton) {
+    backButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      closeDialog();
+    });
+  }
 
   document.addEventListener('keydown', (event) => {
     if (dialog.hidden) return;
