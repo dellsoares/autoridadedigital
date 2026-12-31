@@ -1243,6 +1243,181 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
 }
 
 </style>
+<style id="cases-connected-tabs-preview">
+/* Modelo visual da seção 04 — abas conectadas ao painel. */
+#cases .cases-shell > .case-tabs {
+  display:flex;
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  margin:0;
+  overflow-x:auto;
+  scrollbar-color:#d9b15d #091c38;
+}
+#cases .case-tab,
+#cases .case-tab:hover,
+#cases .case-tab[aria-selected="true"] {
+  transform:none;
+  margin:0;
+}
+#cases .case-tab {
+  position:relative;
+  flex:1 0 0;
+  min-width:132px;
+  max-width:none;
+  min-height:72px;
+  padding:14px 10px 13px;
+  display:grid;
+  place-items:center;
+  border:1px solid #dca82b;
+  border-bottom:0;
+  border-radius:12px 12px 0 0;
+  background:#17395d;
+  color:#f4f7fb;
+  text-align:center;
+  box-shadow:none;
+}
+#cases .case-tab + .case-tab { border-left:0; }
+#cases .case-tab span {
+  display:block;
+  font-size:18px;
+  font-weight:800;
+  line-height:1.18;
+  letter-spacing:-.02em;
+}
+#cases .case-tab:hover {
+  background:#244b72;
+  color:#fff;
+}
+#cases .case-tab[aria-selected="true"] {
+  z-index:5;
+  background:#FFBF36;
+  color:#0D213C;
+  border-color:#FFBF36;
+  box-shadow:0 -3px 14px rgba(4,20,39,.14);
+}
+#cases .case-tab[aria-selected="true"]::after {
+  content:"";
+  position:absolute;
+  z-index:6;
+  left:0;
+  right:0;
+  bottom:-2px;
+  height:3px;
+  background:#fae9be;
+  pointer-events:none;
+}
+#cases .cases-file {
+  position:relative;
+  z-index:1;
+  margin-top:-1px;
+  border:1px solid #FFBF36;
+  border-radius:0 16px 16px 16px;
+  background:linear-gradient(155deg,#fae9be 0%,#f5e9d0 44%,#e7edf2 100%);
+}
+#cases .case-structured-fields {
+  display:grid;
+  gap:8px;
+  margin:14px 0 0;
+}
+#cases .case-field {
+  margin:0;
+  color:#2b465d;
+  font-size:13px;
+  line-height:1.52;
+}
+#cases .case-field strong {
+  color:#0D213C;
+  display:inline-block;
+  margin-right:5px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#cases .case-field strong::before {
+  content:"✦";
+  color:#0D213C;
+  font-size:10px;
+  margin-right:6px;
+}
+#cases .case-file-content .case-visit { margin-top:16px; }
+#cases .case-structured-fields--authority {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 22px;
+  margin:18px 0 24px;
+  padding:15px 0 0;
+  border-top:1px solid rgba(13,33,60,.18);
+}
+#cases .authority-panel-heading p {
+  color:#2b465d;
+}
+#cases .authority-bullets li::before,
+#cases .case-file-content li::before {
+  color:#0D213C;
+}
+@media(max-width:900px) {
+  #cases .case-tab { flex:0 0 152px; width:152px; }
+}
+@media(max-width:700px) {
+  #cases .cases-shell > .case-tabs {
+    gap:0;
+    padding:0;
+    margin:0;
+    scroll-snap-type:x proximity;
+  }
+  #cases .case-tab {
+    flex:0 0 146px;
+    width:146px;
+    min-width:146px;
+    min-height:68px;
+    padding:12px 9px;
+    border-radius:10px 10px 0 0;
+    scroll-snap-align:start;
+  }
+  #cases .case-tab span { font-size:16px; }
+  #cases .cases-file {
+    margin-top:-1px;
+    border-top-left-radius:0;
+  }
+  #cases .case-structured-fields--authority {
+    grid-template-columns:1fr;
+    gap:9px;
+  }
+  #cases .case-field { font-size:13px; }
+}
+
+/* Navegação sem barra de rolagem: os itens se reorganizam por largura. */
+#cases .cases-shell > .case-tabs {
+  display:grid !important;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:stretch;
+  gap:0;
+  overflow:visible !important;
+  scrollbar-width:none !important;
+}
+#cases .cases-shell > .case-tabs::-webkit-scrollbar {
+  display:none !important;
+}
+#cases .cases-shell > .case-tabs .case-tab {
+  min-width:0 !important;
+  width:auto !important;
+  max-width:none !important;
+  flex:none !important;
+}
+@media (max-width:900px) and (min-width:701px) {
+  #cases .cases-shell > .case-tabs {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+@media (max-width:700px) {
+  #cases .cases-shell > .case-tabs {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    overflow:visible !important;
+  }
+}
+</style>
 </head>
 <body class="ws-home">
 <!-- Intro cinematográfica da home: primeira visita por sessão, com opção de pular -->
@@ -1722,8 +1897,8 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
   </div>
 </section>
 <section aria-labelledby="cases-title" class="section cases-section" id="cases">
-<div class="container"><div class="kicker">04 / ARQUIVO DE MISSÕES</div><div class="section-head cases-head"><h2 id="cases-title">Cases de <em>estratégia consolidada.</em></h2><div><p>Um projeto não é só o que aparece na tela. É o percurso que conecta problema, escolha e execução. Abra os arquivos e examine cada peça da estratégia.</p></div></div></div>
-<div class="container cases-shell"><div aria-label="Explorar arquivos de projetos" class="case-tabs" role="tablist"><button aria-controls="case-site-completo" aria-selected="true" class="case-tab" data-case="site-completo" id="tab-site-completo" role="tab" tabindex="0" type="button"><span>Site completo</span></button><button aria-controls="case-landing-page" aria-selected="false" class="case-tab" data-case="landing-page" id="tab-landing-page" role="tab" tabindex="-1" type="button"><span>Landing page</span></button><button aria-controls="case-faq-para-ias" aria-selected="false" class="case-tab" data-case="faq-para-ias" id="tab-faq-para-ias" role="tab" tabindex="-1" type="button"><span>FAQ para IAs</span></button><button aria-controls="case-wikidata" aria-selected="false" class="case-tab" data-case="wikidata" id="tab-wikidata" role="tab" tabindex="-1" type="button"><span>Wikidata</span></button><button aria-controls="case-dados-anonimizados" aria-selected="false" class="case-tab" data-case="dados-anonimizados" id="tab-dados-anonimizados" role="tab" tabindex="-1" type="button"><span>Dados anonimizados</span></button><button aria-controls="case-conteudos" aria-selected="false" class="case-tab" data-case="conteudos" id="tab-conteudos" role="tab" tabindex="-1" type="button"><span>Conteúdos de autoridade</span></button></div><div class="cases-file"><div aria-labelledby="tab-site-completo" class="case-panel" id="case-site-completo" role="tabpanel" tabindex="0">
+<div class="container"><div class="kicker">04 / ARQUIVO DE CASES</div><div class="section-head cases-head"><h2 id="cases-title">Estratégias <em>consolidadas.</em></h2><div><p>Um projeto não é só o que aparece na tela. É o percurso que conecta problema, escolha e execução. Abra os arquivos e examine cada peça da estratégia.</p></div></div></div>
+<div class="container cases-shell"><div aria-label="Explorar arquivos de projetos" class="case-tabs" role="tablist"><button aria-controls="case-site-completo" aria-selected="true" class="case-tab" data-case="site-completo" id="tab-site-completo" role="tab" tabindex="0" type="button"><span>Site completo</span></button><button aria-controls="case-landing-page" aria-selected="false" class="case-tab" data-case="landing-page" id="tab-landing-page" role="tab" tabindex="-1" type="button"><span>Landing page</span></button><button aria-controls="case-faq-para-ias" aria-selected="false" class="case-tab" data-case="faq-para-ias" id="tab-faq-para-ias" role="tab" tabindex="-1" type="button"><span>FAQ para IAs</span></button><button aria-controls="case-wikidata" aria-selected="false" class="case-tab" data-case="wikidata" id="tab-wikidata" role="tab" tabindex="-1" type="button"><span>Wikidata</span></button><button aria-controls="case-dados-anonimizados" aria-selected="false" class="case-tab" data-case="dados-anonimizados" id="tab-dados-anonimizados" role="tab" tabindex="-1" type="button"><span>Reputação</span></button><button aria-controls="case-conteudos" aria-selected="false" class="case-tab" data-case="conteudos" id="tab-conteudos" role="tab" tabindex="-1" type="button"><span>Conteúdo</span></button></div><div class="cases-file"><div aria-labelledby="tab-site-completo" class="case-panel" id="case-site-completo" role="tabpanel" tabindex="0">
 <div class="case-panel-grid"><div aria-label="Três imagens do projeto Site completo" aria-roledescription="carrossel" class="case-gallery" data-gallery="" role="region">
 <div class="case-gallery-stage"><figure class="case-gallery-slide" data-caption="Página inicial: posicionamento para bancários e profissionais de alta performance" data-gallery-slide="">
 <a aria-label="Ampliar imagem 1 de Site completo" data-case-lightbox="" href="assets/cases/angelo-1.webp" title="Ampliar imagem nesta página">
@@ -1736,9 +1911,18 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
 <img alt="Experiência lúdica: quizzes e atividades que convidam à interação" decoding="async" height="768" loading="lazy" src="assets/cases/angelo-3.webp" width="1366"/></a>
 <figcaption class="visually-hidden">Experiência lúdica: quizzes e atividades que convidam à interação</figcaption></figure><span aria-hidden="true" class="case-gallery-stamp">WS / ARQUIVO VISUAL</span></div>
 <div class="case-gallery-meta"><span class="case-gallery-index" data-gallery-index="">01 / 03</span><p class="case-gallery-caption" data-gallery-caption="">Página inicial: posicionamento para bancários e profissionais de alta performance</p></div>
-<div class="case-gallery-controls"><button aria-label="Imagem anterior" class="case-gallery-arrow" data-gallery-prev="" type="button">←</button><div aria-label="Selecionar imagem" class="case-gallery-dots"><button aria-current="true" aria-label="Mostrar imagem 1 de 3" class="case-gallery-dot" data-gallery-dot="0" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 2 de 3" class="case-gallery-dot" data-gallery-dot="1" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 3 de 3" class="case-gallery-dot" data-gallery-dot="2" type="button"></button></div><button aria-label="Próxima imagem" class="case-gallery-arrow" data-gallery-next="" type="button">→</button></div></div><div class="case-file-content"><div class="case-file-meta">01 / PRESENÇA <span>· CASE DOCUMENTADO</span></div>
-<h3>Uma presença pensada para quem vive sob pressão.</h3><p class="case-file-deck">Ângelo Oliveira · Psicologia para bancários e profissionais de alta performance</p>
-<p class="case-description">Um site institucional com direcionamento claro para bancários e profissionais de alta performance. A arquitetura reúne atendimento, conteúdo especializado e recursos interativos em uma experiência simples de percorrer. O objetivo foi dar contexto à atuação clínica, falar sobre demandas reais do público e criar novos pontos de contato com informação útil, sem abrir mão da sensibilidade do tema.</p><ul><li>Burnout, pressão por metas e saúde mental em destaque</li><li>Artigos periódicos para ampliar o repertório público</li><li>Glossário de Psicologia em linguagem acessível</li><li>Quizzes e atividades que estimulam a interação</li></ul><a class="case-visit" href="https://psiangelooliveira.com.br/" rel="noopener noreferrer" target="_blank">Visitar projeto</a></div></div></div><div aria-labelledby="tab-landing-page" class="case-panel" hidden="" id="case-landing-page" role="tabpanel" tabindex="0">
+<div class="case-gallery-controls"><button aria-label="Imagem anterior" class="case-gallery-arrow" data-gallery-prev="" type="button">←</button><div aria-label="Selecionar imagem" class="case-gallery-dots"><button aria-current="true" aria-label="Mostrar imagem 1 de 3" class="case-gallery-dot" data-gallery-dot="0" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 2 de 3" class="case-gallery-dot" data-gallery-dot="1" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 3 de 3" class="case-gallery-dot" data-gallery-dot="2" type="button"></button></div><button aria-label="Próxima imagem" class="case-gallery-arrow" data-gallery-next="" type="button">→</button></div></div><div class="case-file-content">
+<div class="case-file-meta">01 / PRESENÇA DE NICHO <span>· CASE DOCUMENTADO</span></div>
+<h3>Uma presença pensada para quem vive sob pressão.</h3>
+<p class="case-file-deck">Ângelo Oliveira · Psicologia para bancários e profissionais de alta performance</p>
+<div class="case-structured-fields">
+<p class="case-field"><strong>Explicação</strong> Desenvolvimento de um site institucional com páginas de atendimento, conteúdos especializados, glossário de Psicologia e experiências interativas.</p>
+<p class="case-field"><strong>Objetivo</strong> Apresentar a atuação clínica de forma clara, aproximando a especialidade das necessidades de bancários e profissionais de alta performance.</p>
+<p class="case-field"><strong>Resultado</strong> Presença digital organizada em torno da especialidade, com artigos, informações de atendimento e recursos interativos. O site alcançou a primeira página do Google para a palavra-chave “psicólogo para bancários”.</p>
+<p class="case-field"><strong>Nota</strong> O projeto aborda temas como burnout, pressão por metas e saúde mental, com atenção à linguagem e à sensibilidade do público.</p>
+</div>
+<a class="case-visit" href="https://psiangelooliveira.com.br/" rel="noopener noreferrer" target="_blank">Visitar projeto</a>
+</div></div></div><div aria-labelledby="tab-landing-page" class="case-panel" hidden="" id="case-landing-page" role="tabpanel" tabindex="0">
 <div class="case-panel-grid"><div aria-label="Três imagens do projeto Landing page" aria-roledescription="carrossel" class="case-gallery" data-gallery="" role="region">
 <div class="case-gallery-stage"><figure class="case-gallery-slide" data-caption="Abertura: identidade artística e acesso ao conteúdo em vídeo" data-gallery-slide="">
 <a aria-label="Ampliar imagem 1 de Landing page" data-case-lightbox="" href="assets/cases/cio-1.webp" title="Ampliar imagem nesta página">
@@ -1751,9 +1935,18 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
 <img alt="Contratação: caminhos claros para shows, eventos e contato" decoding="async" height="768" loading="lazy" src="assets/cases/cio-3.webp" width="1366"/></a>
 <figcaption class="visually-hidden">Contratação: caminhos claros para shows, eventos e contato</figcaption></figure><span aria-hidden="true" class="case-gallery-stamp">WS / ARQUIVO VISUAL</span></div>
 <div class="case-gallery-meta"><span class="case-gallery-index" data-gallery-index="">01 / 03</span><p class="case-gallery-caption" data-gallery-caption="">Abertura: identidade artística e acesso ao conteúdo em vídeo</p></div>
-<div class="case-gallery-controls"><button aria-label="Imagem anterior" class="case-gallery-arrow" data-gallery-prev="" type="button">←</button><div aria-label="Selecionar imagem" class="case-gallery-dots"><button aria-current="true" aria-label="Mostrar imagem 1 de 3" class="case-gallery-dot" data-gallery-dot="0" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 2 de 3" class="case-gallery-dot" data-gallery-dot="1" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 3 de 3" class="case-gallery-dot" data-gallery-dot="2" type="button"></button></div><button aria-label="Próxima imagem" class="case-gallery-arrow" data-gallery-next="" type="button">→</button></div></div><div class="case-file-content"><div class="case-file-meta">02 / CONVERSÃO <span>· CASE DOCUMENTADO</span></div>
-<h3>Três frentes artísticas. Uma só voz.</h3><p class="case-file-deck">Ció Balbino · Música, trajetória e contratação</p>
-<p class="case-description">Uma página para organizar a presença digital de Ció Balbino como integrante de banda, artista solo e criador de músicas autorais. Em vez de dispersar vídeos e informações por links soltos, a narrativa visual reúne a trajetória, os projetos e os caminhos de contratação. O resultado é um palco digital que apresenta o trabalho antes mesmo do primeiro contato.</p><ul><li>Vídeos de destaque em pontos estratégicos da navegação</li><li>Canções organizadas em playlists e formatos temáticos</li><li>Linha do tempo para contextualizar a carreira</li><li>Área lúdica com identidade inspirada em clipes e shows</li></ul><a class="case-visit" href="https://ciobalbino.com.br/" rel="noopener noreferrer" target="_blank">Visitar projeto</a></div></div></div><div aria-labelledby="tab-faq-para-ias" class="case-panel" hidden="" id="case-faq-para-ias" role="tabpanel" tabindex="0">
+<div class="case-gallery-controls"><button aria-label="Imagem anterior" class="case-gallery-arrow" data-gallery-prev="" type="button">←</button><div aria-label="Selecionar imagem" class="case-gallery-dots"><button aria-current="true" aria-label="Mostrar imagem 1 de 3" class="case-gallery-dot" data-gallery-dot="0" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 2 de 3" class="case-gallery-dot" data-gallery-dot="1" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 3 de 3" class="case-gallery-dot" data-gallery-dot="2" type="button"></button></div><button aria-label="Próxima imagem" class="case-gallery-arrow" data-gallery-next="" type="button">→</button></div></div><div class="case-file-content">
+<div class="case-file-meta">02 / CONVERSÃO <span>· CASE DOCUMENTADO</span></div>
+<h3>Três frentes artísticas. Uma só voz.</h3>
+<p class="case-file-deck">Ció Balbino · Música, trajetória e contratação</p>
+<div class="case-structured-fields">
+<p class="case-field"><strong>Explicação</strong> Criação de uma página que reúne a trajetória de Ció Balbino como integrante de banda, artista solo e compositor de músicas autorais.</p>
+<p class="case-field"><strong>Objetivo</strong> Centralizar vídeos, músicas, informações profissionais e caminhos de contratação em um único ambiente digital.</p>
+<p class="case-field"><strong>Resultado</strong> Um portfólio digital que organiza os diferentes projetos artísticos, apresenta o trabalho antes mesmo do primeiro contato e hierarquiza informações importantes.</p>
+<p class="case-field"><strong>Nota</strong> A estrutura contempla vídeos, playlists, linha do tempo e uma experiência lúdica com identidade inspirada no universo musical.</p>
+</div>
+<a class="case-visit" href="https://ciobalbino.com.br/" rel="noopener noreferrer" target="_blank">Visitar projeto</a>
+</div></div></div><div aria-labelledby="tab-faq-para-ias" class="case-panel" hidden="" id="case-faq-para-ias" role="tabpanel" tabindex="0">
 <div class="case-panel-grid"><div aria-label="Três imagens do projeto FAQ para IAs" aria-roledescription="carrossel" class="case-gallery" data-gallery="" role="region">
 <div class="case-gallery-stage"><figure class="case-gallery-slide" data-caption="FAQ: apresentação da expertise da Dibloco em areia de quartzo" data-gallery-slide="">
 <a aria-label="Ampliar imagem 1 de FAQ para IAs" data-case-lightbox="" href="assets/cases/dibloco-1.webp" title="Ampliar imagem nesta página">
@@ -1766,17 +1959,49 @@ body.ws-home .home-hero__lead{max-width:600px;margin:0;color:var(--home-hero-mut
 <img alt="Google: Dibloco citada na Visão geral criada por IA para a busca “melhor areia de quartzo sp”" decoding="async" height="768" loading="lazy" src="assets/cases/dibloco-3.webp" width="1366"/></a>
 <figcaption class="visually-hidden">Google: Dibloco citada na Visão geral criada por IA para a busca “melhor areia de quartzo sp”</figcaption></figure><span aria-hidden="true" class="case-gallery-stamp">WS / ARQUIVO VISUAL</span></div>
 <div class="case-gallery-meta"><span class="case-gallery-index" data-gallery-index="">01 / 03</span><p class="case-gallery-caption" data-gallery-caption="">FAQ: apresentação da expertise da Dibloco em areia de quartzo</p></div>
-<div class="case-gallery-controls"><button aria-label="Imagem anterior" class="case-gallery-arrow" data-gallery-prev="" type="button">←</button><div aria-label="Selecionar imagem" class="case-gallery-dots"><button aria-current="true" aria-label="Mostrar imagem 1 de 3" class="case-gallery-dot" data-gallery-dot="0" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 2 de 3" class="case-gallery-dot" data-gallery-dot="1" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 3 de 3" class="case-gallery-dot" data-gallery-dot="2" type="button"></button></div><button aria-label="Próxima imagem" class="case-gallery-arrow" data-gallery-next="" type="button">→</button></div></div><div class="case-file-content"><div class="case-file-meta">03 / BUSCA E IA <span>· CASE DOCUMENTADO</span></div>
-<h3>Respostas úteis podem alcançar novas órbitas.</h3><p class="case-file-deck">Dibloco · FAQ sobre areia de quartzo</p>
-<p class="case-description">Para a Dibloco, a estratégia organizou dúvidas recorrentes sobre areia de quartzo em um FAQ duradouro, com linguagem simples e informação técnica. A proposta foi facilitar a consulta de compradores e profissionais e oferecer respostas bem estruturadas para mecanismos de busca. A terceira imagem registra a Dibloco entre as referências apresentadas pelo Google em uma pesquisa relacionada ao produto.</p><ul><li>Perguntas essenciais respondidas de forma objetiva</li><li>Conteúdo dividido por segmentos e aplicações</li><li>Especialização técnica sem excesso de jargão</li><li>Navegação preparada para leitura e busca</li></ul><p class="case-evidence"><strong>Registro de visibilidade:</strong> na captura enviada, a Dibloco aparece entre as referências da Visão geral criada por IA para a pesquisa <mark>“melhor areia de quartzo de SP”</mark>. A imagem comprova essa aparição naquele momento; não significa liderança exclusiva nem posição fixa no Google.</p><a class="case-visit" href="https://dibloco.com.br/" rel="noopener noreferrer" target="_blank">Visitar projeto</a></div></div></div><div aria-labelledby="tab-wikidata" class="case-panel" hidden="" id="case-wikidata" role="tabpanel" tabindex="0">
-<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Resposta do Google com IA que inclui o psicólogo Ângelo Oliveira entre os profissionais citados em busca sobre terapia para bancários em Belo Horizonte" decoding="async" loading="lazy" src="assets/cases/wikidata-visibilidade.webp"/></button><figcaption>Registro de busca com IA · visibilidade temática</figcaption></figure><div class="case-file-content"><div class="case-file-meta">04 / PRESENÇA PÚBLICA <span>· CASE DOCUMENTADO</span></div>
-<h3>Um nome com contexto em diferentes canais.</h3><p class="case-file-deck">Ângelo Oliveira · Posicionamento temático e informações estruturadas</p>
-<p class="case-description">A estratégia de presença digital de Ângelo Oliveira concentra informações sobre sua atuação com bancários, atendimento presencial em Belo Horizonte e atendimento online em todo o Brasil. Conteúdo direcionado, consistência editorial e fontes públicas ajudam a relacionar nome, profissão e especialidade em ambientes de busca e em bases de dados estruturadas, incluindo o trabalho com Wikidata.</p><ul><li>Foco em buscas ligadas a bancários e saúde mental</li><li>Posicionamento local em BH e atendimento remoto nacional</li><li>Site oficial como ponto de referência para informações públicas</li><li>Organização responsável de fontes para bases estruturadas</li></ul><p class="case-evidence">A captura exibida documenta uma menção em resposta do Google com IA, não uma tela do registro Wikidata.</p></div></div></div><div aria-labelledby="tab-dados-anonimizados" class="case-panel" hidden="" id="case-dados-anonimizados" role="tabpanel" tabindex="0">
-<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas" decoding="async" loading="lazy" src="assets/cases/anonimizacao-painel.webp"/></button><figcaption>Resumo operacional agregado · cliente confidencial</figcaption></figure><div class="case-file-content"><div class="case-file-meta">05 / REPUTAÇÃO <span>· CASE DOCUMENTADO</span></div>
-<h3>Discrição também é estratégia.</h3><p class="case-file-deck">Cliente confidencial · Gestão de exposição nominal</p>
-<p class="case-description">Um projeto reservado para examinar a exposição de informações pessoais em páginas públicas e encaminhar pedidos individualizados quando havia fundamento e procedimentos cabíveis. A operação envolveu registro das etapas, monitoramento de resultados e construção paralela de presença positiva. O material visual apresenta um recorte operacional fornecido para este case, sem revelar a identidade do cliente.</p><ul><li>Análise caso a caso conforme as regras aplicáveis</li><li>Protocolos individuais e acompanhamento de etapas</li><li>Monitoramento das páginas e eventuais novos registros</li><li>Conteúdo positivo produzido em paralelo</li></ul><p class="case-evidence">Pedidos de anonimização e desindexação dependem de critérios legais, decisões e políticas das plataformas. Resultados podem variar com o tempo e novos registros.</p></div></div></div><div aria-labelledby="tab-conteudos" class="case-panel" hidden="" id="case-conteudos" role="tabpanel" tabindex="0">
-<div class="authority-panel-heading"><div><span class="case-file-meta">06 / VOZ AUTORAL · CONTEÚDO RANQUEADO</span><h3>Conteúdos de autoridade</h3></div><p>Seis exemplos de conteúdos publicados em nichos diferentes, com foco em utilidade, contexto editorial e presença nas buscas. <strong>Clicar na imagem</strong> abre o artigo correspondente.</p></div>
-<ul class="authority-bullets"><li>Tutoriais, comparativos, guias, artigos culturais e conteúdos técnicos.</li><li>Páginas criadas para responder intenções reais de busca com clareza.</li><li>Exemplos com posições orgânicas documentadas em contextos competitivos.</li><li>Imagens clicáveis levando direto ao conteúdo publicado.</li></ul>
+<div class="case-gallery-controls"><button aria-label="Imagem anterior" class="case-gallery-arrow" data-gallery-prev="" type="button">←</button><div aria-label="Selecionar imagem" class="case-gallery-dots"><button aria-current="true" aria-label="Mostrar imagem 1 de 3" class="case-gallery-dot" data-gallery-dot="0" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 2 de 3" class="case-gallery-dot" data-gallery-dot="1" type="button"></button><button aria-current="false" aria-label="Mostrar imagem 3 de 3" class="case-gallery-dot" data-gallery-dot="2" type="button"></button></div><button aria-label="Próxima imagem" class="case-gallery-arrow" data-gallery-next="" type="button">→</button></div></div><div class="case-file-content">
+<div class="case-file-meta">03 / BUSCA E IA <span>· CASE DOCUMENTADO</span></div>
+<h3>Respostas úteis podem alcançar novas órbitas.</h3>
+<p class="case-file-deck">Dibloco · FAQ sobre areia de quartzo</p>
+<div class="case-structured-fields">
+<p class="case-field"><strong>Explicação</strong> Desenvolvimento de um FAQ especializado em areia de quartzo, com perguntas organizadas por aplicações e especificações técnicas.</p>
+<p class="case-field"><strong>Objetivo</strong> Responder às dúvidas de compradores e profissionais, facilitando o acesso a informações técnicas e estruturadas.</p>
+<p class="case-field"><strong>Resultado</strong> A Dibloco apareceu entre as referências apresentadas pelo Google em uma Visão geral criada por IA para a pesquisa relacionada a melhor areia de quartzo em SP.</p>
+<p class="case-field"><strong>Nota</strong> A captura documenta uma aparição específica. Não representa liderança exclusiva, posição permanente ou garantia de novas citações.</p>
+</div>
+<a class="case-visit" href="https://dibloco.com.br/" rel="noopener noreferrer" target="_blank">Visitar projeto</a>
+</div></div></div><div aria-labelledby="tab-wikidata" class="case-panel" hidden="" id="case-wikidata" role="tabpanel" tabindex="0">
+<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Resposta do Google com IA que inclui o psicólogo Ângelo Oliveira entre os profissionais citados em busca sobre terapia para bancários em Belo Horizonte" decoding="async" loading="lazy" src="assets/cases/wikidata-visibilidade.webp"/></button><figcaption>Registro de busca com IA · visibilidade temática</figcaption></figure><div class="case-file-content">
+<div class="case-file-meta">04 / PRESENÇA PÚBLICA <span>· CASE DOCUMENTADO</span></div>
+<h3>Um nome com contexto em diferentes canais.</h3>
+<p class="case-file-deck">Ângelo Oliveira · Posicionamento temático e informações estruturadas</p>
+<div class="case-structured-fields">
+<p class="case-field"><strong>Explicação</strong> Organização da presença digital por meio de conteúdo especializado, informações institucionais e dados estruturados.</p>
+<p class="case-field"><strong>Objetivo</strong> Relacionar nome, profissão e especialidade, fortalecendo a identificação da atuação com bancários e saúde mental, tanto em Belo Horizonte quanto no atendimento online nacional.</p>
+<p class="case-field"><strong>Resultado</strong> Site oficial estruturado como referência pública, conteúdo direcionado e organização de informações para mecanismos de busca e bases de dados.</p>
+<p class="case-field"><strong>Nota</strong> A captura apresentada registra uma menção em resposta do Google com IA. Não corresponde a uma tela de registro no Wikidata.</p>
+</div>
+
+</div></div></div><div aria-labelledby="tab-dados-anonimizados" class="case-panel" hidden="" id="case-dados-anonimizados" role="tabpanel" tabindex="0">
+<div class="case-panel-grid"><figure class="case-solo-visual"><button aria-label="Ampliar imagem do case nesta página" class="case-solo-open" data-case-lightbox="" type="button"><img alt="Painel agregado de acompanhamento da evolução de registros, com números por mês e observação sobre novas entradas" decoding="async" loading="lazy" src="https://raw.githubusercontent.com/dellsoares/autoridadedigital/73f0780d36587df574f9dc8028cf3c46bf5936f9/assets/cases/anonimizacao-painel-2.webp"/></button><figcaption>Resumo operacional agregado · cliente confidencial</figcaption></figure><div class="case-file-content">
+<div class="case-file-meta">05 / REPUTAÇÃO <span>· CASE DOCUMENTADO</span></div>
+<h3>Discrição também é estratégia.</h3>
+<p class="case-file-deck">Cliente confidencial · Gestão de exposição nominal</p>
+<div class="case-structured-fields">
+<p class="case-field"><strong>Explicação</strong> Análise da exposição de informações pessoais em páginas públicas, com avaliação de ocorrências e encaminhamento de solicitações individualizadas.</p>
+<p class="case-field"><strong>Objetivo</strong> Gerenciar a exposição nominal e desenvolver uma presença pública mais equilibrada, respeitando os procedimentos aplicáveis.</p>
+<p class="case-field"><strong>Resultado</strong> Organização de protocolos, acompanhamento das solicitações, monitoramento de páginas e produção paralela de conteúdo positivo.</p>
+<p class="case-field"><strong>Nota</strong> Pedidos de anonimização e desindexação dependem de fundamento, critérios legais e políticas das plataformas. Não há garantia de remoção.</p>
+</div>
+
+</div></div></div><div aria-labelledby="tab-conteudos" class="case-panel" hidden="" id="case-conteudos" role="tabpanel" tabindex="0">
+<div class="authority-panel-heading"><div><span class="case-file-meta">06 / VOZ AUTORAL · CONTEÚDO RANQUEADO</span><h3>Conteúdos de autoridade</h3></div><p>Produção editorial · Seis exemplos de conteúdos publicados</p></div>
+<div class="case-structured-fields case-structured-fields--authority">
+<p class="case-field"><strong>Explicação</strong> Desenvolvimento de seis conteúdos em diferentes nichos, incluindo tutoriais, comparativos, guias, artigos culturais e materiais técnicos.</p>
+<p class="case-field"><strong>Objetivo</strong> Responder a intenções reais de busca com informação útil, organização editorial e linguagem adequada ao público.</p>
+<p class="case-field"><strong>Resultado</strong> Nos registros apresentados, quatro conteúdos alcançaram a primeira posição e dois a segunda posição para as respectivas palavras-chave.</p>
+<p class="case-field"><strong>Nota</strong> As posições representam registros de desempenho nas buscas e podem variar conforme período, localização, dispositivo e concorrência.</p>
+</div>
 <div aria-label="Seis amostras de conteúdos de autoridade passando continuamente" class="authority-desktop-carousel" role="region"><div class="authority-track"><article class="authority-slide"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-slide"><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article></div></div>
 <div aria-label="Seis amostras de conteúdos de autoridade, uma por vez" aria-roledescription="carrossel" class="authority-mobile-carousel" role="region"><div class="authority-mobile-frame"><article class="authority-mobile-slide" data-mobile-slide="0"><a aria-label="Abrir artigo Reembolso de terapia para bancários" class="authority-slide-link" href="https://psiangelooliveira.com.br/reembolso-de-psicologo-para-bancarios/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Reembolso de terapia para bancários" decoding="async" loading="lazy" src="assets/cases/authority-1.jpg"/><span class="authority-chip">ARQUIVO / 01</span></div></a><div class="authority-slide-body"><small>Artigo tutorial</small><h4>Reembolso de terapia para bancários</h4><p>KW: Reembolso de terapia para bancários<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="1" hidden=""><a aria-label="Abrir artigo Areia comum x areia de quartzo" class="authority-slide-link" href="https://dibloco.com.br/blog/areia-de-quartzo-para-concreto-x-areia-comum/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Areia comum x areia de quartzo" decoding="async" loading="lazy" src="assets/cases/authority-2.jpg"/><span class="authority-chip">ARQUIVO / 02</span></div></a><div class="authority-slide-body"><small>Artigo comparativo</small><h4>Areia comum x areia de quartzo</h4><p>KW: areia comum e areia de quartzo<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="2" hidden=""><a aria-label="Abrir artigo Wikidata para empresas" class="authority-slide-link" href="https://jornalvozativa.com/colunas/wikidata-para-empresas-7-dicas-para-inserir-dados/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Wikidata para empresas" decoding="async" loading="lazy" src="assets/cases/authority-3.jpg"/><span class="authority-chip">ARQUIVO / 03</span></div></a><div class="authority-slide-body"><small>Artigo informativo</small><h4>Wikidata para empresas</h4><p>KW: wikidata para empresas<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="3" hidden=""><a aria-label="Abrir artigo Lendas de Ouro Preto" class="authority-slide-link" href="https://www.abraceomundo.com/lendas-de-ouro-preto/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Lendas de Ouro Preto" decoding="async" loading="lazy" src="assets/cases/authority-4.jpg"/><span class="authority-chip">ARQUIVO / 04</span></div></a><div class="authority-slide-body"><small>Artigo cultural</small><h4>Lendas de Ouro Preto</h4><p>KW: lendas de Ouro Preto<br/><strong>Posição 1</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="4" hidden=""><a aria-label="Abrir artigo Guia completo Estrada Real" class="authority-slide-link" href="https://www.abraceomundo.com/estrada-real/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Guia completo Estrada Real" decoding="async" loading="lazy" src="assets/cases/authority-5.jpg"/><span class="authority-chip">ARQUIVO / 05</span></div></a><div class="authority-slide-body"><small>Artigo guia</small><h4>Guia completo Estrada Real</h4><p>KW: guia completo Estrada Real<br/><strong>Posição 2</strong></p></div></article><article class="authority-mobile-slide" data-mobile-slide="5" hidden=""><a aria-label="Abrir artigo Recall de carro usado" class="authority-slide-link" href="https://marinhoveiculos.com.br/consultar-recall-de-carro-usado/" rel="noopener noreferrer" target="_blank"><div class="authority-slide-visual"><img alt="Imagem de capa do artigo Recall de carro usado" decoding="async" loading="lazy" src="assets/cases/authority-6.jpg"/><span class="authority-chip">ARQUIVO / 06</span></div></a><div class="authority-slide-body"><small>Artigo técnico</small><h4>Recall de carro usado</h4><p>KW: recall de carro usado<br/><strong>Posição 2</strong></p></div></article></div><div class="authority-controls"><button aria-label="Mostrar conteúdo anterior" id="authority-prev" type="button">←</button><span id="authority-counter">01 / 06</span><button aria-label="Mostrar próximo conteúdo" id="authority-next" type="button">→</button></div></div>
 </div></div><div class="case-file-footer"><span>WS / ARQUIVOS ESTRATÉGICOS</span><span>ALGUNS PERCURSOS MERECEM SER DOCUMENTADOS. ✦</span></div><a class="btn btn-outline cases-detail-link" href="/musicos/">Conheça a solução para músicos e bandas</a></div>
