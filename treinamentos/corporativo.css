@@ -413,3 +413,267 @@
 @media(max-width:850px){.ws-hub-feature{padding:65px 0}.ws-hub-feature-grid{grid-template-columns:1fr;gap:35px}.ws-hub-feature-copy h2{font-size:clamp(29.25px,7.2vw,42px)}.ws-hub-device{max-width:640px;width:100%;margin:0 auto}}
 @media(max-width:500px){.ws-hub-feature{padding:55px 0}.ws-hub-eyebrow{font-size:9px}.ws-hub-feature-copy h2{font-size:clamp(29px,7.2vw,39px)}.ws-hub-feature-copy p{font-size:14px}.ws-hub-feature-btn{font-size:12px;padding:16px 18px}.ws-hub-laptop-display{border-width:6px;border-bottom-width:9px;border-radius:12px 12px 5px 5px}.ws-hub-laptop-base{height:10px}}
 @media(prefers-reduced-motion:reduce){.ws-hub-feature-btn{transition:none}}
+
+
+/* Padronização dos eyebrows internos dos cards — padrão institucional */
+.corporate-page .corp-card-number,
+.corporate-page .ws-voice__eyebrow{
+  font-size:14px;
+  font-weight:600;
+}
+
+
+/* HERO — composição alinhada ao padrão aprovado da Home e da página Sobre */
+.corporate-page .corp-hero{
+  min-height:580px;
+  padding:0 !important;
+  overflow:hidden;
+  background-color:#071831;
+  background-image:url("assets/fundo_treinamento.webp") !important;
+  background-size:cover;
+  background-position:center 62%;
+  background-repeat:no-repeat;
+}
+.corporate-page .corp-hero::before,
+.corporate-page .corp-hero::after{
+  content:none !important;
+  display:none !important;
+}
+.corporate-page .corp-hero-grid{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(8px,1.6vw,24px);
+  align-items:center;
+  min-height:580px;
+  max-width:1200px;
+  margin-inline:auto;
+}
+.corporate-page .corp-hero-copy{
+  position:relative;
+  z-index:7;
+  max-width:675px;
+  padding:20px 0 35px;
+}
+.corporate-page .corp-hero-title,
+.corporate-page #corp-title{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0;
+  width:100%;
+  max-width:675px;
+  margin:27px 0 19px;
+  padding:0;
+  color:#FFFFFF !important;
+  font-family:Inter,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif !important;
+  font-size:clamp(43px,4vw,64px) !important;
+  font-weight:750 !important;
+  line-height:1.13 !important;
+  letter-spacing:-.062em !important;
+  text-wrap:balance;
+}
+.corporate-page .corp-title-line{
+  display:block;
+  min-height:1.13em;
+  color:#FFBF36;
+  white-space:nowrap;
+  font-size:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+}
+.corporate-page .corp-title-line--second{
+  display:flex;
+  align-items:baseline;
+  gap:.24em;
+}
+.corporate-page .corp-title-prefix{
+  display:inline-block;
+  color:#FFFFFF;
+  font-size:inherit;
+  line-height:inherit;
+  letter-spacing:inherit;
+  font-weight:inherit;
+}
+.corporate-page .corp-word-slot{
+  position:relative;
+  display:inline-grid;
+  grid-template-areas:"word";
+  grid-template-rows:1.13em;
+  overflow:hidden;
+  height:1.13em;
+  vertical-align:baseline;
+  min-width:18ch;
+  line-height:1.13;
+  isolation:isolate;
+  color:#FFBF36;
+}
+.corporate-page .corp-word-slot--second{min-width:12ch}
+.corporate-page .corp-word{
+  grid-area:word;
+  display:block;
+  align-self:baseline;
+  justify-self:start;
+  line-height:1.13;
+  white-space:nowrap;
+  color:#FFBF36;
+  transform:translateY(0);
+  opacity:1;
+  transition:transform .48s cubic-bezier(.2,.72,.22,1),opacity .38s ease;
+  will-change:transform,opacity;
+}
+.corporate-page .corp-word.is-entering{transform:translateY(112%);opacity:0}
+.corporate-page .corp-word.is-entering.is-current{transform:translateY(0);opacity:1}
+.corporate-page .corp-word.is-exiting{transform:translateY(-112%);opacity:0}
+.corporate-page .corp-sr-only{
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+.corporate-page .corp-hero-lead{
+  display:block;
+  max-width:600px;
+  margin:0 0 28px;
+  color:#D5DFEA !important;
+  font-family:Inter,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif !important;
+  font-size:18px !important;
+  font-weight:400;
+  line-height:1.65 !important;
+  letter-spacing:0;
+}
+.corporate-page .corp-lead-line{display:block}
+.corporate-page .corp-hero-visual.hero-v5-person{
+  position:relative;
+  z-index:4;
+  align-self:stretch;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  width:100%;
+  min-width:0;
+  height:580px;
+  margin:0;
+  overflow:visible;
+  isolation:isolate;
+}
+.corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
+  display:block;
+  width:min(100%,620px);
+  height:auto;
+  max-width:100%;
+  max-height:500px;
+  object-fit:contain;
+  object-position:center bottom;
+  align-self:flex-end;
+  margin:0 0 -4px;
+  padding:0;
+  filter:drop-shadow(0 12px 40px rgba(0,0,0,.5));
+  transform-origin:center bottom;
+  position:relative;
+  top:10px;
+  animation:corpHeroPortraitFloat 7s ease-in-out infinite;
+}
+@keyframes corpHeroPortraitFloat{
+  50%{transform:translateY(-7px)}
+}
+@media(max-width:1100px) and (min-width:761px){
+  .corporate-page .corp-hero-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:12px;
+    width:calc(100% - 48px);
+  }
+  .corporate-page .corp-hero-title,
+  .corporate-page #corp-title{
+    font-size:clamp(40px,4vw,57px) !important;
+  }
+  .corporate-page .corp-hero-lead{font-size:18px !important}
+  .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
+    width:100%;
+    max-height:450px;
+  }
+}
+@media(max-width:760px){
+  .corporate-page .corp-hero{
+    min-height:0;
+    padding:48px 0 0 !important;
+    background-position:62% center;
+    background-image:
+      linear-gradient(180deg,rgba(4,15,31,.36),rgba(4,15,31,.58)),
+      url("assets/fundo_treinamento.webp") !important;
+  }
+  .corporate-page .corp-hero-grid{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    min-height:0;
+    width:min(calc(100% - 44px),620px);
+  }
+  .corporate-page .corp-hero-copy{
+    order:0;
+    max-width:100%;
+    padding:0 0 15px;
+  }
+  .corporate-page .corp-hero-title,
+  .corporate-page #corp-title{
+    max-width:100%;
+    margin:19px 0 17px;
+    font-size:clamp(32px,9vw,56px) !important;
+    line-height:1.1 !important;
+    letter-spacing:-.055em !important;
+  }
+  .corporate-page .corp-title-line{min-height:1.1em;line-height:1.1}
+  .corporate-page .corp-title-line--second{gap:.22em}
+  .corporate-page .corp-word-slot{
+    grid-template-rows:1.1em;
+    height:1.1em;
+    min-width:17ch;
+    line-height:1.1;
+  }
+  .corporate-page .corp-word-slot--second{min-width:12ch}
+  .corporate-page .corp-word{line-height:1.1}
+  .corporate-page .corp-hero-lead{
+    max-width:100%;
+    margin-bottom:20px;
+    font-size:17px !important;
+    line-height:1.65 !important;
+  }
+  .corporate-page .corp-lead-line{display:inline}
+  .corporate-page .corp-hero-actions{gap:8px}
+  .corporate-page .corp-hero-proof{gap:11px;margin-top:22px}
+  .corporate-page .corp-hero-visual.hero-v5-person{
+    order:1;
+    width:100%;
+    height:auto;
+    min-height:0;
+    margin:8px auto 0;
+    overflow:visible;
+    justify-content:center;
+  }
+  .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{
+    width:min(100%,620px);
+    height:auto;
+    max-width:100%;
+    max-height:none;
+    object-position:center bottom;
+    top:6px;
+  }
+}
+@media(max-width:380px){
+  .corporate-page .corp-hero-grid{width:calc(100% - 36px)}
+  .corporate-page .corp-hero-title,
+  .corporate-page #corp-title{font-size:32px !important}
+  .corporate-page .corp-word-slot{min-width:16.5ch}
+  .corporate-page .corp-word-slot--second{min-width:12ch}
+}
+@media(prefers-reduced-motion:reduce){
+  .corporate-page .corp-word{transition:none !important}
+  .corporate-page .corp-hero-visual.hero-v5-person img.hero-cutout{animation:none !important}
+}
