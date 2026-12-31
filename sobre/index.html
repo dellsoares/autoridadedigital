@@ -867,262 +867,7 @@
       .about-page .about-word { transition: none !important; }
       .about-page .about-hero-visual.hero-v5-person img.hero-cutout { animation: none !important; }
     }
-
-    /* LINHA DO TEMPO — CARROSSEL ORBITAL 3D
-       Alteração restrita à área da trajetória. */
-    .about-timeline-section .timeline-viewport {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 100%;
-      height: 620px;
-      min-height: 620px;
-      margin: 0 auto 22px;
-      padding: 40px 20px;
-      overflow: hidden;
-      perspective: 1100px;
-      perspective-origin: 50% 48%;
-      border: 1px solid rgba(50, 99, 152, .22);
-      border-radius: 22px;
-      outline: none;
-      background: radial-gradient(circle at center, #326398 0%, #0D213C 75%);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.035), 0 18px 42px rgba(10,36,65,.13);
-    }
-    .about-timeline-section .timeline-viewport::before { display: none; }
-    #timeline-track {
-      --orbit-radius: clamp(275px, 29vw, 330px);
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: clamp(210px, 22vw, 250px);
-      height: 360px;
-      flex: 0 0 auto;
-      transform-style: preserve-3d;
-      animation: timelineOrbit 28s linear infinite;
-      will-change: transform;
-    }
-    #timeline-track-group {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      transform-style: preserve-3d;
-    }
-    #timeline-track .about-timeline-item {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      margin: 0;
-      padding: 0;
-      opacity: 1;
-      text-align: left;
-      transform: rotateY(var(--orbit-angle, 0deg)) translateZ(var(--orbit-radius));
-      transform-style: preserve-3d;
-      transition: none;
-    }
-    #timeline-track .timeline-node {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: space-between;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(50, 99, 152, .55);
-      border-radius: 18px;
-      background: rgba(13, 33, 60, .88);
-      color: #fff;
-      text-align: left;
-      box-shadow: 0 15px 35px rgba(0,0,0,.35);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      cursor: pointer;
-      font: inherit;
-      appearance: none;
-      -webkit-appearance: none;
-      backface-visibility: hidden;
-      transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
-    }
-    #timeline-track .timeline-node:hover,
-    #timeline-track .timeline-node:focus-visible {
-      border-color: #FFBF36;
-      box-shadow: 0 15px 45px rgba(255,191,54,.25);
-      outline: 2px solid rgba(255,191,54,.75);
-      outline-offset: 3px;
-    }
-    #timeline-track .about-timeline-item.is-selected .timeline-node {
-      border-color: #FFBF36;
-      box-shadow: 0 15px 45px rgba(255,191,54,.25), 0 0 0 1px rgba(255,191,54,.2);
-    }
-    .timeline-card-topline {
-      display: -webkit-box;
-      min-height: 2.4em;
-      overflow: hidden;
-      color: #FFBF36;
-      font-size: .68rem;
-      font-weight: 750;
-      line-height: 1.35;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-    #timeline-track .timeline-node-image {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      flex: 0 0 auto;
-      margin: 10px 0;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 10px;
-      background: rgba(50,99,152,.3);
-    }
-    #timeline-track .timeline-node-image img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width: 100%;
-      max-height: 100%;
-      margin: 0;
-      padding: 0;
-      object-fit: cover;
-      object-position: center;
-    }
-    #timeline-track .timeline-node-copy {
-      display: flex;
-      flex: 1 1 auto;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-start;
-      width: 100%;
-      min-width: 0;
-      min-height: 0;
-      padding: 0;
-      overflow: hidden;
-      text-align: left;
-    }
-    #timeline-track .timeline-period {
-      display: block;
-      margin: 0 0 7px;
-      color: #FFBF36;
-      font-size: .68rem;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: .07em;
-    }
-    #timeline-track .timeline-card-title {
-      display: -webkit-box;
-      min-height: 2.5em;
-      overflow: hidden;
-      margin: 0 0 8px;
-      color: #fff;
-      font-size: 1.15rem;
-      font-weight: 750;
-      line-height: 1.25;
-      letter-spacing: -.025em;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-    }
-    #timeline-track .timeline-card-summary {
-      display: -webkit-box;
-      min-height: 4.35em;
-      overflow: hidden;
-      margin: 0;
-      color: rgba(255,255,255,.76);
-      font-size: .82rem;
-      font-weight: 400;
-      line-height: 1.45;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-    }
-    #timeline-track .timeline-node-halo {
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(255,191,54,.14);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-    .about-timeline-section .timeline-viewport:hover #timeline-track,
-    .about-timeline-section .timeline-viewport:focus-within #timeline-track {
-      animation-play-state: paused;
-    }
-    @keyframes timelineOrbit {
-      from { transform: rotateX(-4deg) rotateY(0deg); }
-      to { transform: rotateX(-4deg) rotateY(-360deg); }
-    }
-    @media (max-width: 760px) {
-      .about-timeline-section .timeline-viewport {
-        height: 590px;
-        min-height: 590px;
-        padding: 30px 12px;
-      }
-    }
-    @media (max-width: 480px) {
-      .about-timeline-section .timeline-viewport {
-        height: 530px;
-        min-height: 530px;
-        padding: 26px 8px;
-        border-radius: 16px;
-      }
-      #timeline-track {
-        --orbit-radius: 245px;
-        width: 195px;
-        height: 335px;
-      }
-      #timeline-track .timeline-node { padding: 14px; }
-      .timeline-card-topline { font-size: .63rem; letter-spacing: .9px; }
-      #timeline-track .timeline-node-image { margin: 8px 0; }
-      #timeline-track .timeline-card-title { font-size: 1.05rem; }
-      #timeline-track .timeline-card-summary { font-size: .78rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .about-timeline-section .timeline-viewport {
-        display: block;
-        height: auto;
-        min-height: 0;
-        overflow-x: auto;
-        overflow-y: hidden;
-        perspective: none;
-        padding: 18px;
-      }
-      #timeline-track {
-        display: block;
-        width: max-content;
-        height: auto;
-        animation: none;
-        transform: none;
-        will-change: auto;
-      }
-      #timeline-track-group {
-        position: static;
-        display: flex;
-        width: max-content;
-        height: auto;
-        gap: 16px;
-        transform: none;
-      }
-      #timeline-track .about-timeline-item {
-        position: relative;
-        inset: auto;
-        width: 250px;
-        height: 360px;
-        flex: 0 0 250px;
-        transform: none;
-      }
-      #timeline-track .timeline-node { transition: none; }
-    }
-
-  </style>
+</style>
 
 <link rel="stylesheet" href="/shared/header-standard.css?v=20261228-2">
 <script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>
@@ -1295,82 +1040,79 @@
         <strong>PERÍODOS QUE SE CRUZAM</strong>
         <p>Estudo e trabalho aconteceram em paralelo - e uma experiência foi alimentando a outra.</p>
       </aside>
-      <p class="timeline-instruction" data-about-reveal>Os cards percorrem uma órbita contínua. Selecione uma etapa para ampliar a imagem e explorar o que ela acrescentou ao meu trabalho.</p>
+      <p class="timeline-instruction" data-about-reveal>A linha percorre as experiências continuamente. Selecione uma etapa para ampliar a imagem e explorar o que ela acrescentou ao meu trabalho.</p>
 
       <div class="timeline-viewport" aria-label="Linha do tempo profissional em movimento">
         <div class="timeline-track" id="timeline-track">
           <div class="timeline-track-group" id="timeline-track-group">
-        <article class="about-timeline-item"
+        <article class="about-timeline-item" data-about-reveal
           data-period="2007-2017"
           data-category="VENDAS E GESTÃO COMERCIAL"
           data-title="Antes de tudo, vendedor."
-          data-summary="Aprendi a ajustar a oferta à necessidade real - e a reconhecer onde uma venda pode se perder." style="--orbit-angle: 0deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Antes de tudo, vendedor.">
-              <span class="timeline-card-topline">01 // VENDAS E GESTÃO COMERCIAL</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/vendas-equipe.webp" alt="Wendell em uma fotografia de sua fase de atuação comercial, ao lado de colegas e de um veículo amarelo" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2007-2017</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Antes de tudo, vendedor.</span>
-                <span class="timeline-card-summary">Aprendi a ajustar a oferta à necessidade real - e a reconhecer onde uma venda pode se perder.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="Aprendi a ajustar a oferta à necessidade real - e a reconhecer onde uma venda pode se perder.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Antes de tudo, vendedor.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/vendas-equipe.webp" alt="Wendell em uma fotografia de sua fase de atuação comercial, ao lado de colegas e de um veículo amarelo" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2007-2017</span>
+            <h3>Antes de tudo, vendedor.</h3>
+            <span class="timeline-category">VENDAS E GESTÃO COMERCIAL</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Antes de trabalhar com estratégia digital, estive diretamente ligado a vendas e à gestão de equipes comerciais. Comercializei produtos e serviços e aprendi que uma boa oferta começa pela escuta: entender a necessidade de cada pessoa, ajustar a abordagem e mostrar o valor da solução.</p>
               <p>Essa vivência me ajuda hoje a enxergar sites, conteúdos e atendimentos como partes de uma jornada - e a identificar onde o interesse pode se perder antes da conversão.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Escuta comercial, personalização da oferta e atenção aos pontos que influenciam a conversão.</p></div>
           </template>
-          </article>
-        <article class="about-timeline-item"
+        </article>
+        <article class="about-timeline-item" data-about-reveal
           data-period="2012-2017"
           data-category="GRADUAÇÃO"
           data-title="Conhecimento que encontra a prática."
-          data-summary="A teoria ganhou sentido quando aprendi a traduzi-la para a realidade de cada contexto." style="--orbit-angle: 51.428deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Conhecimento que encontra a prática.">
-              <span class="timeline-card-topline">02 // GRADUAÇÃO</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/formacao-academica.webp" alt="Wendell na cerimônia de formatura, usando beca e capelo" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2012-2017</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Conhecimento que encontra a prática.</span>
-                <span class="timeline-card-summary">A teoria ganhou sentido quando aprendi a traduzi-la para a realidade de cada contexto.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="A teoria ganhou sentido quando aprendi a traduzi-la para a realidade de cada contexto.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Conhecimento que encontra a prática.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/formacao-academica.webp" alt="Wendell na cerimônia de formatura, usando beca e capelo" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2012-2017</span>
+            <h3>Conhecimento que encontra a prática.</h3>
+            <span class="timeline-category">GRADUAÇÃO</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>A graduação me deu fundamentos teóricos e repertório para compreender a comunicação. Também me mostrou que existe um distanciamento entre o que se estuda e o que se consegue aplicar no dia a dia.</p>
               <p>Isso não diminui o valor do conhecimento acadêmico. Ensinou-me a adaptar o aprendizado à realidade, sem abandonar o rigor e sem aplicar fórmulas prontas onde elas não fazem sentido.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Capacidade de organizar informação, compreender contexto e transformar conhecimento em decisões aplicáveis.</p></div>
           </template>
-          </article>
-        <article class="about-timeline-item"
+        </article>
+        <article class="about-timeline-item" data-about-reveal
           data-period="2015-2020"
           data-category="COMUNICAÇÃO INSTITUCIONAL"
           data-title="Perto de quem empreende."
-          data-summary="Pequenos negócios, equipe enxuta e um aplicativo comercial que chegou a cerca de 9 mil usuários." style="--orbit-angle: 102.856deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Perto de quem empreende.">
-              <span class="timeline-card-topline">03 // COMUNICAÇÃO INSTITUCIONAL</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/aceop-comunicacao.webp" alt="Wendell apresentando conteúdo em uma palestra em Ouro Preto" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2015-2020</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Perto de quem empreende.</span>
-                <span class="timeline-card-summary">Pequenos negócios, equipe enxuta e um aplicativo comercial que chegou a cerca de 9 mil usuários.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="Pequenos negócios, equipe enxuta e um aplicativo comercial que chegou a cerca de 9 mil usuários.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Perto de quem empreende.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/aceop-comunicacao.webp" alt="Wendell apresentando conteúdo em uma palestra em Ouro Preto" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2015-2020</span>
+            <h3>Perto de quem empreende.</h3>
+            <span class="timeline-category">COMUNICAÇÃO INSTITUCIONAL</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Como assessor de comunicação da Associação Comercial e Empresarial de Ouro Preto (ACEOP), acompanhei de perto a realidade de pequenas e médias empresas e de quem as administra. Essa convivência me aproximou das dificuldades, das oportunidades e das decisões de quem toca um negócio no dia a dia.</p>
               <p>Em uma equipe muito pequena, não pude me limitar ao básico. Atuei com registro fotográfico, organização de eventos, estruturação de palestras e treinamentos e também criei e gerenciei um aplicativo comercial que chegou a cerca de 9 mil usuários enquanto esteve sob minha gestão.</p>
@@ -1378,52 +1120,50 @@
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Proximidade com pequenos e médios negócios, visão de operação e soluções de comunicação conectadas à rotina de quem administra.</p></div>
           </template>
-          </article>
-        <article class="about-timeline-item"
+        </article>
+        <article class="about-timeline-item" data-about-reveal
           data-period="2015-2021"
           data-category="COMUNICAÇÃO PÚBLICA E POLÍTICA"
           data-title="Comunicar com responsabilidade."
-          data-summary="Aprendi a equilibrar o que uma liderança deseja dizer com o que é adequado comunicar." style="--orbit-angle: 154.284deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Comunicar com responsabilidade.">
-              <span class="timeline-card-topline">04 // COMUNICAÇÃO PÚBLICA E POLÍTICA</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/camara-municipal-ouro-preto.webp" alt="Fachada de um edifício histórico em Ouro Preto relacionado à trajetória na Câmara Municipal" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2015-2021</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Comunicar com responsabilidade.</span>
-                <span class="timeline-card-summary">Aprendi a equilibrar o que uma liderança deseja dizer com o que é adequado comunicar.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="Aprendi a equilibrar o que uma liderança deseja dizer com o que é adequado comunicar.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Comunicar com responsabilidade.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/camara-municipal-ouro-preto.webp" alt="Fachada de um edifício histórico em Ouro Preto relacionado à trajetória na Câmara Municipal" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2015-2021</span>
+            <h3>Comunicar com responsabilidade.</h3>
+            <span class="timeline-category">COMUNICAÇÃO PÚBLICA E POLÍTICA</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Na Câmara Municipal de Ouro Preto, atuei primeiro como assessor parlamentar e, depois, como assessor de eventos e comunicação. Foi onde aprendi a aplicar a comunicação à realidade de agentes públicos e políticos.</p>
               <p>A experiência também desenvolveu minha percepção sobre os limites da comunicação institucional: nem tudo o que se pede para dizer deve ser dito daquela forma. É preciso considerar contexto, interesse público, responsabilidade e critérios éticos.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Leitura de contexto, responsabilidade editorial e posicionamento sem perder de vista os limites éticos.</p></div>
           </template>
-          </article>
-        <article class="about-timeline-item"
+        </article>
+        <article class="about-timeline-item" data-about-reveal
           data-period="2020"
           data-category="PÓS-GRADUAÇÃO EM MARKETING DIGITAL"
           data-title="Conteúdo com intenção."
-          data-summary="SEO, copywriting e conteúdo para diferentes mercados, públicos e objetivos." style="--orbit-angle: 205.712deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Conteúdo com intenção.">
-              <span class="timeline-card-topline">05 // PÓS-GRADUAÇÃO EM MARKETING DIGITAL</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/marketing-digital-site.webp" alt="Captura de tela do site institucional desenvolvido para o psicólogo Ângelo Oliveira" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2020</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Conteúdo com intenção.</span>
-                <span class="timeline-card-summary">SEO, copywriting e conteúdo para diferentes mercados, públicos e objetivos.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="SEO, copywriting e conteúdo para diferentes mercados, públicos e objetivos.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Conteúdo com intenção.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/marketing-digital-site.webp" alt="Captura de tela do site institucional desenvolvido para o psicólogo Ângelo Oliveira" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2020</span>
+            <h3>Conteúdo com intenção.</h3>
+            <span class="timeline-category">PÓS-GRADUAÇÃO EM MARKETING DIGITAL</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Em 2020, durante a pandemia, direcionei meus estudos para o marketing digital e complementei a formação com cursos livres de SEO, copywriting e outros temas ligados a posicionamento e performance.</p>
               <p>Nesse período, consolidei um portfólio de produção de conteúdo para segmentos diversos, como precatórios, seguros de viagem, cannabis medicinal, programas de gestão, veículos, mercado imobiliário e financeiro, pets, óticas e música. Entre os clientes atendidos estão Precato, Marinho Veículos, Direcional, Riva Incorporadora, Universal Music, WeCann e Assistente de Viagem.</p>
@@ -1431,59 +1171,57 @@
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Conteúdo, SEO e copywriting alinhados ao público, à intenção de busca e ao objetivo de negócio.</p></div>
           </template>
-          </article>
-        <article class="about-timeline-item"
+        </article>
+        <article class="about-timeline-item" data-about-reveal
           data-period="2021-2025"
           data-category="COMUNICAÇÃO E SOCIAL MEDIA · CVB-MG"
           data-title="Informar sem espetacularizar."
-          data-summary="Comunicação humanizada, produção multimídia e mobilização social com respeito às pessoas." style="--orbit-angle: 257.14deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Informar sem espetacularizar.">
-              <span class="timeline-card-topline">06 // COMUNICAÇÃO E SOCIAL MEDIA · CVB-MG</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/cruz-vermelha-comunicacao.webp" alt="Wendell falando ao microfone para uma turma de jovens durante uma atividade da Cruz Vermelha" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2021-2025</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Informar sem espetacularizar.</span>
-                <span class="timeline-card-summary">Comunicação humanizada, produção multimídia e mobilização social com respeito às pessoas.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="Comunicação humanizada, produção multimídia e mobilização social com respeito às pessoas.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Informar sem espetacularizar.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/cruz-vermelha-comunicacao.webp" alt="Wendell falando ao microfone para uma turma de jovens durante uma atividade da Cruz Vermelha" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2021-2025</span>
+            <h3>Informar sem espetacularizar.</h3>
+            <span class="timeline-category">COMUNICAÇÃO E SOCIAL MEDIA · CVB-MG</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Na Cruz Vermelha Brasileira em Minas Gerais, atuei como assessor de comunicação e social media. Vivi na prática o desafio de dar visibilidade a ações sociais sem transformar a realidade das pessoas atendidas em espetáculo - buscando informar de forma humanizada, gerar engajamento, respeito e aproximar possíveis doadores.</p>
               <p>Fiz a gestão de redes sociais e a produção de conteúdo, com captação de imagens em ações, edição de vídeos e otimização do site institucional. Também elaborei materiais de treinamento, ministrei palestras para jovens aprendizes sobre comunicação digital, inteligência artificial e posicionamento virtual e participei da criação de um marketplace.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Comunicação sensível, produção multimídia e capacidade de mobilizar sem perder o respeito pelo contexto e pelas pessoas.</p></div>
           </template>
-          </article>
-        <article class="about-timeline-item"
+        </article>
+        <article class="about-timeline-item" data-about-reveal
           data-period="2025"
           data-category="PÓS-GRADUAÇÃO EM IA E AUTORIDADE DIGITAL"
           data-title="Tecnologia com propósito."
-          data-summary="IA, SEO/GEO e experiências digitais para orientar, engajar e gerar oportunidades." style="--orbit-angle: 308.568deg;">
-            <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
-             aria-label="Selecionar etapa: Tecnologia com propósito.">
-              <span class="timeline-card-topline">07 // PÓS-GRADUAÇÃO EM IA E AUTORIDADE DIGITAL</span>
-              <span class="timeline-node-image">
-                <img src="/assets/sobre/ia-experiencias-interativas.webp" alt="Seção do site de Wendell Soares que apresenta projetos de agendamento, jogos, quizzes e assistente digital com IA" width="1200" height="900" loading="lazy" decoding="async">
-              </span>
-              <span class="timeline-node-copy">
-                <span class="timeline-period">2025</span>
-                <span class="timeline-card-title" role="heading" aria-level="3">Tecnologia com propósito.</span>
-                <span class="timeline-card-summary">IA, SEO/GEO e experiências digitais para orientar, engajar e gerar oportunidades.</span>
-              </span>
-              <span class="timeline-node-halo" aria-hidden="true"></span>
-            </button>
-            <template class="timeline-detail-template">
+          data-summary="IA, SEO/GEO e experiências digitais para orientar, engajar e gerar oportunidades.">
+          <button class="timeline-node" type="button" data-timeline-select aria-pressed="false"
+            aria-label="Selecionar etapa: Tecnologia com propósito.">
+            <span class="timeline-node-image">
+              <img src="/assets/sobre/ia-experiencias-interativas.webp" alt="Seção do site de Wendell Soares que apresenta projetos de agendamento, jogos, quizzes e assistente digital com IA" width="1200" height="900" loading="lazy" decoding="async">
+            </span>
+            <span class="timeline-node-halo" aria-hidden="true"></span>
+          </button>
+          <div class="timeline-node-copy">
+            <span class="timeline-period">2025</span>
+            <h3>Tecnologia com propósito.</h3>
+            <span class="timeline-category">PÓS-GRADUAÇÃO EM IA E AUTORIDADE DIGITAL</span>
+          </div>
+          <template class="timeline-detail-template">
             <div class="timeline-detail-copy">
               <p>Em 2025, fui aprofundar meus estudos sobre como a inteligência artificial mudou as formas de pesquisa, descoberta e posicionamento digital. A pós-graduação em IA e Autoridade Digital ampliou minha compreensão sobre como marcas, profissionais e instituições podem ser encontrados e compreendidos nesse novo cenário.</p>
               <p>Hoje aplico esse conhecimento em projetos que combinam conteúdo e tecnologia: soluções SaaS, quizzes, games, experiências interativas, assistentes virtuais e FAQs estruturadas para buscas e sistemas de IA. O foco não é usar tecnologia por novidade, mas criar caminhos úteis para informar, orientar, engajar e gerar oportunidades.</p>
             </div>
             <div class="timeline-dialog-takeaway"><strong>O que levo para hoje</strong><p>Estratégia digital conectada à IA, com tecnologia aplicada a problemas e objetivos concretos.</p></div>
           </template>
-          </article>
+        </article>
           </div>
         </div>
       </div>
@@ -1636,6 +1374,8 @@
     const dialogBody = document.getElementById('timeline-dialog-body');
     const closeButton = dialog?.querySelector('.timeline-dialog-close');
     const timelineItems = [...document.querySelectorAll('.about-timeline-item')];
+    const timelineTrack = document.getElementById('timeline-track');
+    const timelineGroup = document.getElementById('timeline-track-group');
     const featureImage = document.getElementById('timeline-feature-image');
     const featurePeriod = document.getElementById('timeline-feature-period');
     const featureCategory = document.getElementById('timeline-feature-category');
@@ -1690,6 +1430,23 @@
     featureOpen?.addEventListener('click', () => {
       openTimelineDialog(selectedTimelineItem);
     });
+
+    if (timelineGroup && timelineTrack) {
+      const duplicate = timelineGroup.cloneNode(true);
+      duplicate.classList.add('timeline-track-group--clone');
+      duplicate.setAttribute('aria-hidden', 'true');
+      duplicate.removeAttribute('id');
+      duplicate.querySelectorAll('[data-about-reveal]').forEach(item => {
+        item.removeAttribute('data-about-reveal');
+        item.classList.add('is-visible');
+      });
+      duplicate.querySelectorAll('button').forEach(button => {
+        button.removeAttribute('data-timeline-select');
+        button.disabled = true;
+        button.tabIndex = -1;
+      });
+      timelineTrack.append(duplicate);
+    }
 
     selectTimelineItem(timelineItems[0]);
 
