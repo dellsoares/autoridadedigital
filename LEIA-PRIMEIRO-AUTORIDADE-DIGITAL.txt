@@ -1,0 +1,68 @@
+AUTORIDADE DIGITAL — AGENDAMENTO DO BLOG E EXCLUSÕES DO CMS
+
+ARQUIVOS DO PACOTE
+- scripts/apply-cms-content-state.py
+- .github/workflows/deploy-hostgator.yml
+- .github/workflows/publicar-site.yml
+- hostgator/publicar-autoridadedigital.sh (substitui o script do cPanel)
+
+1. ATUALIZAR O REPOSITÓRIO
+1. Extraia o conteúdo da pasta do pacote na raiz do repositório dellsoares/autoridadedigital.
+2. Adicione o novo script em scripts/.
+3. Substitua os dois workflows em .github/workflows/.
+4. Faça commit e push para main.
+
+O build-blog.py existente é preservado. O novo script aplica a regra de agendamento antes do build e as exclusões depois do build.
+
+2. ATUALIZAR O SCRIPT DA HOSTGATOR
+1. Faça backup do arquivo atual:
+   cp /home2/wende250/publicar-autoridadedigital.sh /home2/wende250/publicar-autoridadedigital.sh.bak
+2. Envie o arquivo hostgator/publicar-autoridadedigital.sh para:
+   /home2/wende250/publicar-autoridadedigital.sh
+3. Ajuste a permissão:
+   chmod 700 /home2/wende250/publicar-autoridadedigital.sh
+4. Primeiro simule:
+   bash /home2/wende250/publicar-autoridadedigital.sh testar
+5. Faça backup da pasta pública:
+   bash /home2/wende250/publicar-autoridadedigital.sh backup
+6. Depois da conferência, sincronize:
+   bash /home2/wende250/publicar-autoridadedigital.sh atualizar
+
+O script não usa rsync --delete. Ele remove somente páginas e artigos presentes no manifesto CMS, com validação do slug e conferência de marcador/canonical antes da remoção.
+
+3. AJUSTAR O CRON DA HOSTGATOR
+Para reduzir o atraso após o horário programado, altere somente o Cron que executa publicar-autoridadedigital.sh para a cada 5 minutos:
+   Minuto: */5
+   Hora: *
+   Dia: *
+   Mês: *
+   Dia da semana: *
+
+Comando:
+   /bin/bash /home2/wende250/publicar-autoridadedigital.sh atualizar >> /home2/wende250/publicar-autoridadedigital.log 2>&1
+
+Não altere outros Crons.
+
+4. COMO FUNCIONA O AGENDAMENTO
+- O artigo Agendado sai da Central com published: false e scheduled_at contendo o fuso -03:00.
+- O workflow do GitHub verifica os agendamentos a cada 5 minutos.
+- Antes do horário, o artigo não entra no blog, nas categorias nem no sitemap.
+- Na primeira execução após o horário, o artigo passa a ser incluído no build.
+- A HostGator sincroniza a branch hostgator-deploy pelo Cron.
+- A publicação nunca ocorre antes do horário definido. O minuto exato não é garantido: pode haver alguns minutos de atraso por causa da fila do GitHub Actions e do intervalo do Cron.
+
+5. COMO PROPAGAR UMA EXCLUSÃO
+1. Exclua a página ou artigo na Central WS.
+2. Na Central, gere o pacote para GitHub. A exportação agora também funciona quando há somente exclusões pendentes.
+3. Extraia o ZIP diretamente na raiz do repositório autoridadedigital, mesclando/substituindo os arquivos.
+4. Mantenha CMS-CONTENT-STATE.json na raiz do repositório. Não o apague nem o publique manualmente.
+5. Faça commit e push para main.
+6. O workflow atualiza a branch hostgator-deploy; o Cron da HostGator aplica a remoção seletiva.
+
+CMS-CONTENT-STATE.json não é copiado para public_html. Ele é usado somente pelo workflow e pelo script de sincronização.
+
+6. TESTES RECOMENDADOS
+- Agendar um artigo de teste para 10–15 minutos no futuro, exportar e enviar o pacote. Confirmar que não aparece antes do horário e aparece depois.
+- Criar uma página descartável, exportá-la, confirmar sua presença e então excluí-la. Exportar novamente e confirmar a remoção após o Cron.
+- Repetir com um artigo descartável.
+- Não testar exclusão com páginas ou artigos reais que devam permanecer publicados.
