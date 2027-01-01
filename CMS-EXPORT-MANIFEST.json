@@ -1,0 +1,19 @@
+{
+    "schema": "central-ws-content-export/1",
+    "generated_at": "2027-01-01T09:34:00-03:00",
+    "repository": "dellsoares/autoridadedigital",
+    "branch": "main",
+    "extract_to_repository_root": true,
+    "merge_and_replace_same_paths": true,
+    "deleted_count": 6,
+    "files": [
+        "CMS-CONTENT-STATE.json",
+        "CMS-EXPORT-MANIFEST.json",
+        "CMS-EXPORT-README.txt",
+        "assets/posts/site-com-ia-pode-performar-no-google-capa-6.webp",
+        "content/posts/site-com-ia-pode-performar-no-google.html"
+    ],
+    "content": [
+        "ARTIGO: content/posts/site-com-ia-pode-performar-no-google.html — Site com IA pode performar no Google? Entenda!"
+    ]
+}

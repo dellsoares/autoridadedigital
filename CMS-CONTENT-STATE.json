@@ -1,0 +1,36 @@
+{
+    "schema": "central-ws-content-state/1",
+    "generated_at": "2027-01-01T09:34:00-03:00",
+    "deleted": [
+        {
+            "kind": "page",
+            "slug": "salao-teste",
+            "deleted_at": "2027-01-01T09:05:08-03:00"
+        },
+        {
+            "kind": "page",
+            "slug": "pagina",
+            "deleted_at": "2027-01-01T09:05:17-03:00"
+        },
+        {
+            "kind": "post",
+            "slug": "quem-quer-ser-ia",
+            "deleted_at": "2027-01-01T09:05:43-03:00"
+        },
+        {
+            "kind": "post",
+            "slug": "teste-de-sincronizacao",
+            "deleted_at": "2027-01-01T09:05:50-03:00"
+        },
+        {
+            "kind": "post",
+            "slug": "medo-modo-e-mente-por-que-gostamos-de-sentir-medo-quando-sabemos-que-estamos-seguros",
+            "deleted_at": "2027-01-01T09:06:02-03:00"
+        },
+        {
+            "kind": "post",
+            "slug": "seo-e-geo-sua-marca-no-palco",
+            "deleted_at": "2027-01-01T09:06:34-03:00"
+        }
+    ]
+}
