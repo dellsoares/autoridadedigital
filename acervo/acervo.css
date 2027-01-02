@@ -717,3 +717,87 @@ body.ws-acervo-page .ws-acervo-coming-card p { font-size: 15px !important; line-
 @media (prefers-reduced-motion: reduce) {
   .ws-acervo-word { transition: none !important; }
 }
+
+
+/* WS ACERVO v1.2 — correções finais solicitadas */
+.ws-acervo-word-slot {
+  position: relative;
+  display: inline-grid;
+  grid-template-areas: "word";
+  grid-template-rows: 1.13em;
+  height: 1.13em;
+  overflow: hidden;
+  vertical-align: baseline;
+  line-height: 1.13;
+  isolation: isolate;
+}
+.ws-acervo-word {
+  grid-area: word;
+  display: block;
+  align-self: baseline;
+  justify-self: start;
+  color: #FFBF36;
+  line-height: 1.13;
+  white-space: nowrap;
+  opacity: 1;
+  transform: translateY(0);
+  transition: transform .52s cubic-bezier(.2,.72,.22,1), opacity .38s ease;
+  will-change: transform, opacity;
+}
+/* Linha 1: entra por baixo e sai por cima. */
+.ws-acervo-rotator-first .ws-acervo-word.is-entering { transform: translateY(112%); opacity: 0; }
+.ws-acervo-rotator-first .ws-acervo-word.is-exiting { transform: translateY(-112%); opacity: 0; }
+/* Linha 2: movimento invertido e mais lento. */
+.ws-acervo-rotator-second .ws-acervo-word { transition-duration: .60s, .46s; }
+.ws-acervo-rotator-second .ws-acervo-word.is-entering { transform: translateY(-112%); opacity: 0; }
+.ws-acervo-rotator-second .ws-acervo-word.is-exiting { transform: translateY(112%); opacity: 0; }
+.ws-acervo-word.is-current { transform: translateY(0); opacity: 1; }
+
+/* Indicador de quantidade: retângulo suavemente arredondado, não circular. */
+.ws-acervo-catalog-count {
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-size: 10px;
+  letter-spacing: .10em;
+}
+
+/* Botões de ação com tipografia legível e sem setas decorativas. */
+.ws-acervo-button-primary,
+.ws-acervo-button-secondary {
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  gap: 0;
+}
+.ws-acervo-hero-cta {
+  min-height: 54px;
+  padding: 7px 21px 7px 8px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ws-acervo-cta-plus { border-radius: 6px; }
+.ws-acervo-category-arrow { display: none !important; }
+.ws-acervo-final-inner { justify-content: flex-start; }
+
+@media (max-width: 760px) {
+  .ws-acervo-catalog-count {
+    padding: 9px 11px;
+    border-radius: 8px;
+    font-size: 9px;
+  }
+  .ws-acervo-button-primary,
+  .ws-acervo-button-secondary {
+    min-height: 50px;
+    font-size: 15px;
+    padding-inline: 18px;
+  }
+  .ws-acervo-hero-cta { min-height: 52px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-acervo-word { transition: none !important; }
+}

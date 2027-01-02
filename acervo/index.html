@@ -25,18 +25,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
   <link rel="icon" href="/assets/simbolo-astronauta-512.webp" type="image/webp">
-  <link rel="preload" as="image" href="/acervo/assets/ws-acervo-hero-ilustracao.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/acervo/assets/ws-acervo-hero-ilustracao-v1-2.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="/acervo/assets/ws-acervo-logo-v1-2.webp" fetchpriority="high">
   <link rel="stylesheet" href="/styles.css?v=20261218">
   <link rel="stylesheet" href="/shared/global.css">
   <link rel="stylesheet" href="/shared/major-h-context.css?v=2">
   <link rel="stylesheet" href="/shared/home-standards.css?v=20261228-2">
   <link rel="stylesheet" href="/shared/footer-compact.css?v=20261228-5">
   <link rel="stylesheet" href="/shared/site-typography.css?v=20261228-1">
-  <link rel="stylesheet" href="/acervo/acervo.css?v=2">
+  <link rel="stylesheet" href="/acervo/acervo.css?v=1.2.0">
   <script src="/shared/global.js" defer></script>
   <script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>
   <script src="/privacy.js" defer></script>
-  <script src="/acervo/acervo.js?v=2" defer></script>
+  <script src="/acervo/acervo.js?v=1.2.0" defer></script>
 
   <script type="application/ld+json">
   {
@@ -194,7 +195,7 @@
       <div class="ws-acervo-orbit ws-acervo-orbit-two" aria-hidden="true"></div>
       <div class="ws-acervo-container ws-acervo-hero-grid">
         <div class="ws-acervo-hero-copy">
-          <img class="ws-acervo-brand" src="/acervo/assets/ws-acervo-logo.webp" alt="WS Acervo — Conhecimento aprofundado" width="310" height="92">
+          <img class="ws-acervo-brand" src="/acervo/assets/ws-acervo-logo-v1-2.webp" alt="WS Acervo — Conhecimento aprofundado" width="310" height="92" loading="eager" fetchpriority="high" decoding="async">
           <h1 id="acervo-title" class="ws-acervo-title" aria-label="Conteúdo, tutoriais e guias para aprofundar, explorar e aprender">
             <span class="ws-acervo-title-line"><span class="ws-acervo-word-slot ws-acervo-rotator-first" data-words="Conteúdo|Tutoriais|Guias"><span class="ws-acervo-word is-current">Conteúdo</span></span></span>
             <span class="ws-acervo-title-line"><span class="ws-acervo-fixed">para</span> <span class="ws-acervo-word-slot ws-acervo-rotator-second" data-words="aprofundar|explorar|aprender"><span class="ws-acervo-word is-current">aprofundar</span></span></span>
@@ -211,7 +212,7 @@
           </div>
         </div>
         <figure class="ws-acervo-hero-visual" aria-hidden="true">
-          <img src="/acervo/assets/ws-acervo-hero-ilustracao.webp" alt="" width="1152" height="768" fetchpriority="high" decoding="async">
+          <img src="/acervo/assets/ws-acervo-hero-ilustracao-v1-2.webp" alt="" width="1152" height="768" loading="eager" fetchpriority="high" decoding="async">
         </figure>
       </div>
       <a class="ws-acervo-scroll-cue" href="#explorar" aria-label="Descer para explorar o acervo"><span></span></a>
@@ -244,17 +245,14 @@
           <button class="ws-acervo-category is-active" type="button" data-category="todos" aria-pressed="true">
             <span class="ws-acervo-category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"></path><path d="M4 5.5V22M8 7h8M8 11h8"></path></svg></span>
             <span class="ws-acervo-category-copy"><strong>Todos os materiais</strong><small>Explore o acervo completo</small></span>
-            <span class="ws-acervo-category-arrow">↗</span>
           </button>
           <button class="ws-acervo-category" type="button" data-category="guias-praticos" aria-pressed="false">
             <span class="ws-acervo-category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"></path><path d="M4 4.5V22M8 7h8M8 11h8M8 15h6"></path></svg></span>
             <span class="ws-acervo-category-copy"><strong>Guias práticos</strong><small>Passo a passo para aplicar</small></span>
-            <span class="ws-acervo-category-arrow">↗</span>
           </button>
           <button class="ws-acervo-category" type="button" data-category="seo-presenca" aria-pressed="false">
             <span class="ws-acervo-category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"></path></svg></span>
             <span class="ws-acervo-category-copy"><strong>SEO e presença digital</strong><small>Busca, visibilidade e autoridade</small></span>
-            <span class="ws-acervo-category-arrow">↗</span>
           </button>
           <button class="ws-acervo-category" type="button" data-category="ia-produtividade" aria-pressed="false">
             <span class="ws-acervo-category-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"></path><circle cx="12" cy="12" r="5"></circle><path d="M10 12h4M12 10v4"></path></svg></span>
@@ -289,7 +287,7 @@
           <article class="ws-acervo-resource-card" data-categories="guias-praticos seo-presenca" data-search="perfil da empresa google google business profile seo local presença digital cadastro verificação horários serviços fotos avaliações guia tutorial">
             <a class="ws-acervo-resource-cover" href="/acervo/assets/guia-perfil-empresa-google.pdf" target="_blank" rel="noopener noreferrer" aria-label="Abrir o guia Como preencher corretamente o Perfil da Empresa no Google">
               <img src="/acervo/assets/guia-perfil-empresa-google-capa.webp" alt="Capa do guia Como preencher corretamente o Perfil da Empresa no Google" width="620" height="880" loading="lazy">
-              <span class="ws-acervo-cover-overlay"><span>ABRIR GUIA <b>↗</b></span></span>
+              <span class="ws-acervo-cover-overlay"><span>ABRIR GUIA</span></span>
             </a>
             <div class="ws-acervo-resource-copy">
               <div class="ws-acervo-resource-topline">
@@ -306,8 +304,8 @@
                 <span><i></i> Atualizado</span>
               </div>
               <div class="ws-acervo-resource-actions">
-                <a class="ws-acervo-button-primary" href="/acervo/assets/guia-perfil-empresa-google.pdf" target="_blank" rel="noopener noreferrer">Visualizar guia <span>↗</span></a>
-                <a class="ws-acervo-button-secondary" href="/acervo/assets/guia-perfil-empresa-google.pdf" download>Baixar PDF <span>↓</span></a>
+                <a class="ws-acervo-button-primary" href="/acervo/assets/guia-perfil-empresa-google.pdf" target="_blank" rel="noopener noreferrer">Visualizar guia</a>
+                <a class="ws-acervo-button-secondary" href="/acervo/assets/guia-perfil-empresa-google.pdf" download>Baixar PDF</a>
               </div>
             </div>
           </article>
@@ -354,7 +352,6 @@
           <h2>Aprender é o começo.<br><em>Aplicar é o que transforma.</em></h2>
           <p>Explore os materiais disponíveis e volte sempre para acompanhar as novas publicações.</p>
         </div>
-        <a href="/#contato" class="ws-acervo-final-link">Fale comigo <span>↗</span></a>
       </div>
     </section>
   </main>

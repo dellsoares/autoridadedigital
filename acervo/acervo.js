@@ -4,46 +4,78 @@
 
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  // Dois carrosséis sincronizados, com a mesma entrada/saída vertical do hero da Home.
-  const rotators = [
-    document.querySelector('.ws-acervo-rotator-first'),
-    document.querySelector('.ws-acervo-rotator-second')
-  ].filter(Boolean);
+  // Cada linha gira em seu próprio ritmo e em uma direção diferente.
+  // Uma trava curta impede que as duas transições aconteçam ao mesmo tempo.
+  let rotationInProgress = false;
 
-  if (rotators.length === 2) {
-    const wordSets = rotators.map(slot => (slot.dataset.words || '')
-      .split('|').map(word => word.trim()).filter(Boolean));
-    const total = Math.min(...wordSets.map(words => words.length));
-    if (total > 1) {
-      let current = 0;
-      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      const rotate = () => {
-        current = (current + 1) % total;
-        rotators.forEach((slot, index) => {
-          const previous = slot.querySelector('.ws-acervo-word.is-current');
-          const next = document.createElement('span');
-          next.className = 'ws-acervo-word is-entering';
-          next.textContent = wordSets[index][current];
-          slot.appendChild(next);
-          if (previous) {
-            previous.classList.remove('is-current');
-            previous.classList.add('is-exiting');
-          }
-          if (reducedMotion) {
-            next.classList.remove('is-entering');
-            next.classList.add('is-current');
-            previous?.remove();
-          } else {
-            requestAnimationFrame(() => requestAnimationFrame(() => {
-              next.classList.add('is-current');
-            }));
-            window.setTimeout(() => previous?.remove(), 540);
-          }
-        });
-      };
-      if (!reducedMotion) window.setInterval(rotate, 3600);
+  const rotatorConfigs = [
+    {
+      selector: '.ws-acervo-rotator-first',
+      interval: 4600,
+      initialDelay: 4200,
+      exitDuration: 250,
+      enterDuration: 520
+    },
+    {
+      selector: '.ws-acervo-rotator-second',
+      interval: 6400,
+      initialDelay: 2100,
+      exitDuration: 300,
+      enterDuration: 600
     }
-  }
+  ];
+
+  const startRotator = config => {
+    const slot = document.querySelector(config.selector);
+    if (!slot) return;
+
+    const words = (slot.dataset.words || '')
+      .split('|').map(word => word.trim()).filter(Boolean);
+    if (words.length < 2) return;
+
+    const initialWord = slot.querySelector('.ws-acervo-word.is-current')?.textContent?.trim();
+    let currentIndex = Math.max(0, words.indexOf(initialWord));
+
+    const rotate = () => {
+      if (reduceMotion) return;
+      if (rotationInProgress) {
+        window.setTimeout(rotate, 300);
+        return;
+      }
+
+      rotationInProgress = true;
+      const previous = slot.querySelector('.ws-acervo-word.is-current');
+      const nextIndex = (currentIndex + 1) % words.length;
+
+      if (previous) previous.classList.add('is-exiting');
+
+      window.setTimeout(() => {
+        previous?.remove();
+
+        const next = document.createElement('span');
+        next.className = 'ws-acervo-word is-entering';
+        next.textContent = words[nextIndex];
+        slot.appendChild(next);
+
+        window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+          next.classList.remove('is-entering');
+          next.classList.add('is-current');
+          currentIndex = nextIndex;
+
+          window.setTimeout(() => {
+            rotationInProgress = false;
+          }, config.enterDuration);
+        }));
+      }, config.exitDuration);
+    };
+
+    window.setTimeout(() => {
+      rotate();
+      window.setInterval(rotate, config.interval);
+    }, config.initialDelay);
+  };
+
+  rotatorConfigs.forEach(startRotator);
 
   // Busca e filtros locais do catálogo.
   const searchInput = document.getElementById('acervo-search');
