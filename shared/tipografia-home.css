@@ -1,0 +1,40 @@
+/* Padrão editorial extraído da HOME, que NÃO é modificada por esta folha.
+   H1 da home: clamp(43px,4vw,64px); seções: clamp(39px,4.2vw,61px).
+   Apenas títulos principais; cards, menus, diálogos, FAQ e artigos mantêm escala própria.
+   Não carregar na home. */
+:root {
+  --ws-home-h1: clamp(43px, 4vw, 64px);
+  --ws-home-h2: clamp(39px, 4.2vw, 61px);
+  --ws-home-heading-leading: 1.09;
+  --ws-home-heading-spacing: -.055em;
+}
+/* Página Treinamentos: mesma escala editorial, sem alterar os componentes de WS Hub */
+.corporate-page .corp-hero-copy h1,
+.widget-page .widget-scanner-copy h1,
+.widget-page .pw-hero h1 {
+  font-size: var(--ws-home-h1);
+  line-height: 1.13;
+  letter-spacing: -.062em;
+}
+.corporate-page .corp-section-head h2,
+.corporate-page .ws-hub-feature-copy h2,
+.widget-page .widget-section-heading h2 {
+  font-size: var(--ws-home-h2);
+  line-height: var(--ws-home-heading-leading);
+  letter-spacing: var(--ws-home-heading-spacing);
+}
+/* Seções editoriais principais nas páginas institucionais: estilo base da home.
+   Os componentes menores mantêm suas regras locais. */
+.about-page .about-section-head h2,
+.ws-blog-page .blog-ai-heading-row h2 {
+  font-size: var(--ws-home-h2);
+  line-height: var(--ws-home-heading-leading);
+  letter-spacing: var(--ws-home-heading-spacing);
+}
+@media (max-width: 700px) {
+  /* No celular a home usa h1 de 38–56px e H2 responsivos. */
+  :root { --ws-home-h1: clamp(38px, 9vw, 56px); --ws-home-h2: clamp(36px, 8vw, 47px); }
+}
+@media (max-width: 420px) {
+  :root { --ws-home-h1: 37px; --ws-home-h2: clamp(34px, 8vw, 43px); }
+}

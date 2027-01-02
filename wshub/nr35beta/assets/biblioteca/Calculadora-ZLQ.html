@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de ZLQ | Limit é Fogo</title>
+<style>
+:root{--red:#d71936;--dark:#111214;--ink:#202124;--muted:#666;--line:#dedede;--paper:#f4f3f0;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,sans-serif}.wrap{max-width:980px;margin:0 auto;padding:22px}
+header{background:var(--dark);color:#fff;padding:22px 26px;border-radius:16px 16px 0 0;border-bottom:4px solid var(--red)}
+.brand{font-size:12px;font-weight:900;letter-spacing:.18em;color:#fff}.brand span{color:#ff5369}h1{font-size:clamp(27px,4vw,38px);line-height:1.05;margin:16px 0 8px}header p{color:#d2d2d2;margin:0;max-width:700px}
+main{background:#fff;padding:24px;border-radius:0 0 16px 16px;box-shadow:0 12px 40px #0001}
+.notice{background:#fff3f4;border-left:4px solid var(--red);padding:13px 15px;margin:0 0 20px;border-radius:8px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:800}.field small{font-size:11px;color:var(--muted)}input,select{width:100%;border:1px solid #cfd0d2;border-radius:8px;padding:12px;font:inherit;background:#fff}input:focus,select:focus{outline:2px solid #f3a3ad;border-color:var(--red)}
+h2{font-size:20px;margin:24px 0 12px}.row-full{grid-column:1/-1}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{border:0;border-radius:8px;padding:12px 18px;font-weight:800;cursor:pointer}.primary{background:var(--red);color:#fff}.secondary{background:#ececee;color:#222}
+.result{display:none;border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px}.result.show{display:block}.result.ok{border-color:#7ac29b;background:#f2fbf5}.result.bad{border-color:#e28a92;background:#fff5f5}.result h2{margin:0 0 6px}.big{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.03em}.breakdown{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.breakdown div{background:#f4f4f4;padding:10px;border-radius:8px;font-size:12px}.breakdown b{display:block;font-size:16px}
+.stop{background:#251d1f;color:#fff;padding:13px;border-radius:8px;margin-top:13px;font-size:12px}
+footer{font-size:11px;color:#666;margin-top:18px}a{color:var(--red)}
+@media(max-width:650px){.wrap{padding:10px}.grid,.breakdown{grid-template-columns:1fr}main{padding:17px}header{padding:20px}.row-full{grid-column:auto}}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}header,main{border-radius:0;box-shadow:none}.actions{display:none}.result{display:block!important}}
+</style>
+  <!-- WS OPEN GRAPH -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="WS Hub">
+  <meta property="og:title" content="Calculadora de ZLQ | Limit é Fogo">
+  <meta property="og:description" content="Estratégia digital, conteúdo e inteligência artificial.">
+  <meta property="og:url" content="https://wendellsoares.jor.br/wshub/nr35beta/assets/biblioteca/Calculadora-ZLQ.html">
+  <meta property="og:image" content="https://wendellsoares.jor.br/assets/og/wshub.jpg">
+  <meta property="og:image:alt" content="Plataforma de aprendizagem digital com cursos e recursos conectados">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de ZLQ | Limit é Fogo">
+  <meta name="twitter:description" content="Estratégia digital, conteúdo e inteligência artificial.">
+  <meta name="twitter:image" content="https://wendellsoares.jor.br/assets/og/wshub.jpg">
+  <meta name="twitter:image:alt" content="Plataforma de aprendizagem digital com cursos e recursos conectados">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:type" content="image/jpeg">
+</head><body><div class="wrap">
+<header><div class="brand">LIMIT <span>É FOGO</span> · FERRAMENTA TÉCNICA</div><h1>Calculadora de zona livre de queda</h1><p>Estimativa para configuração simples com talabarte integrado com absorvedor de energia. Preencha somente com dados confirmados do fabricante, do projeto e da medição real.</p></header>
+<main>
+<div class="notice"><b>Atenção:</b> não existe um valor universal de ZLQ. O resultado abaixo é uma estimativa geométrica do cenário selecionado, não uma autorização para trabalhar. O cálculo real depende do EPI, da ancoragem, da flecha dinâmica, da massa total, da compatibilidade e das instruções do fabricante/projetista. Se houver dúvida, não execute a atividade.</div>
+<h2>1. Identifique o sistema</h2>
+<div class="grid">
+<div class="field row-full"><label for="system">Configuração do sistema</label><select id="system"><option value="fixed">Talabarte integrado com absorvedor · ponto de ancoragem fixo</option><option value="horizontal">Talabarte integrado com absorvedor · linha de vida horizontal flexível</option><option value="other">Trava-quedas retrátil ou guiado / outra configuração</option></select><small>O modelo simplificado não calcula sistemas retráteis, guiados, linhas rígidas ou sistemas especiais.</small></div>
+<div class="field"><label for="height">Altura total do trabalhador (m) · informativa</label><input id="height" type="number" min="0" step="0.01" placeholder="Ex.: 1,78"><small>Registro de contexto. Não é usada diretamente na fórmula.</small></div>
+<div class="field"><label for="body">Distância da argola dorsal aos pés (m) · obrigatória</label><input id="body" type="number" min="0" step="0.01" placeholder="Medir no trabalhador"><small>Use a medida real do ponto de engate de retenção até a sola do calçado. Não presuma 1,50 m.</small></div>
+</div>
+<h2>2. Informe os parâmetros do fabricante/projeto</h2>
+<div class="grid">
+<div class="field"><label for="lanyard">Comprimento do talabarte (m)</label><input id="lanyard" type="number" min="0" step="0.01" placeholder="Ex.: conforme etiqueta/manual"></div>
+<div class="field"><label for="absorber">Abertura máxima do absorvedor (m)</label><input id="absorber" type="number" min="0" step="0.01" placeholder="Valor máximo declarado"></div>
+<div class="field"><label for="margin">Distância de segurança / margem (m)</label><input id="margin" type="number" min="0" step="0.01" placeholder="Conforme fabricante/projeto"><small>Não adote um valor genérico sem validar a documentação aplicável.</small></div>
+<div class="field" id="deflectionField"><label for="deflection">Flecha dinâmica da linha horizontal (m)</label><input id="deflection" type="number" min="0" step="0.01" placeholder="Valor do projeto"><small>Obrigatória quando selecionada linha de vida horizontal flexível.</small></div>
+<div class="field"><label for="available">Folga disponível até o obstáculo (m) · opcional</label><input id="available" type="number" min="0" step="0.01" placeholder="Medida no local"><small>Meça a partir do mesmo referencial usado pelo fabricante/projeto.</small></div>
+<div class="field"><label for="maker">ZLQ declarada pelo fabricante/projeto (m) · opcional</label><input id="maker" type="number" min="0" step="0.01" placeholder="Se houver valor específico"><small>Informe apenas se o referencial de medição for compatível com o deste cálculo.</small></div>
+</div>
+<div class="actions"><button class="primary" id="calc">Calcular ZLQ estimada</button><button class="secondary" id="clear">Limpar campos</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+<div class="stop"><b>Regra de parada:</b> se a folga disponível for menor que a ZLQ requerida, se houver obstáculo na trajetória, risco de pêndulo, ancoragem sem comprovação ou incompatibilidade entre componentes, interrompa o planejamento e solicite avaliação do responsável técnico. Não “compense” falta de espaço alterando o equipamento sem autorização.</div>
+<footer><b>Base técnica:</b> NR-35, itens 35.6.9, 35.6.11 e Anexo II; Portaria MTE nº 1.680/2025 (definição de ZLQ); Manual de Auxílio na Interpretação e Aplicação da NR-35, exemplo de ZLQ com talabarte e linha de vida horizontal (f3 + a + b + c + d). O manual de 2018 é referência explicativa e não substitui a norma vigente nem o manual do equipamento.</footer>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+function updateSystem(){const other=$('system').value==='other';$('deflectionField').style.display=$('system').value==='horizontal'?'flex':'none';$('calc').disabled=other;$('calc').style.opacity=other ? 0.5 : 1;if(other){$('result').className='result show bad';$('result').innerHTML='<h2>Este sistema não é calculado por esta ferramenta</h2><p>Para trava-quedas retrátil, guiado ou outra configuração, utilize a ZLQ e os parâmetros específicos declarados pelo fabricante/projetista. Não aplique a fórmula simplificada de talabarte.</p>';}else{$('result').className='result';$('result').innerHTML='';}}
+$('system').addEventListener('change',updateSystem);updateSystem();
+$('calc').addEventListener('click',()=>{
+ const sys=$('system').value;
+ const ids=['body','lanyard','absorber','margin'];if(sys==='horizontal')ids.push('deflection');
+ const missing=ids.filter(id=>$(id).value===''||Number($(id).value)<0);
+ if(missing.length){$('result').className='result show bad';$('result').innerHTML='<h2>Dados incompletos</h2><p>Preencha todos os parâmetros obrigatórios com valores confirmados. Não use estimativas para substituir dados do fabricante ou medições.</p>';return;}
+ const v=id=>Number($(id).value);
+ const a=v('lanyard'),b=v('absorber'),c=v('body'),d=v('margin'),f=sys==='horizontal'?v('deflection'):0;
+ const calc=a+b+c+d+f;
+ const maker=$('maker').value===''?null:v('maker');
+ const required=maker===null?calc:Math.max(calc,maker);
+ const avail=$('available').value===''?null:v('available');
+ let status='',klass='result show';
+ if(avail!==null&&avail<required){status='<p><b>FOLGA INSUFICIENTE:</b> a folga informada é menor que a ZLQ requerida. Não utilize esta configuração.</p>';klass+=' bad';}
+ else if(avail!==null){status='<p><b>Comparação geométrica:</b> a folga informada é igual ou superior ao valor calculado. Isso não libera o trabalho: ainda é necessária a validação de AR, ancoragem, compatibilidade, trajetória e fabricante.</p>';klass+=' ok';}
+ else{status='<p>Informe a folga real disponível para comparar com a ZLQ requerida. Sem essa medição, não há como avaliar a suficiência do espaço.</p>';klass+=' ok';}
+ $('result').className=klass;
+ $('result').innerHTML=`<h2>ZLQ mínima estimada neste modelo</h2><div class="big">${required.toFixed(2).replace('.',',')} m</div><p>Valor calculado a partir dos parâmetros informados. ${maker!==null?'Foi adotado o maior valor entre a soma e a ZLQ declarada pelo fabricante/projeto.':''}</p><div class="breakdown"><div>Talabarte (a)<b>${a.toFixed(2)} m</b></div><div>Absorvedor aberto (b)<b>${b.toFixed(2)} m</b></div><div>Argola dorsal até pés (c)<b>${c.toFixed(2)} m</b></div><div>Margem de segurança (d)<b>${d.toFixed(2)} m</b></div>${sys==='horizontal'?`<div>Flecha dinâmica (f3)<b>${f.toFixed(2)} m</b></div>`:''}<div>Soma geométrica<b>${calc.toFixed(2)} m</b></div>${maker!==null?`<div>ZLQ fabricante/projeto<b>${maker.toFixed(2)} m</b></div>`:''}${avail!==null?`<div>Folga disponível<b>${avail.toFixed(2)} m</b></div>`:''}</div>${status}<p><b>Altura total registrada:</b> ${$('height').value?Number($('height').value).toFixed(2)+' m':'não informada'} (não entra diretamente na soma).</p>`;
+});
+$('clear').addEventListener('click',()=>{document.querySelectorAll('input').forEach(i=>i.value='');$('result').className='result';$('result').innerHTML='';});
+</script></body></html>

@@ -1,0 +1,36 @@
+LIMIT É FOGO — HOME
+Versão revisada após os ajustes solicitados.
+
+ESTRUTURA
+- index.html: página inicial.
+- styles.css: identidade visual, composição responsiva, fundos em camadas e animações.
+- script.js: menu mobile, animações de entrada, accordion exclusivo e janela da landing page.
+- assets/: fotografias, logos e fundos utilizados na página.
+
+AJUSTES APLICADOS
+1. Hero desktop reorganizado: texto à esquerda e foto do resgate à direita, com fade para preto e nuances de vermelho.
+2. Crédito “Foto: Douglas Magno/AFP” aplicado discretamente sobre a própria fotografia.
+3. Botões removidos do hero.
+4. Três indicadores convertidos em faixa vermelha contínua, com texto branco e movimento horizontal.
+5. Botões mantidos com cantos levemente arredondados, sem formato de pílula.
+6. A Home mantém a aparência institucional finalizada, sem chamadas de degustação ou prévia. As seções 4 a 7 voltam como protótipos visuais compactos, identificados como “A construir”.
+7. As sete especialidades foram alinhadas à arquitetura de serviços definida para o site.
+8. O destaque da primeira especialidade usa somente o selo WS com neon e indicador de clique. Ao clicar, abre uma janela com “Confira uma landing page pronta!” e acesso à landing page completa.
+9. “Para quem atendemos” apresenta os três públicos em formato accordion exclusivo.
+10. Textos e títulos seguem capitalização de frase; siglas e normas permanecem na grafia oficial.
+11. O fundo utiliza camadas de preto, vermelho e textura visual, seguindo a identidade da landing page aprovada.
+12. O hero mobile recebeu altura definida e preenchimento absoluto da imagem para impedir áreas brancas ou vazias após a fotografia.
+13. O cabeçalho ganhou submenu com os sete temas das landing pages. Os temas são informativos e não clicáveis.
+14. Foi incluído no cabeçalho o acesso discreto “← Proposta”, para retornar à proposta comercial.
+
+PUBLICAÇÃO
+- Manter a pasta assets, styles.css e script.js junto do index.html.
+- O botão da Home abre a landing page completa no endereço público de demonstração: https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/.
+- A meta robots permanece noindex, nofollow enquanto esta versão estiver em ambiente de proposta/teste. Ajustar antes da publicação definitiva.
+
+
+DESTINO DA HOME
+Envie o conteúdo deste pacote para a pasta:
+wshub/propostas/limit-e-fogo/home/
+
+Mantenha index.html, styles.css, script.js e a pasta assets juntos na mesma pasta.

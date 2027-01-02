@@ -1,0 +1,38 @@
+PUBLICAÇÃO — NR-35 BETA
+========================
+
+ENDEREÇO
+https://wendellsoares.jor.br/wshub/nr35beta/
+
+INSTALAÇÃO (UM ÚNICO UPLOAD)
+1. Abra o Gerenciador de Arquivos da hospedagem.
+2. Entre em public_html/wshub/nr35beta/.
+3. Envie o arquivo NR35-Beta-Final.zip.
+4. Selecione o ZIP e use a opção Extrair nesta pasta.
+5. Confirme que index.html ficou diretamente dentro de nr35beta, junto das pastas css, js e assets.
+6. Abra o endereço acima e atualize a página com Ctrl + F5.
+
+IMPORTANTE
+- O ZIP já contém a estrutura completa do curso e os materiais da biblioteca.
+- Não extraia dentro de uma pasta adicional chamada NR35-Beta-Publicacao.
+- Não substitua arquivos de /wshub/aluno/, /wshub/cursos/ ou do Worker.
+- O vídeo de apresentação é obrigatório na primeira entrada de cada sessão. Após sua conclusão, todos os módulos e aulas ficam disponíveis.
+- O áudio de boas-vindas anterior não é usado. Se houver uma pasta assets/audio de uma versão antiga, pode removê-la.
+- O player está em intro-video.html e o MP4 em assets/video/.
+- O progresso, as anotações, os checkpoints e a pontuação ficam salvos apenas no navegador utilizado.
+- Cada aula tem cinco passos clicáveis; a navegação é livre e não exige concluir uma etapa para abrir outra.
+- O modelo de certificado é somente visual/demonstrativo; não emite documento nem comprova capacitação.
+- As fotografias de apoio das aulas continuam sendo carregadas da pasta pública original da proposta Limit é Fogo. Os cinco avatares novos do Jônatas estão incluídos localmente neste ZIP.
+- A página mantém a instrução noindex/nofollow por ser uma versão beta.
+
+ESTRUTURA ESPERADA APÓS EXTRAIR
+public_html/wshub/nr35beta/
+  index.html
+  intro-video.html
+  css/
+  js/
+  assets/
+    brand/
+    video/
+    avatars/
+    biblioteca/

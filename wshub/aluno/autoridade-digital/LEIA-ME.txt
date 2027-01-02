@@ -1,0 +1,23 @@
+WS HUB — AUTORIDADE DIGITAL NA COMUNICAÇÃO POLÍTICA
+VERSÃO 5.1.0 — PACOTE DE IMPLEMENTAÇÃO
+
+Curso presencial com conteúdo didático original preservado e camada visual padronizada.
+
+Arquivos principais:
+- index.html: entrada do curso e estrutura da interface.
+- app.js: navegação, aulas, atividades, Major H e contador MASTER.
+- access.js: validação de acesso pelo WS Hub e handshake da prévia MASTER.
+- dados.js: conteúdo pedagógico estruturado.
+- assets.js: referências a imagens e materiais.
+- analogias.js: analogias musicais associadas às etapas.
+- legacy-course.css e style.css: estilos do curso e camada visual padronizada.
+- major-h.css: interface do Major H e do contador.
+- assets/analogias/: 14 ilustrações existentes do Wendell.
+- assets/major-h/major-h-avatar-160.webp: avatar original fornecido pela usuária.
+- assets/casos/, assets/visuais/, assets/downloads/: materiais originais do curso.
+
+O curso mantém os quatro blocos, 19 etapas/aulas, biblioteca, cronograma e laboratório final. Não foram removidos conteúdos.
+
+A janela de acesso presencial é controlada pela área existente Gestão de inscritos e validada no Cloudflare Worker. A aprovação individual do cadastro é independente do horário automático de abertura do conteúdo.
+
+Para publicar, siga /INSTRUCOES-PUBLICACAO.txt na raiz do pacote.

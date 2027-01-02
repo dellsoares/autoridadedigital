@@ -1,0 +1,37 @@
+LIMIT É FOGO — NR-35
+BIBLIOTECA COMPLEMENTAR | NOTAS DE USO E REFERÊNCIAS
+
+1. CALCULADORA ZLQ
+A ferramenta calcula um modelo simplificado:
+ZLQ estimada = comprimento do talabarte (a) + abertura máxima do absorvedor (b) + distância da argola dorsal até os pés (c) + margem/distância de segurança (d) + flecha dinâmica (f3), quando aplicável a linha de vida horizontal flexível.
+A altura total do trabalhador é informativa. Ela não substitui a medida real da argola dorsal até a sola.
+A ferramenta não calcula trava-quedas retrátil/guiado, sistemas especiais ou outros sistemas cuja ZLQ dependa de parâmetros próprios. Nesses casos, usar os dados do fabricante/projetista.
+O valor calculado não é autorização de trabalho nem substitui AR, projeto, manual, compatibilidade, análise de trajetória, risco pendular ou avaliação profissional.
+Referência explicativa: Manual de Auxílio na Interpretação e Aplicação da NR-35, exemplo de ZLQ com linha de vida horizontal (f3 + a + b + c + d). A definição de ZLQ foi atualizada pela Portaria MTE nº 1.680/2025.
+
+2. APR E PT
+O formulário APR é um modelo interno para registrar a Análise de Risco (AR). A NR-35 exige AR antes de todo trabalho em altura (item 35.5.5).
+A PT é exigida para atividades não rotineiras (item 35.5.7). Deve conter requisitos mínimos, medidas da AR e relação de envolvidos (item 35.5.8.1); validade limitada à atividade e ao turno/jornada (item 35.5.8.2).
+Os documentos são editáveis e precisam ser adaptados e aprovados pela organização.
+
+3. INSPEÇÃO DE EPI
+A inspeção rotineira do SPIQ ocorre antes do início dos trabalhos (item 35.6.6.2). Defeitos, degradação, deformações ou impacto de queda exigem retirada de uso e inutilização/descarte, exceto se restauração for prevista por norma técnica e recomendação do fabricante (item 35.6.6.5).
+Capacetes e demais EPIs também devem seguir NR-06 e instruções específicas do fabricante. Não usar prazo universal de validade.
+
+4. MATRIZ DE EPI / SPIQ
+A matriz é uma referência de discussão, não uma prescrição automática. A seleção depende da AR, do profissional competente, do projeto, da compatibilidade e das instruções do fabricante.
+Para escadas de uso individual, observar Anexo III da NR-35, inclusive alterações da Portaria MTE nº 1.259/2026.
+
+5. EMERGÊNCIA
+A organização deve planejar os cenários de emergência, equipe, recursos, tempo estimado e técnicas de salvamento, de forma a reduzir a suspensão inerte (NR-35, itens 35.5.5.1(k) e 35.7.1 a 35.7.3). Não improvisar resgate nem expor novos trabalhadores ao risco.
+
+FONTES OFICIAIS
+- Página oficial NR-35: https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-35-nr-35
+- Portaria MTE nº 1.680/2025: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2025/portaria-mte-no-1-680-aprova-o-anexo-escadas-nr-35.pdf/@@download/file
+- Portaria MTE nº 1.259/2026: https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2026-1/portaria-mte-no-1-259-alteracao-do-anexo-iii-da-nr-35.pdf/@@download/file
+- Comunicado MTE sobre alterações de 2026: https://www.gov.br/trabalho-e-emprego/pt-br/noticias-e-conteudo/2026/setembro/trabalho-em-altura-veja-o-que-muda-nos-treinamentos-e-nas-escadas-fixas-verticais
+
+6. GUIA ORIGINAL DE NÓS E ANCORAGENS
+O PDF enviado pela Limit é Fogo foi preservado e incluído na biblioteca como referência visual. Valores ilustrativos de perda de resistência e distribuição de carga por ângulo não são universais: dependem do tipo/estado da corda, geometria, montagem, componentes e sistema. Não usar esses valores como dimensionamento de ancoragem ou autorização de uso sem validação técnica.
+
+Material didático de apoio. Não substitui a redação oficial, a avaliação do responsável técnico, a AR, o projeto do sistema, o manual do fabricante nem a capacitação regulamentar.

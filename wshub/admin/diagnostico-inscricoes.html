@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="theme-color" content="#06162b">
+<title>Diagnóstico de inscrições · WS Hub Admin</title>
+<link rel="icon" href="/wshub/assets/logo-wendell-soares.png">
+<style>
+:root{color-scheme:dark;--bg:#06162b;--panel:#0c2744;--edge:#385e80;--gold:#f4c365;--ink:#f6f9ff;--muted:#b4d0e5;--cyan:#77e1f0;--red:#ffb6a5;--green:#a4eecf}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0,#16466f77,transparent 58%),var(--bg);color:var(--ink);font:15px/1.58 system-ui,-apple-system,'Segoe UI',Arial,sans-serif}main{max-width:1020px;margin:auto;padding:28px 22px 66px}a{color:var(--cyan)}h1{font-size:clamp(25px,4vw,37px);line-height:1.2;margin:13px 0}h2{font-size:21px;margin:0 0 10px}p{margin:8px 0 15px}.muted{color:var(--muted)}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.brand img{width:44px;height:44px;object-fit:contain}.brand strong{font-size:21px}.brand span{color:var(--gold)}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:15px;padding:22px;margin:18px 0}.status{padding:12px 15px;border:1px solid #577993;background:#082039;border-radius:9px;white-space:pre-line;overflow-wrap:anywhere}.danger{border-color:#c36d67;color:#ffd6cc}.success{border-color:#4a997b;color:var(--green)}.tag{font-size:12px;display:inline-block;padding:3px 9px;border:1px solid var(--edge);border-radius:999px;color:var(--muted)}.tag.bad{color:var(--red);border-color:#8b524b}.tag.ok{color:var(--green);border-color:#3a7e69}.tag.warn{color:#f8d78a;border-color:#8a753e}button,input{font:inherit}button{border-radius:9px;border:1px solid var(--gold);min-height:43px;padding:9px 14px;background:var(--gold);color:#092039;font-weight:750;cursor:pointer}button.alt{background:transparent;color:var(--gold);border-color:#937a4d}button:disabled{opacity:.48;cursor:not-allowed}input{width:100%;background:#081d34;border:1px solid #527593;border-radius:9px;color:white;padding:10px 12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.course{padding:16px 0;border-bottom:1px solid #45627c80}.course:last-child{border-bottom:none}.course-head{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap}.course strong{font-size:17px}.details{font-size:13px;color:var(--muted);margin:6px 0}.note{border-left:3px solid var(--gold);padding:10px 14px;background:#f4c3650d;border-radius:5px}.footer{font-size:12px;color:var(--muted);padding-top:20px}.small{font-size:13px}label{display:block;font-size:13px;font-weight:750;margin:0 0 6px}[hidden]{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="/wshub/assets/logo-wendell-soares.png" alt=""><strong>WS <span>Hub</span> · Administração</strong></div>
+<a href="/wshub/admin/">Voltar ao painel</a>
+<h1>Diagnóstico de matrículas</h1>
+<p class="muted">Confere as regras que o Portal do Aluno utiliza. Não altera nada automaticamente. Cada correção exige seleção e confirmação explícita.</p>
+<div id="msg" class="status" role="status" aria-live="polite">Conectando ao WS Hub…</div>
+<section class="panel" id="auth" hidden>
+<h2>Acesso administrativo</h2><form id="form-login"><label for="senha">Senha administrativa</label><input id="senha" type="password" autocomplete="current-password" required><div class="actions"><button type="submit">Entrar</button></div></form>
+</section>
+<section id="app" hidden>
+<div class="panel"><div class="toolbar"><h2>Condições verificadas</h2><button class="alt" id="reload" type="button">Atualizar dados</button></div>
+<p class="small">Para aparecer em <strong>Outras formações</strong>, o Worker exige: situação <strong>Ativa</strong>, inscrição individual configurada e <strong>inscrições abertas</strong>. Cursos já matriculados não aparecem nessa lista: devem aparecer em <strong>Minhas formações</strong>.</p>
+<div id="summary" class="status"></div>
+<div id="courses"></div></div>
+<div class="panel" id="detail" hidden><h2 id="detail-title">Formação selecionada</h2><div id="detail-fields"></div><p id="detail-warning" class="note"></p><div class="actions"><button id="repair" type="button" hidden>Corrigir apenas esta formação</button><button id="check-account" class="alt" type="button">Conferir visão do aluno nesta aba</button><a href="/wshub/admin/inscricoes.html">Painel de inscrições</a></div><div id="student-result" class="small muted" aria-live="polite"></div></div>
+</section>
+<p class="footer">Utilitário administrativo temporário · Não modifica aulas, exercícios, certificados, alunos ou matrículas.</p>
+</main>
+<script>
+(()=>{'use strict';
+const API='https://ws-hub-api.dell-soares.workers.dev';
+const AUTH='wshub-admin-token-session-v1';
+const STU='wshub:conta:token';
+const $=(id)=>document.getElementById(id);
+let token='',data=null,slug=null,busy=false;
+try{token=sessionStorage.getItem(AUTH)||''}catch{}
+function msg(t,level=''){const e=$('msg');e.textContent=t;e.className='status '+(level||'')}
+function el(tag,content='',className=''){const x=document.createElement(tag);x.textContent=content;if(className)x.className=className;return x;}
+async function call(path,method='GET',body=undefined,authorization=token){
+ const headers={Accept:'application/json'};
+ if(authorization)headers.Authorization='Bearer '+authorization;
+ if(body!==undefined)headers['Content-Type']='application/json';
+ let response;
+ try{response=await fetch(API+path,{method,cache:'no-store',headers,...(body===undefined?{}:{body:JSON.stringify(body)})});}
+ catch{throw Error('Falha de conexão com o Worker do WS Hub. Confira se a API está acessível.');}
+ const result=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error((result.erro||'Erro HTTP '+response.status));
+ return result;
+}
+function course(){return data?.state?.formacoes?.find(c=>c.slug===slug)}
+function usable(c){return c&&c.status==='Ativa'&&['online','presencial'].includes(c.inscricaoIndividual?.tipo)&&c.inscricaoIndividual.inscricoesAbertas===true}
+function datesValid(cfg){if(cfg?.tipo==='online')return true;if(cfg?.tipo!=='presencial')return false;const a=Date.parse(cfg.inicio||''),b=Date.parse(cfg.termino||''),d=Date.parse(cfg.consultaAte||'');return Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(d)&&a<b&&d>=b}
+function issues(c){const z=[];if(['naboa','voz-ativa'].includes(c.slug))return ['Formação personalizada com fluxo de acesso próprio; não corrigir por este utilitário'];if(c.status!=='Ativa')z.push('Situação geral: '+(c.status||'não informada'));const cfg=c.inscricaoIndividual;if(!cfg||!['online','presencial'].includes(cfg.tipo))z.push('Inscrição individual não configurada');else{if(cfg.inscricoesAbertas!==true)z.push('Inscrições não estão abertas');if(!datesValid(cfg))z.push('Datas inválidas para modalidade presencial');if(cfg.tipo==='online'&&!(c.aulas||[]).length)z.push('Curso online sem aulas no cadastro');}if((data.state.formacoes||[]).filter(x=>x.slug===c.slug).length!==1)z.push('Slug duplicado no cadastro');return z}
+function badge(c){const z=issues(c);return el('span',z.length?z.join(' · '):'Condições atendidas','tag '+(z.length?'bad':'ok'))}
+function summary(){const list=data.state.formacoes||[],valid=list.filter(usable),bad=list.filter(c=>!['naboa','voz-ativa'].includes(c.slug)&&!usable(c));$('summary').textContent=`${list.length} formações cadastradas · ${valid.length} atendem aos critérios para inscrição no login unificado · ${bad.length} precisam de conferência.`}
+function render(){summary();const list=data.state.formacoes||[];const container=$('courses');container.replaceChildren();
+ for(const c of list){const row=el('div','','course'),head=el('div','','course-head'),name=el('div');name.append(el('strong',c.titulo||c.slug));name.append(el('div',c.slug,'details'));head.append(name,badge(c));row.append(head);const d=el('div',`Situação: ${c.status||'—'} | Modalidade: ${c.inscricaoIndividual?.tipo||'não configurada'} | Inscrições: ${c.inscricaoIndividual?.inscricoesAbertas===true?'abertas':'fechadas/não configuradas'} | Aulas: ${(c.aulas||[]).length}`,'details');row.append(d);const btn=el('button','Verificar esta formação','alt');btn.type='button';btn.onclick=()=>select(c.slug);row.append(btn);container.append(row)}
+ if(slug)select(slug);
+}
+function select(value){slug=value;const c=course();if(!c){$('detail').hidden=true;slug=null;return}
+ $('detail').hidden=false;$('detail-title').textContent=c.titulo||c.slug;const cfg=c.inscricaoIndividual;const issuesFound=issues(c);const fields=$('detail-fields');fields.replaceChildren();
+ fields.append(el('p',`Slug: ${c.slug}`),el('p',`Situação: ${c.status||'não informada'}`),el('p',`Modalidade: ${cfg?.tipo||'não configurada'}`),el('p',`Inscrições abertas: ${cfg?.inscricoesAbertas===true?'sim':'não'}`),el('p',`Liberação: ${cfg?.liberacao||'não configurada'}`),el('p',`Aulas cadastradas: ${(c.aulas||[]).length}`));
+ const blocked=['naboa','voz-ativa'].includes(c.slug)||!cfg||!['online','presencial'].includes(cfg.tipo)||!datesValid(cfg)||(cfg.tipo==='online'&&!(c.aulas||[]).length)||(data.state.formacoes||[]).filter(x=>x.slug===c.slug).length!==1||c.status==='Arquivada';
+ const needsFix=c.status!=='Ativa'||cfg?.inscricoesAbertas!==true;
+ $('detail-warning').textContent=issuesFound.length?'Verificação: '+issuesFound.join(' · ')+(blocked?'. Corrija no painel; esta situação não será alterada automaticamente.':'. É possível corrigir somente as condições de visibilidade e inscrição desta formação.'):'O cadastro já atende às condições de visibilidade. Se o aluno ainda não o vê, confira a implantação do Worker, o retorno de /api/conta/eu e a matrícula associada à conta Google.';
+ $('repair').hidden=blocked||!needsFix;$('repair').disabled=busy;$('student-result').textContent='';
+ $('detail').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+async function load(){msg('Consultando o cadastro real no servidor…');try{data=await call('/api/admin/dados');if(!data||!data.state||!Array.isArray(data.state.formacoes)||!Number.isInteger(data.revision))throw Error('O servidor não retornou um cadastro válido.');$('auth').hidden=true;$('app').hidden=false;render();msg('Dados lidos diretamente do servidor. Nenhuma alteração realizada.','success')}
+ catch(e){if(/autorizad|token|sessão/i.test(e.message)){token='';try{sessionStorage.removeItem(AUTH)}catch{}}$('auth').hidden=false;$('app').hidden=true;msg(e.message+' Entre no painel para conferir o cadastro.','danger')}}
+$('form-login').addEventListener('submit',async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;try{const r=await call('/api/admin/login','POST',{senha:$('senha').value},'');if(!r.token)throw Error('O servidor não retornou sessão administrativa.');token=r.token;sessionStorage.setItem(AUTH,token);$('senha').value='';await load()}catch(e){msg(e.message,'danger')}finally{btn.disabled=false}});
+$('reload').onclick=load;
+$('repair').onclick=async()=>{
+ if(busy||!slug)return;const s=slug,c=course(),cfg=c?.inscricaoIndividual;if(!c||!cfg)return;
+ const z=issues(c);if(!z.length){msg('Nada a corrigir nesta formação.');return}
+ if(!confirm(`Corrigir somente o cadastro de “${c.titulo}” (${s})?\n\nA ação tornará a formação Ativa e abrirá inscrições, preservando as aulas, a modalidade e todos os participantes. Outros cursos não serão alterados.`))return;
+ busy=true;$('repair').disabled=true;
+ try{
+  // Reconsulta o cadastro para não operar sobre um estado antigo.
+  let fresh=await call('/api/admin/dados');const current=fresh.state?.formacoes?.find(x=>x.slug===s),opt=current?.inscricaoIndividual;
+  if(!current||['naboa','voz-ativa'].includes(s)||current.status==='Arquivada'||!['online','presencial'].includes(opt?.tipo)||!datesValid(opt)|| (opt.tipo==='online'&&!(current.aulas||[]).length)||(fresh.state.formacoes||[]).filter(x=>x.slug===s).length!==1)throw Error('Cadastro mudou ou está incompleto. Nenhuma alteração automática é segura; revise no painel.');
+  if(opt.inscricoesAbertas!==true){
+   const limit=Number(opt.limiteInscritos)||50;if(!Number.isInteger(limit)||limit<1||limit>500)throw Error('Limite de inscritos inválido. Corrija no painel de inscrições.');
+   await call('/api/admin/inscricoes/configurar','POST',{slug:s,tipo:opt.tipo,inicio:opt.tipo==='online'?null:opt.inicio,termino:opt.tipo==='online'?null:opt.termino,consultaAte:opt.tipo==='online'?null:opt.consultaAte,liberacao:opt.liberacao==='aprovacao'?'aprovacao':'automatica',limiteInscritos:limit,inscricoesAbertas:true});
+  }
+  if(current.status!=='Ativa'){
+   fresh=await call('/api/admin/dados');const updated=structuredClone(fresh.state),target=updated.formacoes.find(x=>x.slug===s);
+   if(!target||target.status==='Arquivada')throw Error('A formação mudou durante a atualização; confira o painel.');
+   target.status='Ativa';
+   await call('/api/admin/dados','PUT',{revision:fresh.revision,state:updated});
+  }
+  const verify=await call('/api/admin/dados');data=verify;
+  if(!usable(verify.state.formacoes.find(x=>x.slug===s)))throw Error('O servidor não confirmou as condições de matrícula; revise o cadastro no painel.');
+  render();msg('✓ O servidor confirmou que “'+(course()?.titulo||s)+'” está Ativa e com inscrições abertas. Nenhuma aula ou matrícula foi modificada. Agora teste pelo Portal do Aluno.','success');
+ }catch(e){msg('A conferência/correção não foi concluída: '+e.message+' Atualize os dados antes de tentar novamente.','danger')}
+ finally{busy=false;$('repair').disabled=false}
+};
+$('check-account').onclick=async()=>{
+ const out=$('student-result'),s=slug;let studentToken='';try{studentToken=sessionStorage.getItem(STU)||''}catch{}
+ if(!studentToken){out.textContent='Não há sessão do Portal do Aluno nesta aba. Teste o Portal do Aluno nesta mesma aba e depois retorne aqui sem fechar a guia.';return}
+ try{const x=await call('/api/conta/eu','GET',undefined,studentToken);const enrolled=(x.formacoes||[]).find(c=>c.slug===s),available=(x.disponiveis||[]).find(c=>c.slug===s);out.textContent=enrolled?'Esta conta já possui matrícula: '+enrolled.situacao+'. O curso deve aparecer em Minhas formações.':available?'A API confirma que esta formação está disponível para inscrição nesta conta.':'A API não mostra esta formação como matriculada nem como disponível nesta conta. Confira status, inscrições e implantação da versão correta do Worker.'}
+ catch(e){out.textContent='Não foi possível consultar a sessão de aluno nesta aba: '+e.message}
+};
+if(token)load();else{$('auth').hidden=false;msg('Entre com a senha administrativa para verificar as formações.');}
+})();
+</script>
+</body>
+</html>

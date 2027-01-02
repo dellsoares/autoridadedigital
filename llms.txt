@@ -1,0 +1,38 @@
+# Wendell Soares — Estratégia Digital, SEO, GEO e Autoridade
+
+> Site oficial de Wendell Soares, com conteúdos sobre presença digital, produção de conteúdo, SEO, GEO, inteligência artificial aplicada e experiências interativas. O objetivo é ajudar pessoas e organizações a estruturar sua presença digital com clareza, estratégia e utilidade.
+
+URL principal: https://wendellsoares.jor.br/
+Idioma: português do Brasil (pt-BR)
+
+## Páginas principais
+
+- [Início](https://wendellsoares.jor.br/): apresentação, mapa de soluções, experiências digitais, cases e contato.
+- [Sobre](https://wendellsoares.jor.br/sobre/): trajetória e experiência profissional.
+- [Soluções para músicos](https://wendellsoares.jor.br/musicos/): páginas digitais e projetos culturais.
+- [Soluções para beleza](https://wendellsoares.jor.br/beleza/): presença digital e agendamento online.
+- [Cursos e treinamentos](https://wendellsoares.jor.br/cursos/): formações e capacitação.
+- [Portal de cursos WS Hub](https://wendellsoares.jor.br/wshub/): ambientes de formação.
+- [FAQ](https://wendellsoares.jor.br/faq/): perguntas e respostas sobre SEO, GEO, IA e autoridade digital.
+
+## Blog e categorias editoriais
+
+- [Blog](https://wendellsoares.jor.br/blog/): artigos, análises e tutoriais.
+- [Autoridade digital](https://wendellsoares.jor.br/autoridade-digital/)
+- [Experiência e dados](https://wendellsoares.jor.br/experiencia-e-dados/)
+- [Fora de órbita](https://wendellsoares.jor.br/fora-de-orbita/)
+- [IA na prática](https://wendellsoares.jor.br/ia-na-pratica/)
+- [Manual de sobrevivência](https://wendellsoares.jor.br/manual-de-sobrevivencia/)
+- [Mergulho profundo](https://wendellsoares.jor.br/mergulho-profundo/)
+- [Pitacos digitais](https://wendellsoares.jor.br/pitacos-digitais/)
+- [Radar de novidades](https://wendellsoares.jor.br/radar-de-novidades/)
+
+## Páginas auxiliares
+
+- [Wikidata](https://wendellsoares.jor.br/wikidata/): informações sobre dados estruturados e entidades.
+- [Sitemap XML](https://wendellsoares.jor.br/sitemap.xml): URLs declaradas para mecanismos de busca.
+- [Robots.txt](https://wendellsoares.jor.br/robots.txt): orientações de rastreamento.
+
+## Observações
+
+O conteúdo do site deve ser interpretado conforme a data e o contexto de cada publicação. Ferramentas, cursos, disponibilidade de serviços e condições comerciais podem mudar. Consulte as páginas oficiais antes de reproduzir informações temporais ou transacionais.

@@ -1,0 +1,18 @@
+WS CASES — PAINEL INTERATIVO
+
+Arquivos para atualização na raiz do repositório:
+- cases/index.html: mantém o header e o footer institucionais existentes e incorpora o painel por iframe.
+- cases/painel.html: painel interativo atualizado.
+- assets/cases/: três imagens novas (capa, artigos e Wikidata).
+- assets/experiencias/: duas imagens novas (5º Dia útil e Rota NABOA).
+
+Não substituir nem excluir os assets já existentes em assets/cases/ e assets/experiencias/.
+A logo WS Cases é carregada da URL raw do commit informado pelo proprietário.
+
+Ações do painel:
+- Explorar canais: abre a seleção dos sete cases.
+- Solicitar proposta: abre /#contato na janela principal.
+- Sair: retorna à Home na janela principal.
+- O Raio-X foi removido.
+
+Preservados: header institucional, footer atual da página, conteúdo e destinos externos dos games.

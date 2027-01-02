@@ -1,0 +1,22 @@
+PÁGINA /BELEZA/ — WENDELL SOARES
+
+A página utiliza o layout e a identidade visual do site Wendell Soares, com header, menu, footer e aviso de privacidade preservados.
+
+A versão inclui:
+- Seção Ponto de Partida com título branco e destaque amarelo.
+- Escala de títulos ajustada.
+- FAQ com nove perguntas e dados estruturados FAQPage.
+- Pergunta sobre sistema de agendamento para salão de beleza sem mensalidade.
+- Demonstração do projeto Al Capone como case de agendamento próprio.
+
+PUBLICAÇÃO
+O arquivo principal fica em /beleza/index.html.
+Os estilos e scripts próprios ficam em /beleza/css/ e /beleza/js/.
+As imagens ficam em /beleza/assets/.
+
+A página reutiliza arquivos compartilhados da raiz do site. Não substitua:
+- /styles.css
+- /shared/global.css
+- /shared/global.js
+- /privacy.js
+- /assets/simbolo-astronauta.webp

@@ -1,0 +1,20 @@
+PROMO2 — LANDING PAGE PARA MÚSICOS
+
+Pacote atualizado com os ajustes solicitados:
+- Comparativo Instagram x site feito em HTML/CSS, com entrada pelos lados e VS piscando.
+- Faixa azul no estilo do bloco de destaque da home.
+- Imagem do hero integrada ao fundo com fade, sem moldura.
+- Seis cards clicáveis que viram; apenas um fica aberto por vez.
+- Preço retirado da primeira dobra e apresentado mais abaixo.
+- Botões com cantos levemente arredondados (8px).
+- Todos os CTAs direcionam ao WhatsApp (31) 98307-3854 com a mensagem:
+  "Vim pela proposta do site de músico, podemos conversar?"
+- Ícone flutuante amarelo do WhatsApp: desaparece durante a rolagem e retorna quando a rolagem para.
+- Case Ció Balbino, link do site e vídeo dentro do celular preservados.
+
+PUBLICAÇÃO
+Substitua a pasta promo2 atual pela pasta promo2 deste pacote na raiz do repositório
+dellsoares/autoridadedigital, branch main. Preserve a estrutura de pastas.
+
+URL:
+https://wendellsoares.jor.br/promo2/

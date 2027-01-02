@@ -1,0 +1,16 @@
+ATUALIZAÇÃO — HEADER, FOOTER, BUSCA E TIPOGRAFIA
+
+1. Extraia este ZIP na raiz do repositório autoridadedigital-main, mantendo a estrutura de pastas e substituindo os arquivos existentes.
+2. Gere o site localmente nesta ordem:
+   python scripts/build-blog.py
+   python scripts/sync-shared.py
+   python scripts/build-open-graph.py
+   python scripts/seo-pos-build.py
+   python scripts/build-ws-search.py
+3. Teste o conteúdo gerado na pasta _site/.
+
+Os arquivos-mestre do header e footer ficam em shared/. A sincronização também aplica o layout a novas páginas institucionais que tenham <main>.
+
+IMPORTANTE: o ZIP original recebido não contém wshub/aluno/ nem o manifesto e os ícones do Portal do aluno. O workflow deploy-hostgator.yml mantém uma verificação para impedir publicação incompleta e possível remoção do WS Hub. Antes de publicar automaticamente na HostGator, inclua esses arquivos no pacote de deploy ou confirme a estratégia de preservação do diretório independente no servidor.
+
+A pasta de teste compilada fornecida separadamente não contém o WS Hub.

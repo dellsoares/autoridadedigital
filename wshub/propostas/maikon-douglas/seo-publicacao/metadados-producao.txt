@@ -1,0 +1,5 @@
+Somente após aprovação e publicação no domínio de Maikon: substituir noindex por index,follow; remover avisos e restrições demonstrativas, autorizar imagens e confirmar credenciais, modalidades e WhatsApp. Inserir canonical autorreferente em cada página e ajustar OG/Schema para URLs reais.
+Home: <link rel="canonical" href="https://maikondouglasneuropsi.com.br/">
+Conteúdo: <link rel="canonical" href="https://maikondouglasneuropsi.com.br/psicologo-lgbt/">
+Não publicar os outros quatro conteúdos no sitemap até estarem completos. A URL lp-2/ deve ser mantida enquanto receber tráfego; qualquer alteração deve ser alinhada ao gestor dos anúncios com redirecionamento adequado.
+Sitemap e robots são modelos para mesclar com os arquivos existentes no domínio de Maikon, nunca substituir os arquivos do domínio Wendell Soares. O FAQ schema não garante rich results. A prévia não contém rastreadores, não salva temas selecionados nem abre WhatsApp real.

@@ -1,0 +1,43 @@
+LETÍCIA SABATELLA — DEMONSTRAÇÃO DO SITE
+
+ABRIR NO COMPUTADOR
+1. Extraia todos os arquivos mantendo as pastas.
+2. Abra index.html no navegador.
+3. No menu Áreas de atuação clique em Saúde mental da mulher.
+   A segunda página também abre diretamente em psicologa-saude-da-mulher/index.html.
+
+ESCOPO
+Somente a homepage e a landing page de saúde mental da mulher foram construídas.
+O menu apresenta a arquitetura planejada. Temas existentes apontam para seções
+da homepage; temas ainda não confirmados aparecem como planejados. Não há páginas
+fictícias nem links para páginas futuras inexistentes.
+
+CONTATO
+WhatsApp fornecido: (31) 99422-8211. O formulário gera uma mensagem com nome,
+modalidade, período e interesse administrativo. O visitante revisa antes
+de clicar em "Continuar no WhatsApp". Não há backend, banco de dados ou envio
+automático. A internet é necessária apenas para abrir WhatsApp/Instagram.
+
+ARQUIVOS
+index.html — homepage.
+psicologa-saude-da-mulher/index.html — landing page.
+assets/site.css e assets/site.js — design e funcionalidades compartilhados.
+assets/ — fotos reais fornecidas e fontes Montserrat e Playfair Display locais.
+
+PUBLICAÇÃO: esta versão é demonstrativa e possui noindex/nofollow.
+Antes de publicar, confirmar CRP completo, currículo e títulos profissionais,
+áreas efetivas de atuação, endereço, modalidades e horários, autorização de
+uso de fotografias e aviso de privacidade. A assinatura tipográfica é provisória.
+Após aprovação e confirmação do domínio, revisar texto final, indexação,
+canonical, sitemap, dados estruturados e Search Console. As demais páginas
+são oportunidades futuras, não fazem parte da entrega inicial.
+
+EXERCÍCIO DE AUTORREFLEXÃO NA LANDING PAGE
+Na seção "Como você tem cuidado de si?", a visitante poderá responder a nove
+perguntas educativas sobre pensamentos, emoções e comportamentos. Não existe
+pontuação, avaliação psicológica, diagnóstico, rastreio ou classificação.
+A síntese repete as respostas selecionadas e oferece perguntas para reflexão.
+As respostas permanecem em memória durante o exercício, sem armazenamento,
+analytics, integrações ou transferência ao WhatsApp. São apagadas ao reiniciar
+ou sair da página. A psicóloga deve revisar e aprovar o conteúdo antes de
+qualquer publicação.

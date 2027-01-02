@@ -1,0 +1,18 @@
+PROPOSTA LETÍCIA SABATELLA | WS HUB — VERSÃO FINAL APROVADA
+
+Para visualizar: abra leticia/index.html.
+Para hospedar: envie a pasta leticia/ completa, preservando a estrutura dos arquivos.
+A proposta contém as duas prévias, o presente da home, o carrossel aprovado e os planos interativos.
+
+Carrossel:
+- assets/carrossel/index.html: galeria com seis imagens individuais linkadas à página temática.
+- assets/carrossel/: as seis artes PNG (1080 x 1350 px).
+- assets/Carrossel_Leticia_Saude_Emocional_Painel.png: painel completo.
+- assets/carrossel-saude-da-mulher.zip: seis artes, painel e template de galeria.
+- A imagem publicada no Instagram não tem link clicável: utilize na bio a URL definitiva da landing page depois de publicada.
+
+Comercial: de R$ 1.800,00 por R$ 1.300,00 (13 páginas, home + 12 landing pages); opção econômica por R$ 1.000,00 (7 páginas, home + 6 landing pages). Pix 10% de desconto, até 4x sem juros ou 10x com acréscimo da operadora. Nos dois planos, otimização inicial do Perfil da Empresa no Google. Prazo de entrega de 15 dias a partir da disponibilização dos acessos necessários. Home de presente independentemente da contratação.
+
+As duas páginas demonstrativas são navegáveis e estão em previa/. O diagnóstico de 44/100 é a pontuação geral informada pelo responsável pela proposta. A imagem da abertura é uma apresentação ilustrativa. O símbolo do WS Hub utiliza o endereço remoto do modelo fornecido. A proposta é privada e foi marcada para não indexação; os textos e dados profissionais das páginas demonstrativas devem ser validados pela psicóloga antes de publicação definitiva.
+
+Presente da home: o rodapé possui o crédito e link de Wendell Soares. O tutorial para GitHub Pages está na seção do presente e no arquivo PUBLICAR_NO_GITHUB.txt dentro do ZIP da home. Envie apenas os arquivos da home ao eventual repositório público, não a proposta privada.

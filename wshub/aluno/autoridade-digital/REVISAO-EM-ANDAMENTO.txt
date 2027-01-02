@@ -1,0 +1,15 @@
+AUTORIDADE DIGITAL — STATUS DA IMPLEMENTAÇÃO 5.1.0
+
+CONCLUÍDO NO PACOTE
+- Avatar original do Major H instalado.
+- Caixa do Major H abre acima do avatar e possui rolagem interna no desktop.
+- Abas Dica, Desafio, Checklist e Rascunho contínuo presentes.
+- Rascunho com salvamento automático local, puxar aula atual, copiar e baixar.
+- 14 ilustrações existentes e 14 analogias musicais ligadas às aulas.
+- Contador de atividades no MASTER, com relógio por deadline.
+- Handshake do curso com o MASTER global existente corrigido para o iframe sandboxed.
+- Gestão de inscrições existente preservada; texto do painel esclarece aprovação individual versus liberação automática por calendário.
+- Worker ajustado para abrir o acesso presencial individual no horário exato de início.
+
+PUBLICAÇÃO
+Os arquivos estão prontos para serem enviados aos caminhos descritos em INSTRUCOES-PUBLICACAO.txt. A implantação no site/GitHub e o deploy do Worker ainda precisam ser executados pelo proprietário da conta.

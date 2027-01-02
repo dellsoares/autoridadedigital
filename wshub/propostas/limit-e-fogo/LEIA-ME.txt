@@ -1,0 +1,65 @@
+PROPOSTA DIGITAL — LIMIT É FOGO
+
+PASTA PARA PUBLICAÇÃO
+Envie a pasta "limit-e-fogo" para:
+wshub/propostas/limit-e-fogo/
+
+O arquivo principal é index.html.
+A proposta utiliza os estilos e scripts compartilhados já existentes no site:
+- /shared/global.css e /shared/global.js
+- /shared/major-h-context.css e /shared/major-h-context.js
+- ../styles.css
+- ../refinamentos.css
+- ../../assets/identidade.css
+
+ARQUIVOS LOCAIS
+- assets/imagem-proposta-limit.webp: imagem institucional do cabeçalho.
+- assets/logo-limit-branca.webp: logo da Limit para a coluna lateral e o comparativo.
+- assets/diagnostico-completo-limit.pdf: auditoria aprovada para download no final da proposta.
+- assets/logo-wendell-soares.png: favicon da proposta.
+
+LINKS DE DEMONSTRAÇÃO
+- Home da Limit: https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/home/
+- Landing page Resgate Técnico Industrial: https://wendellsoares.jor.br/wshub/propostas/limit-e-fogo/resgate-tecnico-industrial/
+
+Os dois links estão configurados diretamente na proposta.
+
+CARROSSEL EDUCATIVO
+- Prévia visual: assets/preview-carrossel-8-cards.jpg
+- Download das oito artes individuais: assets/carrossel-limit-8-cards.zip
+- Formato das artes: JPG, 1080 x 1350 px (4:5).
+
+PONTOS PARA CONFERIR ANTES DO ENVIO AO CLIENTE
+1. Confirmar com Jonatas os dados técnicos, normas, cargas horárias, requisitos e certificações de cada treinamento.
+2. Verificar se os links da Home e da landing page estão acessíveis após a sincronização do repositório.
+3. Confirmar o número de WhatsApp de Wendell no script, caso deseje alterar o destino da avaliação da proposta.
+4. Confirmar acesso ao Perfil da Empresa no Google, Search Console e Analytics para a implantação e mensuração.
+5. O relatório comparativo está previsto para 90 dias após a publicação; não é uma garantia de ranking ou conversões.
+
+A proposta foi preparada para uso em desktop e mobile, com layout responsivo. A impressão em PDF está disponível pelo botão "Salvar como PDF".
+
+
+ATUALIZAÇÃO VISUAL — RODADA FINAL
+- Os dois quadros da reflexão estratégica agora acompanham o conteúdo, com texto em contraste escuro.
+- As cinco frentes de atuação foram convertidas em cards compactos com interação de virar/abrir, texto completo e controles de avaliação no verso.
+- A seção de SEO local usa fundo azul-marinho, textos brancos e detalhes amarelos.
+
+
+ATUALIZAÇÃO FINAL
+- Links da Home e da landing page inseridos na seção de entregas.
+- Prévia visual aprovada dos oito cards incorporada à proposta.
+- Pacote ZIP com as oito artes individuais incluído nos assets.
+- Quantidade do carrossel corrigida para oito cards em toda a proposta.
+
+
+GATILHOS DE ACESSO E TEASER
+- Primeiro acesso: aviso discreto perguntando se o visitante tem cerca de 30 minutos para avaliar a proposta com atenção.
+- Segundo acesso: mensagem de boas-vindas ao retorno, com atalho para conversar pelo WhatsApp.
+- Terceiro acesso: convite para assistir ao teaser em vídeo. Ao terminar, aparecem as opções para baixar o MP4 e conversar pelo WhatsApp.
+- O contador de acessos é salvo apenas no armazenamento local do navegador (localStorage); não envia dados para servidor nem registra identificação pessoal.
+- Uma atualização/recarregamento da mesma página não conta como nova visita. Para testar a sequência, abra a proposta em uma nova visita no mesmo navegador.
+- Para reiniciar o teste manualmente, remova no armazenamento local do navegador as chaves: wshub:limit-e-fogo:proposal-visits:v1 e wshub:limit-e-fogo:proposal-teaser-played:v1.
+
+NOVOS ARQUIVOS DE MÍDIA
+- assets/intro-limit.mp4: vídeo teaser apresentado no terceiro acesso.
+- assets/intro-limit-poster.webp: imagem de capa exibida antes da reprodução.

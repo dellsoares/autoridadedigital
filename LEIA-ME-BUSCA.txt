@@ -1,0 +1,8 @@
+WS BUSCA GLOBAL v1.0.0
+1. Extraia o conteudo deste ZIP na raiz do repositorio autoridadedigital (ao lado de index.html).
+2. Execute INSTALAR-BUSCA.bat com duplo clique. Ele acrescenta uma etapa aos dois workflows, preservando o restante. Nao substitui arquivos existentes do site.
+3. No GitHub Desktop, confira as alteracoes, faca commit e Push origin. O build gera o indice e injeta a busca nas paginas publicas do sitemap e do catalogo publico de cursos.
+4. Apos o deploy e a sincronizacao, abra o site e confira a lupa no canto inferior esquerdo. Teste Todo o site e Nesta pagina.
+
+Escopo: HTML publico do sitemap e paginas publicas de cursos; exclui noindex, redirecionamentos, administracao, aluno, propostas, areas privadas e cursos nao listados no catalogo publico. Nao indexa PDFs ou conteudo carregado por API. A pesquisa local cobre texto visivel na area principal. O indice e atualizado a cada build. Nao requer API paga. Nenhum header ou footer e reescrito.
+Reversao: remova as etapas Gerar busca global WS dos dois workflows, retire os arquivos novos e publique novamente. O build seguinte deixa de inserir a tag. Se a sincronizacao nao apagar arquivos obsoletos, remova manualmente shared/ws-search-index.json e shared/ws-search.js da hospedagem.

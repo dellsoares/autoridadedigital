@@ -1,0 +1,34 @@
+WS LAB — GOOGLE PERFIL DA EMPRESA · PACOTE 1.1
+
+CONTEÚDO
+- 3 módulos e 5 etapas práticas.
+- 5 missões interativas: diagnóstico, escolha de categoria, editor de descrição, planejamento de serviços/fotos e resposta a avaliação.
+- 5 conquistas visuais, pontuação e progresso por etapa.
+- Capa própria, exemplos e capturas de referência recortadas.
+- Sem certificado, prova, cobrança ou matrícula comercial.
+
+IMPORTAÇÃO NA CENTRAL WS
+1. Abra WS Hub > WS Lab.
+2. Edite o registro existente “Google Perfil da Empresa: 5 ajustes para fortalecer sua presença local”.
+3. Importe este ZIP (curso.json na raiz).
+4. Mantenha Rascunho durante a conferência.
+5. Confira 3 módulos e 5 etapas na prévia privada.
+
+ATUALIZAÇÃO NECESSÁRIA DO PLAYER
+O player genérico instalado na Etapa 4 exibe conteúdo, recursos e checklists, mas ainda não renderiza os simuladores e a gamificação deste pacote. Para habilitar as missões interativas, substitua no repositório dellsoares/autoridadedigital somente:
+  wshub/aluno/curso/index.html
+pelo arquivo fornecido em “atualizar-player/wshub/aluno/curso/index.html”.
+A atualização é restrita à modalidade WS Lab; Cursos existentes mantêm seu fluxo.
+
+ORDEM RECOMENDADA
+1. Atualize o player genérico de WS Lab no site principal.
+2. Importe o ZIP deste pacote na Central WS.
+3. Salve o Lab em Rascunho e abra a prévia privada.
+4. Valide as cinco missões no modo de prévia.
+5. Só depois ative e integre o Lab, quando decidir publicá-lo.
+
+OBSERVAÇÕES
+- O progresso oficial de conclusão de cada etapa continua sendo registrado pelo Worker existente.
+- As respostas e os rascunhos dos simuladores ficam no navegador do aluno. A conclusão de cada etapa é sincronizada pelo Worker existente e alimenta os pontos e as conquistas visuais do player. Não há emissão oficial de selo ou certificado.
+- Nenhuma alteração em Worker, D1, secrets, bindings, DNS, OAuth ou Cron está incluída.
+- As referências oficiais do Google estão vinculadas nas próprias etapas.
