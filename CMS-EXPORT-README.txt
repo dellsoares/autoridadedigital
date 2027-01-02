@@ -27,6 +27,7 @@ Widgets HTML personalizados são incorporados como HTML/CSS/JavaScript no corpo 
 
 ARQUIVOS DE CONTEÚDO:
 - ARTIGO: content/posts/site-com-ia-pode-performar-no-google.html — Site com IA pode performar no Google? Entenda!
+- ARTIGO: content/posts/wikidata-para-empresas.html — Wikidata para empresas: como criar, estruturar e conectar entidades
 
 TODOS OS CAMINHOS INCLUÍDOS NO PACOTE:
 - CMS-CONTENT-STATE.json
@@ -34,4 +35,5 @@ TODOS OS CAMINHOS INCLUÍDOS NO PACOTE:
 - CMS-EXPORT-README.txt
 - assets/posts/site-com-ia-pode-performar-no-google-capa-6.webp
 - content/posts/site-com-ia-pode-performar-no-google.html
+- content/posts/wikidata-para-empresas.html
 

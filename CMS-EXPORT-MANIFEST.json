@@ -1,6 +1,6 @@
 {
     "schema": "central-ws-content-export/1",
-    "generated_at": "2027-01-01T09:34:00-03:00",
+    "generated_at": "2027-01-02T13:49:21-03:00",
     "repository": "dellsoares/autoridadedigital",
     "branch": "main",
     "extract_to_repository_root": true,
@@ -11,9 +11,11 @@
         "CMS-EXPORT-MANIFEST.json",
         "CMS-EXPORT-README.txt",
         "assets/posts/site-com-ia-pode-performar-no-google-capa-6.webp",
-        "content/posts/site-com-ia-pode-performar-no-google.html"
+        "content/posts/site-com-ia-pode-performar-no-google.html",
+        "content/posts/wikidata-para-empresas.html"
     ],
     "content": [
-        "ARTIGO: content/posts/site-com-ia-pode-performar-no-google.html — Site com IA pode performar no Google? Entenda!"
+        "ARTIGO: content/posts/site-com-ia-pode-performar-no-google.html — Site com IA pode performar no Google? Entenda!",
+        "ARTIGO: content/posts/wikidata-para-empresas.html — Wikidata para empresas: como criar, estruturar e conectar entidades"
     ]
 }
