@@ -4,26 +4,44 @@
 
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-  // Dois carrosséis de palavras, seguindo a lógica do hero da Home.
-  const firstRotator = document.querySelector('.ws-acervo-rotator-first');
-  const secondRotator = document.querySelector('.ws-acervo-rotator-second');
-  if (firstRotator && secondRotator && !reduceMotion) {
-    const firstWords = (firstRotator.dataset.words || '').split('|').map(word => word.trim()).filter(Boolean);
-    const secondWords = (secondRotator.dataset.words || '').split('|').map(word => word.trim()).filter(Boolean);
-    const total = Math.min(firstWords.length, secondWords.length);
+  // Dois carrosséis sincronizados, com a mesma entrada/saída vertical do hero da Home.
+  const rotators = [
+    document.querySelector('.ws-acervo-rotator-first'),
+    document.querySelector('.ws-acervo-rotator-second')
+  ].filter(Boolean);
+
+  if (rotators.length === 2) {
+    const wordSets = rotators.map(slot => (slot.dataset.words || '')
+      .split('|').map(word => word.trim()).filter(Boolean));
+    const total = Math.min(...wordSets.map(words => words.length));
     if (total > 1) {
       let current = 0;
-      window.setInterval(() => {
-        firstRotator.classList.add('is-changing');
-        secondRotator.classList.add('is-changing');
-        window.setTimeout(() => {
-          current = (current + 1) % total;
-          firstRotator.textContent = firstWords[current];
-          secondRotator.textContent = secondWords[current];
-          firstRotator.classList.remove('is-changing');
-          secondRotator.classList.remove('is-changing');
-        }, 250);
-      }, 3200);
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const rotate = () => {
+        current = (current + 1) % total;
+        rotators.forEach((slot, index) => {
+          const previous = slot.querySelector('.ws-acervo-word.is-current');
+          const next = document.createElement('span');
+          next.className = 'ws-acervo-word is-entering';
+          next.textContent = wordSets[index][current];
+          slot.appendChild(next);
+          if (previous) {
+            previous.classList.remove('is-current');
+            previous.classList.add('is-exiting');
+          }
+          if (reducedMotion) {
+            next.classList.remove('is-entering');
+            next.classList.add('is-current');
+            previous?.remove();
+          } else {
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              next.classList.add('is-current');
+            }));
+            window.setTimeout(() => previous?.remove(), 540);
+          }
+        });
+      };
+      if (!reducedMotion) window.setInterval(rotate, 3600);
     }
   }
 

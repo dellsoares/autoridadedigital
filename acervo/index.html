@@ -29,11 +29,14 @@
   <link rel="stylesheet" href="/styles.css?v=20261218">
   <link rel="stylesheet" href="/shared/global.css">
   <link rel="stylesheet" href="/shared/major-h-context.css?v=2">
-  <link rel="stylesheet" href="/acervo/acervo.css?v=1">
+  <link rel="stylesheet" href="/shared/home-standards.css?v=20261228-2">
+  <link rel="stylesheet" href="/shared/footer-compact.css?v=20261228-5">
+  <link rel="stylesheet" href="/shared/site-typography.css?v=20261228-1">
+  <link rel="stylesheet" href="/acervo/acervo.css?v=2">
   <script src="/shared/global.js" defer></script>
-  <script src="/shared/ws-search.js?v=1.1.0" defer></script>
+  <script src="/shared/ws-search.js?v=1.1.0" defer data-ws-search></script>
   <script src="/privacy.js" defer></script>
-  <script src="/acervo/acervo.js?v=1" defer></script>
+  <script src="/acervo/acervo.js?v=2" defer></script>
 
   <script type="application/ld+json">
   {
@@ -75,7 +78,7 @@
   }
   </script>
 </head>
-<body class="ws-page ws-acervo-page">
+<body class="ws-home ws-page ws-acervo-page">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="header" id="topo">
   <a aria-label="Wendell Soares — página inicial" class="logo-lockup" href="/#topo">
@@ -83,7 +86,7 @@
   </a>
 
   <nav aria-label="Navegação principal" class="desktop-nav">
-    <a href="/#inicio" aria-current="page">Início</a>
+    <a href="/#inicio">Início</a>
     <a href="/sobre/">Sobre</a>
     <a href="/#servicos">Soluções</a>
 
@@ -136,7 +139,7 @@
   </div>
 </header>
   <nav aria-label="Menu para celular" class="mobile-menu" hidden id="mobile-menu">
-  <a href="/#inicio" aria-current="page">Início <span>01</span></a>
+  <a href="/#inicio">Início <span>01</span></a>
   <a href="/sobre/">Sobre <span>02</span></a>
   <a href="/#servicos">Soluções <span>03</span></a>
 
@@ -193,8 +196,8 @@
         <div class="ws-acervo-hero-copy">
           <img class="ws-acervo-brand" src="/acervo/assets/ws-acervo-logo.webp" alt="WS Acervo — Conhecimento aprofundado" width="310" height="92">
           <h1 id="acervo-title" class="ws-acervo-title" aria-label="Conteúdo, tutoriais e guias para aprofundar, explorar e aprender">
-            <span class="ws-acervo-title-line"><span class="ws-acervo-rotator ws-acervo-rotator-first" data-words="Conteúdo|Tutoriais|Guias">Conteúdo</span></span>
-            <span class="ws-acervo-title-line"><span class="ws-acervo-fixed">para</span> <span class="ws-acervo-rotator ws-acervo-rotator-second" data-words="aprofundar|explorar|aprender">aprofundar</span></span>
+            <span class="ws-acervo-title-line"><span class="ws-acervo-word-slot ws-acervo-rotator-first" data-words="Conteúdo|Tutoriais|Guias"><span class="ws-acervo-word is-current">Conteúdo</span></span></span>
+            <span class="ws-acervo-title-line"><span class="ws-acervo-fixed">para</span> <span class="ws-acervo-word-slot ws-acervo-rotator-second" data-words="aprofundar|explorar|aprender"><span class="ws-acervo-word is-current">aprofundar</span></span></span>
           </h1>
           <p class="ws-acervo-hero-description">Um acervo digital com materiais práticos e diretos para fortalecer sua presença, ampliar seu conhecimento e aplicar a inteligência digital no dia a dia.</p>
           <a class="ws-acervo-hero-cta" href="#explorar">
@@ -207,9 +210,9 @@
             <span><i aria-hidden="true"></i> Conteúdo aplicável</span>
           </div>
         </div>
-        <div class="ws-acervo-hero-visual" aria-hidden="true">
-          <img src="/acervo/assets/ws-acervo-hero-ilustracao.webp" alt="" width="1152" height="768" fetchpriority="high">
-        </div>
+        <figure class="ws-acervo-hero-visual" aria-hidden="true">
+          <img src="/acervo/assets/ws-acervo-hero-ilustracao.webp" alt="" width="1152" height="768" fetchpriority="high" decoding="async">
+        </figure>
       </div>
       <a class="ws-acervo-scroll-cue" href="#explorar" aria-label="Descer para explorar o acervo"><span></span></a>
     </section>
