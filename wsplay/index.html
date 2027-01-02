@@ -430,19 +430,23 @@
         #intro-title { font:clamp(30px,6vw,68px) var(--pixel-font); color:#fff; text-shadow:4px 4px 0 #173F76,0 0 22px rgba(125,211,252,.35); letter-spacing:0; }
         #intro-subtitle { font:clamp(13px,2vw,22px) var(--pixel-font); color:var(--primary); text-shadow:0 0 12px rgba(247,198,91,.45); }
         #intro-credits { position:static !important; margin-top:clamp(18px,4vh,42px); }
-        .character-screen { justify-content:flex-start; gap:clamp(10px,1.8vh,18px); padding-top:max(16px,env(safe-area-inset-top)); padding-bottom:max(16px,env(safe-area-inset-bottom)); }
-        .character-screen-header { display:flex; flex-direction:column; align-items:center; gap:8px; width:min(100%,980px); }
-        .character-logo { width:min(42vw,320px); max-height:110px; object-fit:contain; image-rendering:pixelated; }
-        .pixel-heading { color:var(--primary); font-size:clamp(12px,1.8vw,19px); line-height:1.5; letter-spacing:.02em; text-align:center; text-shadow:2px 2px 0 #603E12; }
+        .character-screen { justify-content:flex-start; gap:clamp(8px,1.2vh,14px); padding:clamp(8px,1.6vh,16px) 14px max(12px,env(safe-area-inset-bottom)); overflow-y:auto; overscroll-behavior:contain; }
+        .character-screen-header { display:flex; flex-direction:column; align-items:center; gap:5px; width:min(100%,1160px); flex:0 0 auto; }
+        .character-logo { width:min(34vw,270px); max-height:76px; object-fit:contain; image-rendering:pixelated; }
+        .pixel-heading { color:var(--primary); font-size:clamp(12px,1.6vw,18px); line-height:1.35; letter-spacing:.02em; text-align:center; text-shadow:2px 2px 0 #603E12; }
         .character-screen-header p { display:none; }
-        .character-grid { width:min(100%,1060px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.6vw,18px); }
-        .character-card { min-width:0; min-height:clamp(170px,24vh,230px); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:9px; padding:8px 8px 12px; border:2px solid rgba(247,198,91,.55); border-radius:5px; color:#fff; background:linear-gradient(180deg,rgba(13,35,75,.96),rgba(5,15,37,.98)); box-shadow:inset 0 0 0 2px rgba(125,211,252,.08),0 6px 18px rgba(0,0,0,.3); cursor:pointer; transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease; }
+        .character-grid { width:min(100%,1160px); display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(8px,1vw,13px); flex:0 0 auto; }
+        .character-card { min-width:0; min-height:clamp(150px,23vh,176px); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:5px; padding:7px 6px 8px; border:2px solid rgba(247,198,91,.55); border-radius:5px; color:#fff; background:linear-gradient(180deg,rgba(13,35,75,.96),rgba(5,15,37,.98)); box-shadow:inset 0 0 0 2px rgba(125,211,252,.08),0 6px 18px rgba(0,0,0,.3); cursor:pointer; transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease; }
         .character-card:hover { transform:translateY(-3px); border-color:#FFF0B0; }
         .character-card:active { transform:translateY(1px) scale(.99); }
         .character-card.selected { border-color:var(--primary); box-shadow:0 0 0 2px rgba(247,198,91,.28),0 0 24px rgba(247,198,91,.32); background:linear-gradient(180deg,rgba(35,65,111,.98),rgba(7,20,48,.98)); }
-        .character-card img { width:100%; height:clamp(112px,17vh,158px); object-fit:cover; object-position:center 25%; image-rendering:pixelated; border:1px solid rgba(125,211,252,.35); border-radius:3px; }
-        .character-name { color:#fff; font:clamp(9px,1.1vw,13px) var(--pixel-font); line-height:1.45; text-align:center; }
-        .character-screen .creator-credit { margin-top:0; }
+        .character-card img { display:block; width:min(100%,132px); height:clamp(94px,14vh,122px); object-fit:contain; object-position:center; image-rendering:pixelated; border:0; border-radius:3px; background:rgba(4,15,37,.45); flex:0 0 auto; }
+        .character-name { color:#fff; font:clamp(9px,1vw,11px) var(--pixel-font); line-height:1.35; text-align:center; }
+        .character-card.locked { cursor:not-allowed; border-color:rgba(120,155,196,.62); background:linear-gradient(180deg,rgba(14,30,58,.96),rgba(5,13,30,.98)); }
+        .character-card.locked:hover { transform:none; border-color:rgba(120,155,196,.72); }
+        .character-card.locked img { filter:brightness(.88) saturate(.82); }
+        .character-lock-label { display:inline-flex; align-items:center; justify-content:center; min-height:19px; padding:3px 8px; border:1px solid rgba(139,163,195,.62); border-radius:3px; color:#B7C8DE; background:rgba(64,83,112,.3); font:7px var(--pixel-font); letter-spacing:.06em; line-height:1.2; }
+        .character-screen .creator-credit { margin-top:0; flex:0 0 auto; }
         .overlay-screen { position:absolute; inset:0; z-index:700; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(2,8,22,.86); backdrop-filter:blur(5px); }
         .character-profile-dialogue { width:min(850px,94vw); max-height:min(88dvh,760px); display:grid; grid-template-columns:minmax(180px,260px) minmax(0,1fr); align-items:center; gap:clamp(16px,3vw,30px); padding:clamp(16px,3vw,30px); overflow-y:auto; }
         .profile-portrait-wrap { display:flex; flex-direction:column; align-items:center; gap:12px; min-width:0; }
@@ -535,10 +539,11 @@
             .floating-box { max-width:420px; padding:12px 14px; }
             .character-screen { gap:10px; }
             .character-logo { width:min(48vw,230px); max-height:78px; }
-            .character-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; max-width:520px; }
-            .character-card { min-height:132px; padding:6px; gap:6px; }
-            .character-card img { height:clamp(82px,13vh,112px); }
+            .character-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; max-width:560px; }
+            .character-card { min-height:132px; padding:6px; gap:5px; }
+            .character-card img { width:min(100%,112px); height:clamp(82px,13vh,108px); }
             .character-name { font-size:9px; }
+            .character-lock-label { min-height:17px; font-size:6px; }
             .character-profile-dialogue { width:min(560px,96vw); max-height:92dvh; display:flex; flex-direction:column; gap:10px; padding:14px; }
             .profile-portrait-wrap { gap:6px; }
             #profile-character-avatar { width:clamp(86px,22vw,132px); height:clamp(86px,22vw,132px); object-fit:cover; }
@@ -583,24 +588,35 @@
         @media (max-width:380px) {
             .character-grid { gap:7px; }
             .character-card { min-height:118px; }
-            .character-card img { height:70px; }
+            .character-card img { width:min(100%,88px); height:70px; }
             .character-name { font-size:8px; }
+            .character-lock-label { min-height:15px; padding:2px 6px; font-size:6px; }
             .profile-fact-value { font-size:11px; }
             .pixel-heading { font-size:11px; }
             #dpad { width:112px; height:112px; }
         }
         @media (max-height:650px) and (min-width:761px) {
-            .character-screen { gap:7px; padding-top:8px; padding-bottom:8px; }
-            .character-logo { max-height:58px; }
-            .character-card { min-height:138px; }
-            .character-card img { height:82px; }
+            .character-screen { gap:7px; padding:7px 12px max(10px,env(safe-area-inset-bottom)); overflow-y:auto; }
+            .character-logo { width:min(32vw,245px); max-height:62px; }
+            .character-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px; }
+            .character-card { min-height:148px; padding:6px; gap:4px; }
+            .character-card img { height:104px; }
             .character-screen .creator-credit { margin-top:0; }
         }
-        @media (orientation:landscape) and (max-height:520px) {
-            .character-screen { overflow-y:auto; }
+        @media (orientation:landscape) and (max-height:520px) and (min-width:761px) {
+            .character-screen { overflow-y:auto; gap:6px; }
+            .character-grid { grid-template-columns:repeat(5,minmax(0,1fr)); max-width:1160px; }
+            .character-card { min-height:132px; padding:5px; }
+            .character-card img { height:86px; }
+            .character-logo { max-height:46px; }
+            .character-profile-dialogue { max-height:96dvh; }
+            #profile-character-avatar { width:74px; height:74px; }
+        }
+        @media (orientation:landscape) and (max-height:520px) and (max-width:760px) {
+            .character-screen { overflow-y:auto; gap:6px; }
             .character-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:760px; }
-            .character-card { min-height:94px; }
-            .character-card img { height:48px; }
+            .character-card { min-height:116px; padding:5px; }
+            .character-card img { height:72px; }
             .character-logo { max-height:44px; }
             .character-profile-dialogue { max-height:96dvh; }
             #profile-character-avatar { width:74px; height:74px; }
@@ -950,7 +966,7 @@
                 <img src="assets/ws-play-logo-16bit.png" alt="WS Play" class="character-logo">
                 <h2 class="pixel-heading">ESCOLHA SEU PERSONAGEM</h2>
             </div>
-            <div id="character-grid" class="character-grid" aria-label="Personagens disponíveis"></div>
+            <div id="character-grid" class="character-grid" aria-label="Personagens disponíveis e bloqueados"></div>
             <button class="btn secondary-btn" onclick="backToHome()">VOLTAR</button>
             <a class="creator-credit" href="https://wendellsoares.jor.br/" target="_blank" rel="noopener">Criado por <strong>Wendell Soares</strong> ↗</a>
         </div>
@@ -1171,6 +1187,16 @@
             { id: "mano-brown", name: "Mano Brown", portrait: "assets/characters/mano-brown-portrait.png", sprite: "assets/characters/mano-brown-sprite.png", authority: "Credibilidade, consistência de discurso e influência cultural.", achievement: "Sobrevivendo no Inferno entrou na lista obrigatória do vestibular 2020 da Unicamp.", achievementSource: "", featured: "Sobrevivendo no Inferno (álbum) e Mano a Mano (podcast).", intro: "Discurso sem prova não sustenta reputação. Se afirmar, mostre de onde veio. A caminhada começa com verdade." },
             { id: "milton-nascimento", name: "Milton Nascimento", portrait: "assets/characters/milton-nascimento-portrait.png", sprite: "assets/characters/milton-nascimento-sprite.png", authority: "Colaboração, originalidade e legado cultural.", achievement: "Clube da Esquina é apontado como o maior álbum brasileiro em rankings especializados.", achievementSource: "", featured: "Clube da Esquina e sua influência sobre gerações da música nacional.", intro: "Autoridade também se constrói em boas relações. Ninguém brilha sozinho. Vamos encontrar boas conexões pelo caminho." }
         ];
+
+        // Personagens preparados para futuras liberações. As silhuetas ficam visíveis,
+        // mas os nomes e a seleção permanecem ocultos no menu até uma decisão posterior.
+        const lockedCharacterRoster = [
+            { id: "bruce-dickinson", name: "Bruce Dickinson", portrait: "assets/characters/bruce-dickinson-portrait.png", sprite: "assets/characters/bruce-dickinson-sprite.png", strategicAngle: "Versatilidade com competência", strategicNote: "Diversificar sem perder excelência em cada frente." },
+            { id: "padre-marcelo-rossi", name: "Padre Marcelo Rossi", portrait: "assets/characters/padre-marcelo-rossi-portrait.png", sprite: "assets/characters/padre-marcelo-rossi-sprite.png", strategicAngle: "Leitura de oportunidade e escala", strategicNote: "Transformar uma janela cultural e uma audiência em alcance e resultado." },
+            { id: "simone", name: "Simone", portrait: "assets/characters/simone-portrait.png", sprite: "assets/characters/simone-sprite.png", strategicAngle: "Identificação de lacunas", strategicNote: "Perceber uma oportunidade pouco explorada e adaptar um formato já validado em outro mercado." },
+            { id: "roberto-carlos", name: "Roberto Carlos", portrait: "assets/characters/roberto-carlos-portrait.png", sprite: "assets/characters/roberto-carlos-sprite.png", strategicAngle: "Consistência e longevidade", strategicNote: "Converter presença recorrente em tradição, reconhecimento e permanência." }
+        ];
+
         let selectedCharacterId = null;
         let selectedCharacter = null;
 
@@ -1178,6 +1204,7 @@
             const grid = document.getElementById('character-grid');
             if (!grid) return;
             grid.innerHTML = '';
+
             characterRoster.forEach(character => {
                 const card = document.createElement('button');
                 card.type = 'button';
@@ -1187,6 +1214,16 @@
                 card.setAttribute('aria-haspopup', 'dialog');
                 card.innerHTML = `<img src="${character.portrait}" alt="" loading="eager"><span class="character-name">${character.name}</span>`;
                 card.addEventListener('click', () => selectCharacter(character.id));
+                grid.appendChild(card);
+            });
+
+            lockedCharacterRoster.forEach(character => {
+                const card = document.createElement('div');
+                card.className = 'character-card locked';
+                card.setAttribute('role', 'img');
+                card.setAttribute('aria-label', 'Personagem bloqueado');
+                card.setAttribute('aria-disabled', 'true');
+                card.innerHTML = `<img src="${character.portrait}" alt="" loading="eager"><span class="character-lock-label">BLOQUEADO</span>`;
                 grid.appendChild(card);
             });
         }
